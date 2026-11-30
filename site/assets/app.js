@@ -339,49 +339,85 @@ function endDrag() {
 window.addEventListener('hashchange', endDrag);
 
 /* ================= Heute ================= */
+function abgabenNext(fromTs, n = 2) {
+  const out = [];
+  P.weeks.forEach(W => W.items.filter(i => i.type === 'Abgabe').forEach(i => {
+    const ts = new Date(`${i.due}T${i.dueTime || '23:59'}:00`).getTime(); if (ts <= fromTs) return;
+    const sh = D.ueb.sheets.find(x => x.id === i.sheet);
+    const tasks = sh ? sh.tasks.filter(t => t.typ !== 'Präsenz').map(t => ({nr: t.nr, done: isDone(`${sh.id}-${t.nr}`)})) : null;
+    out.push({...i, ts, W, tasks});
+  }));
+  return out.sort((x, y) => x.ts - y.ts).slice(0, n);
+}
+function abgabenHTML(list, fromTs) {
+  const cd = ts => { const h = (ts - fromTs) / 36e5; if (h < 24) return [`${Math.max(1, Math.round(h))} Std`, true]; const dd = Math.round(h / 24); return [dd === 1 ? 'morgen' : `${dd} Tage`, dd <= 2]; };
+  return `<section class="card abg"><h2>Abgaben</h2>${list.length ? list.map(x => {
+    const [t, urg] = cd(x.ts); const dn = x.tasks ? x.tasks.filter(k => k.done).length : 0, tot = x.tasks ? x.tasks.length : 0;
+    return `<a class="ab c-${x.course} ${urg ? 'urgent' : ''} ${tot && dn === tot ? 'fertig' : ''}" href="#/ueben/${x.W.mon}/${x.course}">
+      <div class="ab-h"><span class="dot"></span><b>${esc(x.title.replace(' · Abgabeaufgaben', ''))}</b><span class="cd">${t}</span></div>
+      <div class="ab-m">${fmtShort(parse(x.due))}${x.dueTime && x.dueTime !== '23:59' ? ' · ' + x.dueTime : ''}${x.tasks ? ` · ${dn}/${tot} erledigt` : ' · Blatt noch nicht da'}</div>
+      ${x.tasks ? `<div class="ab-bar"><i style="width:${tot ? 100 * dn / tot : 0}%"></i></div><div class="ab-t">${x.tasks.map(k => `<span class="${k.done ? 'ok' : ''}">${k.done ? '✓ ' : ''}${esc(k.nr)}</span>`).join('')}</div>` : ''}</a>`;
+  }).join('') : '<div class="empty">Keine anstehenden Abgaben.</div>'}</section>`;
+}
+function dayEvents(d) {
+  const L = dayLayout(d);
+  return [...L.slots.map(e => ({start: e.start, end: e.end, course: e.s.course, title: `${courseShort(e.s.course)} ${e.s.type}`, room: e.s.room || '', lec: e.s.type === 'Vorlesung', href: ''})),
+    ...L.blocks.map(e => e.kind === 'custom' ? {start: e.start, end: e.end, course: e.c.course || 'all', title: e.c.title, room: e.c.course ? uebProg(e.c.course, e.c.date) : '', href: e.c.course ? `#/ueben/${weekMonIso(e.c.date)}/${e.c.course}` : ''}
+      : {start: e.start, end: e.end, course: e.t.course, title: e.t.short, room: '', href: taskHref(e.t) || ''})].sort((x, y) => x.start - y.start);
+}
 function viewHeute(dateStr) {
   const d = dateStr ? parse(dateStr) : today();
   const di = iso(d), isToday = di === iso(today());
   const w = lectureWeek(d);
-  const L = dayLayout(d);
-  const tasks = tasksOn(di).sort((a, b) => { const sa = (L.blocks.find(x => x.t === a) || {start: 9999}).start, sb = (L.blocks.find(x => x.t === b) || {start: 9999}).start; return sa - sb; });
-  const open = [];
-  for (let k = 1; k <= 7; k++) { const dd = iso(addDays(d, -k)); tasksOn(dd).forEach(t => { if (!isDone(t.id)) open.push(t); }); }
-  const doneN = tasks.filter(t => isDone(t.id)).length;
-  const pct = tasks.length ? Math.round(100 * doneN / tasks.length) : 0;
-  const nowTs = Date.now();
-  const dls = P.deadlines.map(x => ({...x, ts: new Date(`${x.date}T${x.time}:00`).getTime()})).filter(x => x.ts > (isToday ? nowTs : d.getTime())).sort((a, b) => a.ts - b.ts).slice(0, 3);
-  const cd = ts => { const h = (ts - (isToday ? nowTs : d.getTime())) / 36e5; if (h < 24) return [`${Math.max(1, Math.round(h))} Std`, true]; const dd = Math.round(h / 24); return [dd === 1 ? 'morgen' : `${dd} Tage`, dd <= 2]; };
+  const fromTs = isToday ? Date.now() : d.getTime();
   const breakTxt = inBreak(d) ? breakLabel(d) : (!inSemester(d) ? 'Außerhalb der Vorlesungszeit' : '');
-  const startOf = t => { const b = L.blocks.find(x => x.t && x.t.id === t.id); return b ? hm(b.start) : ''; };
-  const lastLecs = ['ana', 'lag'].map(c => { const l = [...allLecs(c)].filter(x => x.date <= di).pop(); return l ? [c, l] : null; }).filter(Boolean);
+  const mobile = innerWidth < 860;
   const draw = () => { const y = scrollY; viewHeute(dateStr); scrollTo(0, y); };
-
-  app.innerHTML = `
-  <div class="page-h">
+  const head = `<div class="page-h">
     <div><div class="hero-date">${isToday ? 'Heute' : (di < iso(today()) ? 'Vergangener Tag' : 'Vorschau')}${w && !breakTxt ? ` · Woche ${w}` : ''}</div><h1>${fmtLong(d)}</h1>${breakTxt ? `<div class="sub">${esc(breakTxt)}</div>` : ''}</div>
     <div class="right daynav"><a class="btn" href="#/heute/${iso(addDays(d,-1))}">←</a>${isToday ? '' : '<a class="btn" href="#/heute">Heute</a>'}<a class="btn" href="#/heute/${iso(addDays(d,1))}">→</a></div>
-  </div>
-  <div class="heute">
-    <section class="card cal-card" data-day="${di}">${trayHTML(L.tray, L.lecTray)}${gridHTML([d], {single: true})}</section>
-    <div class="stack">
-      <section class="card"><h2>Checkliste ${tasks.length ? `<span class="cnt">${doneN}/${tasks.length}</span><span class="ring" style="--p:${pct}"><span>${pct}%</span></span>` : ''}</h2>
-        ${tasks.length ? tasks.map(t => `<div class="task ${isDone(t.id) ? 'done' : ''}"><input type="checkbox" class="chk" data-task="${t.id}" ${isDone(t.id) ? 'checked' : ''}>
-          <div class="tb"><div class="tt">${esc(t.text)}</div><div class="tm">${chip(t.course)}${startOf(t) ? `<span>${startOf(t)}</span>` : ''}${taskLinkText(t, d)}</div></div></div>`).join('') : '<div class="empty">Für diesen Tag ist nichts geplant.</div>'}
-      </section>
-      ${open.length ? `<section class="card"><h2>Noch offen <span class="cnt">${open.length}</span></h2>${open.map(t => `<div class="task"><input type="checkbox" class="chk" data-task="${t.id}">
-          <div class="tb"><div class="tt">${esc(t.short)}</div><div class="tm">${chip(t.course)}<span>${fmtShort(parse(effDate(t)))}</span><a href="#" data-moveto="${t.id}">auf ${isToday ? 'heute' : 'diesen Tag'} legen</a>${taskLinkText(t, d)}</div></div></div>`).join('')}</section>` : ''}
-      <section class="card"><h2>Nächste Abgaben</h2>
-        ${dls.length ? dls.map(x => { const [t, urg] = cd(x.ts); return `<div class="dl c-${x.course} ${urg ? 'urgent' : ''}"><span class="dot"></span><div><div style="font-weight:600">${esc(x.text)}</div><div class="small dim">${fmtShort(parse(x.date))}${x.assumed ? '' : ' ' + x.time}</div></div><div class="cd">${t}</div></div>`; }).join('') : '<div class="empty">Keine anstehenden Abgaben.</div>'}
-      </section>
-      <section class="card"><h2>Zuletzt in der Vorlesung</h2>
-        ${lastLecs.map(([c, l]) => `<a class="lastlec c-${c}" href="${lecLink(l)}"><div class="h">${chip(c)} ${esc(l.dayLong)}, ${esc(l.dateLabel.slice(0, 6))} ${S.lec[l.id] ? '· <span style="color:var(--ok)">nachgearbeitet ✓</span>' : ''}</div><div class="topics">${l.topics}</div></a>`).join('')}
-      </section>
-    </div>
   </div>`;
-  bindGrid($('.cal-card'), draw);
-  $$('.stack input[data-task]').forEach(cb => cb.onchange = () => { setDone(cb.dataset.task, cb.checked); draw(); });
-  $$('[data-moveto]').forEach(a => a.onclick = e => { e.preventDefault(); S.place[a.dataset.moveto] = {date: di, tray: true}; save(); draw();  });
+  const abg = abgabenHTML(abgabenNext(fromTs, 2), fromTs);
+  if (!mobile) {
+    app.innerHTML = `${head}<div class="heute"><section class="card cal-card" data-day="${di}">${gridHTML([d], {single: true})}</section><div class="stack">${abg}</div></div>`;
+    bindGrid($('.cal-card'), draw);
+    return;
+  }
+  // ---- Handy
+  const evs = dayEvents(d), nm = isToday ? nowMin() : -1;
+  const evRow = (e, cls = '') => `<${e.href ? `a href="${e.href}"` : 'div'} class="nx ${cls} c-${e.course}"><span class="bar"></span><div class="nx-b"><b>${esc(e.title)}</b><span>${hm(e.start)}–${hm(e.end)}${e.room ? ' · ' + esc(e.room) : ''}</span></div>${cls === 'now' ? `<span class="nx-r">noch ${Math.max(1, e.end - nm)} Min</span>` : cls === 'next' && isToday ? `<span class="nx-r">in ${fmtDur(e.start - nm)}</span>` : ''}</${e.href ? 'a' : 'div'}>`;
+  let jetzt;
+  if (isToday) {
+    const now = evs.find(e => e.start <= nm && nm < e.end), rest = evs.filter(e => e.start > nm);
+    let more = '';
+    if (!now && !rest.length) {
+      let dd = addDays(d, 1), ev2 = []; for (let k = 0; k < 7 && !ev2.length; k++, dd = addDays(dd, 1)) ev2 = dayEvents(dd);
+      dd = addDays(dd, -1);
+      more = ev2.length ? `<div class="nx-l">Als Nächstes · ${iso(dd) === iso(addDays(d, 1)) ? 'morgen' : esc(WDL[dd.getDay()])}</div>${evRow(ev2[0])}` : '';
+    }
+    jetzt = `<section class="card jetzt">${now ? `<div class="nx-l">Jetzt</div>${evRow(now, 'now')}` : ''}
+      ${rest.length ? `<div class="nx-l">${now ? 'Danach' : 'Als Nächstes'}</div>${evRow(rest[0], 'next')}${rest.slice(1).map(e => evRow(e, 'later')).join('')}` : ''}
+      ${!now && !rest.length ? `<div class="nx-l">Heute nichts mehr</div>${more}` : ''}
+      ${weiterHTML()}</section>`;
+  } else {
+    jetzt = `<section class="card jetzt"><div class="nx-l">Ablauf</div>${evs.length ? evs.map(e => evRow(e, 'later')).join('') : '<div class="empty">Nichts geplant.</div>'}</section>`;
+  }
+  app.innerHTML = `${head}<div class="heute-m">${jetzt}${isToday ? fotoHTML(d) : ''}${abg}</div>`;
+}
+const fmtDur = m => m < 60 ? `${m} Min` : `${Math.floor(m / 60)} Std${m % 60 ? ' ' + (m % 60) + ' Min' : ''}`;
+function weiterHTML() {
+  const W = weekOf(today()); if (!W) return '';
+  const rows = ['ana', 'lag'].map(c => { const st = buildPath(W, c), k = st.findIndex(x => !stepDone(x)); if (k < 0) return ''; const s = st[k];
+    const t = s.type === 'nach' ? `${s.lec.day} ${s.lec.dateLabel.slice(0, 6)}` : s.type === 'nachfehlt' ? 'Skript folgt' : s.ladder ? stripTags(s.t.title) : s.t ? `${s.t.nr}: ${stripTags(s.t.title)}` : s.title || '';
+    return `<a class="wt c-${c}" href="#/ueben/${W.mon}/${c}">${chip(c)}<span class="wt-t"><span class="dim">${STEP_T[s.type]}${s.t && s.t.level ? ' · L' + s.t.level : ''}</span> ${esc(t)}</span><span class="wt-p">${st.filter(stepDone).length}/${st.length}</span></a>`; }).join('');
+  return rows ? `<div class="nx-l">Weiter lernen</div>${rows}` : '';
+}
+function fotoHTML(d) {
+  const di = iso(d), nm = nowMin();
+  const due = P.timetable.filter(x => x.type === 'Vorlesung' && (x.course === 'ana' || x.course === 'lag') && x.day === WD[d.getDay()] && toMin(x.end) <= nm + 5)
+    .filter(x => inSemester(d) && !inBreak(d) && !lecByDate(x.course, di) && !photoCount(x.course, di));
+  if (!due.length) return '';
+  return `<a class="card foto" href="#/hochladen"><span class="foto-i">📷</span><div><b>Tafelfotos hochladen</b><div class="small dim">${due.map(x => esc(courseShort(x.course)) + ' Vorlesung ' + x.start).join(' · ')} – noch keine Fotos da</div></div><span class="foto-a">→</span></a>`;
 }
 
 /* ================= Woche ================= */
