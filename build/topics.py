@@ -1,6 +1,15 @@
 """Ordnet die Blöcke aller Vorlesungen Kapiteln/Abschnitten zu (statt nach Vorlesungsterminen)."""
 import re
 
+# GLIEDERUNG – Regeln beim Einarbeiten neuer Vorlesungen:
+# * Neue Abschnitte fortlaufend nummerieren (z. B. '3.8'), auch bei LAG.
+# * LAG: eher wenige, größere Abschnitte (ca. 6–15 nummerierte Aussagen); kleinere
+#   Tafel-Überschriften bleiben als Zwischenüberschriften im Abschnitt.
+# * Die 'h'-Regel eines Abschnitts darf nicht in einer späteren Zwischenüberschrift
+#   vorkommen (sonst wird diese ausgeblendet) – möglichst eindeutigen Text wählen.
+# * Lange Abschnitte (> ca. 8 Aussagen) ohne Tafel-Zwischenüberschriften: in SUBS
+#   Zwischenüberschriften ergänzen ('Nr': 'Titel', vor dem Block mit dieser Nummer).
+
 # (Kapitel-Nr, Kapitel-Titel, [(Abschnitt-Nr, Titel, Regeln)])
 # Regeln: ('h', 'text')  -> Überschrift enthält text
 #         ('n', (a, b))  -> nummerierter Block mit Nummer >= a.b
