@@ -60,7 +60,9 @@ TOPICS = {
      ('', 'Isomorphismen', [('h', 'Isomorphismen')]),
      ('', 'Erzeugendensysteme, lineare Unabhängigkeit, Basen', [('h', 'Erzeugendensysteme')]),
      ('', 'Der freie Vektorraum', [('h', 'freie Vektorraum')]),
-     ('', 'Austauschsatz und Dimension', [('h', 'Austauschsatz')])]),
+     ('', 'Austauschsatz und Dimension', [('h', 'Austauschsatz')]),
+     ('', 'Basen in beliebigen Vektorräumen (Zorn)', [('h', 'nicht endlich erzeugten'), ('n', (3, 52))]),
+     ('', 'Dimensionsformeln', [('h', 'Dimensionsformeln'), ('n', (3, 61))])]),
  ],
 }
 BOX = {'definition', 'satz', 'prop', 'lemma', 'korollar', 'notation', 'bemerkung', 'beispiel'}

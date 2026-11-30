@@ -1,0 +1,157 @@
+\input{preamble}
+\setheader{Lineare Algebra 1 · WS 26/27}{Woche 7 · Montag, 30.11.2026}
+\begin{document}
+\skripttitel{Lineare Algebra 1}{Woche 7, Montag}{30.11.2026}{Partielle Ordnungen, Ketten, Lemma von Zorn · Basen in beliebigen Vektorräumen (Satz 3.56) · Basisauswahl/-ergänzung allgemein · Dimensionsformel}
+\quelle{8 Tafelfotos.}
+
+\luecke{Zwischen Bem.~3.50 (Freitag) und Def.~3.52 fehlt Nr.~3.51. Sie ist auf den Fotos nicht zu sehen.}
+
+\section*{Basen in nicht endlich erzeugten Vektorräumen}
+
+\begin{definition}{3.52}{Partielle und totale Ordnung}
+Sei $M$ eine Menge.
+\begin{enumerate}[label=\alph*)]
+  \item Eine \textbf{partielle Ordnung} $\le$ auf $M$ ist eine Relation, die reflexiv, transitiv und \underline{antisymmetrisch} ist, d.\,h.\ sind $x,y\in M$ so, dass $x\le y$ und $y\le x$, dann gilt $x = y$.
+  \item Eine partielle Ordnung heißt \textbf{totale Ordnung}, wenn für $x,y\in M$ stets $x\le y$ oder $y\le x$ gilt.
+\end{enumerate}
+\end{definition}
+
+\begin{beispiel}{3.53}{}
+\begin{enumerate}[label=\alph*)]
+  \item Auf $\R$ ist $\le$ eine totale Ordnung.
+  \item Sei $X$ eine Menge, dann ist $\subseteq$ eine partielle Ordnung auf $\mathcal P(X)$. Sie ist \emph{keine} totale Ordnung, falls $|X|\ge2$: Für $a\neq b$ in $X$ gilt $\{a\}\not\subseteq\{b\}$ und $\{b\}\not\subseteq\{a\}$.
+  \item Teilbarkeit $\mid$ ist eine partielle Ordnung auf $\N$, aber nicht auf $\Z$. Sie ist keine totale Ordnung auf $\N$.
+\end{enumerate}
+\end{beispiel}
+\begin{ergaenzung}
+\textbf{Warum nicht auf $\Z$?} Dort gilt $2\mid-2$ und $-2\mid2$, aber $2\neq-2$. Die Antisymmetrie ist verletzt.
+\end{ergaenzung}
+
+\begin{definition}{3.54}{Kette, Schranke, maximales Element}
+Sei $(M,\le)$ eine \textbf{partiell geordnete Menge}, d.\,h.\ eine Menge $M$ mit einer partiellen Ordnung $\le$.
+\begin{enumerate}[label=(\alph*)]
+  \item Eine Teilmenge $N\subseteq M$ heißt \textbf{Kette}, wenn $\le$ eingeschränkt auf $N$ eine totale Ordnung ist.
+  \item Ist $N\subseteq M$, dann heißt $m\in M$ \textbf{obere Schranke} von $N$, wenn $x\le m$ für alle $x\in N$ gilt.
+  \item Ein Element $m\in M$ heißt \textbf{maximal}, wenn aus $m\le x$ schon $m = x$ folgt.
+\end{enumerate}
+\end{definition}
+\begin{ergaenzung}
+\textbf{Maximal $\neq$ größtes Element.} „Maximal“ heißt nur: Es gibt nichts \emph{echt Größeres}. Es kann mehrere maximale Elemente geben, die untereinander nicht vergleichbar sind (siehe Bsp.~3.55\,c)). Ein \emph{größtes} Element wäre $\ge$ allen anderen. Das gibt es bei partiellen Ordnungen oft nicht.
+\end{ergaenzung}
+
+\begin{beispiel}{3.55}{}
+\begin{enumerate}[label=\alph*)]
+  \item Sei $X$ eine Menge, $\subseteq$ auf $\mathcal P(X)$. Ineinander verschachtelte Mengen bilden eine Kette, zwei sich überlappende Mengen, von denen keine die andere enthält, keine.\\
+  Jede Teilmenge $N\subseteq\mathcal P(X)$ besitzt eine obere Schranke, z.\,B.\ ist $X\in\mathcal P(X)$ eine obere Schranke oder auch $\bigcup_{Y\in N}Y\in\mathcal P(X)$. $X\in\mathcal P(X)$ ist das einzige maximale Element.
+  \item In $\N$ mit $\mid$ ist z.\,B.\ $\{2,4,8,16,\dots\} = \{2^n\mid n\in\N\}$ eine Kette. Sie hat keine obere Schranke. $\{2,3,5,7\}$ hat z.\,B.\ $210$ als obere Schranke.
+  \item Betrachte $\N$ mit $a\le b:\iff b\mid a$. Dann gibt es maximale Elemente, nämlich die $1$.
+\end{enumerate}
+\end{beispiel}
+\begin{ergaenzung}
+Zu c): Mit dieser umgedrehten Ordnung liegt $1$ „über“ allen Zahlen, weil $1\mid a$ für alle $a$. Die $1$ ist hier also sogar das größte Element. Spannender wird es auf $\N\setminus\{1\}$: Dort sind genau die Primzahlen maximal. Es gibt also viele maximale Elemente, aber kein größtes.
+\end{ergaenzung}
+
+\begin{lemma}{}{von Zorn}
+Sei $(M,\le)$ eine partiell geordnete Menge, in der jede Kette eine obere Schranke besitzt. Dann gibt es in $M$ maximale Elemente.
+\end{lemma}
+Ohne Beweis. Das Lemma ist äquivalent zum sogenannten \textbf{Auswahlaxiom} der Mengenlehre: Ist $f\colon X\to Y$ surjektiv, dann gibt es eine Abbildung $g\colon Y\to X$ mit $f\circ g = \id_Y$.
+
+\begin{satz}{3.56}{Allgemeine Version von 3.40}
+Sei $V$ ein $K$-Vektorraum, $(v_i)_{i\in I}$ linear unabhängig, $(w_j)_{j\in J}$ ein EZS. Dann gibt es $L\subseteq J$ so, dass $\bigl((v_i)_{i\in I},(w_j)_{j\in L}\bigr)$ eine Basis von $V$ ist.
+\end{satz}
+\begin{beweis}
+Sei
+\[
+M = \bigl\{A\subseteq J\ \bigm|\ \bigl((v_i)_{i\in I},(w_j)_{j\in A}\bigr)\text{ linear unabhängig}\bigr\}
+\]
+(also $M\subseteq\mathcal P(J)$). $M$ ist partiell geordnet bzgl.\ $\subseteq$.
+
+Sei $N\subseteq M$ eine Kette. Setze $B := \bigcup_{A\in N}A\subseteq J$.\\
+\textit{Beh.: $B$ ist eine obere Schranke für $N$.}\\
+\textit{Bew.:} Ist $A\in N$, dann ist $A\subseteq B$. Noch z.\,z.: $B\in M$, d.\,h.\ z.\,z.: $\bigl((v_i)_{i\in I},(w_j)_{j\in B}\bigr)$ ist linear unabhängig.\\
+Seien $(\lambda_i)_{i\in I}\in K^{(I)}$, $(\mu_j)_{j\in B}\in K^{(B)}$ so, dass
+\[
+\sum_{i\in I}\lambda_iv_i+\sum_{j\in B}\mu_jw_j = 0.\tag{$*$}
+\]
+Nur endlich viele $\lambda$'s und $\mu$'s sind $\neq0$. Da $N$ eine Kette ist, folgt, dass es ein $A\in N$ gibt, sodass $\{j\in B\mid\mu_j\neq0\}\subseteq A$. Dann gilt $\sum_{i\in I}\lambda_iv_i+\sum_{j\in A}\mu_jw_j = 0$. Da $A\in M$, also $\bigl((v_i)_{i\in I},(w_j)_{j\in A}\bigr)$ linear unabhängig ist, folgt $\lambda_i = 0$ für alle $i\in I$, $\mu_j = 0$ für alle $j\in A$, also $\mu_j = 0$ für alle $j\in B$ (nach Wahl von $A$). Also $B\in M$. (Beh.) $\square$
+
+Nach dem Lemma von Zorn existiert ein maximales $L\in M$.\\
+\textit{Beh.: $\bigl((v_i)_{i\in I},(w_j)_{j\in L}\bigr)$ ist ein EZS, also eine Basis.}\\
+\textit{Bew.:} Sei $k\in J$ beliebig. Dann ist $\bigl((v_i)_{i\in I},(w_j)_{j\in L},w_k\bigr)$ wegen der Maximalität von $L$ linear abhängig. Lemma~3.38 impliziert $w_k\in\langle(v_i)_{i\in I},(w_j)_{j\in L}\rangle_K$. Also gilt
+\[
+V = \langle w_j\mid j\in J\rangle_K\subseteq\langle v_i,w_j\mid i\in I,\ j\in L\rangle_K\subseteq V,
+\]
+also überall „$=$“, also ist $\bigl((v_i)_{i\in I},(w_j)_{j\in L}\bigr)$ ein EZS. (Beh.) $\square$
+\end{beweis}
+
+\begin{ergaenzung}
+\textbf{Die Idee in einem Satz:} Man nimmt so viele $w$'s dazu wie möglich, ohne die lineare Unabhängigkeit zu verlieren. Im endlichen Fall (Satz~3.40) geht „so viele wie möglich“ durch Ausprobieren. Im unendlichen Fall braucht man Zorn, um die Existenz einer solchen maximalen Auswahl zu garantieren.\\
+\textbf{Der Ketten-Trick:} Die entscheidende Stelle ist „nur endlich viele $\mu_j\neq0$, also liegen sie alle in \emph{einem} $A$ der Kette“. Das klappt, weil in einer Kette von endlich vielen Mengen immer eine die anderen enthält.\\
+\textbf{Ab dann} ist es genau derselbe Schluss wie bei Satz~3.40: maximal linear unabhängig $\Rightarrow$ EZS über Lemma~3.38.
+\end{ergaenzung}
+
+\begin{korollar}{3.57}{Basisauswahlsatz}
+Sei $V$ ein $K$-Vektorraum, $(w_j)_{j\in J}$ ein EZS. Dann kann man daraus eine Basis $(w_j)_{j\in L}$ mit $L\subseteq J$ auswählen. Insbesondere besitzt $V$ eine Basis.
+\end{korollar}
+\begin{beweis}
+Wähle in 3.56 $I = \emptyset$. „Insbesondere“: Wähle als EZS z.\,B.\ $(w_j)_{j\in J}$ mit $J = V$, $w_j = j\in V$.
+\end{beweis}
+\begin{bemerkung}{}{}
+3.57 ist äquivalent zum Auswahlaxiom.
+\end{bemerkung}
+
+\begin{korollar}{3.58}{Basisergänzungssatz}
+Sei $V$ ein $K$-Vektorraum. Dann kann man jede linear unabhängige Familie in $V$ zu einer Basis ergänzen.
+\end{korollar}
+\begin{beweis}
+Benutze Satz~3.56 mit einem beliebigen EZS.
+\end{beweis}
+
+\begin{bemerkung}{3.59}{}
+Das Lemma von Zorn ist nicht konstruktiv! Man kann keine Basis von $K^{\N}$ angeben.
+\end{bemerkung}
+\begin{ergaenzung}
+Das passt zur Abgabeaufgabe A.24: Dort ergänzt man die $e_i$ um unendlich viele weitere linear unabhängige Vektoren. Eine \emph{vollständige} Basis von $K^{\N}$ hinschreiben kann man aber nicht. Man weiß nur, dass es eine gibt.
+\end{ergaenzung}
+
+\begin{satz}{3.60}{}
+Je zwei Basen in einem $K$-Vektorraum haben die gleiche Länge.
+\end{satz}
+Ohne Beweis, benutzt etwas mehr Mengentheorie.
+\begin{ergaenzung}
+„Gleiche Länge“ heißt hier: Die Indexmengen sind gleichmächtig. Im endlich-dimensionalen Fall ist das Kor.~3.45.
+\end{ergaenzung}
+
+\section*{Dimensionsformeln}
+
+\begin{satz}{3.61}{Dimensionsformel / Rangsatz}
+Sei $\varphi\colon V\to W$ eine $K$-lineare Abbildung, $V$ sei endlich erzeugt. Dann sind auch $\Kern(\varphi)$, $\Bild(\varphi)$ endlich erzeugt und es gilt
+\[
+\boxed{\dim_K(\Kern\varphi)+\dim_K(\Bild\varphi) = \dim_K(V).}
+\]
+\end{satz}
+\luecke{Der Beweis ist auf den Fotos nicht zu sehen. Vermutlich kommt er am Freitag.}
+\begin{ergaenzung}
+\textbf{Idee des üblichen Beweises:} Wähle eine Basis $u_1,\dots,u_k$ von $\Kern\varphi$ und ergänze sie zu einer Basis $u_1,\dots,u_k,v_1,\dots,v_r$ von $V$ (Basisergänzung). Dann ist $\varphi(v_1),\dots,\varphi(v_r)$ eine Basis von $\Bild\varphi$. Also gilt $\dim V = k+r = \dim\Kern\varphi+\dim\Bild\varphi$.\\
+\textbf{Merkhilfe:} Was $\varphi$ „verschluckt“ (Kern) plus was „herauskommt“ (Bild) ist alles, was hineingeht ($V$).
+\end{ergaenzung}
+
+\begin{beispiel}{3.62}{}
+Betrachte das homogene lineare Gleichungssystem
+\[
+\begin{aligned} 2x+3z &= 0\\ y-z &= 0\end{aligned}\qquad\text{in }\R .
+\]
+Seine Lösungsmenge ist $\Kern(\varphi)$ unter
+\[
+\varphi\colon\R^3\to\R^2,\quad\begin{pmatrix}x\\y\\z\end{pmatrix}\mapsto\begin{pmatrix}2x+3z\\y-z\end{pmatrix}.
+\]
+Dann ist $\varphi$ surjektiv: $\varphi\Bigl(\begin{pmatrix}1/2\\0\\0\end{pmatrix}\Bigr) = \begin{pmatrix}1\\0\end{pmatrix}$, $\varphi\Bigl(\begin{pmatrix}0\\1\\0\end{pmatrix}\Bigr) = \begin{pmatrix}0\\1\end{pmatrix}$. Also $\dim_\R(\Bild\varphi) = 2$. Nach dem Rangsatz gilt
+\[
+\dim_\R(\Kern\varphi) = \dim_\R(\R^3)-\dim_\R(\Bild\varphi) = 3-2 = 1.
+\]
+\end{beispiel}
+\begin{ergaenzung}
+\textbf{Probe:} Aus $y = z$ und $x = -\frac32z$ folgt $\Kern\varphi = \Bigl\langle\begin{pmatrix}-3/2\\1\\1\end{pmatrix}\Bigr\rangle_\R$, also wirklich eindimensional. Der Rangsatz liefert die Dimension der Lösungsmenge, ohne das System zu lösen.
+\end{ergaenzung}
+
+\end{document}
