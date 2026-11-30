@@ -11,7 +11,16 @@ const KEY = 'studium.ws2627.v1';
 let S = {};
 try { S = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { S = {}; }
 S.done = S.done || {}; S.lec = S.lec || {}; S.ui = S.ui || {}; S.place = S.place || {}; S.custom = S.custom || {};
-const save = () => { S.savedAt = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} if (window.__sync) window.__sync.schedule(); };
+S.savedAt = S.savedAt || 0; S.lastSync = S.lastSync || 0;
+const dataSig = () => JSON.stringify([S.done, S.lec, S.place, S.custom]);
+let lastSig = null;
+const save = () => {
+  if (lastSig === null) lastSig = dataSig();
+  const sig = dataSig(), changed = sig !== lastSig;
+  if (changed) { S.savedAt = Date.now(); lastSig = sig; }
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+  if (changed && window.__sync) window.__sync.schedule();
+};
 const isDone = id => !!S.done[id];
 const setDone = (id, v) => { if (v) S.done[id] = Date.now(); else delete S.done[id];
   const t = typeof TASKS !== 'undefined' && TASKS[id];
@@ -858,21 +867,31 @@ window.addEventListener('resize', () => { clearTimeout(window._rz); window._rz =
     const r = await fetch(`${URL_}/rest/v1/progress?select=data,updated_at`, {headers: hdr()});
     if (!r.ok) return;
     const rows = await r.json(); last = Date.now(); paint();
-    if (!rows.length) { push(); return; }
+    const empty = x => !x || ['done', 'lec', 'place', 'custom'].every(k => !x[k] || !Object.keys(x[k]).length);
+    if (!rows.length) { if (!empty(S)) push(); return; }
     const remote = rows[0].data || {};
-    if (force || (remote.savedAt || 0) > (S.savedAt || 0)) {
-      ['done', 'lec', 'place', 'custom'].forEach(k => S[k] = remote[k] || {});
-      S.savedAt = remote.savedAt || Date.now();
-      try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
-      if (!drag) route();
-    } else if ((remote.savedAt || 0) < (S.savedAt || 0)) push();
+    const rAt = remote.savedAt || 0, base = S.lastSync || 0;
+    const localChanged = (S.savedAt || 0) > base && !empty(S);
+    const remoteChanged = rAt > base && !empty(remote);
+    const take = () => { ['done', 'lec', 'place', 'custom'].forEach(k => S[k] = remote[k] || {}); S.savedAt = rAt; S.lastSync = rAt; lastSig = dataSig(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} if (!drag) route(); };
+    if (empty(remote) && !empty(S)) { push(); return; }              // Server leer (z. B. nach Fehler): lokalen Stand retten
+    if (remoteChanged && !localChanged) { if (rAt !== S.savedAt) take(); else S.lastSync = rAt; return; }
+    if (localChanged && !remoteChanged) { push(); return; }
+    if (localChanged && remoteChanged) {                              // beide geändert: zusammenführen
+      ['done', 'lec'].forEach(k => S[k] = {...(remote[k] || {}), ...S[k]});
+      ['place', 'custom'].forEach(k => S[k] = {...S[k], ...(remote[k] || {})});
+      S.savedAt = Date.now(); lastSig = dataSig(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+      push(); if (!drag) route(); return;
+    }
   }
   async function push() {
-    if (busy || !(await fresh())) return; busy = true;
+    if (busy || !(await fresh())) return;
+    if (['done', 'lec', 'place', 'custom'].every(k => !Object.keys(S[k] || {}).length) && !(S.lastSync)) return;
+    busy = true;
     try {
       const data = {done: S.done, lec: S.lec, place: S.place, custom: S.custom, savedAt: S.savedAt || Date.now()};
       const r = await fetch(`${URL_}/rest/v1/progress?on_conflict=user_id`, {method: 'POST', headers: hdr({Prefer: 'resolution=merge-duplicates,return=minimal'}), body: JSON.stringify({user_id: A.uid, data, updated_at: new Date().toISOString()})});
-      if (r.ok) { last = Date.now(); paint(); }
+      if (r.ok) { last = Date.now(); S.lastSync = data.savedAt; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} paint(); }
     } finally { busy = false; }
   }
   function paint() {
