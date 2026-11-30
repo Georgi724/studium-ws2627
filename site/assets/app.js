@@ -563,6 +563,7 @@ function viewUeben(a1, a2, a3) {
     </div>
     <ol class="path">${steps.map((s, i) => stepHTML(s, i, i === cur)).join('')}</ol>
     ${cur < 0 && steps.length ? '<div class="u-done">Alles erledigt für diese Woche.</div>' : ''}
+    ${praesHTML(W, c)}
   </div>`;
   bindPath(W, c);
   bindXrefs(app);
@@ -584,11 +585,17 @@ function buildPath(W, c) {
     if (!sh) return type === 'Abgabe' ? [{type: 'fehlt', id: `${i.sheet}-fehlt`, title: i.title, item: i}] : [];
     return sh.tasks.filter(t => type === 'Abgabe' ? t.typ !== 'Präsenz' : t.typ === 'Präsenz').map(t => ({type: type === 'Abgabe' ? 'abgabe' : 'praesenz', id: `${sh.id}-${t.nr}`, t, sheet: sh, item: i}));
   });
-  steps.push(...sheetTasks('Präsenz'));
   steps.push(...lad([3]));
   steps.push(...sheetTasks('Abgabe'));
   steps.push(...lad([4]));
   return steps;
+}
+function praesHTML(W, c) {
+  const it = W.items.find(i => i.course === c && i.type === 'Präsenz'); if (!it) return '';
+  const sh = D.ueb.sheets.find(s => s.id === it.sheet);
+  const tasks = sh ? sh.tasks.filter(t => t.typ === 'Präsenz') : [];
+  return `<details class="praes"><summary><span class="stype t-praesenz">Präsenz</span><b>${esc(it.title)}</b><span class="dim small">${esc(it.where || '')} · ${fmtShort(parse(it.due))}</span></summary>
+    ${tasks.length ? tasks.map(t => `<div class="pt"><div class="content"><b>${esc(t.nr)}: ${t.title}</b>${t.statement}</div></div>`).join('') : '<div class="nosheet">Blatt noch nicht da.</div>'}</details>`;
 }
 const stepDone = s => s.type === 'nach' ? !!S.lec[s.lec.id] : isDone(s.id);
 function needsFrom(html, c) {

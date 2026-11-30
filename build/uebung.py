@@ -203,16 +203,15 @@ Also ist $st = \sup(A\cdot B)$.'''},
     'solution': r'''Sei $|b_n|\le S$ mit $S>0$ (o.\,B.\,d.\,A.). Zu $\varepsilon>0$ gibt es $n_0$ mit $|a_n|<\frac\varepsilon S$ für $n\ge n_0$. Dann $|a_nb_n|\le S|a_n|<\varepsilon$.\\
 Mit $a_n = \frac1n$, $b_n = (-1)^n$ ($|b_n| = 1$) folgt $\frac{(-1)^n}n\to0$.\\
 \emph{Achtung:} Satz~3.7 hilft hier nicht direkt, weil $(b_n)$ nicht konvergieren muss.'''},
-   {'level': 3, 'title': r'''Betrag einer konvergenten Folge''',
-    'statement': r'''Zeige: Aus $a_n\to a$ folgt $|a_n|\to|a|$. Gilt die Umkehrung?''',
-    'hint': r'''Umgekehrte Dreiecksungleichung (Kor.~2.11).''',
-    'solution': r'''$\bigl||a_n|-|a|\bigr|\le|a_n-a|<\varepsilon$ für $n\ge n_0$.\\
-Umkehrung falsch: $a_n = (-1)^n$ hat $|a_n| = 1\to1$, ist aber divergent. (Richtig ist nur: $|a_n|\to0\Rightarrow a_n\to0$.)'''},
-   {'level': 4, 'title': r'''Wurzel-Differenz''',
-    'statement': r'''Zeige: $\sqrt{n+1}-\sqrt n\to0$.''',
-    'hint': r'''Mit $\sqrt{n+1}+\sqrt n$ erweitern (3. binomische Formel).''',
-    'solution': r'''$\sqrt{n+1}-\sqrt n = \frac{(n+1)-n}{\sqrt{n+1}+\sqrt n} = \frac1{\sqrt{n+1}+\sqrt n}<\frac1{\sqrt n}$.\\
-Zu $\varepsilon>0$ wähle $n_0>\frac1{\varepsilon^2}$. Für $n\ge n_0$ ist $\sqrt n\ge\sqrt{n_0}>\frac1\varepsilon$ (Lemma~2.21), also $|a_n|<\frac1{\sqrt n}<\varepsilon$.'''},
+   {'level': 3, 'title': r'''Indexverschiebung''',
+    'statement': r'''Zeige: Aus $a_n\to a$ folgt $a_{n+1}\to a$ und $a_{2n}\to a$.''',
+    'hint': r'''Nimm das $n_0$ aus der Definition für $(a_n)$. Für welche $n$ ist dann $n+1\ge n_0$ bzw.\ $2n\ge n_0$?''',
+    'solution': r'''Sei $\varepsilon>0$ und $n_0$ mit $|a_n-a|<\varepsilon$ für $n\ge n_0$. Für $n\ge n_0$ ist auch $n+1\ge n_0$ und $2n\ge n\ge n_0$, also $|a_{n+1}-a|<\varepsilon$ und $|a_{2n}-a|<\varepsilon$.'''},
+   {'level': 4, 'title': r'''Weg von der Null''',
+    'statement': r'''Sei $a_n\to a$ mit $a>0$. Zeige: Es gibt ein $n_0$ mit $a_n>\frac a2$ für alle $n\ge n_0$.''',
+    'hint': r'''Def.~3.3 mit $\varepsilon = \frac a2$.''',
+    'solution': r'''Mit $\varepsilon = \frac a2$ gibt es $n_0$ mit $|a_n-a|<\frac a2$ für $n\ge n_0$, also $a_n>a-\frac a2 = \frac a2$.\\
+\emph{Wofür man das braucht:} Satz~3.7\,(3) (Kehrwert) und Wurzel-Aufgaben. Man weiß dann, dass man ab $n_0$ nicht durch $0$ teilt.'''},
    {'level': 4, 'title': r'''Exponentiell schlägt linear''',
     'statement': r'''Zeige: $\frac n{2^n}\to0$.''',
     'hint': r'''Binomischer Lehrsatz: $2^n = (1+1)^n\ge\binom n2 = \frac{n(n-1)}2$ für $n\ge2$.''',

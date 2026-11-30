@@ -531,3 +531,8 @@ a.xref.need{border:1px solid color-mix(in srgb,var(--def) 40%,transparent);borde
 .nach-body .box{margin:10px 0}
 .nach-body .box .lnk{display:none}
 .path .ssub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+details.praes{margin-top:28px;border:1px dashed var(--line2);border-radius:var(--r);background:var(--card)}
+details.praes>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:11px 14px}
+details.praes>summary::-webkit-details-marker{display:none}
+details.praes .pt{padding:4px 16px 10px;border-top:1px solid var(--line);font-size:15px}
