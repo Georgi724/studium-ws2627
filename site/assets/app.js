@@ -93,8 +93,8 @@ const weekMonIso = dIso => iso(monday(parse(dIso)));
 function taskHref(t) {
   const r = t.ref || {};
   if (r.course && r.date) { const l = lecByDate(r.course, r.date); return l ? lecLink(l) : ''; }
-  if (r.ladder) return `#/ueben/${weekMonIso(t.date)}/${r.ladder}`;
-  if (r.sheet) return `#/ueben/${weekMonIso(t.date)}/${r.sheet}`;
+  if (r.ladder) { const L = D.ueb.ladders.find(x => x.id === r.ladder); return `#/ueben/${weekMonIso(t.date)}/${L ? L.course : t.course}`; }
+  if (r.sheet) return `#/ueben/${weekMonIso(t.date)}/${r.sheet.startsWith('lag') ? 'lag' : 'ana'}`;
   return '';
 }
 function taskLinkText(t, d) {
@@ -532,49 +532,108 @@ function viewTechnik(c) {
 }
 
 /* ================= Üben (aktuelle Woche) ================= */
-function viewUeben(a1, focus) {
-  let d = today();
-  if (a1 && /^\d{4}-\d{2}-\d{2}$/.test(a1)) d = parse(a1); else if (a1 && !['ana', 'lag'].includes(a1)) focus = a1;
-  if (['ana', 'lag'].includes(a1) && focus) {}
+function viewUeben(a1, a2, a3) {
+  // Routen: #/ueben, #/ueben/<montag>, #/ueben/<montag>/<fach|anker>, alte: #/ueben/ana
+  let d = today(), c = S.ui.uebC || 'ana', focus = null;
+  [a1, a2, a3].forEach(a => { if (!a) return; if (/^\d{4}-\d{2}-\d{2}$/.test(a)) d = parse(a); else if (a === 'ana' || a === 'lag') c = a; else focus = a; });
+  if (focus) { const m = focus.match(/^(ana|lag)-/); if (m) c = m[1]; }
+  S.ui.uebC = c; save();
   let W = weekOf(d);
-  if (!W) { const fut = P.weeks.find(x => x.mon > iso(d)); W = fut || P.weeks[P.weeks.length - 1]; }
-  const mo = parse(W.mon), su = parse(W.sun), isCur = iso(monday(today())) === W.mon;
+  if (!W) W = P.weeks.find(x => x.mon > iso(d)) || P.weeks[P.weeks.length - 1];
   const idx = P.weeks.indexOf(W), prevW = P.weeks[idx - 1], nextW = P.weeks[idx + 1];
-  const sheetById = id => D.ueb.sheets.find(s => s.id === id);
-  const itemCard = (it, big) => {
-    const sh = sheetById(it.sheet); const dd = parse(it.due); const past = it.due < iso(today());
-    const tasks = sh ? sh.tasks.filter(t => it.type === 'Abgabe' ? t.typ !== 'Präsenz' : t.typ === 'Präsenz') : [];
-    return `<article class="wk-item ${big ? 'big' : ''} c-${it.course} ${past ? 'past' : ''}" id="${esc(it.sheet)}-${it.type === 'Abgabe' ? 'a' : 'p'}">
-      <div class="wk-h"><span class="tag ${it.type === 'Abgabe' ? 'abg' : ''}">${it.type === 'Abgabe' ? '⚑ Abgabe' : 'Präsenz'}</span>${chip(it.course)}<b>${esc(it.title)}</b>
-        <span class="due">${it.type === 'Abgabe' ? 'fällig ' : ''}${fmtShort(dd)}${it.dueTime && it.dueTime !== '23:59' ? ' ' + it.dueTime : ''}</span></div>
-      ${it.where ? `<div class="small dim">${esc(it.where)}</div>` : ''}
-      ${sh ? tasks.map(t => `<details class="wg"><summary><span class="nr">${esc(t.nr)}</span>${t.title}</summary><div class="content">
-          <div class="wt"><div>Aufgabe</div><div>${t.statement}</div><div>Du brauchst</div><div>${t.needs}</div><div>Ansatz</div><div>${t.approach}</div><div>Stolperfalle</div><div>${t.pitfall}</div></div></div></details>`).join('')
-        : `<div class="nosheet">Das Blatt liegt noch nicht im Ordner. Sobald es da ist, kommt hier der Wegweiser rein.</div>`}
-    </article>`;
-  };
-  const abg = W.items.filter(i => i.type === 'Abgabe'), pr = W.items.filter(i => i.type === 'Präsenz');
-  const lads = W.ladders.map(id => D.ueb.ladders.find(L => L.id === id)).filter(Boolean);
-  app.innerHTML = `<div class="ueben-wk">
-    <div class="page-h"><div><div class="hero-date">${isCur ? 'Diese Woche' : 'Woche ' + W.w}</div><h1>Üben</h1><div class="sub">${fmtShort(mo)} – ${fmtShort(su)}</div></div>
-      <div class="right daynav">${prevW ? `<a class="btn sm ghost" href="#/ueben/${prevW.mon}">←</a>` : ''}${isCur ? '' : '<a class="btn sm" href="#/ueben">Diese Woche</a>'}${nextW ? `<a class="btn sm ghost" href="#/ueben/${nextW.mon}">→</a>` : ''}</div></div>
-    <h2 class="wk-sec">Abgaben</h2>${abg.map(i => itemCard(i, true)).join('') || '<div class="empty">Keine Abgaben.</div>'}
-    <h2 class="wk-sec">Training</h2>
-    ${lads.map(L => { const dn = L.tasks.filter(t => isDone(t.id)).length;
-      return `<section class="ladder c-${L.course}" id="${L.id}"><div class="ladder-h">${chip(L.course)}<h3>${L.title}</h3><div class="prog"><i style="width:${100 * dn / L.tasks.length}%"></i></div><span class="small dim">${dn}/${L.tasks.length}</span></div>
-        ${L.tasks.map((t, k) => `<details class="ex ${isDone(t.id) ? 'done' : ''}" id="${t.id}"><summary><span class="lvl lvl${t.level}">L${t.level}</span><span class="ti">${t.title}</span><label><input type="checkbox" class="chk" data-ex="${t.id}" ${isDone(t.id) ? 'checked' : ''}></label></summary>
-          <div class="ex-b content">${t.statement}<div class="reveal"><button class="btn sm" data-rv="hint">Tipp</button><button class="btn sm" data-rv="sol">Lösung</button></div>
-          <div class="rv hint" hidden><div class="nl">Tipp</div>${t.hint}</div><div class="rv sol" hidden><div class="nl">Lösung</div>${t.solution}</div></div></details>`).join('')}
-      </section>`; }).join('') || '<div class="empty">Für diese Woche gibt es noch keine Übungsleiter.</div>'}
-    <h2 class="wk-sec">Präsenzaufgaben</h2>${pr.map(i => itemCard(i, false)).join('') || '<div class="empty">Keine.</div>'}
+  const isCur = iso(monday(today())) === W.mon;
+  const steps = buildPath(W, c);
+  const doneN = steps.filter(stepDone).length;
+  const cur = steps.findIndex(s => !stepDone(s));
+  const abg = W.items.filter(i => i.course === c && i.type === 'Abgabe');
+  app.innerHTML = `<div class="ueben2 c-${c}">
+    <div class="page-h"><div><div class="hero-date">${isCur ? 'Diese Woche' : 'Woche ' + W.w} · ${fmtShort(parse(W.mon))} – ${fmtShort(parse(W.sun))}</div><h1>Üben</h1></div>
+      <div class="right daynav">${prevW ? `<a class="btn sm ghost" href="#/ueben/${prevW.mon}/${c}">←</a>` : ''}${isCur ? '' : `<a class="btn sm" href="#/ueben/${c}">Diese Woche</a>`}${nextW ? `<a class="btn sm ghost" href="#/ueben/${nextW.mon}/${c}">→</a>` : ''}</div></div>
+    <div class="u-head">${courseSeg(c, 'ueben/' + W.mon)}
+      <div class="u-prog"><div class="prog"><i style="width:${steps.length ? 100 * doneN / steps.length : 0}%"></i></div><span class="small dim">${doneN}/${steps.length}</span></div>
+      ${abg.map(a => `<span class="u-due">⚑ ${esc(a.title.replace(' · Abgabeaufgaben', ''))} · ${fmtShort(parse(a.due))}${a.dueTime && a.dueTime !== '23:59' ? ' ' + a.dueTime : ''}</span>`).join('')}
+    </div>
+    <ol class="path">${steps.map((s, i) => stepHTML(s, i, i === cur)).join('')}</ol>
+    ${cur < 0 && steps.length ? '<div class="u-done">Alles erledigt für diese Woche.</div>' : ''}
   </div>`;
-  $$('[data-rv]').forEach(b => b.onclick = () => { const box = b.closest('.ex-b').querySelector('.rv.' + b.dataset.rv); box.hidden = !box.hidden; b.classList.toggle('on', !box.hidden); });
-  $$('[data-ex]').forEach(cb => { cb.onclick = e => e.stopPropagation(); cb.onchange = () => { setDone(cb.dataset.ex, cb.checked); const L = cb.closest('.ladder'); const ex = cb.closest('details'); ex.classList.toggle('done', cb.checked); const tot = $$('[data-ex]', L).length, dn = $$('[data-ex]:checked', L).length; $('.prog i', L).style.width = (100 * dn / tot) + '%'; $('.ladder-h .small', L).textContent = `${dn}/${tot}`; }; });
+  bindPath(W, c);
   bindXrefs(app);
-  if (focus) setTimeout(() => { const el = document.getElementById(focus) || document.getElementById(focus + '-a') || document.getElementById(focus + '-p'); if (el) { if (el.tagName === 'DETAILS') el.open = true; el.scrollIntoView({block: 'start'}); el.classList.add('flash'); } }, 30);
+  const target = focus ? (document.getElementById('st-' + focus) || document.getElementById(focus)) : null;
+  if (target) { target.open = true; setTimeout(() => target.scrollIntoView({block: 'start', behavior: 'smooth'}), 30); }
+  else if (cur > 0) setTimeout(() => { const el = $$('.path > li')[cur]; el && el.scrollIntoView({block: 'center'}); }, 30);
   else window.scrollTo(0, 0);
 }
-
+const STEP_T = {merk: 'Wiederholen', train: 'Einstieg', praesenz: 'Präsenz', mittel: 'Training', abgabe: 'Abgabe', tief: 'Vertiefung', fehlt: 'Abgabe'};
+function buildPath(W, c) {
+  const steps = [];
+  const from = iso(addDays(parse(W.mon), -7)), to = W.sun;
+  const cards = [];
+  allLecs(c).filter(l => l.date >= from && l.date <= to).forEach(l => l.items.forEach(it => {
+    if (!['definition', 'satz', 'prop', 'lemma', 'korollar'].includes(it.kind) || !it.nr) return;
+    if ((it.title || '').includes('Wiederholung')) return;
+    cards.push({...it, lec: l.id, id: `merk-${c}-${it.nr}`});
+  }));
+  if (cards.length) steps.push({type: 'merk', id: `merk-${c}-${W.mon}`, cards, title: 'Begriffe und Sätze der letzten Vorlesungen'});
+  const L = W.ladders.map(id => D.ueb.ladders.find(x => x.id === id)).find(x => x && x.course === c);
+  const lad = lv => L ? L.tasks.filter(t => lv.includes(t.level)).map(t => ({type: lv[0] >= 4 ? 'tief' : lv[0] >= 3 ? 'mittel' : 'train', id: t.id, t, ladder: L})) : [];
+  steps.push(...lad([1, 2]));
+  const sheetTasks = (type) => W.items.filter(i => i.course === c && i.type === type).flatMap(i => {
+    const sh = D.ueb.sheets.find(s => s.id === i.sheet);
+    if (!sh) return type === 'Abgabe' ? [{type: 'fehlt', id: `${i.sheet}-fehlt`, title: i.title, item: i}] : [];
+    return sh.tasks.filter(t => type === 'Abgabe' ? t.typ !== 'Präsenz' : t.typ === 'Präsenz').map(t => ({type: type === 'Abgabe' ? 'abgabe' : 'praesenz', id: `${sh.id}-${t.nr}`, t, sheet: sh, item: i}));
+  });
+  steps.push(...sheetTasks('Präsenz'));
+  steps.push(...lad([3]));
+  steps.push(...sheetTasks('Abgabe'));
+  steps.push(...lad([4]));
+  return steps;
+}
+const stepDone = s => s.type === 'merk' ? s.cards.every(k => isDone(k.id)) : isDone(s.id);
+function needsFrom(html, c) {
+  const refs = [...new Set([...String(html).matchAll(/data-ref="([^"]+)"/g)].map(m => m[1]))].filter(r => D.index[r]);
+  return refs.map(r => `<a class="xref need" data-ref="${r}">${esc(D.index[r].label.replace('Definition', 'Def.').replace('Proposition', 'Prop.').replace('Korollar', 'Kor.'))} ${esc(r.split(':')[1])}</a>`).join('');
+}
+function stepHTML(s, i, isCur) {
+  const done = stepDone(s);
+  const head = (title, sub) => `<summary><span class="sn">${done ? '✓' : i + 1}</span><span class="stype t-${s.type}">${STEP_T[s.type]}${s.t && s.t.level ? ' · L' + s.t.level : ''}</span><span class="sti">${title}</span>${sub ? `<span class="ssub">${sub}</span>` : ''}</summary>`;
+  const chk = `<label class="sdone"><input type="checkbox" class="chk" data-step="${s.id}" ${done ? 'checked' : ''}> erledigt</label>`;
+  let body = '';
+  if (s.type === 'merk') {
+    const n = s.cards.filter(k => isDone(k.id)).length;
+    body = `${head(s.title, `${n}/${s.cards.length} sitzen`)}<div class="sb"><p class="dim small">Erst selbst formulieren, dann aufdecken.</p><div class="cards">${s.cards.map(k => `<div class="mcard k-${k.kind} ${isDone(k.id) ? 'ok' : ''}" data-lec="${k.lec}" data-bid="${k.id.replace(/^merk-\w+-/, '') && ''}${k.id}" data-block="${k.id}">
+        <div class="mc-h"><span class="lb">${esc(k.label)} ${esc(k.nr)}</span><span>${k.title || ''}</span></div>
+        <div class="mc-b" hidden></div>
+        <div class="mc-a"><button class="btn sm" data-flip="${k.lec}|${k.id}|${D.index[(k.id.match(/^merk-(\w+)-/) || [])[1] + ':' + k.nr] ? D.index[(k.id.match(/^merk-(\w+)-/) || [])[1] + ':' + k.nr].id : ''}">Aufdecken</button><label><input type="checkbox" class="chk" data-card="${k.id}" ${isDone(k.id) ? 'checked' : ''}> sitzt</label></div></div>`).join('')}</div></div>`;
+  } else if (s.type === 'fehlt') {
+    body = `${head(esc(s.title), '')}<div class="sb"><div class="nosheet">Das Blatt ist noch nicht da. Sobald es auf Moodle ist, kommen die Aufgaben hier rein.</div></div>`;
+  } else if (s.ladder) {
+    const t = s.t;
+    const nd = needsFrom(t.statement + t.hint + t.solution, s.ladder.course);
+    body = `${head(t.title, esc(stripTags(s.ladder.title)))}<div class="sb"><div class="content">${t.statement}</div>
+      <div class="reveal">${nd ? '<button class="btn sm" data-rv="need">Du brauchst</button>' : ''}<button class="btn sm" data-rv="hint">Tipp</button><button class="btn sm" data-rv="sol">Lösung</button>${chk}</div>
+      ${nd ? `<div class="rv need" hidden><div class="nl">Du brauchst</div><div class="needs">${nd}</div></div>` : ''}
+      <div class="rv hint content" hidden><div class="nl">Tipp</div>${t.hint}</div><div class="rv sol content" hidden><div class="nl">Lösung</div>${t.solution}</div></div>`;
+  } else {
+    const t = s.t;
+    const nd = needsFrom(t.needs + t.approach, s.item.course);
+    body = `${head(`${esc(t.nr)}: ${t.title}`, esc(s.sheet.title) + (s.type === 'abgabe' ? ' · fällig ' + fmtShort(parse(s.item.due)) : ''))}<div class="sb"><div class="content">${t.statement}</div>
+      <div class="reveal"><button class="btn sm" data-rv="need">Du brauchst</button><button class="btn sm" data-rv="hint">Ansatz</button><button class="btn sm" data-rv="sol">Stolperfalle</button>${chk}</div>
+      <div class="rv need content" hidden><div class="nl">Du brauchst</div>${t.needs}${nd ? `<div class="needs">${nd}</div>` : ''}</div>
+      <div class="rv hint content" hidden><div class="nl">Ansatz</div>${t.approach}</div><div class="rv warn content" hidden><div class="nl">Stolperfalle</div>${t.pitfall}</div></div>`;
+  }
+  return `<li class="${done ? 'done' : ''} ${isCur ? 'cur' : ''} st-${s.type}"><details id="st-${s.id}" ${isCur ? 'open' : ''}>${body}</details></li>`;
+}
+function bindPath(W, c) {
+  const re = () => { const y = scrollY; viewUeben(W.mon, c); scrollTo(0, y); };
+  $$('[data-rv]').forEach(b => b.onclick = () => { const sb = b.closest('.sb'); const cls = b.dataset.rv === 'sol' ? (sb.querySelector('.rv.sol') ? 'sol' : 'warn') : b.dataset.rv; const box = sb.querySelector('.rv.' + cls); box.hidden = !box.hidden; b.classList.toggle('on', !box.hidden); });
+  $$('[data-step]').forEach(cb => cb.onchange = () => { setDone(cb.dataset.step, cb.checked); re(); if (cb.checked) setTimeout(() => { const nx = $('.path > li.cur'); nx && nx.scrollIntoView({block: 'center', behavior: 'smooth'}); }, 60); });
+  $$('[data-card]').forEach(cb => cb.onchange = () => { setDone(cb.dataset.card, cb.checked); cb.closest('.mcard').classList.toggle('ok', cb.checked); const st = cb.closest('details'); const all = $$('[data-card]', st); const n = all.filter(x => x.checked).length; $('.ssub', st).textContent = `${n}/${all.length} sitzen`; if (n === all.length) re(); });
+  $$('[data-flip]').forEach(b => b.onclick = () => {
+    const [lec, , bid] = b.dataset.flip.split('|'); const card = b.closest('.mcard'); const box = $('.mc-b', card);
+    if (!box.hidden) { box.hidden = true; b.textContent = 'Aufdecken'; return; }
+    loadLec(lec).then(blocks => { const bl = blocks.find(x => x.id === bid); box.innerHTML = bl ? bl.html : '<span class="dim">nicht gefunden</span>'; box.hidden = false; b.textContent = 'Verdecken'; bindXrefs(box); });
+  });
+}
 
 /* ================= Tafelfotos hochladen ================= */
 let PHOTOS = [];
