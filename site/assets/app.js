@@ -575,11 +575,22 @@ function viewUeben(a1, a2, a3) {
   else if (cur > 0) setTimeout(() => { const el = $$('.path > li')[cur]; el && el.scrollIntoView({block: 'center'}); }, 30);
   else window.scrollTo(0, 0);
 }
-const STEP_T = {nach: 'Nachbereiten', train: 'Einstieg', praesenz: 'Präsenz', mittel: 'Training', abgabe: 'Abgabe', tief: 'Vertiefung', fehlt: 'Abgabe'};
+const STEP_T = {nach: 'Nachbereiten', nachfehlt: 'Nachbereiten', train: 'Einstieg', praesenz: 'Präsenz', mittel: 'Training', abgabe: 'Abgabe', tief: 'Vertiefung', fehlt: 'Abgabe'};
 function buildPath(W, c) {
   const steps = [];
   const from = iso(addDays(parse(W.mon), -7)), to = W.sun;
-  allLecs(c).filter(l => l.date >= from && l.date <= to).forEach(l => steps.push({type: 'nach', id: 'nach-' + l.id, lec: l}));
+  // Vorlesungstermine (laut Stundenplan) der letzten und dieser Woche, bis heute
+  const lecSteps = [];
+  for (let dd = parse(from); iso(dd) <= to && dd <= today(); dd = addDays(dd, 1)) {
+    if (!inSemester(dd) || inBreak(dd)) continue;
+    if (!P.timetable.some(x => x.course === c && x.type === 'Vorlesung' && x.day === WD[dd.getDay()])) continue;
+    const l = lecByDate(c, iso(dd));
+    lecSteps.push(l ? {type: 'nach', id: 'nach-' + l.id, lec: l, date: iso(dd)} : {type: 'nachfehlt', id: `nachfehlt-${c}-${iso(dd)}`, date: iso(dd), course: c});
+  }
+  allLecs(c).filter(l => l.date >= from && l.date <= to && !lecSteps.some(x => x.date === l.date)).forEach(l => lecSteps.push({type: 'nach', id: 'nach-' + l.id, lec: l, date: l.date}));
+  lecSteps.sort((a, b) => a.date < b.date ? -1 : 1);
+  steps.push(...lecSteps.filter(x => x.date < W.mon));
+  const fresh = lecSteps.filter(x => x.date >= W.mon);
   const L = W.ladders.map(id => D.ueb.ladders.find(x => x.id === id)).find(x => x && x.course === c);
   const lad = lv => L ? L.tasks.filter(t => lv.includes(t.level)).map(t => ({type: lv[0] >= 4 ? 'tief' : lv[0] >= 3 ? 'mittel' : 'train', id: t.id, t, ladder: L})) : [];
   steps.push(...lad([1, 2]));
@@ -591,6 +602,8 @@ function buildPath(W, c) {
   steps.push(...lad([3]));
   steps.push(...sheetTasks('Abgabe'));
   steps.push(...lad([4]));
+  // neue Vorlesungen dieser Woche dort einfügen, wo man gerade steht
+  if (fresh.length) { let k = steps.findIndex(x => !stepDone(x)); if (k < 0) k = steps.length; steps.splice(k, 0, ...fresh); }
   return steps;
 }
 function praesHTML(W, c) {
@@ -604,7 +617,7 @@ function uebProg(c, dIso) {
   const W = weekOf(dIso ? parse(dIso) : today()) || P.weeks.find(x => x.mon > iso(today())); if (!W) return '';
   const st = buildPath(W, c); return `${st.filter(stepDone).length}/${st.length}`;
 }
-const stepDone = s => s.type === 'nach' ? !!S.lec[s.lec.id] : isDone(s.id);
+const stepDone = s => s.type === 'nach' ? !!S.lec[s.lec.id] : s.type === 'nachfehlt' ? false : isDone(s.id);
 function needsFrom(html, c) {
   const refs = [...new Set([...String(html).matchAll(/data-ref="([^"]+)"/g)].map(m => m[1]))].filter(r => D.index[r]);
   return refs.map(r => `<a class="xref need" data-ref="${r}">${esc(D.index[r].label.replace('Definition', 'Def.').replace('Proposition', 'Prop.').replace('Korollar', 'Kor.'))} ${esc(r.split(':')[1])}</a>`).join('');
@@ -618,6 +631,9 @@ function stepHTML(s, i, isCur) {
     const l = s.lec;
     body = `${head(`Vorlesung ${esc(l.dayLong)}, ${esc(l.dateLabel.slice(0, 6))}`, l.topics)}<div class="sb"><div class="content nach-body" data-lec="${l.id}"><div class="loading">Lade …</div></div>
       <div class="reveal"><a class="btn sm ghost" href="${lecLink(l)}">Ganzes Skript mit Beweisen →</a><label class="sdone"><input type="checkbox" class="chk" data-lecdone="${l.id}" ${S.lec[l.id] ? 'checked' : ''}> nachgearbeitet</label></div></div>`;
+  } else if (s.type === 'nachfehlt') {
+    const d = parse(s.date), n = photoCount(s.course, s.date);
+    body = `${head(`Vorlesung ${WDL[d.getDay()]}, ${pad(d.getDate())}.${pad(d.getMonth() + 1)}.`, n ? `📷 ${n} Fotos da · Skript folgt` : 'noch keine Fotos')}<div class="sb"><div class="nosheet">${n ? 'Die Fotos sind da, das Skript kommt bald.' : 'Für diese Vorlesung sind noch keine Tafelfotos hochgeladen.'} Sobald das Skript da ist, steht hier der Stoff zum Nachbereiten.</div>${n ? '' : '<div class="reveal"><a class="btn sm" href="#/hochladen">Fotos hochladen →</a></div>'}</div>`;
   } else if (s.type === 'fehlt') {
     body = `${head(esc(s.title), '')}<div class="sb"><div class="nosheet">Das Blatt ist noch nicht da. Sobald es auf Moodle ist, kommen die Aufgaben hier rein.</div></div>`;
   } else if (s.ladder) {
