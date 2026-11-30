@@ -1,0 +1,87 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,margin=2.3cm,top=2.2cm,bottom=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,angles,quotes}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlist{itemsep=0.2em,topsep=0.3em}
+
+\definecolor{defc}{HTML}{1F5FA8}
+\definecolor{satzc}{HTML}{B03A2E}
+\definecolor{bemc}{HTML}{5D6D7E}
+\definecolor{bspc}{HTML}{1E8449}
+\definecolor{ergc}{HTML}{B9770E}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\Zn}[1][n]{\Z/#1\Z}
+\newcommand{\cls}[1]{[#1]}
+\DeclareMathOperator{\Real}{Re}
+\DeclareMathOperator{\Imag}{Im}
+\DeclareMathOperator{\Kern}{ker}
+\DeclareMathOperator{\Bild}{im}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\Spann}{span}
+\DeclareMathOperator{\Rang}{rang}
+
+% Boxen: \begin{definition}{2.37}{Primzahl} ... \end{definition}
+\newtcolorbox{mybox}[3]{enhanced,breakable,colback=#1!5,colframe=#1,boxrule=0.6pt,
+  arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries,
+  coltitle=white,colbacktitle=#1,title={#2\if\relax\detokenize{#3}\relax\else\ (#3)\fi},
+  before skip=0.8em,after skip=0.8em}
+\newenvironment{definition}[2]{\begin{mybox}{defc}{Definition #1}{#2}}{\end{mybox}}
+\newenvironment{satz}[2]{\begin{mybox}{satzc}{Satz #1}{#2}}{\end{mybox}}
+\newenvironment{prop}[2]{\begin{mybox}{satzc}{Proposition #1}{#2}}{\end{mybox}}
+\newenvironment{lemma}[2]{\begin{mybox}{satzc}{Lemma #1}{#2}}{\end{mybox}}
+\newenvironment{korollar}[2]{\begin{mybox}{satzc}{Korollar #1}{#2}}{\end{mybox}}
+\newenvironment{notation}[2]{\begin{mybox}{defc}{Notation #1}{#2}}{\end{mybox}}
+\newenvironment{bemerkung}[2]{\begin{mybox}{bemc}{Bemerkung #1}{#2}}{\end{mybox}}
+\newenvironment{beispiel}[2]{\begin{mybox}{bspc}{Beispiel #1}{#2}}{\end{mybox}}
+
+\newenvironment{beweis}[1][Beweis]{\par\textit{#1.}\ }{\hfill$\square$\par}
+
+% Eigene Ergänzungen (nicht von der Tafel)
+\newtcolorbox{ergaenzung}{enhanced,breakable,colback=ergc!6,colframe=ergc,boxrule=0.4pt,
+  borderline west={2.5pt}{0pt}{ergc},sharp corners,left=6pt,
+  fontupper=\small,before upper={\textbf{\textcolor{ergc}{Ergänzung (nicht von der Tafel):}}\ }}
+\newcommand{\luecke}[1]{\par\noindent\colorbox{red!10}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small\textbf{\textcolor{red!70!black}{Lücke:}} #1}}\par}
+\newcommand{\unsicher}[1]{\textcolor{red!70!black}{#1\textsuperscript{\,[?]}}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\setheader}[2]{\fancyhead[L]{\small #1}\fancyhead[R]{\small #2}}
+\fancyfoot[C]{\small\thepage}
+
+\newcommand{\skripttitel}[4]{% Fach, Woche/Tag, Datum, Themen
+  \begin{center}
+  {\LARGE\bfseries #1}\\[0.3em]
+  {\large #2 \,·\, #3}\\[0.5em]
+  {\small\textit{#4}}
+  \end{center}
+  \vspace{0.3em}
+  \noindent{\footnotesize\textcolor{gray}{Abschrift der Tafelbilder. Nummerierung wie an der Tafel.
+  \textcolor{ergc}{Orange Kästen} = eigene Ergänzungen, \textcolor{red!70!black}{rot} = unleserlich bzw.\ Lücke in den Fotos.}}
+  \par\vspace{0.4em}\hrule\vspace{0.6em}}
+
+\newcommand{\quelle}[1]{\noindent{\footnotesize\textcolor{gray}{\textbf{Quellen:} #1}}\par\vspace{0.4em}}
+\definecolor{zsfc}{HTML}{6C3483}
+\newtcolorbox{zsf}{enhanced,breakable,colback=zsfc!5,colframe=zsfc,boxrule=0.4pt,
+  borderline west={2.5pt}{0pt}{zsfc},sharp corners,left=6pt,
+  before upper={\textbf{\textcolor{zsfc}{Aus der Zusammenfassung (nicht auf den Fotos):}}\par}}

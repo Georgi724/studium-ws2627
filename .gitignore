@@ -1,0 +1,17 @@
+__pycache__/
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.out
+*.toc
+node_modules/
+figs/*.pdf
+figs/*.tex
+figs/*.log
+figs/*.aux
+build/figs/*.pdf
+math_in.json
+math_out.json
+render.js
+node_modules

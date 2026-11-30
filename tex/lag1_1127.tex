@@ -1,0 +1,148 @@
+\input{preamble}
+\setheader{Lineare Algebra 1 · WS 26/27}{Woche 6 · Freitag, 27.11.2026}
+\begin{document}
+\skripttitel{Lineare Algebra 1}{Woche 6, Freitag}{27.11.2026}{Austauschsatz von Steinitz · Basisauswahl- und Basisergänzungssatz · Dimension · Folgerungen für Familien und Unterräume}
+\quelle{11 Tafelfotos.}
+
+\luecke{Die Fotos beginnen bei Satz 3.40. Ob der Rest des Beweises von Prop.~3.39 (Charakterisierung von Basen) am Anfang kam, ist nicht zu sehen. Skizzen dazu stehen im Skript vom Montag.}
+
+\begin{satz}{3.40}{Austauschsatz von Steinitz}
+Sei $V$ ein endlich erzeugter $K$-Vektorraum. Sei $(w_1,\dots,w_m)$ ein EZS von $V$ und $(v_1,\dots,v_k)$ linear unabhängig.
+\begin{enumerate}[label=\alph*)]
+  \item Wir können $s\ge0$ Vektoren $w_{j_1},\dots,w_{j_s}$ aus den $w$'s so auswählen, dass $(v_1,\dots,v_k,w_{j_1},\dots,w_{j_s})$ eine Basis von $V$ ist.
+  \item $k\le m$.
+\end{enumerate}
+\end{satz}
+
+\begin{beweis}
+\textbf{a)} Wähle $w_{j_1},\dots,w_{j_s}$ so aus $\{w_1,\dots,w_m\}$ aus, dass $(v_1,\dots,v_k,w_{j_1},\dots,w_{j_s})$ linear unabhängig und mit dieser Eigenschaft \emph{maximal} ist, d.\,h.\ nehmen wir noch einen der $w$'s hinzu, wird die Familie linear abhängig.
+
+\textit{Beh.: $(v_1,\dots,v_k,w_{j_1},\dots,w_{j_s})$ ist ein EZS, also auch eine Basis.}\\
+\textit{Bew.:} Ist $w\in\{w_1,\dots,w_m\}$ beliebig, so ist $(v_1,\dots,v_k,w_{j_1},\dots,w_{j_s},w)$ linear abhängig. Nach Lemma~3.38 folgt $w\in\langle v_1,\dots,v_k,w_{j_1},\dots,w_{j_s}\rangle_K$. Also gilt
+\[
+V \underset{w\text{'s EZS}}{=} \langle w_1,\dots,w_m\rangle_K\subseteq\langle v_1,\dots,v_k,w_{j_1},\dots,w_{j_s}\rangle_K\subseteq V .
+\]
+Also folgt $\langle v_1,\dots,v_k,w_{j_1},\dots,w_{j_s}\rangle_K = V$. (Beh.) $\square$
+
+\textbf{b)} Nach eventuellem Umnummerieren der $v$'s können wir annehmen, dass
+\[
+v_1,\dots,v_n\notin\{w_1,\dots,w_m\},\qquad v_{n+1},\dots,v_k\in\{w_1,\dots,w_m\}\tag{$*$}
+\]
+mit $n\ge0$ ($n = 0$: alle $v$'s kommen bei den $w$'s vor).
+
+\textit{Beh.: Für jede linear unabhängige Familie $(v_1,\dots,v_k)$ mit $(*)$ gilt $k\le m$.}\\
+\textit{Bew.:} Induktion über $n$.\\
+\underline{$n = 0$:} Dann gilt $v_1,\dots,v_k\in\{w_1,\dots,w_m\}$. Da $(v_1,\dots,v_k)$ linear unabhängig ist, sind $v_1,\dots,v_k$ paarweise verschieden, d.\,h.\ $v_i\neq v_j$ für $i\neq j$. Also gilt $k\le m$.\\
+\underline{Induktionsschritt $n\rightsquigarrow n+1$:} Sei also die Behauptung für alle linear unabhängigen Familien wie oben für $n$ bewiesen. Sei $(v_1,\dots,v_k)$ linear unabhängig mit
+\[
+v_1,\dots,v_n,v_{n+1}\notin\{w_1,\dots,w_m\},\qquad v_{n+2},\dots,v_k\in\{w_1,\dots,w_m\}.
+\]
+Lassen $v_{n+1}$ weg und wähle mit a) $w_{j_1},\dots,w_{j_s}$ so, dass
+\[
+(\underbrace{v_1,\dots,v_n}_{\text{keine }w\text{'s}},\ \underbrace{v_{n+2},\dots,v_k,w_{j_1},\dots,w_{j_s}}_{w\text{'s}})
+\]
+eine Basis ist. Nach Induktion gilt dann $k-1+s\le m$.\\
+Es gilt $s\ge1$. Denn sonst wäre $(v_1,\dots,v_n,v_{n+2},\dots,v_k)$ eine Basis von $V$. Widerspruch dazu, dass $v_{n+1}\notin\langle v_1,\dots,v_n,v_{n+2},\dots,v_k\rangle_K$.\\
+Damit folgt $k\le m$.
+\end{beweis}
+
+\begin{ergaenzung}
+\textbf{Worauf es im Induktionsschritt ankommt:} Die neue Familie hat nur noch $n$ Vektoren, die keine $w$'s sind. Deshalb darf man die Induktionsvoraussetzung anwenden. Sie ist linear unabhängig (sogar eine Basis) und hat Länge $k-1+s$. Mit $s\ge1$ folgt $k\le k-1+s\le m$.\\
+\textbf{Warum $v_{n+1}\notin\langle\dots\rangle$?} Sonst wäre $(v_1,\dots,v_k)$ nach Lemma~3.38\,b) linear abhängig.\\
+\textbf{Merksatz:} \emph{Eine linear unabhängige Familie ist nie länger als ein Erzeugendensystem.}
+\end{ergaenzung}
+
+\begin{korollar}{3.41}{Basisauswahlsatz}
+Sei $(w_1,\dots,w_m)$ ein EZS des $K$-Vektorraums $V$. Dann kann man aus $(w_1,\dots,w_m)$ eine Basis auswählen.
+\end{korollar}
+\begin{beweis}
+Das ist der Fall $k = 0$ des Satzes 3.40.
+\end{beweis}
+
+\begin{beispiel}{3.42}{}
+In $\R^2$ sind $\begin{pmatrix}1\\1\end{pmatrix},\begin{pmatrix}-1\\1\end{pmatrix},\begin{pmatrix}0\\1\end{pmatrix}$ ein EZS. Daraus können wir eine Basis auswählen, z.\,B.\ $\begin{pmatrix}1\\1\end{pmatrix},\begin{pmatrix}-1\\1\end{pmatrix}$.
+\end{beispiel}
+
+\begin{korollar}{3.43}{Basisergänzungssatz}
+Jede linear unabhängige Familie in einem endlich erzeugten $K$-Vektorraum kann zu einer Basis ergänzt werden.
+\end{korollar}
+\begin{beweis}
+Ist $(v_1,\dots,v_k)$ linear unabhängig, so wähle ein endliches EZS $(w_1,\dots,w_m)$ und wende Satz~3.40\,a) an.
+\end{beweis}
+
+\begin{beispiel}{3.44}{}
+In $\R^3$ sind $\begin{pmatrix}1\\1\\0\end{pmatrix},\begin{pmatrix}2\\0\\0\end{pmatrix}$ linear unabhängig (sie spannen die $x$-$y$-Ebene auf). Wir können sie z.\,B.\ durch $\begin{pmatrix}0\\0\\1\end{pmatrix}$, $\begin{pmatrix}0\\1\\1\end{pmatrix}$, $\begin{pmatrix}2\\7\\5\end{pmatrix}$, \dots\ zu einer Basis ergänzen (je einer davon reicht).
+\end{beispiel}
+
+\begin{korollar}{3.45}{}
+Sei $V$ ein endlich erzeugter $K$-Vektorraum. Je zwei Basen von $V$ haben die gleiche Anzahl von Vektoren.
+\end{korollar}
+\begin{beweis}
+Seien $(v_1,\dots,v_k)$ und $(w_1,\dots,w_m)$ Basen von $V$. Insbesondere ist $(v_1,\dots,v_k)$ linear unabhängig und $(w_1,\dots,w_m)$ ein EZS. Nach Satz~3.40\,b) gilt also $k\le m$. Symmetrisch gilt auch $m\le k$, also $k = m$.
+\end{beweis}
+
+Für eine $I$-indizierte Familie nennen wir $|I|$ die \textbf{Länge} der Familie.
+
+\begin{definition}{3.46}{Dimension}
+Sei $V$ ein endlich erzeugter $K$-Vektorraum. Dann heißt
+\[
+\dim_K(V) := \text{Länge einer Basis von }V
+\]
+die \textbf{($K$-)Dimension} von $V$ (wohldefiniert nach Kor.~3.45). Ist $\dim_K(V) = n$, so sagt man, $V$ sei \textbf{$n$-dimensional}.\\
+Für nicht endlich erzeugte Vektorräume $V$ schreiben wir $\dim_K(V) = \infty$.\\
+Statt „endlich erzeugt“ sagen wir in Zukunft auch \textbf{endlich-dimensional}.
+\end{definition}
+
+\begin{beispiel}{3.47}{}
+\begin{enumerate}[label=\alph*)]
+  \item Der Nullvektorraum $0$ hat Dimension $\dim_K(0) = 0$. Eine Basis ist die leere Familie.
+  \item $\dim_K(K^n) = n$, eine Basis ist $e_1,\dots,e_n$.
+  \item Ist $I$ unendlich, so ist $K^{(I)}$ nicht endlich-dimensional, denn $(e_i)_{i\in I}$ ist linear unabhängig (und nach Satz~3.40\,b) wäre jede linear unabhängige Familie höchstens so lang wie ein endliches EZS).
+  \item $\dim_\C(\C) = 1$, $\dim_\R(\C) = 2$, $\dim_\Q(\C) = \infty$ (z.\,B.\ weil $\C$ überabzählbar ist).
+\end{enumerate}
+\end{beispiel}
+\begin{ergaenzung}
+\textbf{Zu d):} Ein $n$-dimensionaler $\Q$-Vektorraum ist als Menge „$\Q^n$“, also abzählbar. $\C$ ist überabzählbar, kann also kein endlich-dimensionaler $\Q$-Vektorraum sein. $\C$ über $\C$: Basis $1$; $\C$ über $\R$: Basis $1,i$. Vergleiche Präsenzaufgabe P.15\,c), d).
+\end{ergaenzung}
+
+\begin{korollar}{3.48}{}
+Sei $V$ ein $n$-dimensionaler $K$-Vektorraum, $(v_1,\dots,v_k)$ eine Familie in $V$.
+\begin{enumerate}[label=\alph*)]
+  \item Ist $k>n$, dann ist $(v_1,\dots,v_k)$ linear abhängig.
+  \item Ist $k<n$, dann ist $\langle v_1,\dots,v_k\rangle_K\subsetneq V$ ein \emph{echter} $K$-Unterraum.
+  \item Ist $k = n$ und $(v_1,\dots,v_k)$ linear unabhängig, so ist $(v_1,\dots,v_k)$ eine Basis.
+  \item Ist $k = n$ und $(v_1,\dots,v_k)$ ein EZS, so ist es eine Basis.
+\end{enumerate}
+\end{korollar}
+\begin{beweis}
+\textbf{a)} Es gibt ein EZS aus $n$ Vektoren (nämlich eine Basis), also folgt a) aus dem Austauschsatz.\\
+\textbf{b)} Wäre $\langle v_1,\dots,v_k\rangle_K = V$, so wäre $v_1,\dots,v_k$ ein EZS, also $k\ge n$, da es eine linear unabhängige Familie der Länge $n$ gibt.\\
+\textbf{c)} Wäre $(v_1,\dots,v_k)$ keine Basis, so könnten wir sie zu einer Basis ergänzen, die mehr als $k$ Elemente hätte. Widerspruch zu $k = n = \dim_K(V)$.\\
+\textbf{d)} Wäre $(v_1,\dots,v_k)$ keine Basis, so könnten wir daraus eine auswählen, die weniger als $n$ Elemente hätte. Widerspruch.
+\end{beweis}
+\begin{ergaenzung}
+\textbf{Praktischer Nutzen von c) und d):} Kennt man die Dimension schon, muss man für „Basis“ nur \emph{eine} der beiden Eigenschaften prüfen. Drei Vektoren im $\R^3$ sind eine Basis, sobald sie linear unabhängig \emph{oder} ein EZS sind. Das spart in Übungsaufgaben die halbe Arbeit.
+\end{ergaenzung}
+
+\begin{korollar}{3.49}{}
+Sei $V$ ein endlich-dimensionaler $K$-Vektorraum, sei $U\subseteq V$ ein $K$-Unterraum. Dann ist auch $U$ endlich erzeugt und $\dim_K(U)\le\dim_K(V)$.\\
+Gilt $\dim_K(U) = \dim_K(V)$, dann ist $U = V$.
+\end{korollar}
+\begin{beweis}
+Sei $(u_1,\dots,u_n)$ eine linear unabhängige Familie in $U$. Dann ist diese Familie auch linear unabhängig in $V$. Also gilt $n\le\dim_K(V)$.\\
+Insbesondere gibt es in $U$ eine maximal linear unabhängige Familie $(u_1,\dots,u_n)$, also eine endliche Basis (Prop.~3.39). Also ist $U$ endlich-dimensional und $n = \dim_K(U)\le\dim_K(V)$.\\
+Gilt $\dim_K(U) = \dim_K(V)$, so ist $(u_1,\dots,u_n)$ nach Kor.~3.48\,c) eine Basis von $V$, also $U = V$.
+\end{beweis}
+
+\begin{bemerkung}{3.50}{}
+„$\dim_K(U) = \dim_K(V)\Rightarrow U = V$“ gilt \emph{nicht} in unendlich-dimensionalen Vektorräumen. Z.\,B.\ ist
+\[
+U = \langle e_i\mid i\ge2\rangle_K\subsetneq V = K^{(\N)},
+\]
+aber die Indexmengen der Basen $(e_i)_{i\in\N,\,i\ge2}$ und $(e_i)_{i\in\N}$ stehen in Bijektion vermöge $i\mapsto i-1$.
+\end{bemerkung}
+\begin{ergaenzung}
+Das ist dasselbe Phänomen wie bei Hilberts Hotel aus der Analysis (Mächtigkeiten): Eine unendliche Menge kann gleichmächtig zu einer echten Teilmenge sein.
+\end{ergaenzung}
+
+\end{document}

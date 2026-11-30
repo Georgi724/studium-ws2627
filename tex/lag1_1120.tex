@@ -1,0 +1,183 @@
+\input{preamble}
+\setheader{Lineare Algebra 1 · WS 26/27}{Woche 5 · Freitag, 20.11.2026}
+\begin{document}
+\skripttitel{Lineare Algebra 1}{Woche 5, Freitag}{20.11.2026}{Erzeugte Unterräume · Linearkombinationen · lineare Unabhängigkeit · Basen · universelle Eigenschaft von $K^{(I)}$}
+
+\begin{definition}{3.19}{Erzeugter Unterraum}
+Sei $V$ ein $K$-Vektorraum.
+\begin{enumerate}[label=\alph*)]
+  \item Ist $E\subseteq V$ eine Teilmenge, so heißt
+  \[
+  \langle E\rangle_K := \bigcap_{\substack{U\subseteq V\ K\text{-Unterraum}\\ \text{mit } E\subseteq U}} U\ \subseteq V
+  \]
+  der \textbf{von $E$ erzeugte $K$-Unterraum} von $V$. Dies ist ein $K$-Unterraum nach Prop.~3.8.\\
+  Alternative Bezeichnung: $\Spann_K(E) = \langle E\rangle_K$.
+  \item Für eine Familie $(v_i)_{i\in I}$ in $V$ schreiben wir
+  \[
+  \langle v_i\mid i\in I\rangle_K = \langle (v_i)_{i\in I}\rangle_K := \bigl\langle\{v_i\mid i\in I\}\bigr\rangle_K .
+  \]
+  Gilt $\langle v_i\mid i\in I\rangle_K = V$, dann heißt $(v_i)_{i\in I}$ \textbf{Erzeugendensystem} von $V$.
+  \item $V$ heißt \textbf{endlich erzeugt}, wenn er ein endliches Erzeugendensystem besitzt.
+\end{enumerate}
+\end{definition}
+
+\begin{bemerkung}{3.20}{}
+$\langle E\rangle_K\subseteq V$ ist der kleinste $K$-Unterraum von $V$, der $E$ enthält.
+\end{bemerkung}
+
+\begin{beispiel}{3.21}{}
+$\langle\emptyset\rangle_K = \{0\}$, \qquad $\langle V\rangle_K = V$.\\
+In Bsp.~3.13 gilt $\Kern(\varphi) = \left\langle\begin{pmatrix}-3/2\\1\\1\end{pmatrix}\right\rangle_\R$.
+\end{beispiel}
+
+\begin{definition}{3.22}{Linearkombination}
+Sei $(v_i)_{i\in I}$ eine Familie im $K$-Vektorraum $V$. Eine \textbf{Linearkombination} von $(v_i)_{i\in I}$ ist eine Summe
+\[
+\sum_{i\in I}\lambda_i v_i\in V,
+\]
+wobei $\lambda_i\in K$ und fast alle $\lambda_i = 0$ (deswegen macht die Summe Sinn!), d.\,h.\ $(\lambda_i)_{i\in I}\in K^{(I)}$.\\
+Per Definition ist die leere Summe (der Fall $I=\emptyset$) Null.
+\end{definition}
+
+\begin{ergaenzung}
+Warum „fast alle $\lambda_i=0$“? Ist $I$ unendlich, wäre $\sum_{i\in I}\lambda_i v_i$ eine unendliche Summe, und die ist in einem allgemeinen Vektorraum nicht definiert (es gibt keinen Grenzwertbegriff). Mit nur endlich vielen $\lambda_i\neq 0$ ist es eine gewöhnliche endliche Summe.
+\end{ergaenzung}
+
+\begin{prop}{3.23}{}
+Sei $V$ ein $K$-Vektorraum, $(v_i)_{i\in I}$ eine Familie in $V$. Dann besteht $\langle v_i\mid i\in I\rangle_K$ genau aus allen Linearkombinationen von $(v_i)_{i\in I}$:
+\[
+\langle v_i\mid i\in I\rangle_K = \Bigl\{\sum_{i\in I}\lambda_i v_i \;\Bigm|\; (\lambda_i)_{i\in I}\in K^{(I)}\Bigr\}.
+\]
+\end{prop}
+
+\begin{beweis}
+Wir nennen die rechte Seite $W$. Z.\,z.: $\langle v_i\mid i\in I\rangle_K = W$.
+
+„$\supseteq$“: Sei $w = \sum_{i\in I}\lambda_i v_i\in W$. Ist $U\subseteq V$ ein $K$-Unterraum, der alle $v_i$ enthält, so enthält $U$ auch $w$. Also gilt $w\in\langle v_i\mid i\in I\rangle_K$.
+
+„$\subseteq$“: Da $W$ alle $v_i$ enthält, reicht es zu zeigen, dass $W$ ein $K$-Unterraum von $V$ ist. Das folgt einfach mit Prop.~3.6.
+\end{beweis}
+
+\begin{ergaenzung}
+Für „$\subseteq$“ benutzt man Bem.~3.20: $\langle v_i\mid i\in I\rangle_K$ ist der \emph{kleinste} Unterraum, der alle $v_i$ enthält. Ist also $W$ ein solcher Unterraum, dann ist $\langle\dots\rangle_K\subseteq W$. Und $v_j\in W$, denn man nimmt $\lambda_j=1$ und alle anderen $\lambda_i = 0$.
+\end{ergaenzung}
+
+\begin{beispiel}{3.24}{Standardeinheitsvektoren}
+Sei $V = K^n$. Dann heißt
+\[
+e_i = \begin{pmatrix}0\\ \vdots\\ 1\\ \vdots\\ 0\end{pmatrix}\leftarrow i\text{-te Zeile}
+\]
+der \textbf{$i$-te Standardeinheitsvektor}. Ist $v = \begin{pmatrix}v_1\\ \vdots\\ v_n\end{pmatrix}\in K^n$ beliebig, so gilt
+\[
+v = \sum_{i=1}^n v_i e_i,
+\]
+d.\,h.\ die Familie $(e_i)_{i=1,\dots,n}$ ist ein Erzeugendensystem ($=$ EZS) von $K^n$. Insbesondere ist $K^n$ endlich erzeugt.
+\end{beispiel}
+
+\luecke{Beispiel 3.25 ist auf keinem Foto zu sehen (zwischen ca.\ 11:49 und 12:16 Uhr gibt es kein Foto).}
+
+\begin{beispiel}{3.26}{}
+Für $i\in\N_0$ sei $p_i\in C(\R,\R)$ die Funktion $x\mapsto x^i$. Dann ist
+\[
+\langle p_i\mid i\in\N_0\rangle_\R
+\]
+die Menge der Polynomfunktionen.
+\end{beispiel}
+
+\begin{beispiel}{3.27}{}
+Im $\R^2$ ist $(v_i)_{i=1,2,3}$ mit
+\[
+v_1 = \begin{pmatrix}1\\1\end{pmatrix},\quad v_2 = \begin{pmatrix}-1\\1\end{pmatrix},\quad v_3 = \begin{pmatrix}0\\-1\end{pmatrix}
+\]
+ein EZS. Z.\,B.\ gilt
+\[
+\begin{pmatrix}0\\2\end{pmatrix} = 1\cdot v_1 + 1\cdot v_2 + 0\cdot v_3 = 0\cdot v_1 + 0\cdot v_2 + (-2)\cdot v_3
+\]
+$\to$ keine eindeutige Darstellung von $\binom02$ als Linearkombination.
+\end{beispiel}
+
+\begin{definition}{3.28}{Lineare Unabhängigkeit, Basis}
+Sei $V$ ein $K$-Vektorraum. Eine Familie $(v_i)_{i\in I}$ in $V$ heißt
+\begin{enumerate}[label=\alph*)]
+  \item \textbf{linear unabhängig}, falls gilt: Ist $\sum_{i\in I}\lambda_i v_i = 0$ mit $(\lambda_i)_{i\in I}\in K^{(I)}$, so folgt $\lambda_i = 0$ für alle $i\in I$.
+  \item \textbf{linear abhängig}, wenn sie nicht linear unabhängig ist.
+  \item \textbf{Basis} von $V$, wenn sie linear unabhängig und ein EZS von $V$ ist.
+\end{enumerate}
+\end{definition}
+
+\begin{beispiel}{}{}
+$(v_1,v_2,v_3)$ aus Bsp.~3.27 ist linear abhängig.
+\end{beispiel}
+
+\begin{ergaenzung}
+Konkret: $1\cdot v_1 + 1\cdot v_2 + 2\cdot v_3 = \binom{1-1+0}{1+1-2} = \binom00$, aber nicht alle Koeffizienten sind $0$. (Das ist genau die Differenz der beiden Darstellungen von $\binom02$ oben.)
+\end{ergaenzung}
+
+\begin{bemerkung}{3.29}{}
+Die Familie $(v_i)_{i\in I}$ ist genau dann linear unabhängig, wenn jede endliche Teilfamilie $(v_i)_{i\in J}$, $J\subseteq I$ endlich, linear unabhängig ist.
+\end{bemerkung}
+
+\begin{beispiel}{3.30}{Standardbasis}
+Die Familie $(e_i)_{i=1,\dots,n}$ in $K^n$ ist linear unabhängig: Denn sind $\lambda_1,\dots,\lambda_n\in K$ mit
+\[
+0 = \sum_{i=1}^n\lambda_i e_i = \begin{pmatrix}\lambda_1\\ \vdots\\ \lambda_n\end{pmatrix},
+\]
+dann ist $\lambda_i = 0$ für $i=1,\dots,n$. Also ist $(e_i)_{i=1,\dots,n}$ eine Basis von $K^n$, sie heißt \textbf{Standardbasis}.
+
+Allgemeiner: Ist $I$ eine Menge, so ist $(e_i)_{i\in I}$ in $K^{(I)}$ linear unabhängig, also eine Basis. Denn falls $(\lambda_i)_{i\in I}\in K^{(I)}$ gilt mit $\sum_{i\in I}\lambda_i e_i = 0$ in $K^{(I)}$, dann gilt
+\[
+0 = \Bigl(\sum_{i\in I}\lambda_i e_i\Bigr)(j) = \sum_{i\in I}\lambda_i\,\underbrace{e_i(j)}_{\delta_{ij}} = \lambda_j\qquad\text{für alle } j\in I.
+\]
+\end{beispiel}
+
+\begin{ergaenzung}
+Hier ist $e_i\in K^{(I)}$ die Funktion $I\to K$ mit $e_i(j) = \delta_{ij}$ (Kronecker-Delta: $\delta_{ij}=1$ für $i=j$, sonst $0$). Dass $(e_i)_{i\in I}$ auch ein EZS von $K^{(I)}$ ist, folgt so: Jedes $f\in K^{(I)}$ ist $f = \sum_{i\in I} f(i)\,e_i$, und die Summe ist endlich, weil fast alle $f(i)=0$.
+\end{ergaenzung}
+
+\begin{prop}{3.31}{}
+Sei $V$ ein $K$-Vektorraum, $(v_i)_{i\in I}$ eine Basis von $V$. Dann lässt sich jedes $v\in V$ \textbf{eindeutig} als Linearkombination
+\[
+v = \sum_{i\in I}\lambda_i v_i
+\]
+der $(v_i)_{i\in I}$ schreiben.
+\end{prop}
+
+\begin{beweis}
+Da $(v_i)_{i\in I}$ ein EZS von $V$ ist, lässt sich jedes $v\in V$ als Linearkombination der $(v_i)_{i\in I}$ schreiben (Prop.~3.23).
+
+\textit{Eindeutigkeit.} Angenommen, $\sum_{i\in I}\lambda_i v_i = \sum_{i\in I}\mu_i v_i$. Dann
+\[
+0 = \Bigl(\sum_{i\in I}\lambda_i v_i\Bigr) - \Bigl(\sum_{i\in I}\mu_i v_i\Bigr) = \sum_{i\in I}(\lambda_i-\mu_i)\,v_i .
+\]
+Da $(v_i)_{i\in I}$ linear unabhängig ist, folgt $\lambda_i-\mu_i = 0$ für alle $i\in I$, d.\,h.\ $\lambda_i = \mu_i$ für alle $i\in I$.
+\end{beweis}
+
+\subsection*{Der freie Vektorraum $K^{(I)}$ und Basen}
+
+\begin{prop}{3.32}{Universelle Eigenschaft von $K^{(I)}$}
+Sei $V$ ein $K$-Vektorraum und $v = (v_i)_{i\in I}$ eine Familie in $V$. Dann gibt es genau eine $K$-lineare Abbildung
+\[
+\varphi_v\colon K^{(I)}\to V\qquad\text{mit}\qquad \varphi_v(e_i) = v_i\ \text{ für alle } i\in I.
+\]
+Konkret gilt: $\varphi_v\bigl((\lambda_i)_{i\in I}\bigr) = \sum_{i\in I}\lambda_i v_i$.
+
+Diagrammatisch:
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+  \node (I) at (0,1.6) {$I$};
+  \node (V) at (2.8,1.6) {$V$};
+  \node (KI) at (0,0) {$K^{(I)}$};
+  \draw[->] (I) -- node[above] {$v$} (V);
+  \draw[->] (I) -- node[left] {$i\mapsto e_i$} (KI);
+  \draw[->,dashed] (KI) -- node[below right] {$\exists!\ \varphi_v$ ($K$-linear)} (V);
+\end{tikzpicture}
+\end{center}
+\end{prop}
+
+\luecke{Der Beweis von Prop.~3.32 kommt erst in der nächsten Vorlesung (siehe Skript Woche 6, Montag).}
+
+\begin{ergaenzung}
+\textit{Idee:} Eindeutigkeit: Jedes Element von $K^{(I)}$ ist $\sum_i\lambda_i e_i$. Eine lineare Abbildung mit $e_i\mapsto v_i$ muss das also auf $\sum_i\lambda_i v_i$ schicken. Existenz: Die Abbildung $(\lambda_i)_i\mapsto\sum_i\lambda_i v_i$ ist linear (direkt nachrechnen). Damit kann man sagen: $(v_i)$ ist EZS $\iff\varphi_v$ surjektiv, $(v_i)$ linear unabhängig $\iff\varphi_v$ injektiv, $(v_i)$ Basis $\iff\varphi_v$ Isomorphismus. Vermutlich kommt das in der nächsten Vorlesung.
+\end{ergaenzung}
+
+\end{document}

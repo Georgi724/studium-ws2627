@@ -1,0 +1,110 @@
+\input{preamble}
+\setheader{Lineare Algebra 1 · WS 26/27}{Woche 1 · Montag, 19.10.2026}
+\begin{document}
+\skripttitel{Lineare Algebra 1}{Woche 1, Montag}{19.10.2026}{Kapitel 1: Mengentheoretische Grundbegriffe · Mengen · Konstruktionen · Russellsche Antinomie · naiver Abbildungsbegriff}
+\quelle{Keine Tafelfotos. Abschrift von Max' Mitschrift (S.\,1--3). Laut Abgabeblatt 1 wurde am 19.10.\ der naive Abbildungsbegriff eingeführt, ab Def.~1.6 geht es am Freitag weiter.}
+
+\section*{1 \quad Mengentheoretische Grundbegriffe}
+\subsection*{Mengen}
+
+\begin{beispiel}{1.1}{}
+\begin{enumerate}[label=\alph*)]
+  \item $\{\} = \emptyset$, die \textbf{leere Menge}. Sie hat kein Element.
+  \item $\N = \{1,2,3,\dots\}$ die Menge der natürlichen Zahlen,\\
+  $\N_0$ die natürlichen Zahlen und die $0$,\\
+  $\Z$ die ganzen Zahlen (die natürlichen Zahlen, auch negativ),\\
+  $\Q = \{\tfrac pq \mid p\in\Z,\ q\in\N\}$ die rationalen Zahlen,\\
+  $\R$ die Menge der reellen Zahlen ($\to$ Analysis).
+\end{enumerate}
+Elemente von Mengen müssen auch keine Zahlen sein, z.\,B.\ ist $\{a,b\}$ die Menge, die die Symbole $a$ und $b$ enthält.
+\end{beispiel}
+
+\subsection*{Wichtige Konstruktionen und Notationen für Mengen}
+Im Folgenden sind $M,N$ Mengen.
+\begin{itemize}
+  \item $M\subseteq N$: $M$ ist \textbf{Teilmenge} von $N$, d.\,h.\ jedes Element von $M$ ist auch Element von $N$. Bsp.: $\N\subseteq\Z$, $\emptyset\subseteq M$.
+  \item $\{x\in M\mid A(x)\}$: Menge aller Elemente $x\in M$, für die die Bedingung $A(x)$ erfüllt ist.\\
+  Bsp.: $\{x\in\Z\mid x \text{ ist durch } 2 \text{ teilbar}\}$ = Menge aller geraden Zahlen.
+  \item $M\cap N = \{x\mid x\in M \text{ und } x\in N\}$: \textbf{Schnitt} von $M$ und $N$.
+  \item $M\cup N$: \textbf{Vereinigung} von $M$ und $N$.
+  \item $M\setminus N = \{x\in M\mid x\notin N\}$: \textbf{mengentheoretische Differenz} (nicht symmetrisch!).\\
+  Bsp.: $\Z\setminus\N_0 = \{-1,-2,\dots\}$, \quad $M\setminus M = \emptyset$.
+  \item $M\times N = \{(m,n)\mid m\in M,\ n\in N\}$: \textbf{Produkt} von $M$ und $N$, d.\,h.\ die Menge aller (geordneten) Paare.
+  \item $\mathcal P(M)$: \textbf{Potenzmenge} von $M$, die Menge aller Teilmengen von $M$.\\
+  Bsp.: $M=\{0,1\}$: $\mathcal P(M) = \{\emptyset,\{0\},\{1\},\{0,1\}\}$. \quad $\mathcal P(\emptyset) = \{\emptyset\}\neq\emptyset$.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \begin{scope}
+    \fill[defc!25] (0,0) circle (1) ; \fill[white] (0,0) circle (1);
+    \begin{scope} \clip (0,0) circle (1); \fill[defc!35] (1.1,0) circle (1); \end{scope}
+    \draw (0,0) circle (1) node[left=6pt] {$M$}; \draw (1.1,0) circle (1) node[right=6pt] {$N$};
+    \node at (0.55,-1.4) {$M\cap N$};
+  \end{scope}
+  \begin{scope}[xshift=4.5cm]
+    \fill[defc!35] (0,0) circle (1); \fill[defc!35] (1.1,0) circle (1);
+    \draw (0,0) circle (1) node[left=6pt] {$M$}; \draw (1.1,0) circle (1) node[right=6pt] {$N$};
+    \node at (0.55,-1.4) {$M\cup N$};
+  \end{scope}
+  \begin{scope}[xshift=9cm]
+    \fill[defc!35] (0,0) circle (1); \begin{scope}\clip (0,0) circle (1); \fill[white] (1.1,0) circle (1);\end{scope}
+    \draw (0,0) circle (1) node[left=6pt] {$M$}; \draw (1.1,0) circle (1) node[right=6pt] {$N$};
+    \node at (0.55,-1.4) {$M\setminus N$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+Seien $M_1,\dots,M_r$ endlich viele Mengen. Dann definieren wir deren Produkt
+\[
+\prod_{i=1}^r M_i = M_1\times\dots\times M_r = \{(m_1,\dots,m_r)\mid m_i\in M_i \text{ für alle } i=1,\dots,r\}.
+\]
+\textbf{Aufgabe:} Was ist $M\times\emptyset$?
+
+Genauso definieren wir $\bigcap_{i=1}^r M_i = M_1\cap\dots\cap M_r$ und $\bigcup_{i=1}^r M_i = M_1\cup\dots\cup M_r$.
+
+\begin{ergaenzung}
+Lösung der Aufgabe: $M\times\emptyset = \emptyset$, denn es gibt kein Paar $(m,n)$ mit $n\in\emptyset$.
+\end{ergaenzung}
+
+\begin{definition}{1.3}{disjunkt}
+Zwei Mengen $M$ und $N$ heißen \textbf{disjunkt}, wenn $M\cap N=\emptyset$.
+\end{definition}
+
+\begin{bemerkung}{1.4}{Russellsche Antinomie}
+Manche Operationen mit Mengen sind verboten!\\
+Sei $X$ die Menge aller Mengen $M$, die sich nicht selbst als Element enthalten, also $X = \{M\mid M\notin M\}$. Angenommen, $X$ ist eine Menge.
+\begin{itemize}
+  \item Ist $X\in X$, dann ist per Definition von $X$: $X\notin X$. Widerspruch.
+  \item Ist $X\notin X$, dann ist nach Definition $X\in X$. Widerspruch.
+\end{itemize}
+Es gibt keine Menge aller Mengen!
+\end{bemerkung}
+
+\begin{ergaenzung}
+Warum folgt „keine Menge aller Mengen“? Gäbe es eine Menge $\mathcal U$ aller Mengen, so wäre $X = \{M\in\mathcal U\mid M\notin M\}$ eine Teilmenge davon, also eine Menge. Das führt zum obigen Widerspruch.
+\end{ergaenzung}
+
+\luecke{Def./Bsp.\ 1.2 kommt in Max' Mitschrift nicht vor. Vermutlich sind es die oben aufgelisteten Konstruktionen.}
+
+\subsection*{Abbildungen}
+
+\begin{definition}{1.5}{„naive“ Definition}
+Seien $M,N$ Mengen. Eine \textbf{Abbildung} $f$ von $M$ nach $N$, geschrieben $f\colon M\to N$, ist eine Zuordnung, die jedem $x\in M$ genau ein $y\in N$ zuordnet. Dieses $y$ schreibt man $f(x)$.
+\end{definition}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.9]
+  \draw (0,0) ellipse (0.8 and 1.2) node[above=1.25cm] {$M$};
+  \draw (3,0) ellipse (0.8 and 1.2) node[above=1.25cm] {$N$};
+  \foreach \y/\t in {0.6/a,0/b,-0.6/c} \fill (0,\y) circle (1.5pt);
+  \foreach \y in {0.5,-0.5} \fill (3,\y) circle (1.5pt);
+  \draw[->] (0.1,0.6)--(2.9,0.5); \draw[->] (0.1,0)--(2.9,0.47); \draw[->] (0.1,-0.6)--(2.9,-0.5);
+\end{tikzpicture}
+
+{\small Jedes Element links hat genau einen Pfeil, rechts darf ein Element mehrere oder keine Pfeile bekommen.}
+\end{center}
+
+Die „echte“ Definition über Relationen folgt in der nächsten Vorlesung (Def.~1.6).
+
+\end{document}

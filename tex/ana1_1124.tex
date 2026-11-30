@@ -1,0 +1,112 @@
+\input{preamble}
+\setheader{Analysis 1 · WS 26/27}{Woche 6 · Dienstag, 24.11.2026}
+\DeclareMathOperator{\sign}{sign}
+\begin{document}
+\skripttitel{Analysis 1}{Woche 6, Dienstag}{24.11.2026}{Konstruktion von $\R$ (Negatives, Multiplikation, Anordnung) · Satz 2.20 $n$-te Wurzel · Lemma 2.21}
+\quelle{4 Tafelfotos + Kurzskript S.~15--16.}
+
+\luecke{Die Fotos beginnen mitten in der Vorlesung. Der Anfang (Definition des Negativen $-(A,B)$ über $M = \{q\in\Q\mid -q\notin B\}$ und vermutlich Satz~2.19) ist nicht fotografiert. Den Stoff gibt es unten aus dem Kurzskript.}
+
+\begin{zsf}
+\textbf{Negatives (Kurzskript):} Zu $(A,B)\in\R$ setze $M := \{q\in\Q\mid -q\notin B\}$. Hat $M$ ein kleinstes Element $\tilde q$, setze $\tilde M := M\setminus\{\tilde q\}$, sonst $\tilde M := M$. Dann
+\[
+-(A,B) := (\Q\setminus\tilde M,\ \tilde M).
+\]
+\textbf{Satz 2.19 (Kurzskript):} Je zwei angeordnete Körper $K_1,K_2$, in denen das Axiom vom Dedekindschen Schnitt gilt, sind isomorph: Es gibt eine Bijektion $\varphi\colon K_1\to K_2$, die $+$, $\cdot$, $0$, $1$, Negative, Inverse und $\le$ erhält. „Es gibt nur ein $\R$.“
+\end{zsf}
+
+\begin{beispiel}{}{Negatives von $1_\R$}
+Für $(A,B) = 1_\R = (\{x\in\Q\mid x\le1\},\{x\in\Q\mid x>1\})$ ist
+\[
+-(A,B) = \bigl(\{x\in\Q\mid x\le-1\},\ \{x\in\Q\mid x>-1\}\bigr)
+\]
+und
+\[
+(A,B)+(-(A,B)) = \bigl(\underbrace{\{x\le1\}+\{x\le-1\}}_{=\{x\in\Q\mid x\le0\}},\ \underbrace{\{x>1\}+\{x>-1\}}_{=\{x\in\Q\mid x>0\}}\bigr) = 0_\R .
+\]
+\end{beispiel}
+
+\subsection*{Multiplikation}
+\begin{definition}{}{Positive Elemente}
+$(A,B)>0\ :\iff\ B\subseteq\Q$ hat eine untere Schranke $s\in\Q$ mit $s>0$.
+\end{definition}
+
+Für $(A,B)>0$, $(A',B')>0$:
+\[
+(A,B)\cdot(A',B') := (\Q\setminus B\cdot B',\ B\cdot B') \quad\text{mit}\quad B\cdot B' := \{b\cdot b'\mid b\in B,\ b'\in B'\}.
+\]
+Vorzeichen und Betrag:
+\[
+\sign(A,B) := \begin{cases}1 & (A,B)>0\\ 0 & (A,B) = 0_\R\\ -1 & (A,B)<0\end{cases}
+\qquad
+|(A,B)| := \begin{cases}(A,B) & (A,B)>0\\ 0_\R & (A,B) = 0_\R\\ -(A,B) & (A,B)<0\end{cases}
+\]
+Nun setze allgemein
+\[
+(A,B)\cdot(A',B') := \sign(A,B)\cdot\sign(A',B')\cdot\bigl(|(A,B)|\cdot|(A',B')|\bigr).
+\]
+\textbf{Eins:} $1_\R = (A,B)$ mit $A = \{x\in\Q\mid x\le1\}$, $B = \{x\in\Q\mid x>1\}$.
+
+\begin{zsf}
+\textbf{Inverses (Kurzskript):} Für $(A,B)>0$ setze $M := \{q\in\Q,\ q>0\mid q^{-1}\notin B\}$, entferne ggf.\ das kleinste Element ($\to\tilde M$) und setze $(A,B)^{-1} := (\Q\setminus\tilde M,\tilde M)$. Allgemein: $(A,B)^{-1} := \sign(A,B)\,|(A,B)|^{-1}$. Für den Beweis von $(A,B)\cdot(A,B)^{-1} = 1_\R$ braucht man das Archimedische Axiom für $\Q$.
+\end{zsf}
+
+\textbf{Anordnung von $\R$:} $(A,B)\le(A',B')\ :\iff\ A\subseteq A'$.
+
+\begin{ergaenzung}
+\textbf{Warum zuerst nur positive?} Mit negativen Zahlen dreht Multiplizieren Ungleichungen um. Dann wäre $B\cdot B'$ nicht mehr „alles rechts vom Produkt“. Deshalb definiert man das Produkt erst für positive Schnitte und überträgt es mit $\sign$ und $|\cdot|$ auf alle (so wie bei der Konstruktion von $\Z$ und $\Q$).
+\end{ergaenzung}
+
+\section*{$n$-te Wurzeln}
+
+\begin{satz}{2.20}{}
+Es sei $x\in\R$, $x\ge0$ und $n\in\N$. Dann existiert eine eindeutig bestimmte Zahl $y\in\R$, $y\ge0$, mit $y^n = x$, die \textbf{$n$-te Wurzel} von $x$: $y = \sqrt[n]x$. (Für $n = 2$: $\sqrt[2]x = \sqrt x$.)
+\end{satz}
+
+\begin{lemma}{2.21}{}
+Es seien $y,z\in\R$, $y,z\ge0$ und $n\in\N$. Dann gilt $y>z\Rightarrow y^n>z^n$.
+\end{lemma}
+\textit{Beweis: selbst} (an der Tafel als Übung gelassen).
+\begin{ergaenzung}
+\textbf{Möglicher Beweis:} Induktion nach $n$. Für $n = 1$ klar. Ist $y^n>z^n$, dann gilt $y^{n+1} = y\cdot y^n\ge y\cdot z^n\ge z\cdot z^n = z^{n+1}$, und mindestens eine der Ungleichungen ist echt (die zweite, falls $z^n>0$, sonst die erste wegen $y^{n+1}>0$). Oder direkt: $y^n-z^n = (y-z)(y^{n-1}+y^{n-2}z+\dots+z^{n-1})$ mit beiden Faktoren $>0$.\\
+Die Umkehrung „$y^n>z^n\Rightarrow y>z$“ folgt daraus durch Kontraposition.
+\end{ergaenzung}
+
+\begin{beweis}[Beweis von Satz 2.20]
+\textbf{(1) Eindeutigkeit.} Annahme: Es gäbe $y,z\in\R$, $y,z>0$, $y\neq z$ mit $y^n = z^n = x$. O.\,B.\,d.\,A.\ sei $y>z$. Nach Lemma~2.21 folgt $y^n>z^n$. Widerspruch.
+
+\textbf{(2) Existenz.} Setze $A := \{z\in\R\mid z\ge0,\ z^n\le x\}$. Wegen $0\in A$ ist $A\neq\emptyset$.
+
+\textit{Beh.: $A$ ist nach oben beschränkt.} Sei $u := \max\{1,x\}$. Dann $u\ge x$ und $u^n\ge x$, denn aus $u\ge1$ folgt $u^n\ge u$. Angenommen, es gäbe ein $z\in A$ mit $z>u$. Nach Lemma~2.21 folgt $z^n>u^n\ge x$, also $z\notin A$. Widerspruch. Also ist $u$ eine obere Schranke von $A$.
+
+Sei $y := \sup A$ (existiert nach Satz~2.17). Wir wollen zeigen: $y^n = x$.
+
+\textit{Fall $y^n>x$.} Setze
+\[
+C := n y^{n-1}+\binom n2 y^{n-2}+\dots+1 \quad\text{und}\quad \varepsilon := \min\Bigl\{1,\frac{y^n-x}{C}\Bigr\}
+\ \Rightarrow\ \varepsilon C = \min\{C,\ y^n-x\}\le y^n-x .
+\]
+Betrachte (binomischer Lehrsatz, negative Terme nach unten abschätzen, dann $\varepsilon\le1$):
+\begin{align*}
+(y-\varepsilon)^n &= y^n-ny^{n-1}\varepsilon\pm\binom n2 y^{n-2}\varepsilon^2\pm\dots+(-1)^n\varepsilon^n\\
+&\ge y^n-ny^{n-1}\varepsilon-\binom n2 y^{n-2}\varepsilon^2-\dots-\varepsilon^n
+= y^n-\varepsilon\Bigl(ny^{n-1}+\binom n2 y^{n-2}\varepsilon+\dots+\varepsilon^{n-1}\Bigr)\\
+&\ge y^n-\varepsilon\Bigl(ny^{n-1}+\binom n2 y^{n-2}+\dots+1\Bigr) = y^n-\varepsilon C\ge y^n-(y^n-x) = x .
+\end{align*}
+$\Rightarrow(y-\varepsilon)^n\ge x\Rightarrow y-\varepsilon$ ist eine obere Schranke von $A$. Widerspruch zu $y = \sup A$.
+
+\textit{Fall $y^n<x$.} Sei $C$ wie oben und $0<\varepsilon<\min\bigl\{1,\frac{x-y^n}{C}\bigr\}$ beliebig $\Rightarrow\varepsilon C<\min\{C,x-y^n\}\le x-y^n$ \dots
+\end{beweis}
+
+\luecke{Der Fall $y^n<x$ bricht auf dem letzten Foto ab.}
+\begin{ergaenzung}
+\textbf{So endet der Beweis:} Wie oben, nur ohne Vorzeichenwechsel:
+\[
+(y+\varepsilon)^n = y^n+\varepsilon\Bigl(ny^{n-1}+\binom n2y^{n-2}\varepsilon+\dots+\varepsilon^{n-1}\Bigr)\le y^n+\varepsilon C<y^n+(x-y^n) = x .
+\]
+Also ist $y+\varepsilon\in A$, aber $y+\varepsilon>y = \sup A$. Widerspruch. Beide Fälle sind unmöglich, also $y^n = x$.\\[0.3em]
+\textbf{Kleinigkeiten zum ersten Fall:} $y>0$ wegen $y^n>x\ge0$. Damit Lemma~2.21 anwendbar ist, braucht man $y-\varepsilon\ge0$. Ist $y-\varepsilon<0$, dann ist $y-\varepsilon$ sowieso eine obere Schranke, weil alle Elemente von $A$ $\ge0$ sind. Und „$y-\varepsilon$ ist obere Schranke“ heißt genau: Für $z\in A$ ist $z^n\le x\le(y-\varepsilon)^n$, also nach Lemma~2.21 (Kontraposition) $z\le y-\varepsilon$.\\[0.3em]
+\textbf{Die Idee:} Das ist dieselbe Strategie wie beim $\sqrt2$-Schnitt. Dort scheitert sie in $\Q$, weil $\sup A$ nicht existiert. In $\R$ existiert das Supremum, und man zeigt: Weder $y^n>x$ noch $y^n<x$ ist möglich.
+\end{ergaenzung}
+
+\end{document}

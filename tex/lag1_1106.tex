@@ -1,0 +1,163 @@
+\input{preamble}
+\setheader{Lineare Algebra 1 · WS 26/27}{Woche 3 · Freitag, 06.11.2026}
+\begin{document}
+\skripttitel{Lineare Algebra 1}{Woche 3, Freitag}{06.11.2026}{Rechenregeln in Ringen · der Ring $\Zn$ · endliche Körper $\F_p$ · komplexe Zahlen}
+
+\section*{Rechenregeln in Ringen}
+
+Man schreibt oft „Sei $R$ ein Ring“ statt „Sei $(R,+,\cdot)$ ein Ring“.
+
+\begin{prop}{2.34}{Rechenregeln}
+Sei $R$ ein Ring, $x\in R$. Dann gelten:
+\begin{enumerate}[label=\alph*)]
+  \item $0\cdot x = 0 = x\cdot 0$,
+  \item $-x = (-1)\cdot x = x\cdot(-1)$, insbesondere $(-1)\cdot(-1) = 1$.
+\end{enumerate}
+\end{prop}
+
+\begin{beweis}
+Nach Bem.~2.28 ist $r_x\colon R\to R,\ y\mapsto y\cdot x$ ein Homomorphismus $(R,+)\to(R,+)$, erhält also $0$ und Negative (Lemma~2.14). Also gilt
+\[
+0 = r_x(0) = 0\cdot x \qquad\text{und}\qquad -x = -r_x(1) = r_x(-1) = (-1)\cdot x .
+\]
+Genauso zeigt man $x\cdot 0 = 0$ und $x\cdot(-1) = -x$ (benutze $\ell_x\colon R\to R,\ y\mapsto x\cdot y$).
+\end{beweis}
+
+\begin{ergaenzung}
+Das „insbesondere“ in b) folgt mit $x=-1$: $(-1)\cdot(-1) = -(-1) = 1$.
+\end{ergaenzung}
+
+\textbf{Achtung:} In jedem Ring gilt (Distributivgesetz)
+\[
+(a+b)\cdot(a+b) \overset{\text{(Dist)}}{=} a\cdot a + a\cdot b + b\cdot a + b\cdot b,
+\]
+aber $(a+b)^2 = a^2 + 2ab + b^2$ gilt nur, wenn der Ring kommutativ ist.
+
+\begin{notation}{2.35}{}
+Sei $R$ ein Ring, $n\in\N$, $x\in R$. Dann
+\[
+n\cdot x := \underbrace{x+\dots+x}_{n\text{ Summanden}} \in R,\qquad
+x^n := \underbrace{x\cdot\ldots\cdot x}_{n\text{ Faktoren}}\in R,\qquad
+(-n)\cdot x := n\cdot(-x)\in R .
+\]
+\end{notation}
+
+\begin{beispiel}{}{nicht-kommutativer Ring}
+In $M_2(\R)$ gilt
+\[
+\begin{pmatrix}1&1\\0&-1\end{pmatrix}\cdot\begin{pmatrix}1&0\\1&1\end{pmatrix} = \begin{pmatrix}2&1\\-1&-1\end{pmatrix}
+\;\neq\;
+\begin{pmatrix}1&1\\1&-1\end{pmatrix} = \begin{pmatrix}1&0\\1&1\end{pmatrix}\cdot\begin{pmatrix}1&1\\0&-1\end{pmatrix}.
+\]
+\end{beispiel}
+
+\section*{Einige endliche Körper}
+
+\textbf{Ziel:} Konstruiere auf $\Zn$ eine Ringstruktur. Für $\cls{x},\cls{y}\in\Zn$ wollen wir $\cls{x}\cdot\cls{y} := \cls{xy}\in\Zn$ definieren.
+
+\begin{prop}{2.36}{}
+Obige Verknüpfung $\cdot$ auf $\Zn$ ist wohldefiniert, und $(\Zn,+,\cdot)$ ist ein kommutativer Ring. Sein Einselement ist $1=\cls{1}$.
+\end{prop}
+
+\begin{beweis}
+(vgl.\ Prop.~2.11) Seien $x'\in\Z$ ein weiterer Repräsentant von $\cls{x}$ und $y'\in\Z$ von $\cls{y}$. Z.z.: $\cls{xy} = \cls{x'y'}$.
+Es gibt $k,\ell\in\Z$ so, dass $x-x' = k n$, $y-y' = \ell n$. Dann
+\[
+xy - x'y' = (x-x')\cdot y + x'\cdot(y-y') = k n y + \ell n x' = n\cdot(ky + \ell x').
+\]
+Also $\cls{xy} = \cls{x'y'}$, also ist $\cdot$ wohldefiniert.
+Der Rest folgt daraus, dass $\Z$ ein Ring ist. Z.\,B.\ (Dist): Für $\cls{x},\cls{y},\cls{z}\in\Zn$ gilt
+\[
+\cls{x}\cdot\bigl(\cls{y}+\cls{z}\bigr)
+= \cls{x}\cdot\cls{y+z}
+= \cls{x(y+z)}
+\overset{\text{(Dist) in }\Z}{=} \cls{xy+xz}
+= \cls{xy}+\cls{xz}
+= \cls{x}\cls{y}+\cls{x}\cls{z}.
+\]
+\end{beweis}
+
+\begin{definition}{2.37}{Primzahl}
+Ein $p\in\N$ heißt \textbf{Primzahl}, wenn $p>1$ ist und $p$ außer $1$ und $p$ keine positiven Teiler hat.
+\end{definition}
+
+\begin{prop}{2.38}{}
+Sei $p\in\N$. Dann ist $\Zn[p]$ genau dann ein Körper, wenn $p$ eine Primzahl ist.
+\end{prop}
+
+\begin{beweis}
+\textit{Vorbemerkung.} Für $m\in\Z$ gilt: $\cls{m} = 0 \iff p\mid m$.
+
+„$\Rightarrow$“: Sei $\Zn[p]$ ein Körper. Es gilt $|\Zn[p]| = p$, und in einem Körper gilt $0\neq 1$, also ist $p\geq 2$.
+Angenommen, $p = m\cdot n$ mit $1<m,n<p$ (d.\,h.\ $p$ keine Primzahl).
+\begin{zsf}
+Da $1<m,n<p$, sind $m,n$ nicht durch $p$ teilbar, also $\cls{m}\neq0$ und $\cls{n}\neq0$. Aber $\cls{m}\cdot\cls{n} = \cls{p} = 0$. Widerspruch zur Nullteilerfreiheit von Körpern (Bem.~2.31\,b). Also ist $p$ eine Primzahl.
+\end{zsf}
+
+„$\Leftarrow$“: Sei $p$ eine Primzahl. Da $p>1$, gilt $0=\cls{0}\neq\cls{1}=1$.
+Sei jetzt $\cls{n}\in(\Zn[p])\setminus\{0\}$, d.\,h.\ $p\nmid n$. Z.z.: $\cls{n}$ ist invertierbar.
+
+Betrachte $\ell_{\cls{n}}\colon \Zn[p]\to\Zn[p],\ \cls{x}\mapsto\cls{n}\cdot\cls{x} = \cls{nx}$.\\
+\textbf{Behauptung:} $\ell_{\cls{n}}$ ist injektiv.\\
+\textit{Beweis.} Nach Bem.~2.28 ist $\ell_{\cls{n}}$ ein Homomorphismus $(\Zn[p],+)\to(\Zn[p],+)$. Wende Prop.~2.22 an. Sei $\cls{x}\in\Kern(\ell_{\cls{n}})$, d.\,h.\ $p\mid n\cdot x$.
+Da $p$ eine Primzahl ist, sehen wir mit der Primfaktorzerlegung, dass $p\mid n$ oder $p\mid x$. Nach Voraussetzung $p\nmid n$, also $p\mid x$, also $\cls{x}=0$. Also $\Kern(\ell_{\cls{n}}) = \{0\}$, $\ell_{\cls{n}}$ injektiv.
+
+Da $\Zn[p]$ endlich ist, ist $\ell_{\cls{n}}$ auch surjektiv. Insbesondere gibt es $\cls{x}$ mit $\cls{n}\cdot\cls{x} = 1$. Da $\Zn[p]$ kommutativ ist, gilt auch $\cls{x}\cdot\cls{n} = 1$.
+\end{beweis}
+
+\begin{ergaenzung}
+„Endlich + injektiv $\Rightarrow$ surjektiv“ gilt für Abbildungen einer endlichen Menge in sich selbst (Schubfachprinzip).
+\end{ergaenzung}
+
+\begin{notation}{2.39}{}
+Ist $p$ eine Primzahl, dann schreibe $\F_p := \Zn[p]$.
+\end{notation}
+
+\begin{beispiel}{2.40}{}
+In $\F_7$ gilt $\cls{3}\cdot\cls{5} = \cls{15} = \cls{1} = 1$, also $\cls{3}^{-1} = \cls{5}$ und $\cls{5}^{-1} = \cls{3}$.\\
+In $\F_{13}$ gilt $\cls{5}^2 = \cls{25} = \cls{12} = \cls{-1} = -1$.
+\end{beispiel}
+
+\section*{Die komplexen Zahlen}
+
+\textbf{Konstruktion.} $(\C,+) := (\R^2,+)$ ist eine abelsche Gruppe. Für $(a,b),(c,d)\in\C$ setze
+\[
+(a,b)\cdot(c,d) := (ac-bd,\ ad+bc).
+\]
+
+\begin{prop}{2.41}{}
+$(\C,+,\cdot)$ wie oben ist ein Körper, genannt \textbf{Körper der komplexen Zahlen}.
+\end{prop}
+
+\begin{bemerkung}{2.42}{}
+Das Einselement in $\C$ ist $1 = (1,0)$. Setze $i := (0,1)$ („imaginäre Einheit“). Dann gilt $i^2 = (0,1)\cdot(0,1) = (-1,0) = -1$.\\
+Für $a\in\R$ setze $a\cdot(c,d) := (ac,ad)$. Damit gilt für $(a,b)\in\C$:
+\[
+\boxed{(a,b) = a + i\cdot b}
+\qquad\bigl[\,a = a\cdot 1 = (a,0)\,\bigr]
+\]
+Die Multiplikation lautet dann $(a+ib)\cdot(c+id) = (ac-bd) + i(ad+bc)$, d.\,h.\ man multipliziert einfach aus (mit $i^2=-1$).
+Z.\,B.\ $(2+3i)(1+i) = -1+5i$.
+\end{bemerkung}
+
+\begin{beweis}[Beweis von Prop.~2.41]
+Dass $(\C,+,\cdot)$ ein Ring ist, ist einfache Rechnerei (Übung).
+\textit{Inverse:} $(a+ib)(a-ib) = a^2+b^2$. Ist $a+ib\neq 0$, dann $a^2+b^2>0$, also
+\[
+(a+ib)\cdot\Bigl(\frac{a}{a^2+b^2} - i\,\frac{b}{a^2+b^2}\Bigr) = 1.
+\]
+\end{beweis}
+
+\begin{definition}{2.43}{}
+Sei $z = a+ib\in\C$ mit $a,b\in\R$. Dann heißt
+$\Real(z) := a$ der \textbf{Realteil}, $\Imag(z) := b$ der \textbf{Imaginärteil}, $|z| := \sqrt{a^2+b^2}$ der \textbf{Betrag}, $\bar z := a - ib$ das \textbf{komplex Konjugierte} von $z$.
+\end{definition}
+
+\subsection*{Geometrische Veranschaulichung}
+Addition = Vektoraddition im $\R^2$. Bei der Multiplikation multiplizieren sich die Beträge und die Winkel addieren sich. Insbesondere ist die Multiplikation mit $i$ eine \textbf{Drehung um $\pi/2$}.
+
+\begin{ergaenzung}
+Begründen kann man „Beträge multiplizieren, Winkel addieren“ mit der Polardarstellung $z = |z|(\cos\varphi + i\sin\varphi)$ und den Additionstheoremen.
+\end{ergaenzung}
+
+\end{document}

@@ -1,0 +1,194 @@
+\input{preamble}
+\setheader{Lineare Algebra 1 · WS 26/27}{Woche 3 · Montag, 02.11.2026}
+\begin{document}
+\skripttitel{Lineare Algebra 1}{Woche 3, Montag}{02.11.2026}{Untergruppen · Kern und Bild · Isomorphismen · Ringe und Körper}
+\quelle{10 Tafelfotos (komplette Vorlesung) + Max' Mitschrift (S.\,11) zum Abgleich.}
+
+\subsection*{Untergruppen}
+
+\begin{definition}{2.15}{Untergruppe}
+Sei $(G,\cdot)$ eine Gruppe. Eine Teilmenge $U\subseteq G$ heißt \textbf{Untergruppe}, wenn für $u,v\in U$ auch $u\cdot v\in U$ gilt und $U$ mit der eingeschränkten Verknüpfung $\cdot\colon U\times U\to U$ eine Gruppe ist.
+\end{definition}
+
+\begin{bemerkung}{2.16}{}
+Ist $(G,\cdot)$ eine Gruppe und $U\subseteq G$ eine Untergruppe, dann ist die Inklusion $\iota\colon U\to G$ ein Gruppenhomomorphismus. Aus Lemma~2.14 folgt:
+\begin{itemize}
+  \item neutrales Element von $(U,\cdot)$ = neutrales Element von $(G,\cdot)$,
+  \item ist $u\in U$, so ist das in $(U,\cdot)$ gebildete Inverse gleich dem in $(G,\cdot)$ gebildeten.
+\end{itemize}
+\end{bemerkung}
+
+\begin{beispiel}{2.17}{}
+\begin{enumerate}[label=\alph*)]
+  \item $(\R_{>0},\cdot)$ und $(\R,+)$ sind Gruppen, und $\R_{>0}\subseteq\R$, aber $\R_{>0}$ ist keine Untergruppe von $(\R,+)$.
+  \item $\Z\subseteq\R$ ist eine Untergruppe von $(\R,+)$.
+  \item Ist $n\in\Z$, dann ist $n\Z := \{n\cdot k\mid k\in\Z\}$ eine Untergruppe von $(\Z,+)$.
+\end{enumerate}
+\end{beispiel}
+
+\begin{ergaenzung}
+Zu a): Es kommt auch auf die Verknüpfung an. $\R_{>0}$ ist eine Gruppe bezüglich $\cdot$, aber nicht bezüglich $+$ (es gibt kein neutrales Element $0$ und keine Negativen).
+\end{ergaenzung}
+
+\begin{lemma}{2.18}{Untergruppenkriterium}
+Sei $(G,\cdot)$ eine Gruppe, $U\subseteq G$. Dann ist $U\subseteq G$ genau dann eine Untergruppe, wenn
+\begin{enumerate}[label=\roman*)]
+  \item $U\neq\emptyset$ und
+  \item für $u,v\in U$ gilt $u\cdot v^{-1}\in U$
+\end{enumerate}
+erfüllt ist.
+\end{lemma}
+
+\begin{beweis}
+„$\Rightarrow$“: Ist $U\subseteq G$ eine Untergruppe, dann gilt $e_G\in U$, und für $u,v\in U$ auch $u\cdot v^{-1}\in U$, da $U$ mit $\cdot$ eine Gruppe ist.
+
+„$\Leftarrow$“: Erfülle $U$ i) und ii). Nach i) ist $U\neq\emptyset$, also gibt es ein $u_0\in U$. Nach ii) gilt $e_G = u_0\cdot u_0^{-1}\in U$.\\
+Sei jetzt $u\in U$ beliebig. Nach ii) gilt dann $u^{-1} = e_G\cdot u^{-1}\in U$. Sind $u,v\in U$, dann folgt jetzt
+\[
+u\cdot v = u\cdot\bigl(\underbrace{v^{-1}}_{\in U \text{ nach obigem}}\bigr)^{-1}\in U\quad\text{nach ii)}.
+\]
+Damit sieht man, dass $(U,\cdot)$ eine Gruppe ist. (Ass) folgt sofort aus (Ass) für $(G,\cdot)$.
+\end{beweis}
+
+\subsection*{Kern und Bild}
+
+\begin{definition}{2.19}{}
+Sei $\varphi\colon G\to H$ ein Gruppenhomomorphismus. Dann heißt
+\[
+\Kern(\varphi) = \varphi^{-1}(e_H)\quad\text{\textbf{Kern} von }\varphi\qquad\text{und}\qquad \Bild(\varphi) = \varphi(G)\quad\text{\textbf{Bild} von }\varphi.
+\]
+\end{definition}
+
+\begin{beispiel}{2.20}{}
+Sei $p\colon\Z\to\Zn$ die kanonische Projektion, dann gilt $\Kern(p) = \{x\in\Z\mid n\mid x\} = n\Z$.
+\end{beispiel}
+
+\begin{lemma}{2.21}{}
+Sei $\varphi\colon G\to H$ ein Gruppenhomomorphismus. Dann sind $\Kern(\varphi)\subseteq G$ und $\Bild(\varphi)\subseteq H$ Untergruppen.
+\end{lemma}
+
+\begin{beweis}
+Benutze Lemma~2.18. Nach Lemma~2.14 gilt $\varphi(e_G) = e_H$, also $\Kern(\varphi)\neq\emptyset$ und $\Bild(\varphi)\neq\emptyset$.\\
+Seien jetzt $g,h\in\Kern(\varphi)$. Dann gilt
+\[
+\varphi(g\cdot h^{-1}) \overset{\text{Def.}}{=} \varphi(g)\cdot\varphi(h^{-1}) \overset{\text{Lemma 2.14}}{=} \underbrace{\varphi(g)}_{=e_H}\cdot\underbrace{\varphi(h)}_{=e_H}{}^{-1} = e_H,
+\]
+also $g\cdot h^{-1}\in\Kern(\varphi)$. Also ist $\Kern(\varphi)$ eine Untergruppe.\\
+Seien $u,v\in\Bild(\varphi)$ und $g,h\in G$ so, dass $u = \varphi(g)$ und $v = \varphi(h)$. Dann gilt
+\[
+u\cdot v^{-1} = \varphi(g)\cdot\varphi(h)^{-1} = \varphi(g\cdot h^{-1})\in\Bild(\varphi).
+\]
+Also ist $\Bild(\varphi)$ eine Untergruppe.
+\end{beweis}
+
+\begin{prop}{2.22}{}
+Sei $\varphi\colon G\to H$ ein Gruppenhomomorphismus. $\varphi$ ist genau dann injektiv, wenn $\Kern(\varphi) = \{e_G\}$.
+\end{prop}
+
+\begin{beweis}
+„$\Rightarrow$“: Ist $\varphi$ injektiv, so kann $e_H$ von keinem anderen Element als $e_G$ getroffen werden.
+
+„$\Leftarrow$“: Gelte $\Kern(\varphi) = \{e_G\}$. Seien $g,h\in G$ mit $\varphi(g) = \varphi(h)$. Z.\,z.: $g=h$. Es gilt
+\[
+\varphi(g\cdot h^{-1}) = \varphi(g)\cdot\underbrace{\varphi(h)^{-1}}_{=\varphi(g)^{-1}} = e_H,
+\]
+also $g h^{-1}\in\Kern(\varphi) = \{e_G\}$, also $g h^{-1} = e_G$, also $g = h$.
+\end{beweis}
+
+\begin{ergaenzung}
+Diese Proposition ist ein wichtiges Werkzeug: Für Injektivität muss man nicht beliebige Paare $\varphi(g)=\varphi(h)$ prüfen, es reicht $\varphi(g) = e_H\Rightarrow g = e_G$. Sie wird später für lineare Abbildungen wieder benutzt (Prop.~3.11).
+\end{ergaenzung}
+
+\subsection*{Isomorphismen}
+
+\begin{definition}{2.23}{Isomorphismus}
+Ein Gruppenhomomorphismus $\varphi\colon G\to H$ heißt \textbf{Isomorphismus}, wenn es einen Gruppenhomomorphismus $\psi\colon H\to G$ gibt, sodass $\varphi\circ\psi = \id_H$ und $\psi\circ\varphi = \id_G$ gelten. Notation: $\varphi\colon G\xrightarrow{\ \cong\ }H$.\\
+Gruppen $G,H$ heißen \textbf{isomorph}, wenn es einen Isomorphismus $G\xrightarrow{\cong}H$ gibt. Notation: $G\cong H$.
+\end{definition}
+
+\begin{beispiel}{2.24}{}
+$(\R,+)\cong(\R_{>0},\cdot)$, denn $\exp\colon\R\to\R_{>0}$ ist ein Isomorphismus mit Umkehrung $\log\colon\R_{>0}\to\R$.
+\end{beispiel}
+
+\begin{lemma}{2.25}{}
+Ein Gruppenhomomorphismus ist genau dann ein Isomorphismus, wenn er bijektiv ist.
+\end{lemma}
+
+\begin{beweis}
+„$\Rightarrow$“: Klar, weil ein Isomorphismus eine Umkehrabbildung hat (vgl.\ Prop.~1.15).
+
+„$\Leftarrow$“: Sei $\varphi\colon G\to H$ ein bijektiver Gruppenhomomorphismus. Sei $\psi\colon H\to G$ die Umkehrabbildung von $\varphi$. Z.\,z.: $\psi$ ist ein Homomorphismus. Seien $h,h'\in H$. Z.\,z.: $\psi(h\cdot h') = \psi(h)\cdot\psi(h')$.\\
+Nach Definition der Umkehrabbildung gilt das genau dann, wenn
+\[
+\underbrace{\varphi\bigl(\psi(hh')\bigr)}_{=\,h\cdot h'} = \varphi\bigl(\psi(h)\cdot\psi(h')\bigr) \overset{\varphi\text{ Homom.}}{=} \varphi(\psi(h))\cdot\varphi(\psi(h')) = h\cdot h'.\ \checkmark
+\]
+\end{beweis}
+
+\section*{Ringe und Körper}
+
+\begin{definition}{2.26}{Ring}
+Ein \textbf{Ring} ist ein Tripel $(R,+,\cdot)$, bestehend aus einer Menge $R$ und Verknüpfungen $+$ („Addition“) und $\cdot$ („Multiplikation“) auf $R$, sodass gelten:
+\begin{itemize}
+  \item $(R,+)$ ist eine abelsche Gruppe. Ihr neutrales Element heißt \textbf{Null}, geschrieben $0$. Das Inverse von $x\in R$ heißt \textbf{Negatives}, geschrieben $-x$.
+  \item $(R,\cdot)$ erfüllt (Ntr), (Ass). Ihr neutrales Element heißt \textbf{Eins}, $1$.
+  \item[(Dist)] Für $x,y,z\in R$ gelten $x\cdot(y+z) = x\cdot y+x\cdot z$ und $(y+z)\cdot x = y\cdot x+z\cdot x$.
+\end{itemize}
+\end{definition}
+
+\begin{bemerkung}{2.27}{}
+Die Eins ist eindeutig. (Warum?)
+\end{bemerkung}
+
+\begin{ergaenzung}
+Warum? Genau wie bei Gruppen (Lemma~2.6): Sind $1$ und $1'$ beide neutral für $\cdot$, dann $1 = 1\cdot 1' = 1'$.
+\end{ergaenzung}
+
+\begin{bemerkung}{2.28}{}
+Man kann (Dist) äquivalent formulieren als: Für alle $x\in R$ sind die Links- bzw.\ Rechtsmultiplikation
+\[
+\ell_x\colon R\to R,\ y\mapsto x\cdot y\qquad\text{bzw.}\qquad r_x\colon R\to R,\ y\mapsto y\cdot x
+\]
+Gruppenhomomorphismen $(R,+)\to(R,+)$.
+\end{bemerkung}
+{\small\textcolor{gray}{(Der zweite Teil von Bem.~2.28 ist auf dem Foto abgeschnitten. Die Formulierung oben passt dazu, wie die Bemerkung in Prop.~2.34 und 2.38 benutzt wird.)}}
+
+\begin{beispiel}{2.29}{}
+\begin{enumerate}[label=\alph*)]
+  \item $\Z$, $\Q$, $\R$ sind Ringe bzgl.\ $+$, $\cdot$.
+  \item $\N$ ist kein Ring bzgl.\ $+$, $\cdot$.
+  \item Der \textbf{Nullring} $0 = \{0\}$ mit $0+0 = 0$ und $0\cdot 0 = 0$ ist ein Ring. In ihm gilt $1 = 0$.
+\end{enumerate}
+\end{beispiel}
+
+\begin{definition}{2.30}{}
+\begin{enumerate}[label=\alph*)]
+  \item Sei $(R,+,\cdot)$ ein Ring. Ein $x\in R$ heißt \textbf{invertierbar}, wenn es ein $y\in R$ gibt mit $x\cdot y = 1 = y\cdot x$.\\
+  Notation: $R^* = \{x\in R\mid x\text{ ist invertierbar}\}$.
+  \item Ein Ring $(R,+,\cdot)$ heißt \textbf{kommutativ}, wenn für alle $x,y\in R$ gilt: $x\cdot y = y\cdot x$.
+  \item Ein \textbf{Körper} ist ein kommutativer Ring $(K,+,\cdot)$, in dem $1\neq 0$ gilt und jedes Element aus $K\setminus\{0\}$ invertierbar ist.
+\end{enumerate}
+\end{definition}
+{\small\textcolor{gray}{(Der Satz zu „invertierbar“ in a) ist auf dem Foto nur halb zu sehen. Die Formulierung oben ist die übliche.)}}
+
+\begin{bemerkung}{2.31}{}
+Sei $K$ ein Körper (eigentlich $(K,+,\cdot)$).
+\begin{enumerate}[label=\alph*)]
+  \item $(K\setminus\{0\},\cdot)$ ist eine abelsche Gruppe.
+  \item Sind $x,y\in K$ und $x\cdot y = 0$, dann ist $x=0$ oder $y=0$.\\
+  {[}Angenommen $x\neq 0$. Dann gilt $0 = x\cdot y \overset{\cdot x^{-1}}{\Longrightarrow} 0\cdot x^{-1} = \underbrace{x^{-1}x}_{=1}\,y = y$ und $0\cdot x^{-1} = 0$, weil $0\cdot x^{-1} = r_{x^{-1}}(0) = 0$ (siehe Bem.~2.28).{]}
+\end{enumerate}
+\end{bemerkung}
+
+\begin{notation}{2.32}{}
+Ist $K$ ein Körper, $y\in K\setminus\{0\}$, $x\in K$. Dann schreiben wir $\dfrac xy = x\cdot y^{-1}$, $\dfrac 1y = y^{-1}$.
+\end{notation}
+
+\begin{beispiel}{2.33}{}
+\begin{enumerate}[label=\alph*)]
+  \item $(\R,+,\cdot)$, $(\Q,+,\cdot)$ sind Körper.
+  \item $(\Z,+,\cdot)$ ist kein Körper, da z.\,B.\ $2\in\Z$ kein Inverses (bzgl.\ $\cdot$) besitzt.
+  \item Matrizenringe, Ringe von stetigen Funktionen, \dots{} sind Ringe, die Sie noch kennenlernen werden.
+\end{enumerate}
+\end{beispiel}
+
+\end{document}

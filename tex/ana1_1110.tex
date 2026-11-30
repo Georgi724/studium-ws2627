@@ -1,0 +1,123 @@
+\input{preamble}
+\setheader{Analysis 1 · WS 26/27}{Woche 4 · Dienstag, 10.11.2026}
+\begin{document}
+\skripttitel{Analysis 1}{Woche 4, Dienstag}{10.11.2026}{Halbordnung und Ordnung · angeordnete Körper · Satz 2.5 Rechenregeln · $\N_0\hookrightarrow\K$ · Bernoullische Ungleichung}
+\quelle{5 Tafelfotos (komplette Vorlesung) + Kurzskript S.~11--12.}
+
+\begin{definition}{2.3}{}
+Es sei $X$ eine Menge und „$\le$“ eine Relation auf $X$. Man nennt „$\le$“ eine \textbf{Halbordnung} und $(X,\le)$ eine \textbf{halbgeordnete Menge}, falls für alle $a,b,c\in X$ Folgendes erfüllt ist:
+\begin{enumerate}[label=(\arabic*)]
+  \item $a\le a$ \quad (Reflexivität),
+  \item $a\le b$, $b\le a\Rightarrow a = b$ \quad (Antisymmetrie),
+  \item $a\le b$, $b\le c\Rightarrow a\le c$ \quad (Transitivität).
+\end{enumerate}
+Die Relation „$\le$“ heißt \textbf{Ordnung} (Totalordnung) und $(X,\le)$ eine \textbf{geordnete Menge} (total geordnete Menge), falls zusätzlich gilt:
+\begin{enumerate}[label=(\arabic*),start=4]
+  \item Für alle $a,b\in X$ gilt $a\le b$ oder $b\le a$.
+\end{enumerate}
+\end{definition}
+
+\begin{beispiel}{}{}
+Sei $M$ eine Menge mit $|M|\ge2$. Für $A,B\subseteq M$ definiere $A\le B:\iff A\subseteq B$. Somit ist $(2^M,\le)$ eine halbgeordnete Menge.\\
+Seien $a,b\in M$, $a\neq b$, $A := \{a\}$, $B := \{b\}$. Es gilt weder $A\subseteq B$ noch $B\subseteq A$. Somit ist $(2^M,\le)$ nicht total geordnet.
+\end{beispiel}
+
+\textbf{Schreibweisen:} $a<b:\iff a\le b$ und $a\neq b$; \quad $a\ge b:\iff b\le a$; \quad $a>b:\iff b<a$.
+
+\begin{ergaenzung}
+Vergleich zu LAG: Eine Äquivalenzrelation ist reflexiv, \emph{symmetrisch}, transitiv. Eine Halbordnung ist reflexiv, \emph{antisymmetrisch}, transitiv. Der einzige Unterschied ist Punkt (2).
+\end{ergaenzung}
+
+\begin{definition}{2.4}{angeordneter Körper}
+Es sei $(\K,+,\cdot)$ ein Körper mit einer Ordnungsrelation $\le$. Dann heißt $\K$ \textbf{angeordnet}, falls für alle $a,b\in\K$ gilt:
+\begin{enumerate}[label=(\arabic*)]
+  \item $a>b\iff a-b>0$,
+  \item $a>0$, $b>0\Rightarrow a\cdot b>0$.
+\end{enumerate}
+\end{definition}
+
+\begin{satz}{2.5}{}
+Es sei $\K$ ein angeordneter Körper. Für alle $a,a',b,b',c\in\K$ gilt:
+\begin{enumerate}[label=(\arabic*)]
+  \item $a<b$, $b<c\Rightarrow a<c$ \quad (Transitivität),
+  \item $a<b$, $c$ beliebig $\Rightarrow a+c<b+c$,
+  \item $a<b$, $a'<b'\Rightarrow a+a'<b+b'$,
+  \item $a<b$, $c>0\Rightarrow a\cdot c<b\cdot c$;\quad $a<b$, $c<0\Rightarrow a\cdot c>b\cdot c$,
+  \item $0\le a<b$, $0\le a'<b'\Rightarrow 0\le a\cdot a'<b\cdot b'$,
+  \item $a\neq0\Rightarrow a^2>0$,
+  \item $1>0$,
+  \item $a>0\Rightarrow a^{-1}>0$,
+  \item $0<a<b\Rightarrow 0<b^{-1}<a^{-1}$.
+\end{enumerate}
+\end{satz}
+
+\begin{beweis}
+(1) $a<b\Rightarrow a\le b$ und $b<c\Rightarrow b\le c\Rightarrow a\le c$. Zu zeigen: $a\neq c$.\\
+Annahme: $a = c\Rightarrow a<b$, $b<a\Rightarrow\underbrace{a\le b,\ b\le a}_{\Rightarrow a=b}$, $a\neq b$. Widerspruch.
+
+(2) $a<b\Rightarrow 0<b-a\Rightarrow(b+c)-(a+c)>0\Rightarrow a+c<b+c$.
+
+(3) $\left.\begin{array}{l} a<b\overset{(2)}{\Rightarrow}a+a'<b+a'\\ a'<b'\Rightarrow a'+b<b+b'\end{array}\right\}\overset{(1)}{\Rightarrow} a+a'<b+a' = a'+b<b+b'$.
+\end{beweis}
+
+\begin{ergaenzung}
+Die übrigen Teile wurden nicht vorgeführt. Zwei kurze Beispiele:\\
+(6): Ist $a>0$, dann $a^2 = a\cdot a>0$ nach Def.~2.4\,(2). Ist $a<0$, dann $-a>0$ und $a^2 = (-a)(-a)>0$.\\
+(7): $1 = 1^2>0$ nach (6), da $1\neq0$.\\
+(8): $a^{-1} = a\cdot(a^{-1})^2$, und beide Faktoren sind $>0$ (der zweite nach (6)).
+\end{ergaenzung}
+
+\begin{beispiel}{}{}
+\begin{enumerate}[label=(\arabic*)]
+  \item $\Q$ ist ein angeordneter Körper.
+  \item Nicht jeder Körper besitzt eine Anordnung: $(\F_2,+,\cdot)$ (mod 2) mit
+  \[
+  \begin{array}{c|cc} + & 0 & 1\\\hline 0&0&1\\ 1&1&0\end{array}\qquad
+  \begin{array}{c|cc} \cdot & 0 & 1\\\hline 0&0&0\\ 1&0&1\end{array}
+  \]
+  Hier gilt $1+1 = 0$. Aber $1>0\overset{(2)}{\Rightarrow}1+1>1\Rightarrow 0>1$. Widerspruch.
+\end{enumerate}
+\end{beispiel}
+
+\begin{satz}{2.6}{}
+Sei $(\K,+,\cdot,\le)$ ein angeordneter Körper. Dann gibt es eine Injektion $f\colon\N_0\to\K$ mit den Eigenschaften
+\begin{enumerate}[label=(\arabic*)]
+  \item $f(0_{\N_0}) = 0_\K$,
+  \item $f(n+1_{\N_0}) = f(n)+1_\K$ $\forall n\in\N_0$.
+\end{enumerate}
+Insbesondere gilt $f(1_{\N_0}) = 1_\K$.
+\end{satz}
+\begin{beweis}
+Es genügt, die Injektivität von $f$ zu zeigen (definiert ist $f$ rekursiv durch (1), (2)).\\
+\textit{Induktionsanfang} $n=0$: $f(0_{\N_0}) = 0_\K\overset{(7)}{<}1_\K = f(1_{\N_0})\Rightarrow f(1_{\N_0})\neq f(0_{\N_0})$.\\
+\textit{Induktionsannahme:} Für alle $k<n$, $k\in\N_0$, gilt $f(k)<f(n)$.\\
+\textit{Induktionsschritt:} $f(k)<f(n)<f(n)+1_\K = f(n+1_{\N_0})\Rightarrow f(k)<f(n+1_{\N_0})$ $\forall k<n+1$.
+\end{beweis}
+\begin{ergaenzung}
+Also ist $f$ streng monoton wachsend und damit injektiv. Folgerung (Kurzskript): Jeder angeordnete Körper enthält eine Kopie von $\N_0$ und ist insbesondere unendlich. Darum kann z.\,B.\ $\F_2$ nicht angeordnet sein.
+\end{ergaenzung}
+
+\begin{satz}{2.7}{Bernoullische Ungleichung}
+Ist $(\K,+,\cdot,\le)$ ein angeordneter Körper, so gilt $\forall x\in\K$, $x>-1$, $x\neq0$ und $n\in\N$, $n\ge2$:
+\[
+(1+x)^n > 1+n\cdot x .
+\]
+\end{satz}
+\begin{bemerkung}{}{}
+Für $x\ge-1$ und $n\in\N_0$ gilt $(1+x)^n\ge1+n\cdot x$.
+\end{bemerkung}
+\begin{beweis}
+\textit{Induktionsanfang} $n=2$: $(1+x)^2 = 1+2x+x^2>1+2x$, da $x\neq0\overset{(6)}{\Rightarrow}x^2>0$.\\
+\textit{Induktionsannahme:} $(1+x)^n>1+n x$ für ein $n\in\N$.\\
+\textit{Induktionsschritt:} $x>-1\Rightarrow1+x>0\Rightarrow$
+\[
+(1+x)^{n+1} = \underbrace{(1+x)}_{>0}\cdot(1+x)^n > (1+x)(1+nx) = 1+nx+x+nx^2 = 1+(n+1)x+\underbrace{nx^2}_{>0} > 1+(n+1)x .
+\]
+\end{beweis}
+\begin{ergaenzung}
+Im Schritt „$>$“ benutzt man Satz 2.5\,(4) mit $c = 1+x>0$. Deshalb braucht man $x>-1$. Bernoulli wird später oft gebraucht, z.\,B.\ für $q^n\to\infty$ bei $q>1$ (setze $q = 1+x$).
+\end{ergaenzung}
+
+\textit{Die Vorlesung am Freitag (13.11.) ist ausgefallen.}
+
+\end{document}

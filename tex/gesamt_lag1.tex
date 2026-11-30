@@ -1,0 +1,1907 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,margin=2.3cm,top=2.2cm,bottom=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,angles,quotes}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlist{itemsep=0.2em,topsep=0.3em}
+
+\definecolor{defc}{HTML}{1F5FA8}
+\definecolor{satzc}{HTML}{B03A2E}
+\definecolor{bemc}{HTML}{5D6D7E}
+\definecolor{bspc}{HTML}{1E8449}
+\definecolor{ergc}{HTML}{B9770E}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\Zn}[1][n]{\Z/#1\Z}
+\newcommand{\cls}[1]{[#1]}
+\DeclareMathOperator{\Real}{Re}
+\DeclareMathOperator{\Imag}{Im}
+\DeclareMathOperator{\Kern}{ker}
+\DeclareMathOperator{\Bild}{im}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\Spann}{span}
+\DeclareMathOperator{\Rang}{rang}
+
+% Boxen: \begin{definition}{2.37}{Primzahl} ... \end{definition}
+\newtcolorbox{mybox}[3]{enhanced,breakable,colback=#1!5,colframe=#1,boxrule=0.6pt,
+  arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries,
+  coltitle=white,colbacktitle=#1,title={#2\if\relax\detokenize{#3}\relax\else\ (#3)\fi},
+  before skip=0.8em,after skip=0.8em}
+\newenvironment{definition}[2]{\begin{mybox}{defc}{Definition #1}{#2}}{\end{mybox}}
+\newenvironment{satz}[2]{\begin{mybox}{satzc}{Satz #1}{#2}}{\end{mybox}}
+\newenvironment{prop}[2]{\begin{mybox}{satzc}{Proposition #1}{#2}}{\end{mybox}}
+\newenvironment{lemma}[2]{\begin{mybox}{satzc}{Lemma #1}{#2}}{\end{mybox}}
+\newenvironment{korollar}[2]{\begin{mybox}{satzc}{Korollar #1}{#2}}{\end{mybox}}
+\newenvironment{notation}[2]{\begin{mybox}{defc}{Notation #1}{#2}}{\end{mybox}}
+\newenvironment{bemerkung}[2]{\begin{mybox}{bemc}{Bemerkung #1}{#2}}{\end{mybox}}
+\newenvironment{beispiel}[2]{\begin{mybox}{bspc}{Beispiel #1}{#2}}{\end{mybox}}
+
+\newenvironment{beweis}[1][Beweis]{\par\textit{#1.}\ }{\hfill$\square$\par}
+
+% Eigene Ergänzungen (nicht von der Tafel)
+\newtcolorbox{ergaenzung}{enhanced,breakable,colback=ergc!6,colframe=ergc,boxrule=0.4pt,
+  borderline west={2.5pt}{0pt}{ergc},sharp corners,left=6pt,
+  fontupper=\small,before upper={\textbf{\textcolor{ergc}{Ergänzung (nicht von der Tafel):}}\ }}
+\newcommand{\luecke}[1]{\par\noindent\colorbox{red!10}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small\textbf{\textcolor{red!70!black}{Lücke:}} #1}}\par}
+\newcommand{\unsicher}[1]{\textcolor{red!70!black}{#1\textsuperscript{\,[?]}}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\setheader}[2]{\fancyhead[L]{\small #1}\fancyhead[R]{\small #2}}
+\fancyfoot[C]{\small\thepage}
+
+\newcommand{\skripttitel}[4]{% Fach, Woche/Tag, Datum, Themen
+  \begin{center}
+  {\LARGE\bfseries #1}\\[0.3em]
+  {\large #2 \,·\, #3}\\[0.5em]
+  {\small\textit{#4}}
+  \end{center}
+  \vspace{0.3em}
+  \noindent{\footnotesize\textcolor{gray}{Abschrift der Tafelbilder. Nummerierung wie an der Tafel.
+  \textcolor{ergc}{Orange Kästen} = eigene Ergänzungen, \textcolor{red!70!black}{rot} = unleserlich bzw.\ Lücke in den Fotos.}}
+  \par\vspace{0.4em}\hrule\vspace{0.6em}}
+
+\newcommand{\quelle}[1]{\noindent{\footnotesize\textcolor{gray}{\textbf{Quellen:} #1}}\par\vspace{0.4em}}
+\definecolor{zsfc}{HTML}{6C3483}
+\newtcolorbox{zsf}{enhanced,breakable,colback=zsfc!5,colframe=zsfc,boxrule=0.4pt,
+  borderline west={2.5pt}{0pt}{zsfc},sharp corners,left=6pt,
+  before upper={\textbf{\textcolor{zsfc}{Aus der Zusammenfassung (nicht auf den Fotos):}}\par}}
+\DeclareMathOperator{\Abb}{Abb}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Hom}{Hom}
+
+\usepackage{tocloft}\renewcommand{\contentsname}{Inhalt}\setcounter{secnumdepth}{0}\setcounter{tocdepth}{1}
+\fancyhead[L]{\small Lineare Algebra 1 · Gesamtskript}\fancyhead[R]{\small\leftmark}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\begin{document}
+\begin{titlepage}\centering\vspace*{4cm}
+{\Huge\bfseries Lineare Algebra 1\par}\vspace{1em}{\Large Gesamtskript nach Vorlesungen · WS 26/27\par}\vspace{2em}
+{\small Abschrift der Tafelbilder, ergänzt durch Mitschrift und Zusammenfassung.\\
+Stand: 28.11.2026\par}\vspace{2em}
+\begin{minipage}{0.8\textwidth}\small
+\textbf{Legende:}\\[0.3em]
+\textcolor{ergc}{\rule{2.5pt}{8pt}} \textbf{Ergänzung}: eigene Erklärung, nicht von der Tafel\\
+\textcolor{zsfc}{\rule{2.5pt}{8pt}} \textbf{Aus der Zusammenfassung}: Stoff, der nicht auf den Fotos ist\\
+\textcolor{red!70!black}{\rule{2.5pt}{8pt}} \textbf{Lücke}: fehlt in allen Quellen
+\end{minipage}
+\end{titlepage}
+\tableofcontents\clearpage
+
+\section{Woche 1, Montag (19.10.2026)}
+{\small\textit{Kapitel 1: Mengentheoretische Grundbegriffe · Mengen · Konstruktionen · Russellsche Antinomie · naiver Abbildungsbegriff}}\par\medskip
+\quelle{Keine Tafelfotos. Abschrift von Max' Mitschrift (S.\,1--3). Laut Abgabeblatt 1 wurde am 19.10.\ der naive Abbildungsbegriff eingeführt, ab Def.~1.6 geht es am Freitag weiter.}
+
+\subsection*{1 \quad Mengentheoretische Grundbegriffe}
+\subsubsection*{Mengen}
+
+\begin{beispiel}{1.1}{}
+\begin{enumerate}[label=\alph*)]
+  \item $\{\} = \emptyset$, die \textbf{leere Menge}. Sie hat kein Element.
+  \item $\N = \{1,2,3,\dots\}$ die Menge der natürlichen Zahlen,\\
+  $\N_0$ die natürlichen Zahlen und die $0$,\\
+  $\Z$ die ganzen Zahlen (die natürlichen Zahlen, auch negativ),\\
+  $\Q = \{\tfrac pq \mid p\in\Z,\ q\in\N\}$ die rationalen Zahlen,\\
+  $\R$ die Menge der reellen Zahlen ($\to$ Analysis).
+\end{enumerate}
+Elemente von Mengen müssen auch keine Zahlen sein, z.\,B.\ ist $\{a,b\}$ die Menge, die die Symbole $a$ und $b$ enthält.
+\end{beispiel}
+
+\subsubsection*{Wichtige Konstruktionen und Notationen für Mengen}
+Im Folgenden sind $M,N$ Mengen.
+\begin{itemize}
+  \item $M\subseteq N$: $M$ ist \textbf{Teilmenge} von $N$, d.\,h.\ jedes Element von $M$ ist auch Element von $N$. Bsp.: $\N\subseteq\Z$, $\emptyset\subseteq M$.
+  \item $\{x\in M\mid A(x)\}$: Menge aller Elemente $x\in M$, für die die Bedingung $A(x)$ erfüllt ist.\\
+  Bsp.: $\{x\in\Z\mid x \text{ ist durch } 2 \text{ teilbar}\}$ = Menge aller geraden Zahlen.
+  \item $M\cap N = \{x\mid x\in M \text{ und } x\in N\}$: \textbf{Schnitt} von $M$ und $N$.
+  \item $M\cup N$: \textbf{Vereinigung} von $M$ und $N$.
+  \item $M\setminus N = \{x\in M\mid x\notin N\}$: \textbf{mengentheoretische Differenz} (nicht symmetrisch!).\\
+  Bsp.: $\Z\setminus\N_0 = \{-1,-2,\dots\}$, \quad $M\setminus M = \emptyset$.
+  \item $M\times N = \{(m,n)\mid m\in M,\ n\in N\}$: \textbf{Produkt} von $M$ und $N$, d.\,h.\ die Menge aller (geordneten) Paare.
+  \item $\mathcal P(M)$: \textbf{Potenzmenge} von $M$, die Menge aller Teilmengen von $M$.\\
+  Bsp.: $M=\{0,1\}$: $\mathcal P(M) = \{\emptyset,\{0\},\{1\},\{0,1\}\}$. \quad $\mathcal P(\emptyset) = \{\emptyset\}\neq\emptyset$.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \begin{scope}
+    \fill[defc!25] (0,0) circle (1) ; \fill[white] (0,0) circle (1);
+    \begin{scope} \clip (0,0) circle (1); \fill[defc!35] (1.1,0) circle (1); \end{scope}
+    \draw (0,0) circle (1) node[left=6pt] {$M$}; \draw (1.1,0) circle (1) node[right=6pt] {$N$};
+    \node at (0.55,-1.4) {$M\cap N$};
+  \end{scope}
+  \begin{scope}[xshift=4.5cm]
+    \fill[defc!35] (0,0) circle (1); \fill[defc!35] (1.1,0) circle (1);
+    \draw (0,0) circle (1) node[left=6pt] {$M$}; \draw (1.1,0) circle (1) node[right=6pt] {$N$};
+    \node at (0.55,-1.4) {$M\cup N$};
+  \end{scope}
+  \begin{scope}[xshift=9cm]
+    \fill[defc!35] (0,0) circle (1); \begin{scope}\clip (0,0) circle (1); \fill[white] (1.1,0) circle (1);\end{scope}
+    \draw (0,0) circle (1) node[left=6pt] {$M$}; \draw (1.1,0) circle (1) node[right=6pt] {$N$};
+    \node at (0.55,-1.4) {$M\setminus N$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+Seien $M_1,\dots,M_r$ endlich viele Mengen. Dann definieren wir deren Produkt
+\[
+\prod_{i=1}^r M_i = M_1\times\dots\times M_r = \{(m_1,\dots,m_r)\mid m_i\in M_i \text{ für alle } i=1,\dots,r\}.
+\]
+\textbf{Aufgabe:} Was ist $M\times\emptyset$?
+
+Genauso definieren wir $\bigcap_{i=1}^r M_i = M_1\cap\dots\cap M_r$ und $\bigcup_{i=1}^r M_i = M_1\cup\dots\cup M_r$.
+
+\begin{ergaenzung}
+Lösung der Aufgabe: $M\times\emptyset = \emptyset$, denn es gibt kein Paar $(m,n)$ mit $n\in\emptyset$.
+\end{ergaenzung}
+
+\begin{definition}{1.3}{disjunkt}
+Zwei Mengen $M$ und $N$ heißen \textbf{disjunkt}, wenn $M\cap N=\emptyset$.
+\end{definition}
+
+\begin{bemerkung}{1.4}{Russellsche Antinomie}
+Manche Operationen mit Mengen sind verboten!\\
+Sei $X$ die Menge aller Mengen $M$, die sich nicht selbst als Element enthalten, also $X = \{M\mid M\notin M\}$. Angenommen, $X$ ist eine Menge.
+\begin{itemize}
+  \item Ist $X\in X$, dann ist per Definition von $X$: $X\notin X$. Widerspruch.
+  \item Ist $X\notin X$, dann ist nach Definition $X\in X$. Widerspruch.
+\end{itemize}
+Es gibt keine Menge aller Mengen!
+\end{bemerkung}
+
+\begin{ergaenzung}
+Warum folgt „keine Menge aller Mengen“? Gäbe es eine Menge $\mathcal U$ aller Mengen, so wäre $X = \{M\in\mathcal U\mid M\notin M\}$ eine Teilmenge davon, also eine Menge. Das führt zum obigen Widerspruch.
+\end{ergaenzung}
+
+\luecke{Def./Bsp.\ 1.2 kommt in Max' Mitschrift nicht vor. Vermutlich sind es die oben aufgelisteten Konstruktionen.}
+
+\subsubsection*{Abbildungen}
+
+\begin{definition}{1.5}{„naive“ Definition}
+Seien $M,N$ Mengen. Eine \textbf{Abbildung} $f$ von $M$ nach $N$, geschrieben $f\colon M\to N$, ist eine Zuordnung, die jedem $x\in M$ genau ein $y\in N$ zuordnet. Dieses $y$ schreibt man $f(x)$.
+\end{definition}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.9]
+  \draw (0,0) ellipse (0.8 and 1.2) node[above=1.25cm] {$M$};
+  \draw (3,0) ellipse (0.8 and 1.2) node[above=1.25cm] {$N$};
+  \foreach \y/\t in {0.6/a,0/b,-0.6/c} \fill (0,\y) circle (1.5pt);
+  \foreach \y in {0.5,-0.5} \fill (3,\y) circle (1.5pt);
+  \draw[->] (0.1,0.6)--(2.9,0.5); \draw[->] (0.1,0)--(2.9,0.47); \draw[->] (0.1,-0.6)--(2.9,-0.5);
+\end{tikzpicture}
+
+{\small Jedes Element links hat genau einen Pfeil, rechts darf ein Element mehrere oder keine Pfeile bekommen.}
+\end{center}
+
+Die „echte“ Definition über Relationen folgt in der nächsten Vorlesung (Def.~1.6).
+
+
+\clearpage
+
+\section{Woche 1, Freitag (23.10.2026)}
+{\small\textit{Relationen · Abbildungen (formal) · Bild und Urbild · injektiv/surjektiv/bijektiv · Komposition · Umkehrabbildung}}\par\medskip
+\quelle{5 Tafelfotos (ab Def.~1.10\,c) + Max' Mitschrift (S.\,4--6) für den Anfang der Vorlesung.}
+
+\begin{definition}{1.6}{Relation, Abbildung}
+Seien $M,N$ Mengen. Eine \textbf{Relation} zwischen $M$ und $N$ ist eine Teilmenge $R\subseteq M\times N$. Man schreibt $m\sim_R n$ für $(m,n)\in R$. Ist $M=N$, sprechen wir von einer Relation auf $M$.
+
+Eine \textbf{Abbildung} $f$ von $M$ nach $N$ ($f\colon M\to N$) ist ein Tripel $(M,N,R_f)$, bestehend aus einer Menge $M$ (\textbf{Definitionsbereich} oder Quelle von $f$), einer Menge $N$ (\textbf{Wertebereich} oder Ziel) und einer Relation $R_f\subseteq M\times N$ mit der Eigenschaft:
+\[
+\text{Für jedes } x\in M \text{ gibt es genau ein } y\in N \text{ mit } (x,y)\in R_f.
+\]
+Man schreibt in diesem Fall $f(x)=y$ oder $x\mapsto y$.\\
+Wir bezeichnen die Menge aller Abbildungen von $M$ nach $N$ mit $\Abb(M,N)$.
+\end{definition}
+
+\begin{beispiel}{}{}
+$R = \{(x,y)\mid x\le y\}\subseteq\R\times\R$ ist eine Relation auf $\R$; $x\sim_R y$ ist äquivalent zu $x\le y$.
+\end{beispiel}
+
+\begin{bemerkung}{}{}
+Ist $f\colon M\to N$ eine Abbildung mit zugehöriger Relation $R_f$, so kann man sich $R_f$ als \textbf{Graphen} von $f$ vorstellen.
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \draw[->] (0,0)--(4,0) node[right] {$M$}; \draw[->] (0,0)--(0,2.5) node[above] {$N$};
+  \fill (1.2,1.8) circle (1.5pt); \fill (2.8,1.0) circle (1.5pt);
+  \draw[dashed] (1.2,0) node[below] {$x$} -- (1.2,1.8) -- (0,1.8) node[left] {$f(x)$};
+  \draw[dashed] (2.8,0) node[below] {$x'$} -- (2.8,1.0) -- (0,1.0) node[left] {$f(x')$};
+\end{tikzpicture}
+\end{center}
+\end{bemerkung}
+
+\luecke{Die Nummern 1.7 und 1.8 kommen in Max' Mitschrift nicht vor. Wahrscheinlich sind es das Beispiel und die Bemerkung oben.}
+
+\begin{beispiel}{1.9}{}
+\begin{enumerate}[label=\alph*)]
+  \item Die \textbf{Identität} $\id_M$ auf $M$ ist die Abbildung $\id_M\colon M\to M$ mit $R_{\id_M} = \{(x,x)\mid x\in M\}\subseteq M\times M$. Also $\id_M(x) = x$ für alle $x\in M$. Ist $M$ aus dem Zusammenhang klar, schreiben wir oft nur $\id$.
+  \item Sei $M=N=\R$ und $R_f = \{(x,x^2)\mid x\in\R\}$. Dies ist die Abbildung $f\colon\R\to\R$ mit $f(x)=x^2$ für $x\in\R$.
+  \item Die beiden Abbildungen $f\colon\N\to\N,\ x\mapsto x^2$ und $g\colon\R\to\R,\ x\mapsto x^2$ sind verschieden ($R_f\neq R_g$). Es gibt keine „Abbildung $f(x)=x^2$“: Quelle und Ziel gehören zur Abbildung immer dazu.
+  \item Ist $M\subseteq N$, so gibt es eine kanonische \textbf{Inklusionsabbildung} $i\colon M\to N$, $i(m) = m$ (als Element von $N$). Hier ist $R = \{(m,n)\in M\times N\mid m=n\}$.
+\end{enumerate}
+\end{beispiel}
+
+\begin{definition}{1.10}{}
+Sei $f\colon M\to N$ eine Abbildung.
+\begin{enumerate}[label=\alph*)]
+  \item Ist $A\subseteq M$, so heißt
+  \[
+  f(A) = \{y\in N\mid \text{es gibt } x\in A \text{ mit } f(x)=y\} = \{f(x)\mid x\in A\}
+  \]
+  das \textbf{Bild} von $A$ unter $f$.
+  \item Ist $B\subseteq N$, so heißt $f^{-1}(B) = \{x\in M\mid f(x)\in B\}$ das \textbf{Urbild} von $B$ unter $f$. Ist $B=\{b\}$, so schreibt man oft $f^{-1}(b) = f^{-1}(\{b\})$.
+  \item $f$ heißt \textbf{injektiv} oder \textbf{Injektion}, falls für alle $m,m'\in M$ aus $f(m)=f(m')$ schon $m=m'$ folgt.
+  \item $f$ heißt \textbf{surjektiv} oder \textbf{Surjektion}, falls $f(M)=N$ gilt.
+  \item $f$ heißt \textbf{bijektiv} oder \textbf{Bijektion}, falls $f$ injektiv und surjektiv ist.
+\end{enumerate}
+\end{definition}
+
+\begin{ergaenzung}
+Vorsicht: $f^{-1}(B)$ ist immer definiert, auch wenn $f$ keine Umkehrabbildung hat. Das Symbol $f^{-1}$ bedeutet hier nur „Urbild“.
+\end{ergaenzung}
+
+\begin{beispiel}{1.11}{}
+\begin{enumerate}[label=\alph*)]
+  \item Die Inklusionsabbildung $\Z\to\Q$ ist injektiv.
+  \item $\Z\times\Z\to\Z$, $(x,y)\mapsto x+y$ ist surjektiv (aber nicht injektiv: $(0,0)\mapsto 0$, $(1,-1)\mapsto 0$).
+  \item $\R\to\R$, $x\mapsto x^3$ ist bijektiv.
+  \item $f\colon\R\to\R$, $x\mapsto x^2$ ist weder injektiv noch surjektiv. Es gilt
+  \[
+  f(\R) = \R_{\ge 0} = \{x\in\R\mid x\ge 0\}\qquad\text{und}\qquad f^{-1}(9) = \{-3,3\}.
+  \]
+\end{enumerate}
+\end{beispiel}
+
+\begin{definition}{1.12}{Komposition}
+Seien $g\colon L\to M$ und $f\colon M\to N$ Abbildungen. Dann heißt die Abbildung
+\[
+f\circ g\colon L\to N,\qquad (f\circ g)(x) = f(g(x)),
+\]
+die \textbf{Verkettung} oder \textbf{Komposition} von $f$ und $g$.\\
+Ist $L\subseteq M$ und $i\colon L\to M$ die Inklusion, so heißt $f|_L := f\circ i$ die \textbf{Einschränkung} von $f$ auf $L$.
+\end{definition}
+
+\begin{bemerkung}{1.13}{}
+Die Komposition von Abbildungen ist \textbf{assoziativ}: Sind $h\colon K\to L$, $g\colon L\to M$, $f\colon M\to N$ Abbildungen, dann gilt
+\[
+(f\circ g)\circ h = f\circ(g\circ h).
+\]
+Außerdem gilt für alle Abbildungen $f\colon M\to N$, dass $f\circ\id_M = f = \id_N\circ f$.
+\end{bemerkung}
+
+\begin{bemerkung}{1.14}{kommutative Diagramme}
+Man veranschaulicht das Übereinstimmen von Abbildungen durch sogenannte \textbf{kommutative Diagramme}. Dass das Diagramm
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+  \node (M) at (0,1.4) {$M$}; \node (L) at (2.4,1.4) {$L$}; \node (N) at (2.4,0) {$N$};
+  \draw[->] (M) -- node[above] {$g$} (L);
+  \draw[->] (L) -- node[right] {$f$} (N);
+  \draw[->] (M) -- node[below left] {$h$} (N);
+\end{tikzpicture}
+\end{center}
+kommutiert, bedeutet, dass $h = f\circ g$ gilt.
+\end{bemerkung}
+{\small\textcolor{gray}{(Das Diagramm ist auf dem Foto zum Teil weggewischt. Die Beschriftung oben folgt Max' Mitschrift.)}}
+
+\begin{prop}{1.15}{Umkehrabbildung}
+Eine Abbildung $f\colon M\to N$ ist genau dann bijektiv, wenn es eine Abbildung $g\colon N\to M$ gibt, sodass
+\[
+g\circ f = \id_M\qquad\text{und}\qquad f\circ g = \id_N
+\]
+gelten. Die Abbildung $g$ ist eindeutig bestimmt.
+\end{prop}
+
+\begin{beweis}
+Für den ersten Teil haben wir zwei Richtungen zu zeigen:
+\begin{itemize}
+  \item[„$\Rightarrow$“:] Ist $f$ bijektiv, dann existiert eine Umkehrabbildung.
+  \item[„$\Leftarrow$“:] Existiert eine Umkehrabbildung, so ist $f$ bijektiv.
+\end{itemize}
+\textit{Zu „$\Rightarrow$“:} Sei $f$ also bijektiv. Sei $n\in N$. Da $f$ bijektiv ist, gibt es genau ein $m\in M$ mit $f(m)=n$. Setze $g(n)=m$. Dann gilt
+\[
+(f\circ g)(n) = f(g(n)) = f(m) = n\ \text{ nach Konstruktion}\qquad\text{und}\qquad (g\circ f)(m) = g(f(m)) = g(n) = m .
+\]
+Also $f\circ g = \id_N$ und $g\circ f = \id_M$, wie gewünscht.
+
+\textit{Zu „$\Leftarrow$“:} Sei $g\colon N\to M$ mit $g\circ f = \id_M$ und $f\circ g = \id_N$ gegeben. Zu zeigen: $f$ ist a) injektiv und b) surjektiv.
+
+\textit{Zu a):} Angenommen $f(m) = f(m')$. Dann gilt $m = g(f(m)) = g(f(m')) = m'$. Also ist $f$ injektiv.
+
+\textit{Zu b):} Sei $n\in N$ beliebig. Dann gilt $n = f(g(n))$. Also ist $f$ surjektiv.
+
+\textit{Eindeutigkeit:} Bleibt die Eindeutigkeit von $g$ zu zeigen. Sei $g'\colon N\to M$ eine weitere Abbildung mit $g'\circ f = \id_M$ und $f\circ g' = \id_N$. Zu zeigen: $g = g'$. Dazu:
+\[
+g = \id_M\circ g = (g'\circ f)\circ g = g'\circ(f\circ g) = g'\circ\id_N = g'.
+\]
+\end{beweis}
+
+\begin{ergaenzung}
+Im Eindeutigkeitsbeweis steckt die Assoziativität aus Bem.~1.13 (dritte Gleichheit). Man nennt $g$ die \textbf{Umkehrabbildung} von $f$ und schreibt $g = f^{-1}$. Den Namen benutzt die Tafel schon im Beweis, die Notation $f^{-1}$ kommt vermutlich später.
+\end{ergaenzung}
+
+
+\clearpage
+
+\section{Woche 2, Montag (26.10.2026)}
+{\small\textit{Mächtigkeit · Äquivalenzrelationen und -klassen · Kongruenz modulo $n$, $\Zn$ · Kapitel 2: Verknüpfungen und Gruppen}}\par\medskip
+\quelle{8 Tafelfotos (überwiegend aus der Ferne, deshalb vor allem zur Kontrolle genutzt) + Max' Mitschrift (S.\,8--9).}
+
+\begin{beispiel}{1.16}{}
+Die Exponentialfunktion $\exp\colon\R\to\R_{>0}$, $x\mapsto e^x$, wobei $\R_{>0} = \{x\in\R\mid x>0\}$, ist bijektiv (wird in der Analysis gezeigt). Ihre Umkehrabbildung ist der natürliche Logarithmus $\ln = \log\colon\R_{>0}\to\R$.
+\end{beispiel}
+
+\begin{definition}{1.17}{Mächtigkeit}
+Seien $M,N$ Mengen. Wir sagen, $M$ und $N$ haben die \textbf{gleiche Mächtigkeit} oder \textbf{Kardinalität} oder sind \textbf{gleichmächtig}, wenn es eine Bijektion $M\to N$ gibt. Wir schreiben dann $|M| = |N|$.\\
+Ist $n\in\N$ und $|M| = |\{1,2,\dots,n\}|$, dann schreiben wir $|M| = n$. Wir schreiben $|\emptyset| = 0$.
+\end{definition}
+
+\begin{beispiel}{}{}
+$|\N| = |\Z| = |\Q| \neq |\R|$ (siehe Analysis).
+\end{beispiel}
+
+\begin{ergaenzung}
+An der Tafel ist dazu das Cantorsche Diagonal-Schema skizziert: Man ordnet die Brüche $\frac pq$ in einer Tabelle (Zeile $p$, Spalte $q$) an und läuft sie diagonal ab. So bekommt jeder Bruch eine Nummer, also $|\N| = |\Q|$. Für $\R$ geht das nicht (Cantors zweites Diagonalargument).
+\end{ergaenzung}
+
+\subsubsection*{Äquivalenzrelationen}
+
+\begin{definition}{1.18}{}
+Sei $M$ eine Menge, $R\subseteq M\times M$ eine Relation auf $M$. Dann heißt $R$
+\begin{enumerate}[label=\alph*)]
+  \item \textbf{reflexiv}, wenn $m\sim_R m$ für alle $m\in M$ gilt,
+  \item \textbf{symmetrisch}, wenn aus $m\sim_R n$ auch $n\sim_R m$ folgt. In Zeichen: Für alle $m,n\in M$ gilt $m\sim_R n\iff n\sim_R m$,
+  \item \textbf{transitiv}, wenn aus $m\sim_R n$ und $n\sim_R p$ auch $m\sim_R p$ folgt (kurz: $m\sim_R n$ und $n\sim_R p\Rightarrow m\sim_R p$),
+  \item \textbf{Äquivalenzrelation}, wenn sie reflexiv, symmetrisch und transitiv ist.
+\end{enumerate}
+Ist $R$ eine Äquivalenzrelation auf $M$ und $m\in M$, so heißt
+\[
+[m] := \{n\in M\mid n\sim_R m\}\subseteq M
+\]
+die \textbf{Äquivalenzklasse} von $m$ (bzgl.\ $R$). Jedes $n\in[m]$ heißt \textbf{Repräsentant} (oder Vertreter) von $[m]$. Wir schreiben $M/R = M/\!\sim_R$ (gesprochen „$M$ modulo $R$“) für die Menge aller Äquivalenzklassen bzgl.\ $R$.
+\end{definition}
+
+\begin{beispiel}{1.19}{}
+\begin{enumerate}[label=\alph*)]
+  \item Die Teilmengen $\{(m,m)\mid m\in M\} =: R_1$ und $M\times M =: R_2$ von $M\times M$ sind Äquivalenzrelationen. Die erste ist die \textbf{Gleichheitsrelation}, bei der zweiten sind alle Elemente äquivalent. Bzgl.\ $R_1$: $[m] = \{m\}$. Bzgl.\ $R_2$: $[m] = M$, also $M/R_2 = \{[m]\}$ für ein $m\in M$, falls $M\neq\emptyset$.
+  \item $>$ auf $\R$ ist transitiv, aber weder reflexiv noch symmetrisch, also keine Äquivalenzrelation.
+\end{enumerate}
+\end{beispiel}
+
+\begin{prop}{1.20}{}
+Sei $M$ eine Menge, $R$ eine Äquivalenzrelation auf $M$. Dann gelten:
+\begin{enumerate}[label=\alph*)]
+  \item Für $m,n\in M$ gilt $[m] = [n]$ oder $[m]\cap[n] = \emptyset$.
+  \item $M = \bigcup_{[m]\in M/R}[m]$.
+\end{enumerate}
+Die Äquivalenzklassen sind also paarweise disjunkt, und ihre Vereinigung ist ganz $M$. Man sagt: Die Äquivalenzklassen bilden eine \textbf{Partition} von $M$.
+\end{prop}
+
+\begin{beweis}
+a) Seien $m,n\in M$. Angenommen $[m]\cap[n]\neq\emptyset$. Z.\,z.: $[m] = [n]$. Sei $\ell\in[m]\cap[n]$. Sei $k\in[m]$ beliebig. Also gilt $k\sim_R m$ und $\ell\sim_R m$. Wegen Symmetrie gilt auch $m\sim_R\ell$, wegen Transitivität auch $k\sim_R\ell$, und wegen $\ell\sim_R n$ auch $k\sim_R n$, also $k\in[n]$. Also $[m]\subseteq[n]$. Aus Symmetriegründen gilt auch $[n]\subseteq[m]$.
+
+b) ist klar.
+\end{beweis}
+
+\begin{ergaenzung}
+Zu b): Jedes $m\in M$ liegt in seiner eigenen Klasse $[m]$, weil $R$ reflexiv ist. Umgekehrt ist jede Klasse eine Teilmenge von $M$.
+\end{ergaenzung}
+
+\begin{notation}{1.21}{Teilbarkeit}
+Für ganze Zahlen $x,y$ schreiben wir $x\mid y$ („$x$ teilt $y$“), wenn es ein $k\in\Z$ gibt, sodass $y = kx$.
+\end{notation}
+
+\begin{definition}{1.22}{Kongruenz}
+Sei $n\in\Z$. Wir sagen, $x,y\in\Z$ sind \textbf{kongruent modulo $n$}, geschrieben $x\equiv y \mod n$, wenn $n\mid x-y$. Da $n\mid x-y\iff(-n)\mid x-y$, beschränken wir uns meist auf $n\in\N_0$.
+\end{definition}
+
+\begin{prop}{1.23}{}
+Kongruenz modulo $n$ ist eine Äquivalenzrelation. Ist $n\ge 1$, so gibt es genau $n$ Äquivalenzklassen. Diese werden durch $0,1,\dots,n-1$ repräsentiert.
+\end{prop}
+
+\begin{beweis}
+\textit{Reflexivität} ist klar, da $n\mid x-x = 0$ für alle $x\in\Z$.\\
+\textit{Symmetrie} gilt auch, da $n\mid x-y\iff n\mid y-x$.\\
+\textit{Transitivität:} Gelte $x\equiv y\mod n$ und $y\equiv z\mod n$. Dann gibt es $k,\ell\in\Z$ mit $x-y = kn$ und $y-z = \ell n$. Dann gilt
+\[
+x-z = (x-y)+(y-z) = (k+\ell)\cdot n,
+\]
+also auch $x\equiv z\mod n$.
+
+Sind $x,y\in\{0,1,\dots,n-1\}$, aber $x\neq y$, dann ist $x-y$ nicht durch $n$ teilbar, also $x\not\equiv y\mod n$, also $[x]\cap[y] = \emptyset$.\\
+Ist $x\in\Z$ beliebig, dann schreiben wir $x$ als
+\[
+x = q\cdot n + r\qquad\text{mit } r\in\{0,1,\dots,n-1\}\quad(\text{Teilen mit Rest}).
+\]
+Also $n\mid x-r$, d.\,h.\ $[x] = [r]$.
+\end{beweis}
+
+\begin{notation}{}{}
+Die Menge der Äquivalenzklassen bezeichnen wir mit $\Zn$ oder $\Z/n$ („$\Z$ modulo $n$“).
+\end{notation}
+
+\begin{beispiel}{}{}
+\textbf{$n=2$:} Es gibt genau zwei Äquivalenzklassen, nämlich
+\[
+[0] = \text{Menge aller geraden Zahlen},\qquad [1] = \text{Menge aller ungeraden Zahlen}.
+\]
+Also $\Z/2\Z = \{[0],[1]\}$.\\
+\textbf{$n=3$:} Hier gibt es drei Äquivalenzklassen:
+\begin{align*}
+[0] &= \{\dots,-3,0,3,6,\dots\} = \{x\in\Z\mid x \text{ ist durch } 3 \text{ teilbar}\},\\
+[1] &= \{\dots,-2,1,4,7,\dots\} = \{x\in\Z\mid x \text{ hat beim Teilen durch } 3 \text{ den Rest } 1\},\\
+[2] &= \{\dots,-4,-1,2,5,\dots\} = \{x\in\Z\mid x \text{ hat beim Teilen durch } 3 \text{ den Rest } 2\}.
+\end{align*}
+\begin{center}
+\begin{tikzpicture}[scale=0.65]
+  \draw[->] (-4.6,0)--(5.6,0);
+  \foreach \x in {-4,...,5} {
+    \pgfmathtruncatemacro{\r}{mod(\x+12,3)}
+    \ifnum\r=0 \fill[satzc] (\x,0) circle (4pt); \fi
+    \ifnum\r=1 \fill[defc] (\x,0) circle (4pt); \fi
+    \ifnum\r=2 \fill[bspc] (\x,0) circle (4pt); \fi
+    \node[below=4pt] at (\x,0) {\scriptsize $\x$};
+  }
+  \node[satzc] at (6.6,0.5) {\small $[0]$}; \node[defc] at (6.6,0) {\small $[1]$}; \node[bspc] at (6.6,-0.5) {\small $[2]$};
+\end{tikzpicture}
+\end{center}
+\end{beispiel}
+
+\subsection*{2 \quad Gruppen, Ringe, Körper}
+\subsubsection*{Gruppen}
+
+\begin{definition}{2.1}{Verknüpfung}
+Eine \textbf{Verknüpfung} auf einer Menge $M$ ist eine Abbildung $M\times M\to M$. Oft bezeichnet man Verknüpfungen mit $\circ$, $+$, $\cdot$ und schreibt $\circ(m,n) = m\circ n$.
+\end{definition}
+
+\begin{beispiel}{2.2}{}
+Auf $\Z$ hat man die Verknüpfungen $+$ (Addition), $-$ (Subtraktion), $\cdot$ (Multiplikation), $\wedge$ (Minimum: $a\wedge b = \min\{a,b\}$) und viele mehr.\\
+\textbf{Achtung:} Division ist auf $\Z$ nicht definiert.
+\end{beispiel}
+
+\begin{definition}{2.3}{Gruppe}
+Eine \textbf{Gruppe} ist ein Paar $(G,\cdot)$, bestehend aus einer Menge $G$ und einer Verknüpfung $\cdot$ auf $G$, die folgenden Bedingungen genügt:
+\begin{itemize}
+  \item[(Ass)] $\cdot$ ist \textbf{assoziativ}, d.\,h.\ für alle $g,h,k\in G$ gilt $(g\cdot h)\cdot k = g\cdot(h\cdot k)$.
+  \item[(Ntr)] Es gibt ein \textbf{neutrales Element} $e\in G$, d.\,h.\ für alle $g\in G$ gilt $g\cdot e = g = e\cdot g$. (Nach Lemma~2.6 unten ist $e$ dann eindeutig.)
+  \item[(Inv)] Jedes Element $g\in G$ besitzt ein \textbf{Inverses}, d.\,h.\ ein Element $h$ mit $g\cdot h = e = h\cdot g$.
+\end{itemize}
+Eine Gruppe heißt \textbf{abelsch}, wenn sie zusätzlich (Komm) erfüllt, also kommutativ ist, d.\,h.\ für alle $g,h\in G$ gilt $g\cdot h = h\cdot g$.
+\end{definition}
+
+\begin{ergaenzung}
+Standardbeispiele: $(\Z,+)$, $(\Q,+)$, $(\R,+)$ und $(\Q\setminus\{0\},\cdot)$ sind abelsche Gruppen. $(\N,+)$ ist keine Gruppe (kein Inverses), $(\Z,\cdot)$ auch nicht (z.\,B.\ hat $2$ kein Inverses in $\Z$).
+\end{ergaenzung}
+
+\luecke{Max' Mitschrift endet hier mit Def.~2.3. Vermutlich ging die Vorlesung noch etwas weiter, z.\,B.\ mit Beispielen zu Gruppen.}
+
+
+\clearpage
+
+\section{Woche 2, Freitag (30.10.2026)}
+{\small\textit{Gruppen (Fortsetzung) · $(\Zn,+)$ als Gruppe · Gruppenhomomorphismen · Endomorphismen}}\par\medskip
+\quelle{Nur 4 Tafelfotos aus den letzten 20 Minuten (ab ca.\ 13:38 Uhr). Max' Mitschrift hat zu diesem Termin nichts.}
+
+\luecke{Der Großteil dieser Vorlesung ist nicht auf den Fotos. Die Nummern 2.4--2.11 sind unten aus der Zusammenfassung ergänzt.}
+\begin{zsf}
+\textbf{Bsp.~2.4.} $(\Z,+)$ ist eine abelsche Gruppe. $(\Z,\cdot)$ erfüllt (Ass), (Ntr) mit $e=1$ und (Komm), aber nicht (Inv): $2$ hat kein Inverses.\\
+\textbf{Bsp.~2.5.} a) $(\Q\setminus\{0\},\cdot)$, $(\R\setminus\{0\},\cdot)$, $(\R_{>0},\cdot)$ sind abelsche Gruppen. b) Sind $G,H$ Gruppen, so ist $G\times H$ mit $(g,h)(g',h') := (gg',hh')$ eine Gruppe (neutral $(e_G,e_H)$, invers $(g^{-1},h^{-1})$). c) $(\R^n,+)$ ist eine abelsche Gruppe.
+
+\textbf{Lemma 2.6.} In einer Gruppe $G$ gilt: a) Es gibt genau ein neutrales Element. b) Zu jedem $g$ gibt es genau ein Inverses, geschrieben $g^{-1}$.\\
+\textit{Beweis.} a) $e = e\cdot e' = e'$. b) Sind $h,h'$ invers zu $g$: $h = he = h(gh') = (hg)h' = eh' = h'$.
+
+\textbf{Bem.~2.7 (Notation).} Man schreibt $gh$ statt $g\cdot h$. Abelsche Gruppen schreibt man oft additiv: $+$, $0$, $-g$, $g-h := g+(-h)$. Wegen (Ass) darf man Klammern weglassen.
+
+\textbf{Lemma 2.8.} Für $g,h,k\in G$: a) $gh = gk\Rightarrow h=k$, $hg = kg\Rightarrow h=k$ (Kürzen); b) $gh = e\Rightarrow h = g^{-1}$; c) $(g^{-1})^{-1} = g$; d) $(gh)^{-1} = h^{-1}g^{-1}$.\\
+\textit{Beweis.} a) Von links mit $g^{-1}$ multiplizieren. b) $h = g^{-1}gh = g^{-1}e = g^{-1}$. c) $g^{-1}g = e$ und b). d) $(gh)(h^{-1}g^{-1}) = g(hh^{-1})g^{-1} = e$ und b).
+
+\textbf{2.9--2.11 ($\Zn$ als Gruppe).} Auf $\Zn$ setze $\cls x+\cls y := \cls{x+y}$. \emph{Wohldefiniert:} Ist $x' = x+kn$, $y' = y+\ell n$, dann $x'+y' = (x+y)+(k+\ell)n$. Neutral: $\cls0$, invers zu $\cls x$: $\cls{-x}$. $(\Zn,+)$ ist eine abelsche Gruppe mit $n$ Elementen.
+\end{zsf}
+
+\subsubsection*{Ende des Beweises: $(\Zn,+)$ ist eine abelsche Gruppe}
+\dots{} Also gilt $\cls{x+y} = \cls{x'+y'}$, d.\,h.\ $+$ ist \textbf{wohldefiniert}.
+
+(Ass), (Ntr), (Inv), (Komm) folgen jetzt direkt aus den entsprechenden Eigenschaften für $(\Z,+)$, z.\,B.
+\begin{align*}
+\bigl(\cls{x}+\cls{y}\bigr)+\cls{z} &= \cls{x+y}+\cls{z} && (\text{Def.\ von } +)\\
+&= \cls{(x+y)+z} && (\text{Def.\ von } +)\\
+&= \cls{x+(y+z)} && (\text{Ass in } \Z)\\
+&= \cls{x}+\cls{y+z} && (\text{Def.\ von } +)\\
+&= \cls{x}+\bigl(\cls{y}+\cls{z}\bigr) && (\text{Def.\ von } +) \qquad\square
+\end{align*}
+
+\begin{ergaenzung}
+Der Anfang der Wohldefiniertheit geht vermutlich so: Ist $\cls{x} = \cls{x'}$ und $\cls{y} = \cls{y'}$, dann $n\mid x-x'$ und $n\mid y-y'$, also $n\mid(x+y)-(x'+y') = (x-x')+(y-y')$. „Wohldefiniert“ heißt: Das Ergebnis hängt nicht davon ab, welche Repräsentanten man wählt. Neutral ist $\cls{0}$, invers zu $\cls{x}$ ist $\cls{-x}$.
+\end{ergaenzung}
+
+\subsubsection*{Homomorphismen}
+
+\begin{definition}{2.12}{Gruppenhomomorphismus}
+Seien $(G,\cdot)$, $(H,\cdot)$ Gruppen. Eine Abbildung $\varphi\colon G\to H$ heißt \textbf{Gruppenhomomorphismus} oder kurz \textbf{Homomorphismus}, falls für alle $g,g'\in G$ gilt
+\[
+\varphi(\underbrace{g\cdot g'}_{\text{in } G}) = \underbrace{\varphi(g)\cdot\varphi(g')}_{\text{in } H}.
+\]
+Die Menge aller Homomorphismen $(G,\cdot)\to(H,\cdot)$ bezeichnen wir mit $\Hom(G,H)$. Ein Homomorphismus von $G$ nach $G$ heißt \textbf{Endomorphismus}; die Menge aller Endomorphismen von $(G,\cdot)$ bezeichnen wir mit $\End(G)$.
+\end{definition}
+
+\begin{beispiel}{2.13}{}
+\begin{enumerate}[label=\alph*)]
+  \item $\id_\Z\colon\Z\to\Z$ ist ein Endomorphismus von $(\Z,+)$. Die Abbildung $2\cdot\_\colon\Z\to\Z$, $x\mapsto 2x$ auch. Die Abbildung $2+\_\colon\Z\to\Z$, $x\mapsto 2+x$ \textbf{nicht}, da $2+(x+y)\neq(2+x)+(2+y)$.
+  \item Die \textbf{kanonische Projektion} $p\colon\Z\to\Zn$, $x\mapsto\cls{x}$, ist ein Homomorphismus (klar nach Konstruktion von $+$ auf $\Zn$).
+  \item $\exp\colon(\R,+)\to(\R_{>0},\cdot)$, $x\mapsto e^x$, ist ein Homomorphismus, da $e^{x+y} = e^x\cdot e^y$.
+  \item Sind $G,H,K$ Gruppen und $\varphi\colon G\to H$, $\psi\colon H\to K$ Homomorphismen, so auch $\psi\circ\varphi\colon G\to K$.
+\end{enumerate}
+\end{beispiel}
+
+\begin{ergaenzung}
+Zu c): Hier werden zwei \emph{verschiedene} Verknüpfungen verbunden: $+$ links und $\cdot$ rechts. Ein Homomorphismus übersetzt die eine in die andere.\\
+Zu d): $(\psi\circ\varphi)(gg') = \psi(\varphi(g)\varphi(g')) = \psi(\varphi(g))\,\psi(\varphi(g'))$.
+\end{ergaenzung}
+
+\begin{lemma}{2.14}{}
+Sei $\varphi\colon G\to H$ ein Gruppenhomomorphismus. Dann gelten:
+\begin{enumerate}[label=\alph*)]
+  \item $\varphi(e_G) = e_H$,
+  \item ist $g\in G$, dann $\varphi(g^{-1}) = \varphi(g)^{-1}$.
+\end{enumerate}
+Hier ist $e_G$ das neutrale Element von $G$, $e_H$ das von $H$.
+\end{lemma}
+
+\begin{beweis}
+a) $e_G = e_G\,e_G \Rightarrow \varphi(e_G) = \varphi(e_G\,e_G) \overset{\varphi\text{ Homom.}}{=} \varphi(e_G)\cdot\varphi(e_G) \overset{\text{Mult.\ mit }\varphi(e_G)^{-1}}{\Longrightarrow} e_H = \varphi(e_G)$.
+
+b) $\varphi(g)\cdot\varphi(g^{-1}) \overset{\varphi\text{ Homom.}}{=} \varphi(g\cdot g^{-1}) = \varphi(e_G) \overset{\text{a)}}{=} e_H$.\\
+Aus Lemma~2.8 folgt $\varphi(g^{-1}) = \varphi(g)^{-1}$.
+\end{beweis}
+
+\begin{ergaenzung}
+In b) reicht eine Seite ($\varphi(g)\varphi(g^{-1}) = e_H$), weil nach Lemma~2.8 in einer Gruppe ein einseitiges Inverses schon das Inverse ist.
+\end{ergaenzung}
+
+
+\clearpage
+
+\section{Woche 3, Montag (02.11.2026)}
+{\small\textit{Untergruppen · Kern und Bild · Isomorphismen · Ringe und Körper}}\par\medskip
+\quelle{10 Tafelfotos (komplette Vorlesung) + Max' Mitschrift (S.\,11) zum Abgleich.}
+
+\subsubsection*{Untergruppen}
+
+\begin{definition}{2.15}{Untergruppe}
+Sei $(G,\cdot)$ eine Gruppe. Eine Teilmenge $U\subseteq G$ heißt \textbf{Untergruppe}, wenn für $u,v\in U$ auch $u\cdot v\in U$ gilt und $U$ mit der eingeschränkten Verknüpfung $\cdot\colon U\times U\to U$ eine Gruppe ist.
+\end{definition}
+
+\begin{bemerkung}{2.16}{}
+Ist $(G,\cdot)$ eine Gruppe und $U\subseteq G$ eine Untergruppe, dann ist die Inklusion $\iota\colon U\to G$ ein Gruppenhomomorphismus. Aus Lemma~2.14 folgt:
+\begin{itemize}
+  \item neutrales Element von $(U,\cdot)$ = neutrales Element von $(G,\cdot)$,
+  \item ist $u\in U$, so ist das in $(U,\cdot)$ gebildete Inverse gleich dem in $(G,\cdot)$ gebildeten.
+\end{itemize}
+\end{bemerkung}
+
+\begin{beispiel}{2.17}{}
+\begin{enumerate}[label=\alph*)]
+  \item $(\R_{>0},\cdot)$ und $(\R,+)$ sind Gruppen, und $\R_{>0}\subseteq\R$, aber $\R_{>0}$ ist keine Untergruppe von $(\R,+)$.
+  \item $\Z\subseteq\R$ ist eine Untergruppe von $(\R,+)$.
+  \item Ist $n\in\Z$, dann ist $n\Z := \{n\cdot k\mid k\in\Z\}$ eine Untergruppe von $(\Z,+)$.
+\end{enumerate}
+\end{beispiel}
+
+\begin{ergaenzung}
+Zu a): Es kommt auch auf die Verknüpfung an. $\R_{>0}$ ist eine Gruppe bezüglich $\cdot$, aber nicht bezüglich $+$ (es gibt kein neutrales Element $0$ und keine Negativen).
+\end{ergaenzung}
+
+\begin{lemma}{2.18}{Untergruppenkriterium}
+Sei $(G,\cdot)$ eine Gruppe, $U\subseteq G$. Dann ist $U\subseteq G$ genau dann eine Untergruppe, wenn
+\begin{enumerate}[label=\roman*)]
+  \item $U\neq\emptyset$ und
+  \item für $u,v\in U$ gilt $u\cdot v^{-1}\in U$
+\end{enumerate}
+erfüllt ist.
+\end{lemma}
+
+\begin{beweis}
+„$\Rightarrow$“: Ist $U\subseteq G$ eine Untergruppe, dann gilt $e_G\in U$, und für $u,v\in U$ auch $u\cdot v^{-1}\in U$, da $U$ mit $\cdot$ eine Gruppe ist.
+
+„$\Leftarrow$“: Erfülle $U$ i) und ii). Nach i) ist $U\neq\emptyset$, also gibt es ein $u_0\in U$. Nach ii) gilt $e_G = u_0\cdot u_0^{-1}\in U$.\\
+Sei jetzt $u\in U$ beliebig. Nach ii) gilt dann $u^{-1} = e_G\cdot u^{-1}\in U$. Sind $u,v\in U$, dann folgt jetzt
+\[
+u\cdot v = u\cdot\bigl(\underbrace{v^{-1}}_{\in U \text{ nach obigem}}\bigr)^{-1}\in U\quad\text{nach ii)}.
+\]
+Damit sieht man, dass $(U,\cdot)$ eine Gruppe ist. (Ass) folgt sofort aus (Ass) für $(G,\cdot)$.
+\end{beweis}
+
+\subsubsection*{Kern und Bild}
+
+\begin{definition}{2.19}{}
+Sei $\varphi\colon G\to H$ ein Gruppenhomomorphismus. Dann heißt
+\[
+\Kern(\varphi) = \varphi^{-1}(e_H)\quad\text{\textbf{Kern} von }\varphi\qquad\text{und}\qquad \Bild(\varphi) = \varphi(G)\quad\text{\textbf{Bild} von }\varphi.
+\]
+\end{definition}
+
+\begin{beispiel}{2.20}{}
+Sei $p\colon\Z\to\Zn$ die kanonische Projektion, dann gilt $\Kern(p) = \{x\in\Z\mid n\mid x\} = n\Z$.
+\end{beispiel}
+
+\begin{lemma}{2.21}{}
+Sei $\varphi\colon G\to H$ ein Gruppenhomomorphismus. Dann sind $\Kern(\varphi)\subseteq G$ und $\Bild(\varphi)\subseteq H$ Untergruppen.
+\end{lemma}
+
+\begin{beweis}
+Benutze Lemma~2.18. Nach Lemma~2.14 gilt $\varphi(e_G) = e_H$, also $\Kern(\varphi)\neq\emptyset$ und $\Bild(\varphi)\neq\emptyset$.\\
+Seien jetzt $g,h\in\Kern(\varphi)$. Dann gilt
+\[
+\varphi(g\cdot h^{-1}) \overset{\text{Def.}}{=} \varphi(g)\cdot\varphi(h^{-1}) \overset{\text{Lemma 2.14}}{=} \underbrace{\varphi(g)}_{=e_H}\cdot\underbrace{\varphi(h)}_{=e_H}{}^{-1} = e_H,
+\]
+also $g\cdot h^{-1}\in\Kern(\varphi)$. Also ist $\Kern(\varphi)$ eine Untergruppe.\\
+Seien $u,v\in\Bild(\varphi)$ und $g,h\in G$ so, dass $u = \varphi(g)$ und $v = \varphi(h)$. Dann gilt
+\[
+u\cdot v^{-1} = \varphi(g)\cdot\varphi(h)^{-1} = \varphi(g\cdot h^{-1})\in\Bild(\varphi).
+\]
+Also ist $\Bild(\varphi)$ eine Untergruppe.
+\end{beweis}
+
+\begin{prop}{2.22}{}
+Sei $\varphi\colon G\to H$ ein Gruppenhomomorphismus. $\varphi$ ist genau dann injektiv, wenn $\Kern(\varphi) = \{e_G\}$.
+\end{prop}
+
+\begin{beweis}
+„$\Rightarrow$“: Ist $\varphi$ injektiv, so kann $e_H$ von keinem anderen Element als $e_G$ getroffen werden.
+
+„$\Leftarrow$“: Gelte $\Kern(\varphi) = \{e_G\}$. Seien $g,h\in G$ mit $\varphi(g) = \varphi(h)$. Z.\,z.: $g=h$. Es gilt
+\[
+\varphi(g\cdot h^{-1}) = \varphi(g)\cdot\underbrace{\varphi(h)^{-1}}_{=\varphi(g)^{-1}} = e_H,
+\]
+also $g h^{-1}\in\Kern(\varphi) = \{e_G\}$, also $g h^{-1} = e_G$, also $g = h$.
+\end{beweis}
+
+\begin{ergaenzung}
+Diese Proposition ist ein wichtiges Werkzeug: Für Injektivität muss man nicht beliebige Paare $\varphi(g)=\varphi(h)$ prüfen, es reicht $\varphi(g) = e_H\Rightarrow g = e_G$. Sie wird später für lineare Abbildungen wieder benutzt (Prop.~3.11).
+\end{ergaenzung}
+
+\subsubsection*{Isomorphismen}
+
+\begin{definition}{2.23}{Isomorphismus}
+Ein Gruppenhomomorphismus $\varphi\colon G\to H$ heißt \textbf{Isomorphismus}, wenn es einen Gruppenhomomorphismus $\psi\colon H\to G$ gibt, sodass $\varphi\circ\psi = \id_H$ und $\psi\circ\varphi = \id_G$ gelten. Notation: $\varphi\colon G\xrightarrow{\ \cong\ }H$.\\
+Gruppen $G,H$ heißen \textbf{isomorph}, wenn es einen Isomorphismus $G\xrightarrow{\cong}H$ gibt. Notation: $G\cong H$.
+\end{definition}
+
+\begin{beispiel}{2.24}{}
+$(\R,+)\cong(\R_{>0},\cdot)$, denn $\exp\colon\R\to\R_{>0}$ ist ein Isomorphismus mit Umkehrung $\log\colon\R_{>0}\to\R$.
+\end{beispiel}
+
+\begin{lemma}{2.25}{}
+Ein Gruppenhomomorphismus ist genau dann ein Isomorphismus, wenn er bijektiv ist.
+\end{lemma}
+
+\begin{beweis}
+„$\Rightarrow$“: Klar, weil ein Isomorphismus eine Umkehrabbildung hat (vgl.\ Prop.~1.15).
+
+„$\Leftarrow$“: Sei $\varphi\colon G\to H$ ein bijektiver Gruppenhomomorphismus. Sei $\psi\colon H\to G$ die Umkehrabbildung von $\varphi$. Z.\,z.: $\psi$ ist ein Homomorphismus. Seien $h,h'\in H$. Z.\,z.: $\psi(h\cdot h') = \psi(h)\cdot\psi(h')$.\\
+Nach Definition der Umkehrabbildung gilt das genau dann, wenn
+\[
+\underbrace{\varphi\bigl(\psi(hh')\bigr)}_{=\,h\cdot h'} = \varphi\bigl(\psi(h)\cdot\psi(h')\bigr) \overset{\varphi\text{ Homom.}}{=} \varphi(\psi(h))\cdot\varphi(\psi(h')) = h\cdot h'.\ \checkmark
+\]
+\end{beweis}
+
+\subsection*{Ringe und Körper}
+
+\begin{definition}{2.26}{Ring}
+Ein \textbf{Ring} ist ein Tripel $(R,+,\cdot)$, bestehend aus einer Menge $R$ und Verknüpfungen $+$ („Addition“) und $\cdot$ („Multiplikation“) auf $R$, sodass gelten:
+\begin{itemize}
+  \item $(R,+)$ ist eine abelsche Gruppe. Ihr neutrales Element heißt \textbf{Null}, geschrieben $0$. Das Inverse von $x\in R$ heißt \textbf{Negatives}, geschrieben $-x$.
+  \item $(R,\cdot)$ erfüllt (Ntr), (Ass). Ihr neutrales Element heißt \textbf{Eins}, $1$.
+  \item[(Dist)] Für $x,y,z\in R$ gelten $x\cdot(y+z) = x\cdot y+x\cdot z$ und $(y+z)\cdot x = y\cdot x+z\cdot x$.
+\end{itemize}
+\end{definition}
+
+\begin{bemerkung}{2.27}{}
+Die Eins ist eindeutig. (Warum?)
+\end{bemerkung}
+
+\begin{ergaenzung}
+Warum? Genau wie bei Gruppen (Lemma~2.6): Sind $1$ und $1'$ beide neutral für $\cdot$, dann $1 = 1\cdot 1' = 1'$.
+\end{ergaenzung}
+
+\begin{bemerkung}{2.28}{}
+Man kann (Dist) äquivalent formulieren als: Für alle $x\in R$ sind die Links- bzw.\ Rechtsmultiplikation
+\[
+\ell_x\colon R\to R,\ y\mapsto x\cdot y\qquad\text{bzw.}\qquad r_x\colon R\to R,\ y\mapsto y\cdot x
+\]
+Gruppenhomomorphismen $(R,+)\to(R,+)$.
+\end{bemerkung}
+{\small\textcolor{gray}{(Der zweite Teil von Bem.~2.28 ist auf dem Foto abgeschnitten. Die Formulierung oben passt dazu, wie die Bemerkung in Prop.~2.34 und 2.38 benutzt wird.)}}
+
+\begin{beispiel}{2.29}{}
+\begin{enumerate}[label=\alph*)]
+  \item $\Z$, $\Q$, $\R$ sind Ringe bzgl.\ $+$, $\cdot$.
+  \item $\N$ ist kein Ring bzgl.\ $+$, $\cdot$.
+  \item Der \textbf{Nullring} $0 = \{0\}$ mit $0+0 = 0$ und $0\cdot 0 = 0$ ist ein Ring. In ihm gilt $1 = 0$.
+\end{enumerate}
+\end{beispiel}
+
+\begin{definition}{2.30}{}
+\begin{enumerate}[label=\alph*)]
+  \item Sei $(R,+,\cdot)$ ein Ring. Ein $x\in R$ heißt \textbf{invertierbar}, wenn es ein $y\in R$ gibt mit $x\cdot y = 1 = y\cdot x$.\\
+  Notation: $R^* = \{x\in R\mid x\text{ ist invertierbar}\}$.
+  \item Ein Ring $(R,+,\cdot)$ heißt \textbf{kommutativ}, wenn für alle $x,y\in R$ gilt: $x\cdot y = y\cdot x$.
+  \item Ein \textbf{Körper} ist ein kommutativer Ring $(K,+,\cdot)$, in dem $1\neq 0$ gilt und jedes Element aus $K\setminus\{0\}$ invertierbar ist.
+\end{enumerate}
+\end{definition}
+{\small\textcolor{gray}{(Der Satz zu „invertierbar“ in a) ist auf dem Foto nur halb zu sehen. Die Formulierung oben ist die übliche.)}}
+
+\begin{bemerkung}{2.31}{}
+Sei $K$ ein Körper (eigentlich $(K,+,\cdot)$).
+\begin{enumerate}[label=\alph*)]
+  \item $(K\setminus\{0\},\cdot)$ ist eine abelsche Gruppe.
+  \item Sind $x,y\in K$ und $x\cdot y = 0$, dann ist $x=0$ oder $y=0$.\\
+  {[}Angenommen $x\neq 0$. Dann gilt $0 = x\cdot y \overset{\cdot x^{-1}}{\Longrightarrow} 0\cdot x^{-1} = \underbrace{x^{-1}x}_{=1}\,y = y$ und $0\cdot x^{-1} = 0$, weil $0\cdot x^{-1} = r_{x^{-1}}(0) = 0$ (siehe Bem.~2.28).{]}
+\end{enumerate}
+\end{bemerkung}
+
+\begin{notation}{2.32}{}
+Ist $K$ ein Körper, $y\in K\setminus\{0\}$, $x\in K$. Dann schreiben wir $\dfrac xy = x\cdot y^{-1}$, $\dfrac 1y = y^{-1}$.
+\end{notation}
+
+\begin{beispiel}{2.33}{}
+\begin{enumerate}[label=\alph*)]
+  \item $(\R,+,\cdot)$, $(\Q,+,\cdot)$ sind Körper.
+  \item $(\Z,+,\cdot)$ ist kein Körper, da z.\,B.\ $2\in\Z$ kein Inverses (bzgl.\ $\cdot$) besitzt.
+  \item Matrizenringe, Ringe von stetigen Funktionen, \dots{} sind Ringe, die Sie noch kennenlernen werden.
+\end{enumerate}
+\end{beispiel}
+
+
+\clearpage
+
+\section{Woche 3, Freitag (06.11.2026)}
+{\small\textit{Rechenregeln in Ringen · der Ring $\Zn$ · endliche Körper $\F_p$ · komplexe Zahlen}}\par\medskip
+
+\subsection*{Rechenregeln in Ringen}
+
+Man schreibt oft „Sei $R$ ein Ring“ statt „Sei $(R,+,\cdot)$ ein Ring“.
+
+\begin{prop}{2.34}{Rechenregeln}
+Sei $R$ ein Ring, $x\in R$. Dann gelten:
+\begin{enumerate}[label=\alph*)]
+  \item $0\cdot x = 0 = x\cdot 0$,
+  \item $-x = (-1)\cdot x = x\cdot(-1)$, insbesondere $(-1)\cdot(-1) = 1$.
+\end{enumerate}
+\end{prop}
+
+\begin{beweis}
+Nach Bem.~2.28 ist $r_x\colon R\to R,\ y\mapsto y\cdot x$ ein Homomorphismus $(R,+)\to(R,+)$, erhält also $0$ und Negative (Lemma~2.14). Also gilt
+\[
+0 = r_x(0) = 0\cdot x \qquad\text{und}\qquad -x = -r_x(1) = r_x(-1) = (-1)\cdot x .
+\]
+Genauso zeigt man $x\cdot 0 = 0$ und $x\cdot(-1) = -x$ (benutze $\ell_x\colon R\to R,\ y\mapsto x\cdot y$).
+\end{beweis}
+
+\begin{ergaenzung}
+Das „insbesondere“ in b) folgt mit $x=-1$: $(-1)\cdot(-1) = -(-1) = 1$.
+\end{ergaenzung}
+
+\textbf{Achtung:} In jedem Ring gilt (Distributivgesetz)
+\[
+(a+b)\cdot(a+b) \overset{\text{(Dist)}}{=} a\cdot a + a\cdot b + b\cdot a + b\cdot b,
+\]
+aber $(a+b)^2 = a^2 + 2ab + b^2$ gilt nur, wenn der Ring kommutativ ist.
+
+\begin{notation}{2.35}{}
+Sei $R$ ein Ring, $n\in\N$, $x\in R$. Dann
+\[
+n\cdot x := \underbrace{x+\dots+x}_{n\text{ Summanden}} \in R,\qquad
+x^n := \underbrace{x\cdot\ldots\cdot x}_{n\text{ Faktoren}}\in R,\qquad
+(-n)\cdot x := n\cdot(-x)\in R .
+\]
+\end{notation}
+
+\begin{beispiel}{}{nicht-kommutativer Ring}
+In $M_2(\R)$ gilt
+\[
+\begin{pmatrix}1&1\\0&-1\end{pmatrix}\cdot\begin{pmatrix}1&0\\1&1\end{pmatrix} = \begin{pmatrix}2&1\\-1&-1\end{pmatrix}
+\;\neq\;
+\begin{pmatrix}1&1\\1&-1\end{pmatrix} = \begin{pmatrix}1&0\\1&1\end{pmatrix}\cdot\begin{pmatrix}1&1\\0&-1\end{pmatrix}.
+\]
+\end{beispiel}
+
+\subsection*{Einige endliche Körper}
+
+\textbf{Ziel:} Konstruiere auf $\Zn$ eine Ringstruktur. Für $\cls{x},\cls{y}\in\Zn$ wollen wir $\cls{x}\cdot\cls{y} := \cls{xy}\in\Zn$ definieren.
+
+\begin{prop}{2.36}{}
+Obige Verknüpfung $\cdot$ auf $\Zn$ ist wohldefiniert, und $(\Zn,+,\cdot)$ ist ein kommutativer Ring. Sein Einselement ist $1=\cls{1}$.
+\end{prop}
+
+\begin{beweis}
+(vgl.\ Prop.~2.11) Seien $x'\in\Z$ ein weiterer Repräsentant von $\cls{x}$ und $y'\in\Z$ von $\cls{y}$. Z.z.: $\cls{xy} = \cls{x'y'}$.
+Es gibt $k,\ell\in\Z$ so, dass $x-x' = k n$, $y-y' = \ell n$. Dann
+\[
+xy - x'y' = (x-x')\cdot y + x'\cdot(y-y') = k n y + \ell n x' = n\cdot(ky + \ell x').
+\]
+Also $\cls{xy} = \cls{x'y'}$, also ist $\cdot$ wohldefiniert.
+Der Rest folgt daraus, dass $\Z$ ein Ring ist. Z.\,B.\ (Dist): Für $\cls{x},\cls{y},\cls{z}\in\Zn$ gilt
+\[
+\cls{x}\cdot\bigl(\cls{y}+\cls{z}\bigr)
+= \cls{x}\cdot\cls{y+z}
+= \cls{x(y+z)}
+\overset{\text{(Dist) in }\Z}{=} \cls{xy+xz}
+= \cls{xy}+\cls{xz}
+= \cls{x}\cls{y}+\cls{x}\cls{z}.
+\]
+\end{beweis}
+
+\begin{definition}{2.37}{Primzahl}
+Ein $p\in\N$ heißt \textbf{Primzahl}, wenn $p>1$ ist und $p$ außer $1$ und $p$ keine positiven Teiler hat.
+\end{definition}
+
+\begin{prop}{2.38}{}
+Sei $p\in\N$. Dann ist $\Zn[p]$ genau dann ein Körper, wenn $p$ eine Primzahl ist.
+\end{prop}
+
+\begin{beweis}
+\textit{Vorbemerkung.} Für $m\in\Z$ gilt: $\cls{m} = 0 \iff p\mid m$.
+
+„$\Rightarrow$“: Sei $\Zn[p]$ ein Körper. Es gilt $|\Zn[p]| = p$, und in einem Körper gilt $0\neq 1$, also ist $p\geq 2$.
+Angenommen, $p = m\cdot n$ mit $1<m,n<p$ (d.\,h.\ $p$ keine Primzahl).
+\begin{zsf}
+Da $1<m,n<p$, sind $m,n$ nicht durch $p$ teilbar, also $\cls{m}\neq0$ und $\cls{n}\neq0$. Aber $\cls{m}\cdot\cls{n} = \cls{p} = 0$. Widerspruch zur Nullteilerfreiheit von Körpern (Bem.~2.31\,b). Also ist $p$ eine Primzahl.
+\end{zsf}
+
+„$\Leftarrow$“: Sei $p$ eine Primzahl. Da $p>1$, gilt $0=\cls{0}\neq\cls{1}=1$.
+Sei jetzt $\cls{n}\in(\Zn[p])\setminus\{0\}$, d.\,h.\ $p\nmid n$. Z.z.: $\cls{n}$ ist invertierbar.
+
+Betrachte $\ell_{\cls{n}}\colon \Zn[p]\to\Zn[p],\ \cls{x}\mapsto\cls{n}\cdot\cls{x} = \cls{nx}$.\\
+\textbf{Behauptung:} $\ell_{\cls{n}}$ ist injektiv.\\
+\textit{Beweis.} Nach Bem.~2.28 ist $\ell_{\cls{n}}$ ein Homomorphismus $(\Zn[p],+)\to(\Zn[p],+)$. Wende Prop.~2.22 an. Sei $\cls{x}\in\Kern(\ell_{\cls{n}})$, d.\,h.\ $p\mid n\cdot x$.
+Da $p$ eine Primzahl ist, sehen wir mit der Primfaktorzerlegung, dass $p\mid n$ oder $p\mid x$. Nach Voraussetzung $p\nmid n$, also $p\mid x$, also $\cls{x}=0$. Also $\Kern(\ell_{\cls{n}}) = \{0\}$, $\ell_{\cls{n}}$ injektiv.
+
+Da $\Zn[p]$ endlich ist, ist $\ell_{\cls{n}}$ auch surjektiv. Insbesondere gibt es $\cls{x}$ mit $\cls{n}\cdot\cls{x} = 1$. Da $\Zn[p]$ kommutativ ist, gilt auch $\cls{x}\cdot\cls{n} = 1$.
+\end{beweis}
+
+\begin{ergaenzung}
+„Endlich + injektiv $\Rightarrow$ surjektiv“ gilt für Abbildungen einer endlichen Menge in sich selbst (Schubfachprinzip).
+\end{ergaenzung}
+
+\begin{notation}{2.39}{}
+Ist $p$ eine Primzahl, dann schreibe $\F_p := \Zn[p]$.
+\end{notation}
+
+\begin{beispiel}{2.40}{}
+In $\F_7$ gilt $\cls{3}\cdot\cls{5} = \cls{15} = \cls{1} = 1$, also $\cls{3}^{-1} = \cls{5}$ und $\cls{5}^{-1} = \cls{3}$.\\
+In $\F_{13}$ gilt $\cls{5}^2 = \cls{25} = \cls{12} = \cls{-1} = -1$.
+\end{beispiel}
+
+\subsection*{Die komplexen Zahlen}
+
+\textbf{Konstruktion.} $(\C,+) := (\R^2,+)$ ist eine abelsche Gruppe. Für $(a,b),(c,d)\in\C$ setze
+\[
+(a,b)\cdot(c,d) := (ac-bd,\ ad+bc).
+\]
+
+\begin{prop}{2.41}{}
+$(\C,+,\cdot)$ wie oben ist ein Körper, genannt \textbf{Körper der komplexen Zahlen}.
+\end{prop}
+
+\begin{bemerkung}{2.42}{}
+Das Einselement in $\C$ ist $1 = (1,0)$. Setze $i := (0,1)$ („imaginäre Einheit“). Dann gilt $i^2 = (0,1)\cdot(0,1) = (-1,0) = -1$.\\
+Für $a\in\R$ setze $a\cdot(c,d) := (ac,ad)$. Damit gilt für $(a,b)\in\C$:
+\[
+\boxed{(a,b) = a + i\cdot b}
+\qquad\bigl[\,a = a\cdot 1 = (a,0)\,\bigr]
+\]
+Die Multiplikation lautet dann $(a+ib)\cdot(c+id) = (ac-bd) + i(ad+bc)$, d.\,h.\ man multipliziert einfach aus (mit $i^2=-1$).
+Z.\,B.\ $(2+3i)(1+i) = -1+5i$.
+\end{bemerkung}
+
+\begin{beweis}[Beweis von Prop.~2.41]
+Dass $(\C,+,\cdot)$ ein Ring ist, ist einfache Rechnerei (Übung).
+\textit{Inverse:} $(a+ib)(a-ib) = a^2+b^2$. Ist $a+ib\neq 0$, dann $a^2+b^2>0$, also
+\[
+(a+ib)\cdot\Bigl(\frac{a}{a^2+b^2} - i\,\frac{b}{a^2+b^2}\Bigr) = 1.
+\]
+\end{beweis}
+
+\begin{definition}{2.43}{}
+Sei $z = a+ib\in\C$ mit $a,b\in\R$. Dann heißt
+$\Real(z) := a$ der \textbf{Realteil}, $\Imag(z) := b$ der \textbf{Imaginärteil}, $|z| := \sqrt{a^2+b^2}$ der \textbf{Betrag}, $\bar z := a - ib$ das \textbf{komplex Konjugierte} von $z$.
+\end{definition}
+
+\subsubsection*{Geometrische Veranschaulichung}
+Addition = Vektoraddition im $\R^2$. Bei der Multiplikation multiplizieren sich die Beträge und die Winkel addieren sich. Insbesondere ist die Multiplikation mit $i$ eine \textbf{Drehung um $\pi/2$}.
+
+\begin{ergaenzung}
+Begründen kann man „Beträge multiplizieren, Winkel addieren“ mit der Polardarstellung $z = |z|(\cos\varphi + i\sin\varphi)$ und den Additionstheoremen.
+\end{ergaenzung}
+
+
+\clearpage
+
+\section{Woche 4, Montag (09.11.2026)}
+{\small\textit{Nachtrag komplexe Zahlen · Fundamentalsatz der Algebra · Kapitel 3: Vektorräume, Beispiele, Rechenregeln, Unterräume}}\par\medskip
+
+\subsection*{Nachtrag zu den komplexen Zahlen}
+
+\begin{bemerkung}{}{}
+Für $z\in\C$ gilt $z\,\bar z = |z|^2$, also
+\[
+z^{-1} = \frac{\bar z}{|z|^2}\qquad(\text{siehe Beweis letzte Vorlesung}).
+\]
+Außerdem gilt für $z_1,z_2\in\C$:
+\[
+\overline{z_1\cdot z_2} = \bar z_1\cdot\bar z_2 \qquad\text{und}\qquad |z_1\cdot z_2| = |z_1|\cdot|z_2| .
+\]
+\end{bemerkung}
+
+Der Körper $\C$ ist \textbf{algebraisch abgeschlossen}, d.\,h.\ es gilt:
+
+\begin{satz}{2.44}{Fundamentalsatz der Algebra}
+Jede polynomielle Gleichung
+\[
+a_n x^n + a_{n-1}x^{n-1} + \dots + a_1 x + a_0 = 0
+\]
+mit $n>0$ und $a_0,\dots,a_n\in\C$, $a_n\neq 0$, besitzt eine Lösung in $\C$.
+\end{satz}
+(An der Tafel als „Theorem“ bezeichnet.) Der Beweis wird üblicherweise in der Analysis erbracht.
+
+\begin{ergaenzung}
+Über $\R$ ist das falsch: $x^2+1=0$ hat keine reelle Lösung, aber in $\C$ die Lösungen $\pm i$.
+\end{ergaenzung}
+
+\subsection*{3 \quad Vektorräume und lineare Abbildungen}
+
+In diesem Kapitel sei $K$ stets ein Körper.
+
+\subsubsection*{Vektorräume}
+
+\textbf{Motivation.} Betrachte ein lineares Gleichungssystem (LGS) mit einer Gleichung und drei Unbekannten:
+\[
+x + 2y + 3z = 0 .
+\]
+(Es ist wichtig, dass rechts eine Null steht. Man sagt: Das LGS ist \textbf{homogen}.)
+Die Lösungsmenge
+\[
+L = \{(x,y,z)\in\R^3 \mid x+2y+3z = 0\}\subseteq\R^3
+\]
+ist eine Ebene. Die Menge $L$ besitzt folgende Eigenschaften:
+
+\luecke{Die Aufzählung der Eigenschaften ist auf den Fotos nicht zu sehen.}
+\begin{ergaenzung}
+Gemeint ist vermutlich: $0\in L$; sind $v,w\in L$, dann ist auch $v+w\in L$; ist $v\in L$ und $\lambda\in\R$, dann ist auch $\lambda v\in L$. Man kann also Lösungen addieren und skalieren und erhält wieder Lösungen. Genau das abstrahiert die folgende Definition.
+\end{ergaenzung}
+
+\begin{definition}{3.1}{Vektorraum}
+Ein \textbf{$K$-Vektorraum} ist eine abelsche Gruppe $(V,+)$ zusammen mit einer Abbildung
+\[
+\cdot\colon K\times V\to V,
+\]
+genannt \textbf{Skalarmultiplikation}, mit folgenden Eigenschaften: Für alle $\lambda,\mu\in K$ und alle $v,w\in V$ gelten
+\begin{align*}
+&\text{(Dist 1)} && (\lambda+\mu)\cdot v = \lambda\cdot v + \mu\cdot v\\
+&\text{(Dist 2)} && \lambda\cdot(v+w) = \lambda\cdot v + \lambda\cdot w\\
+&\text{(Ass)}    && \lambda\cdot(\mu\cdot v) = (\lambda\cdot\mu)\cdot v\\
+&\text{(Eins)}   && 1\cdot v = v
+\end{align*}
+\end{definition}
+
+Die Elemente von $K$ nennt man oft „\textbf{Skalare}“, die von $V$ „\textbf{Vektoren}“.
+
+Beachten Sie, dass $+$ und $\cdot$ in der Definition jeweils zwei verschiedene Bedeutungen haben, z.\,B.\ $+$ in $K$ und $+$ in $V$.
+Genauso werden wir das neutrale Element von $(V,+)$ wie das neutrale Element von $(K,+)$ mit $0$ bezeichnen.
+
+\begin{ergaenzung}
+In (Dist 1) ist das $+$ links die Addition in $K$, rechts die Addition in $V$. In (Ass) ist $\lambda\cdot\mu$ die Multiplikation in $K$, alle anderen Punkte sind Skalarmultiplikationen.
+\end{ergaenzung}
+
+\begin{beispiel}{3.2}{}
+\begin{enumerate}[label=\alph*)]
+  \item $\R^2$, $\R^3$ und die Lösungsmenge $L$ im obigen Beispiel sind $\R$-Vektorräume.
+  \item Der \textbf{Nullraum} $V=\{0\}$ mit der einzig möglichen Skalarmultiplikation ist ein $K$-Vektorraum (VR). Wir bezeichnen ihn auch mit $0$.
+  \item $K$ selbst, mit Skalarmultiplikation $=$ Multiplikation in $K$, ist ein $K$-VR.
+  \item Für $n\in\N$ ist
+  \[
+  K^n = \underbrace{K\times\dots\times K}_{n\text{ Faktoren}}
+  \]
+  mit der Skalarmultiplikation $\lambda(x_1,\dots,x_n) = (\lambda x_1,\dots,\lambda x_n)$ ein $K$-VR.
+  Man schreibt die Elemente von $K^n$ meist als \textbf{Spaltenvektoren}
+  $\begin{pmatrix}x_1\\ \vdots\\ x_n\end{pmatrix}$.
+  \item Ist $I$ eine Menge, dann ist die Menge der Abbildungen $K^I = \operatorname{Abb}(I,K)$ ein $K$-Vektorraum, wobei Addition und Skalarmultiplikation \textbf{punktweise} definiert sind, d.\,h.\ für $\lambda\in K$ und $f,g\colon I\to K$ sind $\lambda\cdot f\in K^I$ und $f+g\in K^I$ definiert durch
+  \[
+  (\lambda\cdot f)(i) = \lambda\cdot f(i),\qquad (f+g)(i) = f(i)+g(i).
+  \]
+  Ist $I=\{1,\dots,n\}$, so erhält man das vorige Beispiel $K^n$.
+  \item Etwas allgemeiner: Ist $V$ ein $K$-VR und ist $I$ eine Menge, dann ist auch $\operatorname{Abb}(I,V)$ mit punktweiser Addition und Skalarmultiplikation ein $K$-VR.
+  \item Die Menge $C(\R,\R)$ der stetigen Funktionen auf $\R$ wird mit punktweiser Addition und Skalarmultiplikation ein $\R$-VR. Genauso die Menge $C^1(\R,\R)$ der stetig differenzierbaren Funktionen.
+  \item $\C$ ist ein $\C$-VR, ein $\R$-VR, ein $\Q$-VR; genauso ist $\R$ ein \dots
+\end{enumerate}
+\end{beispiel}
+
+\begin{ergaenzung}
+Zu e): Ein Element $f\in K^{\{1,\dots,n\}}$ ist durch die $n$ Werte $f(1),\dots,f(n)$ festgelegt, also genau ein $n$-Tupel $(f(1),\dots,f(n))\in K^n$. Zu h): „genauso ist $\R$ ein $\R$-VR und ein $\Q$-VR.“
+\end{ergaenzung}
+
+\begin{prop}{3.3}{}
+Seien $V$ ein $K$-VR, $\lambda\in K$ und $v\in V$. Es gilt:
+\begin{enumerate}[label=\alph*)]
+  \item $0\cdot v = 0$,
+  \item $\lambda\cdot 0 = 0$,
+  \item ist $\lambda\cdot v = 0$, so ist $\lambda = 0$ oder $v=0$,
+  \item $(-1)\cdot v = -v$.
+\end{enumerate}
+\end{prop}
+
+\begin{beweis}
+(a), (b) und (d) gehen ähnlich wie im Beweis von Prop.~2.34; man benutzt, dass für $v\in V$ bzw.\ $\lambda\in K$ die Abbildungen
+\[
+K\to V,\ x\mapsto x v \qquad\text{bzw.}\qquad V\to V,\ w\mapsto\lambda w
+\]
+Gruppenhomomorphismen sind.
+
+(c) Sei $\lambda\cdot v = 0$. Ist $\lambda\neq 0$, dann ist $\lambda$ invertierbar ($K$ Körper!). Multiplikation mit $\lambda^{-1}$ liefert
+\[
+0 \overset{\text{(b)}}{=} \lambda^{-1}\cdot 0 = \lambda^{-1}\cdot(\lambda v) \overset{\text{(Ass)}}{=} (\lambda^{-1}\lambda)\,v = 1\cdot v \overset{\text{(Eins)}}{=} v .
+\]
+\end{beweis}
+
+\begin{notation}{}{}
+Wir werden in Zukunft das Symbol $\cdot$ für die Multiplikation in einem Ring oder die Skalarmultiplikation in einem VR meist weglassen: $xy = x\cdot y$, $\lambda v = \lambda\cdot v$.
+\end{notation}
+
+\subsubsection*{Unterräume}
+
+\begin{definition}{3.4}{Unterraum}
+Sei $V$ ein $K$-VR. Eine Teilmenge $U\subseteq V$ heißt \textbf{$K$-Untervektorraum} oder \textbf{$K$-Unterraum}, wenn $U\subseteq V$ eine Untergruppe ist und sich die Skalarmultiplikation $K\times V\to V$ zu einer Abbildung $K\times U\to U$ einschränkt (konkret: Für $\lambda\in K$ und $u\in U$ ist auch $\lambda u\in U$).
+\end{definition}
+
+Es ist klar, dass ein $K$-Unterraum selbst ein $K$-VR ist \unsicher{(warum?)}.
+
+\luecke{Der Satz bricht am Ende des letzten Fotos ab.}
+
+\begin{ergaenzung}
+Warum? Die Axiome (Dist 1), (Dist 2), (Ass) und (Eins) gelten für alle Elemente von $V$, also insbesondere für die von $U$. Und $(U,+)$ ist als Untergruppe einer abelschen Gruppe selbst eine abelsche Gruppe.
+\end{ergaenzung}
+
+
+\clearpage
+
+\section{Woche 4, Freitag (13.11.2026)}
+{\small\textit{Beispiele für Unterräume · Unterraumkriterium · Familien · Durchschnitte von Unterräumen}}\par\medskip
+
+\luecke{Für diesen Termin gibt es nur 4 Fotos (ab ca.\ 12:28 Uhr). Was vorher an der Tafel stand, fehlt also wahrscheinlich.}
+
+\begin{beispiel}{3.5}{Unterräume}
+Sei $V$ ein $K$-Vektorraum.
+\begin{enumerate}[label=\alph*)]
+  \item $\{0\}\subseteq V$ und $V\subseteq V$ sind $K$-Unterräume.
+  \item Ist $v\in V$, so ist $Kv = \{\lambda v\mid \lambda\in K\}$ ein $K$-Unterraum. Ist $v\neq 0$, spricht man von der von $v$ \textbf{aufgespannten Gerade} in $V$.
+  \begin{center}
+  \begin{tikzpicture}[scale=0.8,>=Stealth]
+    \draw[->] (-2,0)--(2.4,0); \draw[->] (0,-1.3)--(0,1.7) node[right] {\small $\R^2$};
+    \draw (-2,-1.1)--(2.2,1.21);
+    \fill (1.3,0.715) circle (1.6pt) node[above left] {$v$};
+    \fill (0.65,0.357) circle (1pt);
+  \end{tikzpicture}
+  \end{center}
+  \item $\R$ ist ein $\Q$-Unterraum von $\C$.
+  \item Seien $0\le m\le n$ natürliche Zahlen. Dann ist
+  \[
+  \left\{\begin{pmatrix}x_1\\ \vdots\\ x_m\\ 0\\ \vdots\\ 0\end{pmatrix}\in K^n \;\middle|\; x_i\in K \text{ für } i=1,\dots,m\right\}\subseteq K^n
+  \]
+  ein $K$-Unterraum.
+  \item Sei $I$ eine Menge und sei
+  \[
+  K^{(I)} = \{f\colon I\to K \mid f(i) = 0 \text{ für fast alle } i\in I\}\subseteq K^I .
+  \]
+  Der Begriff „fast alle“ bedeutet „alle bis auf endlich viele“. Dann ist $K^{(I)}\subseteq K^I$ ein $K$-Unterraum. Er heißt auch der \textbf{freie $K$-Vektorraum auf der Menge $I$}.\\
+  Ist $I$ endlich, so gilt $K^{(I)} = K^I$. Ist $I$ nicht endlich, gilt $K^{(I)}\subsetneq K^I$.
+\end{enumerate}
+\end{beispiel}
+
+\begin{ergaenzung}
+Beispiel zu e) mit $I=\N$: Die Folge $(1,2,0,0,0,\dots)$ liegt in $K^{(\N)}$, die konstante Folge $(1,1,1,\dots)$ liegt in $K^{\N}$, aber nicht in $K^{(\N)}$.
+\end{ergaenzung}
+
+\begin{prop}{3.6}{Unterraumkriterium}
+Sei $V$ ein $K$-Vektorraum. Eine nicht-leere Teilmenge $U\subseteq V$ ist genau dann ein $K$-Unterraum, wenn folgende Eigenschaften gelten:
+\begin{enumerate}[label=(\roman*)]
+  \item Für alle $u,v\in U$ ist auch $u+v\in U$.
+  \item Für alle $u\in U$ und alle $\lambda\in K$ ist auch $\lambda u\in U$.
+\end{enumerate}
+\end{prop}
+
+\begin{beweis}
+„$\Rightarrow$“: Folgt direkt aus der Definition von Unterraum.
+
+„$\Leftarrow$“: Nach Def.\ ist nur zu zeigen, dass $U\subseteq V$ eine Untergruppe ist. Dazu wollen wir Lemma~2.18 anwenden. Zu zeigen ist also:
+\begin{enumerate}[label=(\arabic*)]
+  \item $U\neq\emptyset$ und
+  \item für $u,v\in U$ ist auch $u-v\in U$.
+\end{enumerate}
+Nach Annahme gilt (1). Nach Prop.~3.3 gilt $-v = (-1)v$. Also $-v\in U$ nach (ii). Wegen (i) gilt dann auch $u-v\in U$. Also gilt (2), und $U\subseteq V$ ist eine Untergruppe.
+\end{beweis}
+
+\begin{ergaenzung}
+In der Praxis prüft man meistens so: $0\in U$ (dann ist $U\neq\emptyset$), abgeschlossen unter $+$ und abgeschlossen unter Skalarmultiplikation.
+\end{ergaenzung}
+
+\begin{definition}{3.7}{Familie}
+Seien $I,M$ Mengen. Eine (\textbf{über $I$ indizierte}) \textbf{Familie} $(m_i)_{i\in I}$ in $M$ ist eine Abbildung $I\to M$, $i\mapsto m_i$. Die Menge aller durch $I$ indizierten Familien in $M$ ist also $M^I$.
+\end{definition}
+
+Ist $I=\{1,\dots,r\}$ endlich, so ist eine über $I$ indizierte Familie genau ein $r$-Tupel $(m_1,\dots,m_r)$ von Elementen von $M$, und $M^I = M^r$.
+
+\begin{prop}{3.8}{Durchschnitt von Unterräumen}
+Sei $V$ ein $K$-Vektorraum und sei $(U_i)_{i\in I}$ eine Familie von $K$-Unterräumen von $V$. Dann ist auch
+\[
+\bigcap_{i\in I} U_i = \{v\in V\mid \text{für alle } i\in I \text{ gilt } v\in U_i\}\subseteq V
+\]
+ein $K$-Unterraum.
+\end{prop}
+
+\begin{beweis}
+Da $0\in U_i$ für alle $i$, ist $\bigcap_{i\in I} U_i$ nicht-leer. Seien $u,v\in\bigcap_{i\in I}U_i$ und $\lambda\in K$. D.\,h.\ für alle $i\in I$ ist $u,v\in U_i$ und damit auch $u+v\in U_i$ und $\lambda u\in U_i$. Also $u+v\in\bigcap_{i\in I}U_i$ und $\lambda u\in\bigcap_{i\in I}U_i$. Mit Prop.~3.6 folgt die Behauptung.
+\end{beweis}
+
+\begin{ergaenzung}
+Für Vereinigungen gilt das nicht: Zwei verschiedene Geraden durch $0$ im $\R^2$ sind Unterräume. Ihre Vereinigung ist keiner, denn die Summe zweier Vektoren, je einer von jeder Geraden, liegt auf keiner der beiden.
+\end{ergaenzung}
+
+
+\clearpage
+
+\section{Woche 5, Montag (16.11.2026)}
+{\small\textit{Lineare Abbildungen · Kern und Bild · $\Hom_K(V,W)$ · Isomorphismen · Ausblick: Basen}}\par\medskip
+
+\subsubsection*{Lineare Abbildungen}
+
+\begin{definition}{3.9}{Lineare Abbildung}
+Seien $V,W$ $K$-Vektorräume.
+\begin{enumerate}[label=\alph*)]
+  \item Eine Abbildung $\varphi\colon V\to W$ heißt \textbf{$K$-linear} oder \textbf{$K$-Vektorraumhomomorphismus}, wenn für alle $u,v\in V$ und $\lambda\in K$ gilt:
+  \begin{align*}
+  \varphi(u+v) &= \varphi(u)+\varphi(v) &&(\to\ \varphi \text{ ist Gruppenhomom.\ } (V,+)\to(W,+))\\
+  \varphi(\lambda u) &= \lambda\cdot\varphi(u).
+  \end{align*}
+  \item Wir bezeichnen die Menge aller $K$-linearen Abbildungen $V\to W$ mit
+  \[
+  \Hom_K(V,W).
+  \]
+\end{enumerate}
+\end{definition}
+
+\begin{beispiel}{3.10}{}
+\begin{enumerate}[label=\alph*)]
+  \item Ist $V$ ein $K$-Vektorraum, dann sind
+  \begin{itemize}
+    \item $0\colon V\to V,\ v\mapsto 0$,
+    \item $\id\colon V\to V,\ v\mapsto v$,
+    \item $\lambda\cdot\_\colon V\to V,\ v\mapsto\lambda v$ für ein festes $\lambda\in K$ („Streckung mit Faktor $\lambda$“)
+  \end{itemize}
+  $K$-linear.
+  \item Beispiele für $\R$-lineare Abbildungen $\R^2\to\R^2$:
+  \begin{center}
+  \begin{tabular}{lll}
+  $\begin{pmatrix}x\\y\end{pmatrix}\mapsto\begin{pmatrix}x\\-y\end{pmatrix}$ & Spiegelung an der $x$-Achse \\[1.2em]
+  $\begin{pmatrix}x\\y\end{pmatrix}\mapsto\begin{pmatrix}-y\\x\end{pmatrix}$ & Drehung um $\pi/2$ um $0$ \\[1.2em]
+  $\begin{pmatrix}x\\y\end{pmatrix}\mapsto\begin{pmatrix}x+y\\y\end{pmatrix}$ & Scherung
+  \end{tabular}
+  \end{center}
+  \begin{center}
+  \begin{tikzpicture}[scale=0.9,>=Stealth]
+   \begin{scope}
+    \draw[->] (-1.6,0)--(2.2,0); \draw[->] (0,-0.3)--(0,2.0);
+    \draw[->,thick] (0,0)--(1.8,0.9) node[right] {$\binom{x}{y}$};
+    \draw[->,thick,blue] (0,0)--(-0.9,1.8) node[left] {$\binom{-y}{x}$};
+    \draw (0.5,0.25) arc (26.6:116.6:0.56);
+    \node at (0.3,-0.5) {\small Drehung um $\pi/2$};
+   \end{scope}
+   \begin{scope}[xshift=6.5cm]
+    \draw[->] (-0.3,0)--(2.6,0); \draw[->] (0,-0.3)--(0,2.0);
+    \draw[thick] (0,0) rectangle (1,1);
+    \draw[thick,blue] (0,0)--(1,0)--(2,1)--(1,1)--cycle;
+    \draw[->,blue] (0.2,1.15)--(0.8,1.15);
+    \node at (1.1,-0.5) {\small Scherung};
+   \end{scope}
+  \end{tikzpicture}
+  \end{center}
+  Die Abbildungen $\begin{pmatrix}x\\y\end{pmatrix}\mapsto xy$ und $\begin{pmatrix}x\\y\end{pmatrix}\mapsto\begin{pmatrix}x\\y\end{pmatrix}+\begin{pmatrix}1\\2\end{pmatrix}$ (Translation um $\binom12$) sind \textbf{nicht} linear.
+  \item Die Abbildung $C^1(\R,\R)\to C(\R,\R)$, $f\mapsto f'$, vom Vektorraum der stetig differenzierbaren Funktionen $\R\to\R$ in die stetigen Funktionen $\R\to\R$ ist $\R$-linear.
+\end{enumerate}
+\end{beispiel}
+
+\begin{ergaenzung}
+Warum sind die beiden nicht linear? Eine lineare Abbildung muss $0\mapsto 0$ erfüllen, und die Translation schickt $0$ auf $\binom12\neq 0$. Bei $(x,y)\mapsto xy$ gilt $\varphi(2\cdot(1,1)) = 4$, aber $2\cdot\varphi(1,1) = 2$. c) gilt wegen der Ableitungsregeln $(f+g)' = f'+g'$ und $(\lambda f)' = \lambda f'$.
+\end{ergaenzung}
+
+\begin{prop}{3.11}{}
+Eine $K$-lineare Abbildung $\varphi\colon V\to W$ zwischen $K$-Vektorräumen ist genau dann injektiv, wenn $\Kern(\varphi) = \{0\}$.
+\end{prop}
+
+\begin{beweis}
+Eine $K$-lineare Abbildung ist ein Gruppenhomomorphismus. Also folgt die Behauptung aus Lemma~2.22.
+\end{beweis}
+
+\begin{prop}{3.12}{}
+Sei $\varphi\colon V\to W$ eine $K$-lineare Abbildung.
+\begin{enumerate}[label=\alph*)]
+  \item Ist $U\subseteq V$ ein $K$-Unterraum, dann ist $\varphi(U)\subseteq W$ ein $K$-Unterraum.
+  \item Ist $U\subseteq W$ ein $K$-Unterraum, dann auch $\varphi^{-1}(U)\subseteq V$.
+\end{enumerate}
+Insbesondere sind $\Bild(\varphi)\subseteq W$ und $\Kern(\varphi)\subseteq V$ $K$-Unterräume.
+\end{prop}
+
+\begin{beweis}
+Beides folgt einfach aus Prop.~3.6. Wir zeigen nur a).
+Da $0\in U$ ist, ist $\varphi(0)\in\varphi(U)$, also $\varphi(U)\neq\emptyset$. Seien $w,w'\in\varphi(U)$, $\lambda\in K$. Wähle $u,u'\in U$ mit $w=\varphi(u)$, $w'=\varphi(u')$. Dann gelten
+\begin{itemize}
+  \item $w+w' = \varphi(u)+\varphi(u') \overset{\varphi\text{ linear}}{=} \varphi(\underbrace{u+u'}_{\in U,\text{ da }U\text{ Unterraum}})\in\varphi(U)$,
+  \item $\lambda w = \lambda\varphi(u) \overset{\varphi\text{ linear}}{=} \varphi(\underbrace{\lambda u}_{\in U,\text{ da }U\text{ Unterraum von }V})\in\varphi(U)$.
+\end{itemize}
+$\overset{\text{Prop.\,3.6}}{\Longrightarrow}$ $\varphi(U)\subseteq W$ ist $K$-Unterraum.
+\end{beweis}
+
+\begin{ergaenzung}
+„Insbesondere“: $\Bild(\varphi) = \varphi(V)$ (a) mit $U=V$) und $\Kern(\varphi) = \varphi^{-1}(\{0\})$ (b) mit $U=\{0\}$).
+\end{ergaenzung}
+
+\luecke{Beispiel 3.13 (eine $\R$-lineare Abbildung $\varphi\colon\R^3\to\R^2$, auf die sich Bsp.~3.17 bezieht) ist auf keinem Foto zu sehen.}
+
+\begin{prop}{3.14}{}
+Seien $U,V,W$ $K$-Vektorräume.
+\begin{enumerate}[label=\alph*)]
+  \item Seien $\varphi,\psi\colon V\to W$ $K$-linear und $\lambda\in K$. Dann sind auch
+  \begin{itemize}
+    \item $\varphi+\psi\colon V\to W,\ v\mapsto(\varphi+\psi)(v) := \varphi(v)+\psi(v)$,
+    \item $\lambda\cdot\varphi\colon V\to W,\ v\mapsto(\lambda\varphi)(v) := \lambda\,\varphi(v)$
+  \end{itemize}
+  $K$-linear.
+  \item Sind $\varphi\colon V\to W$ und $\psi\colon U\to V$ $K$-linear, dann auch $\varphi\circ\psi\colon U\to W$.
+\end{enumerate}
+\end{prop}
+
+\begin{beweis}
+Wir zeigen nur, dass $\varphi+\psi$ $K$-linear ist. Seien $u,v\in V$ und $\lambda\in K$. Dann gelten
+\begin{align*}
+(\varphi+\psi)(u+v) &= \varphi(u+v)+\psi(u+v) && (\text{per Def.})\\
+&= \varphi(u)+\varphi(v)+\psi(u)+\psi(v) && (\varphi,\psi\ K\text{-linear})\\
+&= \varphi(u)+\psi(u)+\varphi(v)+\psi(v) && (+\text{ kommutativ})\\
+&= (\varphi+\psi)(u)+(\varphi+\psi)(v),\\[0.4em]
+(\varphi+\psi)(\lambda u) &= \varphi(\lambda u)+\psi(\lambda u) = \lambda\varphi(u)+\lambda\psi(u) \overset{\text{Dist}}{=} \lambda\bigl(\varphi(u)+\psi(u)\bigr) = \lambda\,(\varphi+\psi)(u).
+\end{align*}
+Also ist $\varphi+\psi$ $K$-linear.
+\end{beweis}
+
+\begin{ergaenzung}
+Zu b): $(\varphi\circ\psi)(u+u') = \varphi(\psi(u)+\psi(u')) = \varphi(\psi(u))+\varphi(\psi(u'))$ und $(\varphi\circ\psi)(\lambda u) = \varphi(\lambda\psi(u)) = \lambda\varphi(\psi(u))$.
+\end{ergaenzung}
+
+\textbf{Erinnerung.} Sind $V,W$ $K$-Vektorräume, dann ist auch $\Abb(V,W)$ ein $K$-Vektorraum bzgl.\ punktweiser Addition und Skalarmultiplikation.
+
+\begin{korollar}{3.15}{}
+Sind $V,W$ $K$-Vektorräume, dann ist $\Hom_K(V,W)\subseteq\Abb(V,W)$ ein $K$-Unterraum. Insbesondere ist $\Hom_K(V,W)$ ein $K$-Vektorraum.
+\end{korollar}
+
+\begin{beweis}
+Die Abbildung $0\colon V\to W$, $v\mapsto 0$, ist $K$-linear, also ist $\Hom_K(V,W)\neq\emptyset$. Damit folgt die Behauptung aus Prop.~3.6 mit Prop.~3.14\,a).
+\end{beweis}
+
+\subsubsection*{Isomorphismen}
+
+\begin{definition}{3.16}{Isomorphismus}
+Eine $K$-lineare Abbildung $\varphi\colon V\to W$ heißt \textbf{Isomorphismus}, wenn es eine $K$-lineare Abbildung $\psi\colon W\to V$ gibt, sodass $\varphi\circ\psi = \id_W$ und $\psi\circ\varphi = \id_V$ gelten.
+Zwei $K$-Vektorräume $V,W$ heißen \textbf{isomorph} (geschrieben $V\cong W$), wenn es einen Isomorphismus $V\to W$ gibt.
+\end{definition}
+
+\begin{beispiel}{3.17}{}
+Sei $\varphi\colon\R^3\to\R^2$ die $\R$-lineare Abbildung aus Bsp.~3.13. Dann ist
+\[
+\Kern(\varphi) = \left\{\begin{pmatrix}-\tfrac32 z\\ z\\ z\end{pmatrix}\in\R^3 \;\middle|\; z\in\R\right\}\subseteq\R^3
+\]
+isomorph zu $\R$. Ein Isomorphismus ist
+\[
+\alpha\colon\R\to\Kern(\varphi),\quad z\mapsto\begin{pmatrix}-\tfrac32 z\\ z\\ z\end{pmatrix}.
+\]
+Eine Umkehrabbildung $\Kern(\varphi)\to\R$ ist
+\[
+\beta\colon\Kern(\varphi)\to\R,\quad\begin{pmatrix}x\\y\\z\end{pmatrix}\mapsto z.
+\]
+\end{beispiel}
+
+\begin{prop}{3.18}{}
+Sei $\varphi\colon V\to W$ $K$-linear. $\varphi$ ist genau dann ein Isomorphismus, wenn $\varphi$ bijektiv ist.
+\end{prop}
+
+\begin{beweis}
+„$\Rightarrow$“: Ist $\varphi$ ein Isomorphismus, so besitzt $\varphi$ eine Umkehrabbildung, ist also bijektiv ($\to$ Kap.~1).
+
+„$\Leftarrow$“: Sei $\varphi\colon V\to W$ bijektiv. Nach Lemma~2.25 ist die Umkehrabbildung $\psi$ von $\varphi$ ein Gruppenhomomorphismus, erfüllt also $\psi(w+w') = \psi(w)+\psi(w')$ für alle $w,w'\in W$.
+Noch z.\,z.: $\psi(\lambda w) = \lambda\psi(w)$ für alle $w\in W$, $\lambda\in K$. Aber es gilt
+\[
+\varphi\bigl(\psi(\lambda w)\bigr) = \lambda w = \lambda\cdot\varphi\bigl(\psi(w)\bigr) \overset{\varphi\text{ linear}}{=} \varphi\bigl(\lambda\psi(w)\bigr),
+\]
+und da $\varphi$ injektiv ist, gilt $\psi(\lambda w) = \lambda\psi(w)$, wie gewünscht. Damit ist $\psi$ $K$-linear, also $\varphi$ ein Isomorphismus.
+\end{beweis}
+
+\begin{ergaenzung}
+An der Tafel steht „nach Def.\ der Umkehrabbildung“. Gemeint ist: Aus $\varphi(a)=\varphi(b)$ folgt $a=b$, man wendet also $\psi$ auf beide Seiten an.
+\end{ergaenzung}
+
+\subsubsection*{Erzeugendensysteme, lineare Unabhängigkeit, Basen}
+
+Im $\R^2$ gibt es die ausgezeichneten Vektoren
+\[
+e_1 = \begin{pmatrix}1\\0\end{pmatrix},\qquad e_2 = \begin{pmatrix}0\\1\end{pmatrix}.
+\]
+Ein beliebiger Vektor $v = \binom{v_1}{v_2}\in\R^2$ erfüllt
+\[
+v = v_1 e_1 + v_2 e_2,
+\]
+und diese Schreibweise ist eindeutig. Man sagt: $(e_1,e_2)$ ist eine \textbf{Basis} von $\R^2$.
+
+\textbf{Andere Wahl:} $f_1 = \binom11$, $f_2 = \binom{-1}{1}$. Für diese gilt
+\[
+v = \begin{pmatrix}v_1\\v_2\end{pmatrix} = \frac{v_1+v_2}{2}\,f_1 + \frac{v_2-v_1}{2}\,f_2 .
+\]
+Auch $(f_1,f_2)$ ist eine Basis von $\R^2$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1,>=Stealth]
+  \draw[->] (-1.6,0)--(2.2,0); \draw[->] (0,-0.3)--(0,1.8);
+  \draw[->,thick] (0,0)--(1,0) node[below] {$e_1$};
+  \draw[->,thick] (0,0)--(0,1) node[left] {$e_2$};
+  \draw[->,thick,blue] (0,0)--(1,1) node[above right] {$f_1$};
+  \draw[->,thick,blue] (0,0)--(-1,1) node[above left] {$f_2$};
+\end{tikzpicture}
+\end{center}
+
+\begin{ergaenzung}
+Probe: $\frac{v_1+v_2}{2}\binom11 + \frac{v_2-v_1}{2}\binom{-1}{1} = \binom{\frac{v_1+v_2-v_2+v_1}{2}}{\frac{v_1+v_2+v_2-v_1}{2}} = \binom{v_1}{v_2}$. \checkmark
+\end{ergaenzung}
+
+
+\clearpage
+
+\section{Woche 5, Freitag (20.11.2026)}
+{\small\textit{Erzeugte Unterräume · Linearkombinationen · lineare Unabhängigkeit · Basen · universelle Eigenschaft von $K^{(I)}$}}\par\medskip
+
+\begin{definition}{3.19}{Erzeugter Unterraum}
+Sei $V$ ein $K$-Vektorraum.
+\begin{enumerate}[label=\alph*)]
+  \item Ist $E\subseteq V$ eine Teilmenge, so heißt
+  \[
+  \langle E\rangle_K := \bigcap_{\substack{U\subseteq V\ K\text{-Unterraum}\\ \text{mit } E\subseteq U}} U\ \subseteq V
+  \]
+  der \textbf{von $E$ erzeugte $K$-Unterraum} von $V$. Dies ist ein $K$-Unterraum nach Prop.~3.8.\\
+  Alternative Bezeichnung: $\Spann_K(E) = \langle E\rangle_K$.
+  \item Für eine Familie $(v_i)_{i\in I}$ in $V$ schreiben wir
+  \[
+  \langle v_i\mid i\in I\rangle_K = \langle (v_i)_{i\in I}\rangle_K := \bigl\langle\{v_i\mid i\in I\}\bigr\rangle_K .
+  \]
+  Gilt $\langle v_i\mid i\in I\rangle_K = V$, dann heißt $(v_i)_{i\in I}$ \textbf{Erzeugendensystem} von $V$.
+  \item $V$ heißt \textbf{endlich erzeugt}, wenn er ein endliches Erzeugendensystem besitzt.
+\end{enumerate}
+\end{definition}
+
+\begin{bemerkung}{3.20}{}
+$\langle E\rangle_K\subseteq V$ ist der kleinste $K$-Unterraum von $V$, der $E$ enthält.
+\end{bemerkung}
+
+\begin{beispiel}{3.21}{}
+$\langle\emptyset\rangle_K = \{0\}$, \qquad $\langle V\rangle_K = V$.\\
+In Bsp.~3.13 gilt $\Kern(\varphi) = \left\langle\begin{pmatrix}-3/2\\1\\1\end{pmatrix}\right\rangle_\R$.
+\end{beispiel}
+
+\begin{definition}{3.22}{Linearkombination}
+Sei $(v_i)_{i\in I}$ eine Familie im $K$-Vektorraum $V$. Eine \textbf{Linearkombination} von $(v_i)_{i\in I}$ ist eine Summe
+\[
+\sum_{i\in I}\lambda_i v_i\in V,
+\]
+wobei $\lambda_i\in K$ und fast alle $\lambda_i = 0$ (deswegen macht die Summe Sinn!), d.\,h.\ $(\lambda_i)_{i\in I}\in K^{(I)}$.\\
+Per Definition ist die leere Summe (der Fall $I=\emptyset$) Null.
+\end{definition}
+
+\begin{ergaenzung}
+Warum „fast alle $\lambda_i=0$“? Ist $I$ unendlich, wäre $\sum_{i\in I}\lambda_i v_i$ eine unendliche Summe, und die ist in einem allgemeinen Vektorraum nicht definiert (es gibt keinen Grenzwertbegriff). Mit nur endlich vielen $\lambda_i\neq 0$ ist es eine gewöhnliche endliche Summe.
+\end{ergaenzung}
+
+\begin{prop}{3.23}{}
+Sei $V$ ein $K$-Vektorraum, $(v_i)_{i\in I}$ eine Familie in $V$. Dann besteht $\langle v_i\mid i\in I\rangle_K$ genau aus allen Linearkombinationen von $(v_i)_{i\in I}$:
+\[
+\langle v_i\mid i\in I\rangle_K = \Bigl\{\sum_{i\in I}\lambda_i v_i \;\Bigm|\; (\lambda_i)_{i\in I}\in K^{(I)}\Bigr\}.
+\]
+\end{prop}
+
+\begin{beweis}
+Wir nennen die rechte Seite $W$. Z.\,z.: $\langle v_i\mid i\in I\rangle_K = W$.
+
+„$\supseteq$“: Sei $w = \sum_{i\in I}\lambda_i v_i\in W$. Ist $U\subseteq V$ ein $K$-Unterraum, der alle $v_i$ enthält, so enthält $U$ auch $w$. Also gilt $w\in\langle v_i\mid i\in I\rangle_K$.
+
+„$\subseteq$“: Da $W$ alle $v_i$ enthält, reicht es zu zeigen, dass $W$ ein $K$-Unterraum von $V$ ist. Das folgt einfach mit Prop.~3.6.
+\end{beweis}
+
+\begin{ergaenzung}
+Für „$\subseteq$“ benutzt man Bem.~3.20: $\langle v_i\mid i\in I\rangle_K$ ist der \emph{kleinste} Unterraum, der alle $v_i$ enthält. Ist also $W$ ein solcher Unterraum, dann ist $\langle\dots\rangle_K\subseteq W$. Und $v_j\in W$, denn man nimmt $\lambda_j=1$ und alle anderen $\lambda_i = 0$.
+\end{ergaenzung}
+
+\begin{beispiel}{3.24}{Standardeinheitsvektoren}
+Sei $V = K^n$. Dann heißt
+\[
+e_i = \begin{pmatrix}0\\ \vdots\\ 1\\ \vdots\\ 0\end{pmatrix}\leftarrow i\text{-te Zeile}
+\]
+der \textbf{$i$-te Standardeinheitsvektor}. Ist $v = \begin{pmatrix}v_1\\ \vdots\\ v_n\end{pmatrix}\in K^n$ beliebig, so gilt
+\[
+v = \sum_{i=1}^n v_i e_i,
+\]
+d.\,h.\ die Familie $(e_i)_{i=1,\dots,n}$ ist ein Erzeugendensystem ($=$ EZS) von $K^n$. Insbesondere ist $K^n$ endlich erzeugt.
+\end{beispiel}
+
+\luecke{Beispiel 3.25 ist auf keinem Foto zu sehen (zwischen ca.\ 11:49 und 12:16 Uhr gibt es kein Foto).}
+
+\begin{beispiel}{3.26}{}
+Für $i\in\N_0$ sei $p_i\in C(\R,\R)$ die Funktion $x\mapsto x^i$. Dann ist
+\[
+\langle p_i\mid i\in\N_0\rangle_\R
+\]
+die Menge der Polynomfunktionen.
+\end{beispiel}
+
+\begin{beispiel}{3.27}{}
+Im $\R^2$ ist $(v_i)_{i=1,2,3}$ mit
+\[
+v_1 = \begin{pmatrix}1\\1\end{pmatrix},\quad v_2 = \begin{pmatrix}-1\\1\end{pmatrix},\quad v_3 = \begin{pmatrix}0\\-1\end{pmatrix}
+\]
+ein EZS. Z.\,B.\ gilt
+\[
+\begin{pmatrix}0\\2\end{pmatrix} = 1\cdot v_1 + 1\cdot v_2 + 0\cdot v_3 = 0\cdot v_1 + 0\cdot v_2 + (-2)\cdot v_3
+\]
+$\to$ keine eindeutige Darstellung von $\binom02$ als Linearkombination.
+\end{beispiel}
+
+\begin{definition}{3.28}{Lineare Unabhängigkeit, Basis}
+Sei $V$ ein $K$-Vektorraum. Eine Familie $(v_i)_{i\in I}$ in $V$ heißt
+\begin{enumerate}[label=\alph*)]
+  \item \textbf{linear unabhängig}, falls gilt: Ist $\sum_{i\in I}\lambda_i v_i = 0$ mit $(\lambda_i)_{i\in I}\in K^{(I)}$, so folgt $\lambda_i = 0$ für alle $i\in I$.
+  \item \textbf{linear abhängig}, wenn sie nicht linear unabhängig ist.
+  \item \textbf{Basis} von $V$, wenn sie linear unabhängig und ein EZS von $V$ ist.
+\end{enumerate}
+\end{definition}
+
+\begin{beispiel}{}{}
+$(v_1,v_2,v_3)$ aus Bsp.~3.27 ist linear abhängig.
+\end{beispiel}
+
+\begin{ergaenzung}
+Konkret: $1\cdot v_1 + 1\cdot v_2 + 2\cdot v_3 = \binom{1-1+0}{1+1-2} = \binom00$, aber nicht alle Koeffizienten sind $0$. (Das ist genau die Differenz der beiden Darstellungen von $\binom02$ oben.)
+\end{ergaenzung}
+
+\begin{bemerkung}{3.29}{}
+Die Familie $(v_i)_{i\in I}$ ist genau dann linear unabhängig, wenn jede endliche Teilfamilie $(v_i)_{i\in J}$, $J\subseteq I$ endlich, linear unabhängig ist.
+\end{bemerkung}
+
+\begin{beispiel}{3.30}{Standardbasis}
+Die Familie $(e_i)_{i=1,\dots,n}$ in $K^n$ ist linear unabhängig: Denn sind $\lambda_1,\dots,\lambda_n\in K$ mit
+\[
+0 = \sum_{i=1}^n\lambda_i e_i = \begin{pmatrix}\lambda_1\\ \vdots\\ \lambda_n\end{pmatrix},
+\]
+dann ist $\lambda_i = 0$ für $i=1,\dots,n$. Also ist $(e_i)_{i=1,\dots,n}$ eine Basis von $K^n$, sie heißt \textbf{Standardbasis}.
+
+Allgemeiner: Ist $I$ eine Menge, so ist $(e_i)_{i\in I}$ in $K^{(I)}$ linear unabhängig, also eine Basis. Denn falls $(\lambda_i)_{i\in I}\in K^{(I)}$ gilt mit $\sum_{i\in I}\lambda_i e_i = 0$ in $K^{(I)}$, dann gilt
+\[
+0 = \Bigl(\sum_{i\in I}\lambda_i e_i\Bigr)(j) = \sum_{i\in I}\lambda_i\,\underbrace{e_i(j)}_{\delta_{ij}} = \lambda_j\qquad\text{für alle } j\in I.
+\]
+\end{beispiel}
+
+\begin{ergaenzung}
+Hier ist $e_i\in K^{(I)}$ die Funktion $I\to K$ mit $e_i(j) = \delta_{ij}$ (Kronecker-Delta: $\delta_{ij}=1$ für $i=j$, sonst $0$). Dass $(e_i)_{i\in I}$ auch ein EZS von $K^{(I)}$ ist, folgt so: Jedes $f\in K^{(I)}$ ist $f = \sum_{i\in I} f(i)\,e_i$, und die Summe ist endlich, weil fast alle $f(i)=0$.
+\end{ergaenzung}
+
+\begin{prop}{3.31}{}
+Sei $V$ ein $K$-Vektorraum, $(v_i)_{i\in I}$ eine Basis von $V$. Dann lässt sich jedes $v\in V$ \textbf{eindeutig} als Linearkombination
+\[
+v = \sum_{i\in I}\lambda_i v_i
+\]
+der $(v_i)_{i\in I}$ schreiben.
+\end{prop}
+
+\begin{beweis}
+Da $(v_i)_{i\in I}$ ein EZS von $V$ ist, lässt sich jedes $v\in V$ als Linearkombination der $(v_i)_{i\in I}$ schreiben (Prop.~3.23).
+
+\textit{Eindeutigkeit.} Angenommen, $\sum_{i\in I}\lambda_i v_i = \sum_{i\in I}\mu_i v_i$. Dann
+\[
+0 = \Bigl(\sum_{i\in I}\lambda_i v_i\Bigr) - \Bigl(\sum_{i\in I}\mu_i v_i\Bigr) = \sum_{i\in I}(\lambda_i-\mu_i)\,v_i .
+\]
+Da $(v_i)_{i\in I}$ linear unabhängig ist, folgt $\lambda_i-\mu_i = 0$ für alle $i\in I$, d.\,h.\ $\lambda_i = \mu_i$ für alle $i\in I$.
+\end{beweis}
+
+\subsubsection*{Der freie Vektorraum $K^{(I)}$ und Basen}
+
+\begin{prop}{3.32}{Universelle Eigenschaft von $K^{(I)}$}
+Sei $V$ ein $K$-Vektorraum und $v = (v_i)_{i\in I}$ eine Familie in $V$. Dann gibt es genau eine $K$-lineare Abbildung
+\[
+\varphi_v\colon K^{(I)}\to V\qquad\text{mit}\qquad \varphi_v(e_i) = v_i\ \text{ für alle } i\in I.
+\]
+Konkret gilt: $\varphi_v\bigl((\lambda_i)_{i\in I}\bigr) = \sum_{i\in I}\lambda_i v_i$.
+
+Diagrammatisch:
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+  \node (I) at (0,1.6) {$I$};
+  \node (V) at (2.8,1.6) {$V$};
+  \node (KI) at (0,0) {$K^{(I)}$};
+  \draw[->] (I) -- node[above] {$v$} (V);
+  \draw[->] (I) -- node[left] {$i\mapsto e_i$} (KI);
+  \draw[->,dashed] (KI) -- node[below right] {$\exists!\ \varphi_v$ ($K$-linear)} (V);
+\end{tikzpicture}
+\end{center}
+\end{prop}
+
+\luecke{Der Beweis von Prop.~3.32 kommt erst in der nächsten Vorlesung (siehe Skript Woche 6, Montag).}
+
+\begin{ergaenzung}
+\textit{Idee:} Eindeutigkeit: Jedes Element von $K^{(I)}$ ist $\sum_i\lambda_i e_i$. Eine lineare Abbildung mit $e_i\mapsto v_i$ muss das also auf $\sum_i\lambda_i v_i$ schicken. Existenz: Die Abbildung $(\lambda_i)_i\mapsto\sum_i\lambda_i v_i$ ist linear (direkt nachrechnen). Damit kann man sagen: $(v_i)$ ist EZS $\iff\varphi_v$ surjektiv, $(v_i)$ linear unabhängig $\iff\varphi_v$ injektiv, $(v_i)$ Basis $\iff\varphi_v$ Isomorphismus. Vermutlich kommt das in der nächsten Vorlesung.
+\end{ergaenzung}
+
+
+\clearpage
+
+\section{Woche 6, Montag (23.11.2026)}
+{\small\textit{Universelle Eigenschaft von $K^{(I)}$ · EZS/Unabhängigkeit/Basis über $\varphi_v$ · lineare Abbildungen auf Basen · Charakterisierung von Basen}}\par\medskip
+
+\begin{prop}{3.32}{Universelle Eigenschaft von $K^{(I)}$ — Wiederholung}
+Sei $I$ eine Menge, $V$ ein $K$-Vektorraum, $v = (v_i)_{i\in I}$ eine Familie in $V$. Dann gibt es genau eine $K$-lineare Abbildung
+\[
+\varphi_v\colon K^{(I)}\to V\qquad\text{mit}\qquad\varphi_v(e_i) = v_i\ \text{ für alle } i\in I.
+\]
+Konkret: $\varphi_v\bigl((\lambda_i)_{i\in I}\bigr) = \sum_{i\in I}\lambda_i v_i$.
+\end{prop}
+
+\begin{beweis}
+\textit{Eindeutigkeit.} Sei $\varphi\colon K^{(I)}\to V$ $K$-linear mit $\varphi(e_i) = v_i$ für alle $i\in I$. Sei $x = (x_i)_{i\in I}\in K^{(I)}$ beliebig. Dann gilt $x = \sum_{i\in I}x_i e_i$. Da $\varphi$ $K$-linear ist, folgt
+\[
+(\ast)\qquad \varphi(x) = \varphi\Bigl(\sum_{i\in I}x_i e_i\Bigr) = \sum_{i\in I}x_i\,\varphi(e_i) = \sum_{i\in I}x_i v_i .
+\]
+Also ist $\varphi$ eindeutig durch $\varphi(e_i) = v_i$ bestimmt.
+
+\textit{Existenz.} Wir definieren $\varphi_v$ durch $(\ast)$. Z.\,z.: $\varphi_v$ ist $K$-linear. Seien dazu $x = (x_i)_{i\in I}$, $y = (y_i)_{i\in I}\in K^{(I)}$. Dann
+\[
+\varphi_v(x+y) = \sum_{i\in I}(x_i+y_i)\,v_i \overset{\text{(Dist)}}{=} \sum_{i\in I}x_i v_i + \sum_{i\in I}y_i v_i = \varphi_v(x)+\varphi_v(y).\ \checkmark
+\]
+Genauso: Für $\lambda\in K$ gilt $\varphi_v(\lambda x) = \lambda\,\varphi_v(x)$. \checkmark\\
+Also ist $\varphi_v$ $K$-linear, und $\varphi_v(e_i) = v_i$.
+\end{beweis}
+
+\luecke{Eine Prop.~3.33 ist auf den Fotos nicht zu sehen (von 3.32 geht es direkt zu 3.34). Vielleicht wurde die Nummer nur übersprungen.}
+
+\begin{prop}{3.34}{}
+Sei $V$ ein $K$-Vektorraum, $v = (v_i)_{i\in I}$ eine Familie in $V$, $\varphi_v\colon K^{(I)}\to V$ die nach Prop.~3.32 zugehörige $K$-lineare Abbildung. Dann gelten:
+\begin{enumerate}[label=\alph*)]
+  \item $(v_i)_{i\in I}$ ist ein EZS $\iff$ $\varphi_v$ surjektiv,
+  \item $(v_i)_{i\in I}$ ist linear unabhängig $\iff$ $\varphi_v$ injektiv,
+  \item $(v_i)_{i\in I}$ ist eine Basis $\iff$ $\varphi_v$ ist bijektiv, also ein Isomorphismus.
+\end{enumerate}
+\end{prop}
+
+\begin{beweis}
+c) folgt aus a) und b). \checkmark
+
+a) „$\Rightarrow$“: Sei $v=(v_i)_{i\in I}$ ein EZS von $V$. Sei $w\in V$ beliebig. Da $(v_i)_{i\in I}$ ein EZS sind, gibt es $x_i\in K$, fast alle $x_i = 0$, sodass $w = \sum_{i\in I}x_i v_i$. Also $w = \varphi_v\bigl((x_i)_{i\in I}\bigr)$. D.\,h.\ $\varphi_v$ ist surjektiv.
+
+„$\Leftarrow$“: Sei $\varphi_v$ surjektiv. Sei $w\in V$ beliebig. Da $\varphi_v$ surjektiv ist, gibt es ein $x = (x_i)_{i\in I}\in K^{(I)}$ mit
+\[
+w = \varphi_v(x) = \sum_{i\in I}x_i v_i .
+\]
+Also ist $w$ eine Linearkombination der $(v_i)_{i\in I}$. Also ist $(v_i)_{i\in I}$ ein EZS von $V$.
+
+b) \textit{Erinnerung:} $\varphi_v$ injektiv $\iff\Kern(\varphi_v) = 0$.
+
+„$\Rightarrow$“: Sei $(v_i)_{i\in I}$ linear unabhängig. Z.\,z.: $\Kern(\varphi_v) = 0$. Sei $x = (x_i)_{i\in I}\in\Kern(\varphi_v)$. Dann gilt
+\[
+0 = \varphi_v(x) = \sum_{i\in I}x_i v_i .
+\]
+Da $(v_i)_{i\in I}$ linear unabhängig ist, folgt $x_i = 0$ für alle $i\in I$, also $x=0$. Also $\Kern(\varphi_v) = 0$. \checkmark
+
+„$\Leftarrow$“: Sei $\Kern(\varphi_v) = 0$ und seien $x_i\in K$, $i\in I$, fast alle $x_i=0$, mit $\sum_{i\in I}x_i v_i = 0$. Dann gilt $x = (x_i)_{i\in I}\in\Kern(\varphi_v)$. Also gilt $x=0$, d.\,h.\ $x_i = 0$ für alle $i\in I$. Also ist $(v_i)_{i\in I}$ linear unabhängig.
+\end{beweis}
+
+\begin{bemerkung}{3.35}{Der Fall $I = \{1,\dots,n\}$}
+Ein $n$-Tupel $(v_1,\dots,v_n)$ in einem $K$-Vektorraum $V$ ist genau dann eine Basis, wenn
+\[
+\varphi\colon K^n\to V,\qquad\begin{pmatrix}x_1\\ \vdots\\ x_n\end{pmatrix}\mapsto\sum_{i=1}^n x_i v_i,
+\]
+ein Isomorphismus ist.
+\end{bemerkung}
+
+\begin{ergaenzung}
+Das heißt: Jeder Vektorraum mit einer Basis aus $n$ Vektoren „sieht aus wie“ $K^n$. Die Koordinaten bezüglich der Basis sind genau $\varphi^{-1}(v)$.
+\end{ergaenzung}
+
+\begin{korollar}{3.36}{}
+Sei $\psi\colon V\to W$ eine $K$-lineare Abbildung von $K$-Vektorräumen, und $v = (v_i)_{i\in I}$ eine Familie in $V$.
+\begin{enumerate}[label=\alph*)]
+  \item Ist $\psi$ injektiv und $(v_i)_{i\in I}$ linear unabhängig, so ist auch $(\psi(v_i))_{i\in I}$ linear unabhängig.
+  \item Ist $\psi$ surjektiv und $(v_i)_{i\in I}$ ein EZS, so ist auch $(\psi(v_i))_{i\in I}$ ein EZS.
+  \item Ist $\psi$ bijektiv und $(v_i)_{i\in I}$ eine Basis von $V$, so ist $(\psi(v_i))_{i\in I}$ eine Basis von $W$.
+\end{enumerate}
+\end{korollar}
+
+\begin{beweis}
+Seien $\varphi_v\colon K^{(I)}\to V$, $\varphi_{\psi(v)}\colon K^{(I)}\to W$ die zu $(v_i)_{i\in I}$ bzw.\ $(\psi(v_i))_{i\in I}$ gehörenden $K$-linearen Abbildungen. Dann kommutiert das Diagramm
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+  \node (V) at (0,1.5) {$V$};
+  \node (W) at (2.6,1.5) {$W$};
+  \node (K) at (0,0) {$K^{(I)}$};
+  \draw[->] (V) -- node[above] {$\psi$} (W);
+  \draw[->] (K) -- node[left] {$\varphi_v$} (V);
+  \draw[->] (K) -- node[below right] {$\varphi_{\psi(v)}$} (W);
+\end{tikzpicture}
+\end{center}
+Daran kann man alles ablesen. Bsp.: $\psi$ injektiv, $(v_i)_{i\in I}$ linear unabhängig $\Rightarrow$ $\varphi_v$ injektiv $\Rightarrow$ $\varphi_{\psi(v)} = \psi\circ\varphi_v$ injektiv.
+\end{beweis}
+
+\begin{ergaenzung}
+„Kommutiert“ heißt $\varphi_{\psi(v)} = \psi\circ\varphi_v$. Das stimmt nach der Eindeutigkeit in Prop.~3.32, weil beide Seiten linear sind und $e_i\mapsto\psi(v_i)$ schicken. Dann folgen a)–c) aus Prop.~3.34 und den Fakten: Verkettungen injektiver (surjektiver, bijektiver) Abbildungen sind wieder injektiv (surjektiv, bijektiv).
+\end{ergaenzung}
+
+\begin{korollar}{3.37}{lineare Abbildung auf Basis — wichtig!}
+Seien $V,W$ $K$-Vektorräume, $v = (v_i)_{i\in I}$ eine Basis von $V$, und sei $w = (w_i)_{i\in I}$ eine Familie in $W$ (gleiche Indexmenge $I$!). Dann gibt es genau eine $K$-lineare Abbildung $\psi\colon V\to W$ so, dass
+\[
+\psi(v_i) = w_i\qquad\text{für alle } i\in I.
+\]
+\end{korollar}
+
+\begin{beweis}
+Seien $\varphi_v\colon K^{(I)}\to V$, $\varphi_w\colon K^{(I)}\to W$ die zu $v$ bzw.\ $w$ gehörenden $K$-linearen Abbildungen (Prop.~3.32). Da $(v_i)_{i\in I}$ eine Basis von $V$ ist, ist $\varphi_v$ ein Isomorphismus (Prop.~3.34). Daher gibt es genau eine $K$-lineare Abbildung $\psi\colon V\to W$, die das folgende Diagramm kommutativ macht (nämlich $\psi := \varphi_w\circ\varphi_v^{-1}$):
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+  \node (V) at (0,1.5) {$v_i\in V$};
+  \node (W) at (3.2,1.5) {$W\ni w_i$};
+  \node (K) at (0,0) {$e_i\in K^{(I)}$};
+  \draw[->,dashed] (V) -- node[above] {$\exists!\,\psi$} (W);
+  \draw[->] (K) -- node[left] {$\varphi_v\ \cong$} (V);
+  \draw[->] (K) -- node[below right] {$\varphi_w$} (W);
+\end{tikzpicture}
+\end{center}
+Also gibt es genau ein $K$-lineares $\psi\colon V\to W$ mit $\psi(v_i) = w_i$ für alle $i\in I$.
+\end{beweis}
+
+\begin{ergaenzung}
+Auf dem Foto sieht die Formel aus wie „$\psi := \varphi_v\circ\varphi_v^{-1}$“. Gemeint ist sicher $\psi := \varphi_w\circ\varphi_v^{-1}$, denn $\varphi_v\circ\varphi_v^{-1} = \id_V$ ergibt hier keinen Sinn.\\
+\textbf{Merksatz:} Eine lineare Abbildung ist durch ihre Werte auf einer Basis eindeutig festgelegt, und diese Werte darf man beliebig vorgeben.
+\end{ergaenzung}
+
+\subsubsection*{Der Austauschsatz von Steinitz und die Existenz von Basen}
+
+\begin{lemma}{3.38}{}
+Sei $V$ ein $K$-Vektorraum, $(v_i)_{i\in I}$ eine Familie in $V$.
+\begin{enumerate}[label=\alph*)]
+  \item Ist $(v_i)_{i\in I}$ linear unabhängig und für ein $v\in V$ die zusammengesetzte Familie $\bigl(v,(v_i)_{i\in I}\bigr)$ linear abhängig, dann gilt $v\in\langle v_i\mid i\in I\rangle_K$.
+  \item Ist $v\in\langle v_i\mid i\in I\rangle_K$, so ist $\bigl(v,(v_i)_{i\in I}\bigr)$ linear abhängig.
+\end{enumerate}
+\end{lemma}
+
+\begin{beweis}
+a) Da $\bigl(v,(v_i)_{i\in I}\bigr)$ linear abhängig ist, gibt es $\lambda\in K$, $\lambda_i\in K$, $i\in I$, fast alle $\lambda_i = 0$, aber nicht alle $\lambda$ und $\lambda_i = 0$, sodass
+\[
+\lambda v + \sum_{i\in I}\lambda_i v_i = 0 .
+\]
+Wäre $\lambda = 0$, dann wäre $\sum_{i\in I}\lambda_i v_i = 0$ eine nicht-triviale Linearkombination der $0$ aus den $(v_i)_{i\in I}$. Widerspruch zur linearen Unabhängigkeit der $(v_i)_{i\in I}$. Also $\lambda\neq 0$.
+\[
+\Longrightarrow\quad v = -\frac1\lambda\cdot\Bigl(\sum_{i\in I}\lambda_i v_i\Bigr)\in\langle v_i\mid i\in I\rangle_K .
+\]
+
+b) Da $v\in\langle v_i\mid i\in I\rangle_K$, gibt es $\lambda_i\in K$, $i\in I$, fast alle $\lambda_i = 0$, mit $v = \sum_{i\in I}\lambda_i v_i$. Dann ist
+\[
+(-1)\,v + \sum_{i\in I}\lambda_i v_i = 0
+\]
+eine nicht-triviale Linearkombination der $0$, also $\bigl(v,(v_i)_{i\in I}\bigr)$ linear abhängig.
+\end{beweis}
+
+\begin{prop}{3.39}{Charakterisierung von Basen — wichtig!}
+Sei $V$ ein $K$-Vektorraum, $(v_i)_{i\in I}$ eine Familie in $V$. Dann sind äquivalent:
+\begin{enumerate}[label=\alph*)]
+  \item $(v_i)_{i\in I}$ ist eine Basis.
+  \item $(v_i)_{i\in I}$ ist \textbf{maximal linear unabhängig}, d.\,h.\ $(v_i)_{i\in I}$ ist linear unabhängig und für jedes $v\in V$ ist $\bigl(v,(v_i)_{i\in I}\bigr)$ linear abhängig.
+  \item $(v_i)_{i\in I}$ ist ein \textbf{minimales EZS}, d.\,h.\ $(v_i)_{i\in I}$ ist ein EZS, aber für jede echte Teilmenge $J\subsetneq I$ ist $(v_i)_{i\in J}$ kein EZS.
+\end{enumerate}
+\end{prop}
+
+\begin{beweis}
+a) $\Rightarrow$ b): Sei $(v_i)_{i\in I}$ eine Basis, d.\,h.\ linear unabhängig und ein EZS. Ist $v\in V$ beliebig, dann gilt $v\in\langle v_i\mid i\in I\rangle_K = V$, nach dem Lemma also $\bigl(v,(v_i)_{i\in I}\bigr)$ linear abhängig.
+\end{beweis}
+
+\luecke{Die restlichen Implikationen (b $\Rightarrow$ a, a $\Leftrightarrow$ c) sind auf den Fotos nicht mehr zu sehen. Vermutlich kommen sie am Freitag.}
+
+\begin{ergaenzung}
+\textit{Skizze b) $\Rightarrow$ a):} Ist $(v_i)$ maximal linear unabhängig und $v\in V$, dann ist $(v,(v_i))$ linear abhängig, also nach Lemma~3.38\,a) $v\in\langle v_i\rangle_K$. Damit ist $(v_i)$ ein EZS, also eine Basis.\\
+\textit{Skizze a) $\Rightarrow$ c):} Wäre $(v_i)_{i\in J}$ mit $J\subsetneq I$ noch ein EZS, wähle $j\in I\setminus J$. Dann ist $v_j\in\langle v_i\mid i\in J\rangle_K$, also wäre die Familie nach Lemma~3.38\,b) linear abhängig. Widerspruch.
+\end{ergaenzung}
+
+
+\clearpage
+
+\section{Woche 6, Freitag (27.11.2026)}
+{\small\textit{Austauschsatz von Steinitz · Basisauswahl- und Basisergänzungssatz · Dimension · Folgerungen für Familien und Unterräume}}\par\medskip
+\quelle{11 Tafelfotos.}
+
+\luecke{Die Fotos beginnen bei Satz 3.40. Ob der Rest des Beweises von Prop.~3.39 (Charakterisierung von Basen) am Anfang kam, ist nicht zu sehen. Skizzen dazu stehen im Skript vom Montag.}
+
+\begin{satz}{3.40}{Austauschsatz von Steinitz}
+Sei $V$ ein endlich erzeugter $K$-Vektorraum. Sei $(w_1,\dots,w_m)$ ein EZS von $V$ und $(v_1,\dots,v_k)$ linear unabhängig.
+\begin{enumerate}[label=\alph*)]
+  \item Wir können $s\ge0$ Vektoren $w_{j_1},\dots,w_{j_s}$ aus den $w$'s so auswählen, dass $(v_1,\dots,v_k,w_{j_1},\dots,w_{j_s})$ eine Basis von $V$ ist.
+  \item $k\le m$.
+\end{enumerate}
+\end{satz}
+
+\begin{beweis}
+\textbf{a)} Wähle $w_{j_1},\dots,w_{j_s}$ so aus $\{w_1,\dots,w_m\}$ aus, dass $(v_1,\dots,v_k,w_{j_1},\dots,w_{j_s})$ linear unabhängig und mit dieser Eigenschaft \emph{maximal} ist, d.\,h.\ nehmen wir noch einen der $w$'s hinzu, wird die Familie linear abhängig.
+
+\textit{Beh.: $(v_1,\dots,v_k,w_{j_1},\dots,w_{j_s})$ ist ein EZS, also auch eine Basis.}\\
+\textit{Bew.:} Ist $w\in\{w_1,\dots,w_m\}$ beliebig, so ist $(v_1,\dots,v_k,w_{j_1},\dots,w_{j_s},w)$ linear abhängig. Nach Lemma~3.38 folgt $w\in\langle v_1,\dots,v_k,w_{j_1},\dots,w_{j_s}\rangle_K$. Also gilt
+\[
+V \underset{w\text{'s EZS}}{=} \langle w_1,\dots,w_m\rangle_K\subseteq\langle v_1,\dots,v_k,w_{j_1},\dots,w_{j_s}\rangle_K\subseteq V .
+\]
+Also folgt $\langle v_1,\dots,v_k,w_{j_1},\dots,w_{j_s}\rangle_K = V$. (Beh.) $\square$
+
+\textbf{b)} Nach eventuellem Umnummerieren der $v$'s können wir annehmen, dass
+\[
+v_1,\dots,v_n\notin\{w_1,\dots,w_m\},\qquad v_{n+1},\dots,v_k\in\{w_1,\dots,w_m\}\tag{$*$}
+\]
+mit $n\ge0$ ($n = 0$: alle $v$'s kommen bei den $w$'s vor).
+
+\textit{Beh.: Für jede linear unabhängige Familie $(v_1,\dots,v_k)$ mit $(*)$ gilt $k\le m$.}\\
+\textit{Bew.:} Induktion über $n$.\\
+\underline{$n = 0$:} Dann gilt $v_1,\dots,v_k\in\{w_1,\dots,w_m\}$. Da $(v_1,\dots,v_k)$ linear unabhängig ist, sind $v_1,\dots,v_k$ paarweise verschieden, d.\,h.\ $v_i\neq v_j$ für $i\neq j$. Also gilt $k\le m$.\\
+\underline{Induktionsschritt $n\rightsquigarrow n+1$:} Sei also die Behauptung für alle linear unabhängigen Familien wie oben für $n$ bewiesen. Sei $(v_1,\dots,v_k)$ linear unabhängig mit
+\[
+v_1,\dots,v_n,v_{n+1}\notin\{w_1,\dots,w_m\},\qquad v_{n+2},\dots,v_k\in\{w_1,\dots,w_m\}.
+\]
+Lassen $v_{n+1}$ weg und wähle mit a) $w_{j_1},\dots,w_{j_s}$ so, dass
+\[
+(\underbrace{v_1,\dots,v_n}_{\text{keine }w\text{'s}},\ \underbrace{v_{n+2},\dots,v_k,w_{j_1},\dots,w_{j_s}}_{w\text{'s}})
+\]
+eine Basis ist. Nach Induktion gilt dann $k-1+s\le m$.\\
+Es gilt $s\ge1$. Denn sonst wäre $(v_1,\dots,v_n,v_{n+2},\dots,v_k)$ eine Basis von $V$. Widerspruch dazu, dass $v_{n+1}\notin\langle v_1,\dots,v_n,v_{n+2},\dots,v_k\rangle_K$.\\
+Damit folgt $k\le m$.
+\end{beweis}
+
+\begin{ergaenzung}
+\textbf{Worauf es im Induktionsschritt ankommt:} Die neue Familie hat nur noch $n$ Vektoren, die keine $w$'s sind. Deshalb darf man die Induktionsvoraussetzung anwenden. Sie ist linear unabhängig (sogar eine Basis) und hat Länge $k-1+s$. Mit $s\ge1$ folgt $k\le k-1+s\le m$.\\
+\textbf{Warum $v_{n+1}\notin\langle\dots\rangle$?} Sonst wäre $(v_1,\dots,v_k)$ nach Lemma~3.38\,b) linear abhängig.\\
+\textbf{Merksatz:} \emph{Eine linear unabhängige Familie ist nie länger als ein Erzeugendensystem.}
+\end{ergaenzung}
+
+\begin{korollar}{3.41}{Basisauswahlsatz}
+Sei $(w_1,\dots,w_m)$ ein EZS des $K$-Vektorraums $V$. Dann kann man aus $(w_1,\dots,w_m)$ eine Basis auswählen.
+\end{korollar}
+\begin{beweis}
+Das ist der Fall $k = 0$ des Satzes 3.40.
+\end{beweis}
+
+\begin{beispiel}{3.42}{}
+In $\R^2$ sind $\begin{pmatrix}1\\1\end{pmatrix},\begin{pmatrix}-1\\1\end{pmatrix},\begin{pmatrix}0\\1\end{pmatrix}$ ein EZS. Daraus können wir eine Basis auswählen, z.\,B.\ $\begin{pmatrix}1\\1\end{pmatrix},\begin{pmatrix}-1\\1\end{pmatrix}$.
+\end{beispiel}
+
+\begin{korollar}{3.43}{Basisergänzungssatz}
+Jede linear unabhängige Familie in einem endlich erzeugten $K$-Vektorraum kann zu einer Basis ergänzt werden.
+\end{korollar}
+\begin{beweis}
+Ist $(v_1,\dots,v_k)$ linear unabhängig, so wähle ein endliches EZS $(w_1,\dots,w_m)$ und wende Satz~3.40\,a) an.
+\end{beweis}
+
+\begin{beispiel}{3.44}{}
+In $\R^3$ sind $\begin{pmatrix}1\\1\\0\end{pmatrix},\begin{pmatrix}2\\0\\0\end{pmatrix}$ linear unabhängig (sie spannen die $x$-$y$-Ebene auf). Wir können sie z.\,B.\ durch $\begin{pmatrix}0\\0\\1\end{pmatrix}$, $\begin{pmatrix}0\\1\\1\end{pmatrix}$, $\begin{pmatrix}2\\7\\5\end{pmatrix}$, \dots\ zu einer Basis ergänzen (je einer davon reicht).
+\end{beispiel}
+
+\begin{korollar}{3.45}{}
+Sei $V$ ein endlich erzeugter $K$-Vektorraum. Je zwei Basen von $V$ haben die gleiche Anzahl von Vektoren.
+\end{korollar}
+\begin{beweis}
+Seien $(v_1,\dots,v_k)$ und $(w_1,\dots,w_m)$ Basen von $V$. Insbesondere ist $(v_1,\dots,v_k)$ linear unabhängig und $(w_1,\dots,w_m)$ ein EZS. Nach Satz~3.40\,b) gilt also $k\le m$. Symmetrisch gilt auch $m\le k$, also $k = m$.
+\end{beweis}
+
+Für eine $I$-indizierte Familie nennen wir $|I|$ die \textbf{Länge} der Familie.
+
+\begin{definition}{3.46}{Dimension}
+Sei $V$ ein endlich erzeugter $K$-Vektorraum. Dann heißt
+\[
+\dim_K(V) := \text{Länge einer Basis von }V
+\]
+die \textbf{($K$-)Dimension} von $V$ (wohldefiniert nach Kor.~3.45). Ist $\dim_K(V) = n$, so sagt man, $V$ sei \textbf{$n$-dimensional}.\\
+Für nicht endlich erzeugte Vektorräume $V$ schreiben wir $\dim_K(V) = \infty$.\\
+Statt „endlich erzeugt“ sagen wir in Zukunft auch \textbf{endlich-dimensional}.
+\end{definition}
+
+\begin{beispiel}{3.47}{}
+\begin{enumerate}[label=\alph*)]
+  \item Der Nullvektorraum $0$ hat Dimension $\dim_K(0) = 0$. Eine Basis ist die leere Familie.
+  \item $\dim_K(K^n) = n$, eine Basis ist $e_1,\dots,e_n$.
+  \item Ist $I$ unendlich, so ist $K^{(I)}$ nicht endlich-dimensional, denn $(e_i)_{i\in I}$ ist linear unabhängig (und nach Satz~3.40\,b) wäre jede linear unabhängige Familie höchstens so lang wie ein endliches EZS).
+  \item $\dim_\C(\C) = 1$, $\dim_\R(\C) = 2$, $\dim_\Q(\C) = \infty$ (z.\,B.\ weil $\C$ überabzählbar ist).
+\end{enumerate}
+\end{beispiel}
+\begin{ergaenzung}
+\textbf{Zu d):} Ein $n$-dimensionaler $\Q$-Vektorraum ist als Menge „$\Q^n$“, also abzählbar. $\C$ ist überabzählbar, kann also kein endlich-dimensionaler $\Q$-Vektorraum sein. $\C$ über $\C$: Basis $1$; $\C$ über $\R$: Basis $1,i$. Vergleiche Präsenzaufgabe P.15\,c), d).
+\end{ergaenzung}
+
+\begin{korollar}{3.48}{}
+Sei $V$ ein $n$-dimensionaler $K$-Vektorraum, $(v_1,\dots,v_k)$ eine Familie in $V$.
+\begin{enumerate}[label=\alph*)]
+  \item Ist $k>n$, dann ist $(v_1,\dots,v_k)$ linear abhängig.
+  \item Ist $k<n$, dann ist $\langle v_1,\dots,v_k\rangle_K\subsetneq V$ ein \emph{echter} $K$-Unterraum.
+  \item Ist $k = n$ und $(v_1,\dots,v_k)$ linear unabhängig, so ist $(v_1,\dots,v_k)$ eine Basis.
+  \item Ist $k = n$ und $(v_1,\dots,v_k)$ ein EZS, so ist es eine Basis.
+\end{enumerate}
+\end{korollar}
+\begin{beweis}
+\textbf{a)} Es gibt ein EZS aus $n$ Vektoren (nämlich eine Basis), also folgt a) aus dem Austauschsatz.\\
+\textbf{b)} Wäre $\langle v_1,\dots,v_k\rangle_K = V$, so wäre $v_1,\dots,v_k$ ein EZS, also $k\ge n$, da es eine linear unabhängige Familie der Länge $n$ gibt.\\
+\textbf{c)} Wäre $(v_1,\dots,v_k)$ keine Basis, so könnten wir sie zu einer Basis ergänzen, die mehr als $k$ Elemente hätte. Widerspruch zu $k = n = \dim_K(V)$.\\
+\textbf{d)} Wäre $(v_1,\dots,v_k)$ keine Basis, so könnten wir daraus eine auswählen, die weniger als $n$ Elemente hätte. Widerspruch.
+\end{beweis}
+\begin{ergaenzung}
+\textbf{Praktischer Nutzen von c) und d):} Kennt man die Dimension schon, muss man für „Basis“ nur \emph{eine} der beiden Eigenschaften prüfen. Drei Vektoren im $\R^3$ sind eine Basis, sobald sie linear unabhängig \emph{oder} ein EZS sind. Das spart in Übungsaufgaben die halbe Arbeit.
+\end{ergaenzung}
+
+\begin{korollar}{3.49}{}
+Sei $V$ ein endlich-dimensionaler $K$-Vektorraum, sei $U\subseteq V$ ein $K$-Unterraum. Dann ist auch $U$ endlich erzeugt und $\dim_K(U)\le\dim_K(V)$.\\
+Gilt $\dim_K(U) = \dim_K(V)$, dann ist $U = V$.
+\end{korollar}
+\begin{beweis}
+Sei $(u_1,\dots,u_n)$ eine linear unabhängige Familie in $U$. Dann ist diese Familie auch linear unabhängig in $V$. Also gilt $n\le\dim_K(V)$.\\
+Insbesondere gibt es in $U$ eine maximal linear unabhängige Familie $(u_1,\dots,u_n)$, also eine endliche Basis (Prop.~3.39). Also ist $U$ endlich-dimensional und $n = \dim_K(U)\le\dim_K(V)$.\\
+Gilt $\dim_K(U) = \dim_K(V)$, so ist $(u_1,\dots,u_n)$ nach Kor.~3.48\,c) eine Basis von $V$, also $U = V$.
+\end{beweis}
+
+\begin{bemerkung}{3.50}{}
+„$\dim_K(U) = \dim_K(V)\Rightarrow U = V$“ gilt \emph{nicht} in unendlich-dimensionalen Vektorräumen. Z.\,B.\ ist
+\[
+U = \langle e_i\mid i\ge2\rangle_K\subsetneq V = K^{(\N)},
+\]
+aber die Indexmengen der Basen $(e_i)_{i\in\N,\,i\ge2}$ und $(e_i)_{i\in\N}$ stehen in Bijektion vermöge $i\mapsto i-1$.
+\end{bemerkung}
+\begin{ergaenzung}
+Das ist dasselbe Phänomen wie bei Hilberts Hotel aus der Analysis (Mächtigkeiten): Eine unendliche Menge kann gleichmächtig zu einer echten Teilmenge sein.
+\end{ergaenzung}
+
+
+\clearpage
+\end{document}

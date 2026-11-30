@@ -1,0 +1,295 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,margin=2.3cm,top=2.2cm,bottom=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,angles,quotes}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlist{itemsep=0.2em,topsep=0.3em}
+
+\definecolor{defc}{HTML}{1F5FA8}
+\definecolor{satzc}{HTML}{B03A2E}
+\definecolor{bemc}{HTML}{5D6D7E}
+\definecolor{bspc}{HTML}{1E8449}
+\definecolor{ergc}{HTML}{B9770E}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\Zn}[1][n]{\Z/#1\Z}
+\newcommand{\cls}[1]{[#1]}
+\DeclareMathOperator{\Real}{Re}
+\DeclareMathOperator{\Imag}{Im}
+\DeclareMathOperator{\Kern}{ker}
+\DeclareMathOperator{\Bild}{im}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\Spann}{span}
+\DeclareMathOperator{\Rang}{rang}
+
+% Boxen: \begin{definition}{2.37}{Primzahl} ... \end{definition}
+\newtcolorbox{mybox}[3]{enhanced,breakable,colback=#1!5,colframe=#1,boxrule=0.6pt,
+  arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries,
+  coltitle=white,colbacktitle=#1,title={#2\if\relax\detokenize{#3}\relax\else\ (#3)\fi},
+  before skip=0.8em,after skip=0.8em}
+\newenvironment{definition}[2]{\begin{mybox}{defc}{Definition #1}{#2}}{\end{mybox}}
+\newenvironment{satz}[2]{\begin{mybox}{satzc}{Satz #1}{#2}}{\end{mybox}}
+\newenvironment{prop}[2]{\begin{mybox}{satzc}{Proposition #1}{#2}}{\end{mybox}}
+\newenvironment{lemma}[2]{\begin{mybox}{satzc}{Lemma #1}{#2}}{\end{mybox}}
+\newenvironment{korollar}[2]{\begin{mybox}{satzc}{Korollar #1}{#2}}{\end{mybox}}
+\newenvironment{notation}[2]{\begin{mybox}{defc}{Notation #1}{#2}}{\end{mybox}}
+\newenvironment{bemerkung}[2]{\begin{mybox}{bemc}{Bemerkung #1}{#2}}{\end{mybox}}
+\newenvironment{beispiel}[2]{\begin{mybox}{bspc}{Beispiel #1}{#2}}{\end{mybox}}
+
+\newenvironment{beweis}[1][Beweis]{\par\textit{#1.}\ }{\hfill$\square$\par}
+
+% Eigene Ergänzungen (nicht von der Tafel)
+\newtcolorbox{ergaenzung}{enhanced,breakable,colback=ergc!6,colframe=ergc,boxrule=0.4pt,
+  borderline west={2.5pt}{0pt}{ergc},sharp corners,left=6pt,
+  fontupper=\small,before upper={\textbf{\textcolor{ergc}{Ergänzung (nicht von der Tafel):}}\ }}
+\newcommand{\luecke}[1]{\par\noindent\colorbox{red!10}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small\textbf{\textcolor{red!70!black}{Lücke:}} #1}}\par}
+\newcommand{\unsicher}[1]{\textcolor{red!70!black}{#1\textsuperscript{\,[?]}}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\setheader}[2]{\fancyhead[L]{\small #1}\fancyhead[R]{\small #2}}
+\fancyfoot[C]{\small\thepage}
+
+\newcommand{\skripttitel}[4]{% Fach, Woche/Tag, Datum, Themen
+  \begin{center}
+  {\LARGE\bfseries #1}\\[0.3em]
+  {\large #2 \,·\, #3}\\[0.5em]
+  {\small\textit{#4}}
+  \end{center}
+  \vspace{0.3em}
+  \noindent{\footnotesize\textcolor{gray}{Abschrift der Tafelbilder. Nummerierung wie an der Tafel.
+  \textcolor{ergc}{Orange Kästen} = eigene Ergänzungen, \textcolor{red!70!black}{rot} = unleserlich bzw.\ Lücke in den Fotos.}}
+  \par\vspace{0.4em}\hrule\vspace{0.6em}}
+
+\newcommand{\quelle}[1]{\noindent{\footnotesize\textcolor{gray}{\textbf{Quellen:} #1}}\par\vspace{0.4em}}
+\definecolor{zsfc}{HTML}{6C3483}
+\newtcolorbox{zsf}{enhanced,breakable,colback=zsfc!5,colframe=zsfc,boxrule=0.4pt,
+  borderline west={2.5pt}{0pt}{zsfc},sharp corners,left=6pt,
+  before upper={\textbf{\textcolor{zsfc}{Aus der Zusammenfassung (nicht auf den Fotos):}}\par}}
+\DeclareMathOperator{\sign}{sign}
+
+\renewcommand{\contentsname}{Inhalt}
+\fancyhead[L]{\small Analysis 1 · Übersicht}\fancyhead[R]{\small Sätze, Definitionen, Beweistechniken}
+\begin{document}
+\begin{center}{\LARGE\bfseries Analysis 1}\\[0.3em]{\large Übersicht: Definitionen, Sätze \& Beweistechniken}\\[0.3em]{\small Stand 23.11.2026 · alle Aussagen ohne Beweise · rechts steht, in welcher Vorlesung (Gesamtskript)}\end{center}
+\hrule\medskip
+\section*{Teil 1: Definitionen und Sätze}
+\begin{itemize}[leftmargin=0pt,itemsep=0.6em]
+\item[] \textbf{Def. 1.8}\hfill{\scriptsize\textcolor{gray}{W2 Dienstag 27.10.}}\\
+{\small Eine Abbildung $f\colon X\to Y$ heißt
+\begin{enumerate}[label=(\arabic*)]
+  \item \textbf{injektiv}, falls für alle $x_1,x_2\in X$, $x_1\neq x_2$ folgt, dass $f(x_1)\neq f(x_2)$ (Injektion),
+  \item \textbf{surjektiv}, falls es zu jedem $y\in Y$ ein $x\in X$ mit $f(x)=y$ gibt (Surjektion),
+  \item \textbf{bijektiv}, falls $f$ injektiv und surjektiv ist (Bijektion).
+\end{enumerate}}
+\item[] \textbf{Def. 1.9}\hfill{\scriptsize\textcolor{gray}{W2 Dienstag 27.10.}}\\
+{\small Seien $X,Y$ beliebige Mengen.
+\begin{enumerate}[label=(\arabic*)]
+  \item $X$ und $Y$ heißen \textbf{gleichmächtig}, wenn es eine Bijektion $f\colon X\to Y$ gibt. In Zeichen: $|X| = |Y|$.
+  \item $X$ ist \textbf{höchstens so mächtig} wie $Y$, wenn es eine Injektion $f\colon X\to Y$ gibt: $|X|\le|Y|$.
+  \item $X$ ist \textbf{weniger mächtig} als $Y$, falls $|X|\le|Y|$ und es keine Bijektion $f\colon X\to Y$ gibt: $|X|<|Y|$.
+\end{enumerate}}
+\item[] \textbf{Satz 1.11}\hfill{\scriptsize\textcolor{gray}{W2 Dienstag 27.10.}}\\
+{\small Es seien $X,Y$ Mengen, $X\neq\emptyset$, $Y\neq\emptyset$. Die folgenden Aussagen sind äquivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item Es gibt eine Injektion $f\colon X\to Y$.
+  \item Es gibt eine Surjektion $g\colon Y\to X$.
+\end{enumerate}}
+\item[] \textbf{Satz 1.12} \textit{(Äquivalenzsatz von Schröder-Bernstein -- Kurzskript S.~8)}\hfill{\scriptsize\textcolor{gray}{W2 Freitag 30.10.}}\\
+{\small Es seien $A$ und $B$ Mengen mit $|A|\le|B|$ und $|B|\le|A|$. Dann gilt $|A| = |B|$.}
+\item[] \textbf{Satz 1.13}\hfill{\scriptsize\textcolor{gray}{W2 Freitag 30.10.}}\\
+{\small Sei $X$ eine unendliche Menge. Dann ist $|\N|\le|X|$, d.\,h.\ es gibt eine Injektion $f\colon\N\to X$.}
+\item[] \textbf{Def. 1.14} \textit{(Kurzskript)}\hfill{\scriptsize\textcolor{gray}{W3 Dienstag 03.11.}}\\
+{\small Eine Menge $X$ heißt \textbf{abzählbar unendlich}, wenn $|X| = |\N|$. Eine Menge heißt \textbf{abzählbar}, wenn sie endlich oder abzählbar unendlich ist. Eine Menge, die nicht abzählbar ist, heißt \textbf{überabzählbar}.}
+\item[] \textbf{Satz 1.15} \textit{(Kurzskript)}\hfill{\scriptsize\textcolor{gray}{W3 Dienstag 03.11.}}\\
+{\small Sei $X\neq\emptyset$. Äquivalent sind: (1) $X$ ist abzählbar; (2) es gibt eine Injektion $X\to\N$; (3) es gibt eine Surjektion $\N\to X$.}
+\item[] \textbf{Satz 1.16}\hfill{\scriptsize\textcolor{gray}{W3 Dienstag 03.11.}}\\
+{\small Das Produkt $\N\times\N$ ist abzählbar unendlich.}
+\item[] \textbf{Satz 1.17}\hfill{\scriptsize\textcolor{gray}{W3 Dienstag 03.11.}}\\
+{\small $\Z$ ist abzählbar unendlich.}
+\item[] \textbf{Satz 1.18}\hfill{\scriptsize\textcolor{gray}{W3 Dienstag 03.11.}}\\
+{\small $\Q$ ist abzählbar.}
+\item[] \textbf{Satz 1.19} \textit{(Cantor)}\hfill{\scriptsize\textcolor{gray}{W3 Dienstag 03.11.}}\\
+{\small $\R$ ist überabzählbar.}
+\item[] \textbf{Satz 1.19} \textit{(Cantor)}\hfill{\scriptsize\textcolor{gray}{W3 Freitag 06.11.}}\\
+{\small $\R$ ist überabzählbar.}
+\item[] \textbf{Satz 1.20} \textit{(Cantor)}\hfill{\scriptsize\textcolor{gray}{W3 Freitag 06.11.}}\\
+{\small Es sei $X$ eine Menge, $\mathcal P(X) = 2^X$ ihre Potenzmenge. Dann gilt $|X|<|2^X|$.\\
+($|X| := \#X$, falls $X$ endlich ist.)}
+\item[] \textbf{Satz 1.21}\hfill{\scriptsize\textcolor{gray}{W3 Freitag 06.11.}}\\
+{\small $|\R| = |2^\N|$ \quad (Übung).}
+\item[] \textbf{Satz 1.22}\hfill{\scriptsize\textcolor{gray}{W3 Freitag 06.11.}}\\
+{\small Seien $X$ und $Y$ beliebige Mengen. So gilt entweder $|X|\le|Y|$ oder $|Y|\le|X|$.}
+\item[] \textbf{Def. 2.1} \textit{(Gruppe)}\hfill{\scriptsize\textcolor{gray}{W3 Freitag 06.11.}}\\
+{\small Eine Menge $G\neq\emptyset$ mit einer Verknüpfung $\cdot\colon G\times G\to G$, $(g_1,g_2)\mapsto g_1\cdot g_2$, heißt \textbf{Gruppe}, falls
+\begin{itemize}
+  \item[(G1)] $(g_1\cdot g_2)\cdot g_3 = g_1\cdot(g_2\cdot g_3)$ \quad (Assoziativität),
+  \item[(G2)] es gibt ein eindeutiges \textbf{neutrales Element} $e\in G$, mit dem $g\cdot e = e\cdot g = g$ $\forall g\in G$ gilt,
+  \item[(G3)] zu jedem $g\in G$ existiert ein eindeutiges \textbf{inverses Element} $g^{-1}\in G$ mit $g\cdot g^{-1} = g^{-1}\cdot g = e$.
+\end{itemize}
+Eine Gruppe heißt \textbf{kommutativ} oder \textbf{abelsch}, falls $g_1\cdot g_2 = g_2\cdot g_1$ $\forall g_1,g_2\in G$.}
+\item[] \textbf{Def. 2.2} \textit{(Körper)}\hfill{\scriptsize\textcolor{gray}{W3 Freitag 06.11.}}\\
+{\small Eine Menge $\K$ mit zwei Verknüpfungen „$+$“ und „$\cdot$“ heißt \textbf{Körper} (engl.\ \emph{field}), falls
+\begin{itemize}
+  \item[(K1)] $(\K,+)$ ist eine abelsche Gruppe mit Neutralelement $0\in\K$, die Null,
+  \item[(K2)] $(\K\setminus\{0\},\cdot)$ ist eine abelsche Gruppe mit Neutralelement $1\in\K$, die Eins,
+  \item[(K3)] Distributivgesetz: $a\cdot(b+c) = ab+ac$ $\forall a,b,c\in\K$.
+\end{itemize}}
+\item[] \textbf{Def. 2.3}\hfill{\scriptsize\textcolor{gray}{W4 Dienstag 10.11.}}\\
+{\small Es sei $X$ eine Menge und „$\le$“ eine Relation auf $X$. Man nennt „$\le$“ eine \textbf{Halbordnung} und $(X,\le)$ eine \textbf{halbgeordnete Menge}, falls für alle $a,b,c\in X$ Folgendes erfüllt ist:
+\begin{enumerate}[label=(\arabic*)]
+  \item $a\le a$ \quad (Reflexivität),
+  \item $a\le b$, $b\le a\Rightarrow a = b$ \quad (Antisymmetrie),
+  \item $a\le b$, $b\le c\Rightarrow a\le c$ \quad (Transitivität).
+\end{enumerate}
+Die Relation „$\le$“ heißt \textbf{Ordnung} (Totalordnung) und $(X,\le)$ eine \textbf{geordnete Menge} (total geordnete Menge), falls zusätzlich gilt:
+\begin{enumerate}[label=(\arabic*),start=4]
+  \item Für alle $a,b\in X$ gilt $a\le b$ oder $b\le a$.
+\end{enumerate}}
+\item[] \textbf{Def. 2.4} \textit{(angeordneter Körper)}\hfill{\scriptsize\textcolor{gray}{W4 Dienstag 10.11.}}\\
+{\small Es sei $(\K,+,\cdot)$ ein Körper mit einer Ordnungsrelation $\le$. Dann heißt $\K$ \textbf{angeordnet}, falls für alle $a,b\in\K$ gilt:
+\begin{enumerate}[label=(\arabic*)]
+  \item $a>b\iff a-b>0$,
+  \item $a>0$, $b>0\Rightarrow a\cdot b>0$.
+\end{enumerate}}
+\item[] \textbf{Satz 2.5}\hfill{\scriptsize\textcolor{gray}{W4 Dienstag 10.11.}}\\
+{\small Es sei $\K$ ein angeordneter Körper. Für alle $a,a',b,b',c\in\K$ gilt:
+\begin{enumerate}[label=(\arabic*)]
+  \item $a<b$, $b<c\Rightarrow a<c$ \quad (Transitivität),
+  \item $a<b$, $c$ beliebig $\Rightarrow a+c<b+c$,
+  \item $a<b$, $a'<b'\Rightarrow a+a'<b+b'$,
+  \item $a<b$, $c>0\Rightarrow a\cdot c<b\cdot c$;\quad $a<b$, $c<0\Rightarrow a\cdot c>b\cdot c$,
+  \item $0\le a<b$, $0\le a'<b'\Rightarrow 0\le a\cdot a'<b\cdot b'$,
+  \item $a\neq0\Rightarrow a^2>0$,
+  \item $1>0$,
+  \item $a>0\Rightarrow a^{-1}>0$,
+  \item $0<a<b\Rightarrow 0<b^{-1}<a^{-1}$.
+\end{enumerate}}
+\item[] \textbf{Satz 2.6}\hfill{\scriptsize\textcolor{gray}{W4 Dienstag 10.11.}}\\
+{\small Sei $(\K,+,\cdot,\le)$ ein angeordneter Körper. Dann gibt es eine Injektion $f\colon\N_0\to\K$ mit den Eigenschaften
+\begin{enumerate}[label=(\arabic*)]
+  \item $f(0_{\N_0}) = 0_\K$,
+  \item $f(n+1_{\N_0}) = f(n)+1_\K$ $\forall n\in\N_0$.
+\end{enumerate}
+Insbesondere gilt $f(1_{\N_0}) = 1_\K$.}
+\item[] \textbf{Satz 2.7} \textit{(Bernoullische Ungleichung)}\hfill{\scriptsize\textcolor{gray}{W4 Dienstag 10.11.}}\\
+{\small Ist $(\K,+,\cdot,\le)$ ein angeordneter Körper, so gilt $\forall x\in\K$, $x>-1$, $x\neq0$ und $n\in\N$, $n\ge2$:
+\[
+(1+x)^n > 1+n\cdot x .
+\]}
+\item[] \textbf{Def. 2.8} \textit{(Kurzskript)}\hfill{\scriptsize\textcolor{gray}{W5 Dienstag 17.11.}}\\
+{\small In einem angeordneten Körper: $\operatorname{sign}x := 1$ für $x>0$, $0$ für $x=0$, $-1$ für $x<0$, und
+\[
+|x| := (\operatorname{sign}x)\cdot x = \begin{cases} x, & x\ge0,\\ -x, & x<0.\end{cases}\qquad\text{Bem.: } |x| = \max\{x,-x\}.
+\]}
+\item[] \textbf{Satz 2.9}\hfill{\scriptsize\textcolor{gray}{W5 Dienstag 17.11.}}\\
+{\small Sei $(\K,+,\cdot,\le)$ ein angeordneter Körper. Dann gilt $\forall x,y\in\K$:
+\begin{enumerate}[label=(\arabic*)]
+  \item $|x|\ge0$, \qquad (2) $|x| = 0\iff x = 0$,
+  \setcounter{enumi}{2}
+  \item $|-x| = |x|$, \qquad (4) $x\le|x|$, $-x\le|x|$,
+  \setcounter{enumi}{4}
+  \item $|x\cdot y| = |x|\cdot|y|$, \qquad (6) $\left|\dfrac xy\right| = \dfrac{|x|}{|y|}$, $y\neq0$.
+\end{enumerate}}
+\item[] \textbf{Satz 2.10} \textit{(Dreiecksungleichung)}\hfill{\scriptsize\textcolor{gray}{W5 Dienstag 17.11.}}\\
+{\small Sei $(\K,+,\cdot,\le)$ ein angeordneter Körper. Dann gilt: $|x+y|\le|x|+|y|$.}
+\item[] \textbf{Kor. 2.11} \textit{(inverse Dreiecksungleichung)}\hfill{\scriptsize\textcolor{gray}{W5 Dienstag 17.11.}}\\
+{\small $\bigl||x|-|y|\bigr|\le|x+y|$.}
+\item[] \textbf{Def. 2.12}\hfill{\scriptsize\textcolor{gray}{W5 Dienstag 17.11.}}\\
+{\small Ein Körper $(\K,+,\cdot)$ heißt \textbf{archimedisch angeordnet}, wenn er angeordnet ist und das \textbf{Archimedische Axiom} gilt: Für jedes $x\in\K$ existiert ein $n\in\N$ mit $n>x$.}
+\item[] \textbf{Satz 2.13}\hfill{\scriptsize\textcolor{gray}{W5 Dienstag 17.11.}}\\
+{\small $(\K,+,\cdot)$ sei archimedisch angeordnet. Dann gilt:
+\begin{enumerate}[label=(\arabic*)]
+  \item Es sei $g\in\K$, $g>0$. Zu jedem $a\in\K$ existiert ein $n\in\N$ mit $n\cdot g>a$.
+  \item Es sei $g\in\K$, $g>1$. Zu jedem $a\in\K$ existiert ein $n\in\N$ mit $g^n = \underbrace{g\cdot g\cdots g}_{n\text{-mal}}>a$.
+  \item Zu jedem $\varepsilon\in\K$, $\varepsilon>0$, existiert ein $n\in\N$ mit $0<\frac1n<\varepsilon$.
+  \item Zu jedem $\varepsilon\in\K$, $\varepsilon>0$, und jedem $g\in\K$, $0<g<1$, existiert ein $n\in\N$ mit $0<g^n<\varepsilon$.
+\end{enumerate}}
+\item[] \textbf{Def. 2.14}\hfill{\scriptsize\textcolor{gray}{W5 Dienstag 17.11.}}\\
+{\small Es sei $(\K,+,\cdot,\le)$ ein angeordneter Körper. Ein \textbf{Dedekindscher Schnitt} ist $(A,B)$, $A\subseteq\K$, $B\subseteq\K$, mit folgenden Eigenschaften:
+\begin{enumerate}[label=(\arabic*)]
+  \item $A\cup B = \K$, $A\cap B = \emptyset$,
+  \item für alle $a\in A$ und $b\in B$ gilt $a\le b$ \quad ($A\le B$),
+  \item $A\neq\emptyset$, $B\neq\emptyset$.
+\end{enumerate}
+Ein $s\in\K$ heißt \textbf{Schnittzahl} zum Dedekindschen Schnitt $(A,B)$, falls $a\le s$ $\forall a\in A$ und $b\ge s$ $\forall b\in B$.}
+\item[] \textbf{Satz 2.15}\hfill{\scriptsize\textcolor{gray}{W5 Dienstag 17.11.}}\\
+{\small Zu jedem Dedekindschen Schnitt $(A,B)$ gibt es höchstens eine Schnittzahl.}
+\item[] \textbf{Def. 2.16}\hfill{\scriptsize\textcolor{gray}{W5 Freitag 20.11.}}\\
+{\small Sei $(\K,+,\cdot,\le)$ ein angeordneter Körper, $A\subseteq\K$, $A\neq\emptyset$ beliebig, $a\in\K$.
+\begin{enumerate}[label=(\arabic*)]
+  \item $a$ heißt \textbf{obere Schranke} von $A$, falls $A\le a$, d.\,h.\ $b\le a$ $\forall b\in A$.
+  \item $A$ heißt \textbf{nach oben beschränkt}, falls es eine obere Schranke gibt.
+  \item $a$ heißt \textbf{kleinste obere Schranke} oder \textbf{Supremum}, wenn $a$ eine obere Schranke von $A$ ist und wenn für jede andere obere Schranke $s$ gilt: $a\le s$. In Zeichen $a = \sup(A)$.
+  \item $a$ heißt \textbf{Maximum} von $A$, falls $a$ eine kleinste obere Schranke von $A$ ist und $a\in A$ gilt. In Zeichen $a = \max(A)$.
+  \item[(5)--(8)] Analog: untere Schranke, nach unten beschränkt, größte untere Schranke = \textbf{Infimum} $a = \inf(A)$, \textbf{Minimum} $a = \min(A)$.
+\end{enumerate}}
+\item[] \textbf{Satz 2.17}\hfill{\scriptsize\textcolor{gray}{W5 Freitag 20.11.}}\\
+{\small Sei $(\K,+,\cdot,\le)$ ein angeordneter Körper, in dem das \textbf{Axiom des Dedekindschen Schnitts} gilt:
+\begin{itemize}
+  \item Zu jedem Dedekindschen Schnitt in $\K$ gibt es eine Schnittzahl.
+\end{itemize}
+Dann hat jede nichtleere nach oben beschränkte Teilmenge von $\K$ ein eindeutiges Supremum, jede nach unten beschränkte Teilmenge ein eindeutiges Infimum.}
+\item[] \textbf{Satz 2.18}\hfill{\scriptsize\textcolor{gray}{W5 Freitag 20.11.}}\\
+{\small Sei $(\K,+,\cdot,\le)$ ein angeordneter Körper, in dem das Axiom vom Dedekindschen Schnitt gilt. Dann gilt auch das Archimedische Axiom, d.\,h.\ für jedes $x\in\K$ existiert ein $n\in\N$ mit $n>x$.}
+\item[] \textbf{Def. } \textit{(Positive Elemente)}\hfill{\scriptsize\textcolor{gray}{W6 Dienstag 24.11.}}\\
+{\small $(A,B)>0\ :\iff\ B\subseteq\Q$ hat eine untere Schranke $s\in\Q$ mit $s>0$.}
+\item[] \textbf{Satz 2.20}\hfill{\scriptsize\textcolor{gray}{W6 Dienstag 24.11.}}\\
+{\small Es sei $x\in\R$, $x\ge0$ und $n\in\N$. Dann existiert eine eindeutig bestimmte Zahl $y\in\R$, $y\ge0$, mit $y^n = x$, die \textbf{$n$-te Wurzel} von $x$: $y = \sqrt[n]x$. (Für $n = 2$: $\sqrt[2]x = \sqrt x$.)}
+\item[] \textbf{Lemma 2.21}\hfill{\scriptsize\textcolor{gray}{W6 Dienstag 24.11.}}\\
+{\small Es seien $y,z\in\R$, $y,z\ge0$ und $n\in\N$. Dann gilt $y>z\Rightarrow y^n>z^n$.}
+\item[] \textbf{Def. 3.2} \textit{($\varepsilon$-Umgebung)}\hfill{\scriptsize\textcolor{gray}{W6 Freitag 27.11.}}\\
+{\small Es sei $a\in\R$ und $\varepsilon>0$. Die Menge
+\[
+U_\varepsilon(a) = \{x\in\R\mid |x-a|<\varepsilon\}
+\]
+heißt \textbf{$\varepsilon$-Umgebung} von $a$.}
+\item[] \textbf{Def. 3.3} \textit{(Konvergenz)}\hfill{\scriptsize\textcolor{gray}{W6 Freitag 27.11.}}\\
+{\small Eine Folge $(a_n)$ mit $a_n\in\R$ heißt \textbf{konvergent} mit \textbf{Grenzwert} $a\in\R$, wenn es zu jedem $\varepsilon>0$ ein $n_0 = n_0(\varepsilon)\in\N$ mit der Eigenschaft gibt, dass
+\[
+a_n\in U_\varepsilon(a)\quad\forall n\ge n_0 .
+\]
+In diesem Fall schreibt man $a = \lim\limits_{n\to\infty}a_n$ oder $a_n\xrightarrow[n\to\infty]{}a$.\\
+Ist $a = 0$, so heißt $(a_n)$ \textbf{Nullfolge}. Eine nicht konvergente Folge heißt \textbf{divergent}.}
+\item[] \textbf{Satz 3.4}\hfill{\scriptsize\textcolor{gray}{W6 Freitag 27.11.}}\\
+{\small Ist $(a_n)$ eine konvergente Folge, so ist der Grenzwert eindeutig bestimmt.}
+\item[] \textbf{Satz 3.5}\hfill{\scriptsize\textcolor{gray}{W6 Freitag 27.11.}}\\
+{\small Jede konvergente Folge ist beschränkt, d.\,h.\ $\{a_n\mid n\in\N\}$ ist beschränkt.}
+\item[] \textbf{Satz 3.6}\hfill{\scriptsize\textcolor{gray}{W6 Freitag 27.11.}}\\
+{\small Es seien $(a_n)$ und $(b_n)$ konvergente Folgen. Dann gilt:
+\begin{enumerate}[label=(\arabic*)]
+  \item $(a_n+b_n)$ ist konvergent mit $\lim\limits_{n\to\infty}(a_n+b_n) = \lim\limits_{n\to\infty}a_n+\lim\limits_{n\to\infty}b_n$.
+  \item $(a_n-b_n)$ ist konvergent mit $\lim\limits_{n\to\infty}(a_n-b_n) = \lim\limits_{n\to\infty}a_n-\lim\limits_{n\to\infty}b_n$.
+\end{enumerate}}
+\item[] \textbf{Satz 3.7}\hfill{\scriptsize\textcolor{gray}{W6 Freitag 27.11.}}\\
+{\small Es seien $(a_n)$ und $(b_n)$ konvergent mit $a = \lim a_n$, $b = \lim b_n$ und $\lambda\in\R$ beliebig. Dann gilt:
+\begin{enumerate}[label=(\arabic*)]
+  \item $(a_n\cdot b_n)$ ist konvergent mit $\lim\limits_{n\to\infty}a_nb_n = a\cdot b$.
+  \item Die Folge $(\lambda a_n)$ ist konvergent mit $\lim\limits_{n\to\infty}(\lambda a_n) = \lambda\cdot a$.
+  \item Gilt $b_n\neq0$ $\forall n\in\N$ und $b\neq0$, so ist $(1/b_n)$ konvergent und $\lim\limits_{n\to\infty}\frac1{b_n} = \frac1b$.
+  \item Gilt $b_n\neq0$ $\forall n\in\N$ und $b\neq0$, so ist $\bigl(\frac{a_n}{b_n}\bigr)$ konvergent mit $\lim\limits_{n\to\infty}\frac{a_n}{b_n} = \frac ab$.
+\end{enumerate}}
+\end{itemize}
+\clearpage
+\section*{Teil 2: Beweistechniken und Standardtricks}
+\input{tech_ana1}
+\end{document}

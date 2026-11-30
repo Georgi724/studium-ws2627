@@ -1,0 +1,85 @@
+\input{preamble}
+\setheader{Lineare Algebra 1 · WS 26/27}{Woche 4 · Freitag, 13.11.2026}
+\begin{document}
+\skripttitel{Lineare Algebra 1}{Woche 4, Freitag}{13.11.2026}{Beispiele für Unterräume · Unterraumkriterium · Familien · Durchschnitte von Unterräumen}
+
+\luecke{Für diesen Termin gibt es nur 4 Fotos (ab ca.\ 12:28 Uhr). Was vorher an der Tafel stand, fehlt also wahrscheinlich.}
+
+\begin{beispiel}{3.5}{Unterräume}
+Sei $V$ ein $K$-Vektorraum.
+\begin{enumerate}[label=\alph*)]
+  \item $\{0\}\subseteq V$ und $V\subseteq V$ sind $K$-Unterräume.
+  \item Ist $v\in V$, so ist $Kv = \{\lambda v\mid \lambda\in K\}$ ein $K$-Unterraum. Ist $v\neq 0$, spricht man von der von $v$ \textbf{aufgespannten Gerade} in $V$.
+  \begin{center}
+  \begin{tikzpicture}[scale=0.8,>=Stealth]
+    \draw[->] (-2,0)--(2.4,0); \draw[->] (0,-1.3)--(0,1.7) node[right] {\small $\R^2$};
+    \draw (-2,-1.1)--(2.2,1.21);
+    \fill (1.3,0.715) circle (1.6pt) node[above left] {$v$};
+    \fill (0.65,0.357) circle (1pt);
+  \end{tikzpicture}
+  \end{center}
+  \item $\R$ ist ein $\Q$-Unterraum von $\C$.
+  \item Seien $0\le m\le n$ natürliche Zahlen. Dann ist
+  \[
+  \left\{\begin{pmatrix}x_1\\ \vdots\\ x_m\\ 0\\ \vdots\\ 0\end{pmatrix}\in K^n \;\middle|\; x_i\in K \text{ für } i=1,\dots,m\right\}\subseteq K^n
+  \]
+  ein $K$-Unterraum.
+  \item Sei $I$ eine Menge und sei
+  \[
+  K^{(I)} = \{f\colon I\to K \mid f(i) = 0 \text{ für fast alle } i\in I\}\subseteq K^I .
+  \]
+  Der Begriff „fast alle“ bedeutet „alle bis auf endlich viele“. Dann ist $K^{(I)}\subseteq K^I$ ein $K$-Unterraum. Er heißt auch der \textbf{freie $K$-Vektorraum auf der Menge $I$}.\\
+  Ist $I$ endlich, so gilt $K^{(I)} = K^I$. Ist $I$ nicht endlich, gilt $K^{(I)}\subsetneq K^I$.
+\end{enumerate}
+\end{beispiel}
+
+\begin{ergaenzung}
+Beispiel zu e) mit $I=\N$: Die Folge $(1,2,0,0,0,\dots)$ liegt in $K^{(\N)}$, die konstante Folge $(1,1,1,\dots)$ liegt in $K^{\N}$, aber nicht in $K^{(\N)}$.
+\end{ergaenzung}
+
+\begin{prop}{3.6}{Unterraumkriterium}
+Sei $V$ ein $K$-Vektorraum. Eine nicht-leere Teilmenge $U\subseteq V$ ist genau dann ein $K$-Unterraum, wenn folgende Eigenschaften gelten:
+\begin{enumerate}[label=(\roman*)]
+  \item Für alle $u,v\in U$ ist auch $u+v\in U$.
+  \item Für alle $u\in U$ und alle $\lambda\in K$ ist auch $\lambda u\in U$.
+\end{enumerate}
+\end{prop}
+
+\begin{beweis}
+„$\Rightarrow$“: Folgt direkt aus der Definition von Unterraum.
+
+„$\Leftarrow$“: Nach Def.\ ist nur zu zeigen, dass $U\subseteq V$ eine Untergruppe ist. Dazu wollen wir Lemma~2.18 anwenden. Zu zeigen ist also:
+\begin{enumerate}[label=(\arabic*)]
+  \item $U\neq\emptyset$ und
+  \item für $u,v\in U$ ist auch $u-v\in U$.
+\end{enumerate}
+Nach Annahme gilt (1). Nach Prop.~3.3 gilt $-v = (-1)v$. Also $-v\in U$ nach (ii). Wegen (i) gilt dann auch $u-v\in U$. Also gilt (2), und $U\subseteq V$ ist eine Untergruppe.
+\end{beweis}
+
+\begin{ergaenzung}
+In der Praxis prüft man meistens so: $0\in U$ (dann ist $U\neq\emptyset$), abgeschlossen unter $+$ und abgeschlossen unter Skalarmultiplikation.
+\end{ergaenzung}
+
+\begin{definition}{3.7}{Familie}
+Seien $I,M$ Mengen. Eine (\textbf{über $I$ indizierte}) \textbf{Familie} $(m_i)_{i\in I}$ in $M$ ist eine Abbildung $I\to M$, $i\mapsto m_i$. Die Menge aller durch $I$ indizierten Familien in $M$ ist also $M^I$.
+\end{definition}
+
+Ist $I=\{1,\dots,r\}$ endlich, so ist eine über $I$ indizierte Familie genau ein $r$-Tupel $(m_1,\dots,m_r)$ von Elementen von $M$, und $M^I = M^r$.
+
+\begin{prop}{3.8}{Durchschnitt von Unterräumen}
+Sei $V$ ein $K$-Vektorraum und sei $(U_i)_{i\in I}$ eine Familie von $K$-Unterräumen von $V$. Dann ist auch
+\[
+\bigcap_{i\in I} U_i = \{v\in V\mid \text{für alle } i\in I \text{ gilt } v\in U_i\}\subseteq V
+\]
+ein $K$-Unterraum.
+\end{prop}
+
+\begin{beweis}
+Da $0\in U_i$ für alle $i$, ist $\bigcap_{i\in I} U_i$ nicht-leer. Seien $u,v\in\bigcap_{i\in I}U_i$ und $\lambda\in K$. D.\,h.\ für alle $i\in I$ ist $u,v\in U_i$ und damit auch $u+v\in U_i$ und $\lambda u\in U_i$. Also $u+v\in\bigcap_{i\in I}U_i$ und $\lambda u\in\bigcap_{i\in I}U_i$. Mit Prop.~3.6 folgt die Behauptung.
+\end{beweis}
+
+\begin{ergaenzung}
+Für Vereinigungen gilt das nicht: Zwei verschiedene Geraden durch $0$ im $\R^2$ sind Unterräume. Ihre Vereinigung ist keiner, denn die Summe zweier Vektoren, je einer von jeder Geraden, liegt auf keiner der beiden.
+\end{ergaenzung}
+
+\end{document}

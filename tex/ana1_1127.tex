@@ -1,0 +1,155 @@
+\input{preamble}
+\setheader{Analysis 1 · WS 26/27}{Woche 6 · Freitag, 27.11.2026}
+\begin{document}
+\skripttitel{Analysis 1}{Woche 6, Freitag}{27.11.2026}{Kap.~3 Folgen · $\varepsilon$-Umgebung · Konvergenz · Eindeutigkeit des Grenzwerts · Beispiele · Beschränktheit · Grenzwertsätze}
+\quelle{6 Tafelfotos + Kurzskript S.~17--18.}
+
+\luecke{Der Anfang der Vorlesung ist nicht fotografiert. Wahrscheinlich das Ende des Beweises von Satz~2.20 (Fall $y^n<x$, siehe Skript vom Dienstag) und Def.~3.1. Def.~3.1 steht unten aus dem Kurzskript.}
+
+\section*{Kapitel 3 \quad Folgen}
+\subsection*{3.1 \quad Folgen und ihre Grenzwerte}
+
+\begin{zsf}
+\textbf{Definition 3.1 (Kurzskript).} Eine Abbildung $f\colon\N\to\R$ (oder $\N_0\to\R$ oder $\Z\to\R$) heißt \textbf{Folge}. Ist $a_n := f(n)$, so schreibt man $(a_n)$ oder $(a_n)_{n\in\N}$ statt $f$.
+\end{zsf}
+
+\begin{definition}{3.2}{$\varepsilon$-Umgebung}
+Es sei $a\in\R$ und $\varepsilon>0$. Die Menge
+\[
+U_\varepsilon(a) = \{x\in\R\mid |x-a|<\varepsilon\}
+\]
+heißt \textbf{$\varepsilon$-Umgebung} von $a$.
+\end{definition}
+
+\begin{definition}{3.3}{Konvergenz}
+Eine Folge $(a_n)$ mit $a_n\in\R$ heißt \textbf{konvergent} mit \textbf{Grenzwert} $a\in\R$, wenn es zu jedem $\varepsilon>0$ ein $n_0 = n_0(\varepsilon)\in\N$ mit der Eigenschaft gibt, dass
+\[
+a_n\in U_\varepsilon(a)\quad\forall n\ge n_0 .
+\]
+In diesem Fall schreibt man $a = \lim\limits_{n\to\infty}a_n$ oder $a_n\xrightarrow[n\to\infty]{}a$.\\
+Ist $a = 0$, so heißt $(a_n)$ \textbf{Nullfolge}. Eine nicht konvergente Folge heißt \textbf{divergent}.
+\end{definition}
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw[->] (0,0)--(8,0);
+\foreach \x/\l in {0.8/a_1,2/a_2,3.1/a_3,5.2/a_n} {\draw (\x,0.1)--(\x,-0.1) node[below]{$\l$};}
+\draw[thick] (5.7,0.15)--(5.7,-0.15) node[below]{$a$};
+\draw (4.9,0.25) node{(}; \draw (6.5,0.25) node{)};
+\node[above] at (5.7,0.35) {\small $U_\varepsilon(a)$};
+\end{tikzpicture}
+\end{center}
+
+\begin{ergaenzung}
+\textbf{So liest man Def.~3.3:} „Egal wie klein $\varepsilon$ ist, ab einem Index $n_0$ liegen \emph{alle} Folgenglieder näher als $\varepsilon$ an $a$.“ Das $n_0$ darf von $\varepsilon$ abhängen, deshalb $n_0(\varepsilon)$. Gleichwertig: $|a_n-a|<\varepsilon$ für alle $n\ge n_0$.\\
+\textbf{Typisches Missverständnis:} „Kommt beliebig nah ran“ reicht nicht. Die Folge muss ab $n_0$ \emph{für immer} in der Umgebung bleiben. Endlich viele Ausreißer am Anfang sind dagegen egal.
+\end{ergaenzung}
+
+\begin{satz}{3.4}{}
+Ist $(a_n)$ eine konvergente Folge, so ist der Grenzwert eindeutig bestimmt.
+\end{satz}
+\begin{beweis}
+Annahme: Es gäbe zwei Grenzwerte $a\neq a'$. Setze $\delta := |a-a'|>0$. Dann gibt es ein $n_1\in\N$ mit $|a_n-a|<\delta/2$ $\forall n\ge n_1$, und es gibt ein $n_2\in\N$ mit $|a_n-a'|<\delta/2$ $\forall n\ge n_2$. Setze $n_3 := \max\{n_1,n_2\}$. Für alle $n\ge n_3$ gilt
+\[
+\delta = |a-a'| = |a-a_n-(a'-a_n)|\le|a-a_n|+|a'-a_n|<\frac\delta2+\frac\delta2 = \delta .
+\]
+Widerspruch.
+\end{beweis}
+
+\begin{beispiel}{}{}
+\begin{enumerate}[label=(\arabic*)]
+  \item Sei $a_n = a$ $\forall n\in\N$ (konstante Folge) $\Rightarrow\lim\limits_{n\to\infty}a_n = a$.
+  \item Sei $a_n = (-1)^n$ $\forall n\in\N$. Diese Folge ist \textbf{divergent}.\\
+  Annahme: $\lim a_n = a$ für ein $a\in\R$. Dann gibt es für jedes $\varepsilon$ mit $0<\varepsilon<1$ ein $n_0\in\N$ mit $a_n\in U_\varepsilon(a)$ $\forall n\ge n_0$. Widerspruch.
+  \item $a_n = \frac1n$ $\forall n\in\N$ (\textbf{harmonische Folge}) ist eine Nullfolge.
+  \item $a_n = a^n$ (\textbf{geometrische Folge}), $a\in\R$ beliebig, siehe unten.
+\end{enumerate}
+\end{beispiel}
+
+\begin{ergaenzung}
+\textbf{Warum (2) ein Widerspruch ist:} Für $n\ge n_0$ liegen $a_n$ und $a_{n+1}$ beide in $U_\varepsilon(a)$. Aber sie haben Abstand $2$:
+$2 = |a_n-a_{n+1}|\le|a_n-a|+|a-a_{n+1}|<2\varepsilon<2$.
+\end{ergaenzung}
+
+\begin{beweis}[Beweis zu (3)]
+Sei $\varepsilon>0$ beliebig. Dann gibt es ein $n_0\in\N$ mit $\frac1{n_0}<\varepsilon$ (Archimedisches Axiom, Satz~2.13\,(3)). Für alle $n\in\N$, $n\ge n_0$, gilt $\frac1n\le\frac1{n_0}<\varepsilon$, also $a_n = \frac1n\in U_\varepsilon(0)$ $\forall n\ge n_0$.
+\end{beweis}
+
+\textbf{(4) Geometrische Folge $a_n = a^n$.}\\
+\textbf{(a)} Sei $a\neq0$, $0<|a|<1$, und sei $\varepsilon>0$ beliebig. Dann gibt es ein $n_0\in\N$ mit $|a^{n_0}|<\varepsilon$ (Satz~2.13\,(4)). Für alle $n\in\N_0$, $n\ge n_0$, gilt
+\[
+|a^n| = |a^{n_0}\cdot a^{n-n_0}| = |a^{n_0}|\cdot\underbrace{|a|^{n-n_0}}_{\le1}<\varepsilon\quad\Rightarrow\quad\lim_{n\to\infty}a_n = 0 .
+\]
+(Für $a = 0$ ist die Folge ohnehin konstant $0$.)\\
+\textbf{(b)} Sei $|a| = 1$, also $a = 1$ oder $a = -1$. Für $a = 1$ ist $a_n = 1$, konvergent mit Grenzwert $1$. Für $a = -1$ ist $a_n = (-1)^n$, divergent.\\
+\textbf{(c)} Sei $|a|>1$. Zu jedem $N\in\N$ gibt es ein $n\in\N$ mit $|a^n|>N$ (Satz~2.13\,(2)). Also ist $(a_n)$ unbeschränkt und deshalb nach Satz~3.5 divergent.
+
+\begin{satz}{3.5}{}
+Jede konvergente Folge ist beschränkt, d.\,h.\ $\{a_n\mid n\in\N\}$ ist beschränkt.
+\end{satz}
+\begin{beweis}
+Sei $(a_n)$ eine konvergente Folge mit $a = \lim a_n$. Wähle $\varepsilon = 1$: Es gibt ein $n_0\in\N$ mit $|a-a_n|<1$ $\forall n\ge n_0$. Daraus folgt
+\[
+|a_n| = |a+(a_n-a)|\le|a|+|a_n-a|<|a|+1\quad\forall n\ge n_0 .
+\]
+Also ist $S := \max\{|a|+1,\ |a_1|,\dots,|a_{n_0-1}|\}$ eine Schranke für $(a_n)$, d.\,h.\ $|a_n|\le S$ $\forall n$.
+\end{beweis}
+\begin{ergaenzung}
+\textbf{Kontraposition, sehr nützlich:} \emph{Eine unbeschränkte Folge ist divergent.} Die Umkehrung gilt nicht: $(-1)^n$ ist beschränkt, aber divergent.
+\end{ergaenzung}
+
+\begin{satz}{3.6}{}
+Es seien $(a_n)$ und $(b_n)$ konvergente Folgen. Dann gilt:
+\begin{enumerate}[label=(\arabic*)]
+  \item $(a_n+b_n)$ ist konvergent mit $\lim\limits_{n\to\infty}(a_n+b_n) = \lim\limits_{n\to\infty}a_n+\lim\limits_{n\to\infty}b_n$.
+  \item $(a_n-b_n)$ ist konvergent mit $\lim\limits_{n\to\infty}(a_n-b_n) = \lim\limits_{n\to\infty}a_n-\lim\limits_{n\to\infty}b_n$.
+\end{enumerate}
+\end{satz}
+\begin{beweis}
+(1) Es sei $a := \lim a_n$, $b := \lim b_n$, und $\varepsilon>0$ beliebig. Dann gibt es $n_1,n_2\in\N$ mit $|a_n-a|<\frac\varepsilon2$ $\forall n\ge n_1$ und $|b_n-b|<\frac\varepsilon2$ $\forall n\ge n_2$. Setze $n_0 := \max\{n_1,n_2\}$. Für alle $n\ge n_0$ gilt
+\[
+|(a+b)-(a_n+b_n)| = |a-a_n+b-b_n|\le|a-a_n|+|b-b_n|<\frac\varepsilon2+\frac\varepsilon2 = \varepsilon .
+\]
+(2) genauso.
+\end{beweis}
+\begin{ergaenzung}
+\textbf{Der $\varepsilon/2$-Trick} und „$n_0 := \max\{n_1,n_2\}$“ kommen in fast jedem Beweis mit zwei Folgen vor: Jede Folge bekommt die Hälfte der Toleranz, und man wartet, bis \emph{beide} nah genug sind.
+\end{ergaenzung}
+
+\begin{satz}{3.7}{}
+Es seien $(a_n)$ und $(b_n)$ konvergent mit $a = \lim a_n$, $b = \lim b_n$ und $\lambda\in\R$ beliebig. Dann gilt:
+\begin{enumerate}[label=(\arabic*)]
+  \item $(a_n\cdot b_n)$ ist konvergent mit $\lim\limits_{n\to\infty}a_nb_n = a\cdot b$.
+  \item Die Folge $(\lambda a_n)$ ist konvergent mit $\lim\limits_{n\to\infty}(\lambda a_n) = \lambda\cdot a$.
+  \item Gilt $b_n\neq0$ $\forall n\in\N$ und $b\neq0$, so ist $(1/b_n)$ konvergent und $\lim\limits_{n\to\infty}\frac1{b_n} = \frac1b$.
+  \item Gilt $b_n\neq0$ $\forall n\in\N$ und $b\neq0$, so ist $\bigl(\frac{a_n}{b_n}\bigr)$ konvergent mit $\lim\limits_{n\to\infty}\frac{a_n}{b_n} = \frac ab$.
+\end{enumerate}
+\end{satz}
+\begin{beweis}[Beweis (Anfang an der Tafel)]
+(1)\ $|ab-a_nb_n| = |a\,(b-b_n)+b_n\,(a-a_n)|\le|a|\cdot|b-b_n|+\underbrace{|b_n|}_{\le S}\cdot|a-a_n|$ für ein $S\ge0$ (Satz~3.5) \dots
+\end{beweis}
+
+\luecke{Der Rest des Beweises ist nicht fotografiert. Auf dem letzten Foto steht der Vermerk „Beweise fehlen!“.}
+\begin{ergaenzung}
+\textbf{Vervollständigung (Standardbeweis):}\\
+\textbf{(1)} Sei $\varepsilon>0$. Wähle $n_1$ mit $|b-b_n|<\frac{\varepsilon}{2(|a|+1)}$ und $n_2$ mit $|a-a_n|<\frac{\varepsilon}{2(S+1)}$ für alle $n$ ab dort. Für $n\ge\max\{n_1,n_2\}$:
+\[
+|ab-a_nb_n|\le|a|\frac{\varepsilon}{2(|a|+1)}+S\frac{\varepsilon}{2(S+1)}<\frac\varepsilon2+\frac\varepsilon2 = \varepsilon .
+\]
+(Das „$+1$“ im Nenner verhindert Division durch $0$, falls $a = 0$ oder $S = 0$.)\\
+\textbf{(2)} Folgt aus (1) mit der konstanten Folge $b_n = \lambda$.\\
+\textbf{(3)} Wegen $b\neq0$ gibt es $n_1$ mit $|b_n-b|<\frac{|b|}2$ für $n\ge n_1$, also $|b_n|\ge|b|-|b-b_n|>\frac{|b|}2$. Zu $\varepsilon>0$ wähle $n_2$ mit $|b_n-b|<\frac{\varepsilon|b|^2}2$. Für $n\ge\max\{n_1,n_2\}$:
+\[
+\Bigl|\frac1{b_n}-\frac1b\Bigr| = \frac{|b-b_n|}{|b_n|\,|b|}<\frac{2}{|b|^2}\,|b-b_n|<\varepsilon .
+\]
+\textbf{(4)} $\frac{a_n}{b_n} = a_n\cdot\frac1{b_n}$, also (1) und (3).
+\end{ergaenzung}
+
+\begin{zsf}
+\textbf{Anwendung (Kurzskript):} Bei Brüchen durch die höchste Potenz von $n$ kürzen und dann die Sätze 3.6/3.7 benutzen:
+\[
+\lim_{n\to\infty}\frac{(n+1)(n^2-1)}{(2n+1)(3n^2+1)} = \lim_{n\to\infty}\frac{(1+\frac1n)(1-\frac1{n^2})}{(2+\frac1n)(3+\frac1{n^2})} = \frac{1\cdot1}{2\cdot3} = \frac16 .
+\]
+\end{zsf}
+
+\end{document}

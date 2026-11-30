@@ -1,0 +1,88 @@
+\input{preamble}
+\setheader{Analysis 1 · WS 26/27}{Woche 1 · Freitag, 23.10.2026}
+\begin{document}
+\skripttitel{Analysis 1}{Woche 1, Freitag}{23.10.2026}{Binomischer Lehrsatz · Pascalsches Dreieck (Kurzskript Kap.~1.2)}
+\quelle{Nur 1 Tafelfoto (gegen Ende der Vorlesung) + Kurzskript Kap.~1.1--1.2 für Aussagen und Nummerierung.}
+
+\luecke{Zu Woche 1 gibt es nur ein einziges Foto. Kap.~1.1--1.2 ist unten aus der Zusammenfassung ergänzt.}
+\begin{zsf}
+\textbf{1.1 Peano-Axiome.} $\N := \{1,2,3,\dots\}$, $\N_0 := \N\cup\{0\}$. $\N_0$ hat ein ausgezeichnetes Element $0$ und eine Nachfolgerabbildung $f\colon\N_0\to\N_0$ mit\\
+(P1) $0$ ist kein Nachfolger, und $f$ ist injektiv;\\
+(P2) (Induktionsaxiom) Ist $M\subseteq\N_0$ mit $0\in M$ und $n\in M\Rightarrow f(n)\in M$, so ist $M = \N_0$.\\
+Rekursiv: $n+0 := n$, $n+f(m) := f(n+m)$; \ $n\cdot0 := 0$, $n\cdot f(m) := n\cdot m+n$; \ $n\le m:\iff\exists d\in\N_0$ mit $n+d = m$ (dann $m-n := d$).
+
+\textbf{Satz 1.1 (Division mit Rest).} Zu $m\in\N$, $n\in\N_0$ gibt es eindeutige $k,\ell\in\N_0$, $\ell<m$, mit $n = km+\ell$.\\
+\textit{Beweis.} Existenz per Induktion über $n$: $n=0$: $k=\ell=0$. Aus $n = km+\ell$ folgt $n+1 = km+(\ell+1)$; ist $\ell+1<m$ fertig, ist $\ell+1 = m$, dann $n+1 = (k+1)m+0$. Eindeutigkeit: Aus $k_1m+\ell_1 = k_2m+\ell_2$ mit $k_1>k_2$ folgt $m\le(k_1-k_2)m = \ell_2-\ell_1<m$. Widerspruch, also $k_1=k_2$, $\ell_1=\ell_2$.
+
+\textbf{Satz 1.2 (Wohlordnung).} Jede nichtleere $M\subseteq\N_0$ hat ein kleinstes Element.\\
+\textit{Beweis.} Hat $M$ kein Minimum, zeige per Induktion, dass $N := \{n\mid n<m\ \forall m\in M\} = \N_0$. Dann wäre $m<m$ für jedes $m\in M$. Widerspruch.
+
+\textbf{Satz 1.3.} $\N_0$ ist nicht nach oben beschränkt.
+
+\textbf{Satz 1.4 (Vollständige Induktion).} Ist $A(0)$ wahr und gilt $A(n)\Rightarrow A(n+1)$ für alle $n$, so gilt $A(n)$ für alle $n\in\N_0$. \textit{Beweis:} (P2) mit $M := \{n\mid A(n)\text{ wahr}\}$.\\
+\textit{Bem.:} Induktion kann auch bei $n_0\in\Z$ beginnen.
+
+\textbf{Satz 1.5, 1.6.} Assoziativität und Kommutativität der Addition auf $\N_0$ (per Induktion).
+
+\textbf{Satz 1.7 (starke Induktion).} Ist $A(1)$ wahr und folgt für jedes $k>1$ aus allen $A(p)$, $1\le p<k$, auch $A(k)$, so gilt $A(n)$ für alle $n\in\N$.\\
+Anwendung: Jedes $n\ge2$ ist ein Produkt von Primzahlen (ist $n = m\ell$ mit $1<m,\ell<n$, wende die Annahme auf $m$ und $\ell$ an).
+
+\textbf{Beispiele:} $\sum_{k=1}^n k = \frac{n(n+1)}2$; \ $\sum_{k=0}^n x^k = \frac{1-x^{n+1}}{1-x}$ ($x\neq1$); \ $n^2-1\le 2^n$.
+\end{zsf}
+
+\begin{beispiel}{}{Binomischer Lehrsatz -- Kurzskript S.~7}
+Es sei $n\in\N_0$ und $a,b\in\R$. Dann gilt
+\[
+(a+b)^n = \sum_{j=0}^n\binom nj a^j b^{n-j}\qquad\text{mit}\qquad \binom nj = \frac{n!}{j!\,(n-j)!}.
+\]
+Hier ist $n! := 1\cdot 2\cdot\ldots\cdot n$ für $n\in\N$ und $0! = 1$.
+\end{beispiel}
+
+\begin{beweis}[Beweis (Induktion nach $n$)]
+\textit{Induktionsanfang} $n=0$: $(a+b)^0 = 1 = \binom00 a^0b^0$.
+
+\textit{Induktionsschritt} $n\to n+1$: Es gelte die Formel für $n$. Dann
+\[
+(a+b)^{n+1} = (a+b)^n\cdot a + (a+b)^n\cdot b .
+\]
+Für die beiden Summanden gilt
+\begin{align*}
+(a+b)^n\cdot a &= \sum_{j=0}^n\binom nj a^{j+1}b^{n-j} = \binom nn a^{n+1} + \sum_{j=0}^{n-1}\binom nj a^{j+1}b^{n-j} \overset{\ell = j+1}{=} a^{n+1} + \sum_{\ell=1}^{n}\binom n{\ell-1}a^\ell b^{n-\ell+1},\\
+(a+b)^n\cdot b &= \sum_{j=0}^n\binom nj a^{j}b^{n-j+1} = b^{n+1} + \sum_{j=1}^{n}\binom nj a^{j}b^{n-j+1} \overset{\ell = j}{=} b^{n+1} + \sum_{\ell=1}^{n}\binom n\ell a^\ell b^{n-\ell+1}.
+\end{align*}
+Zusammen:
+\[
+(a+b)^{n+1} = a^{n+1} + \sum_{\ell=1}^n\left(\binom n{\ell-1}+\binom n\ell\right)a^\ell b^{n-\ell+1} + b^{n+1}\qquad(\ast)
+\]
+\textbf{Behauptung:} $\displaystyle\binom n{\ell-1}+\binom n\ell = \binom{n+1}\ell$.
+
+\textit{Beweis der Behauptung:}
+\begin{align*}
+\binom n{\ell-1}+\binom n\ell &= \frac{n!}{(\ell-1)!\,(n-\ell+1)!} + \frac{n!}{\ell!\,(n-\ell)!}
+= \frac{n!}{(\ell-1)!\,(n-\ell)!}\left(\frac1{n-\ell+1}+\frac1\ell\right)\\
+&= \frac{n!}{(\ell-1)!\,(n-\ell)!}\cdot\underbrace{\frac{\ell+n-\ell+1}{\ell\,(n-\ell+1)}}_{=\frac{n+1}{\ell(n-\ell+1)}}
+= \frac{(n+1)!}{\ell!\,(n-\ell+1)!} = \binom{n+1}\ell .
+\end{align*}
+Setzt man das in $(\ast)$ ein, und benutzt $a^{n+1} = \binom{n+1}{n+1}a^{n+1}b^0$, $b^{n+1} = \binom{n+1}0a^0b^{n+1}$, so folgt
+\[
+(a+b)^{n+1} = \sum_{\ell=0}^{n+1}\binom{n+1}\ell a^\ell b^{n+1-\ell}.
+\]
+\end{beweis}
+
+\subsection*{Pascalsches Dreieck}
+Die Formel $\binom n{\ell-1}+\binom n\ell = \binom{n+1}\ell$ begründet das Pascalsche Dreieck: Jede Zahl ist die Summe der beiden darüber.
+\begin{center}
+\begin{tabular}{lc@{\hspace{2.2cm}}c}
+$n=0$ & $1$ & $\binom00$\\[2pt]
+$n=1$ & $1\quad 1$ & $\binom10\ \binom11$\\[2pt]
+$n=2$ & $1\quad 2\quad 1$ & $\binom20\ \binom21\ \binom22$\\[2pt]
+$n=3$ & $1\quad 3\quad 3\quad 1$ & $\binom30\ \binom31\ \binom32\ \binom33$
+\end{tabular}
+\end{center}
+
+\begin{ergaenzung}
+Kontrolle: $(a+b)^2 = a^2+2ab+b^2$ (Zeile $n=2$), $(a+b)^3 = a^3+3a^2b+3ab^2+b^3$ (Zeile $n=3$).\\
+Typischer Trick im Beweis: Indexverschiebung $\ell = j+1$, damit beide Summen dieselben Potenzen $a^\ell b^{n-\ell+1}$ haben und man sie zusammenfassen kann.
+\end{ergaenzung}
+
+\end{document}

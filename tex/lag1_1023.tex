@@ -1,0 +1,144 @@
+\input{preamble}
+\DeclareMathOperator{\Abb}{Abb}
+\setheader{Lineare Algebra 1 · WS 26/27}{Woche 1 · Freitag, 23.10.2026}
+\begin{document}
+\skripttitel{Lineare Algebra 1}{Woche 1, Freitag}{23.10.2026}{Relationen · Abbildungen (formal) · Bild und Urbild · injektiv/surjektiv/bijektiv · Komposition · Umkehrabbildung}
+\quelle{5 Tafelfotos (ab Def.~1.10\,c) + Max' Mitschrift (S.\,4--6) für den Anfang der Vorlesung.}
+
+\begin{definition}{1.6}{Relation, Abbildung}
+Seien $M,N$ Mengen. Eine \textbf{Relation} zwischen $M$ und $N$ ist eine Teilmenge $R\subseteq M\times N$. Man schreibt $m\sim_R n$ für $(m,n)\in R$. Ist $M=N$, sprechen wir von einer Relation auf $M$.
+
+Eine \textbf{Abbildung} $f$ von $M$ nach $N$ ($f\colon M\to N$) ist ein Tripel $(M,N,R_f)$, bestehend aus einer Menge $M$ (\textbf{Definitionsbereich} oder Quelle von $f$), einer Menge $N$ (\textbf{Wertebereich} oder Ziel) und einer Relation $R_f\subseteq M\times N$ mit der Eigenschaft:
+\[
+\text{Für jedes } x\in M \text{ gibt es genau ein } y\in N \text{ mit } (x,y)\in R_f.
+\]
+Man schreibt in diesem Fall $f(x)=y$ oder $x\mapsto y$.\\
+Wir bezeichnen die Menge aller Abbildungen von $M$ nach $N$ mit $\Abb(M,N)$.
+\end{definition}
+
+\begin{beispiel}{}{}
+$R = \{(x,y)\mid x\le y\}\subseteq\R\times\R$ ist eine Relation auf $\R$; $x\sim_R y$ ist äquivalent zu $x\le y$.
+\end{beispiel}
+
+\begin{bemerkung}{}{}
+Ist $f\colon M\to N$ eine Abbildung mit zugehöriger Relation $R_f$, so kann man sich $R_f$ als \textbf{Graphen} von $f$ vorstellen.
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \draw[->] (0,0)--(4,0) node[right] {$M$}; \draw[->] (0,0)--(0,2.5) node[above] {$N$};
+  \fill (1.2,1.8) circle (1.5pt); \fill (2.8,1.0) circle (1.5pt);
+  \draw[dashed] (1.2,0) node[below] {$x$} -- (1.2,1.8) -- (0,1.8) node[left] {$f(x)$};
+  \draw[dashed] (2.8,0) node[below] {$x'$} -- (2.8,1.0) -- (0,1.0) node[left] {$f(x')$};
+\end{tikzpicture}
+\end{center}
+\end{bemerkung}
+
+\luecke{Die Nummern 1.7 und 1.8 kommen in Max' Mitschrift nicht vor. Wahrscheinlich sind es das Beispiel und die Bemerkung oben.}
+
+\begin{beispiel}{1.9}{}
+\begin{enumerate}[label=\alph*)]
+  \item Die \textbf{Identität} $\id_M$ auf $M$ ist die Abbildung $\id_M\colon M\to M$ mit $R_{\id_M} = \{(x,x)\mid x\in M\}\subseteq M\times M$. Also $\id_M(x) = x$ für alle $x\in M$. Ist $M$ aus dem Zusammenhang klar, schreiben wir oft nur $\id$.
+  \item Sei $M=N=\R$ und $R_f = \{(x,x^2)\mid x\in\R\}$. Dies ist die Abbildung $f\colon\R\to\R$ mit $f(x)=x^2$ für $x\in\R$.
+  \item Die beiden Abbildungen $f\colon\N\to\N,\ x\mapsto x^2$ und $g\colon\R\to\R,\ x\mapsto x^2$ sind verschieden ($R_f\neq R_g$). Es gibt keine „Abbildung $f(x)=x^2$“: Quelle und Ziel gehören zur Abbildung immer dazu.
+  \item Ist $M\subseteq N$, so gibt es eine kanonische \textbf{Inklusionsabbildung} $i\colon M\to N$, $i(m) = m$ (als Element von $N$). Hier ist $R = \{(m,n)\in M\times N\mid m=n\}$.
+\end{enumerate}
+\end{beispiel}
+
+\begin{definition}{1.10}{}
+Sei $f\colon M\to N$ eine Abbildung.
+\begin{enumerate}[label=\alph*)]
+  \item Ist $A\subseteq M$, so heißt
+  \[
+  f(A) = \{y\in N\mid \text{es gibt } x\in A \text{ mit } f(x)=y\} = \{f(x)\mid x\in A\}
+  \]
+  das \textbf{Bild} von $A$ unter $f$.
+  \item Ist $B\subseteq N$, so heißt $f^{-1}(B) = \{x\in M\mid f(x)\in B\}$ das \textbf{Urbild} von $B$ unter $f$. Ist $B=\{b\}$, so schreibt man oft $f^{-1}(b) = f^{-1}(\{b\})$.
+  \item $f$ heißt \textbf{injektiv} oder \textbf{Injektion}, falls für alle $m,m'\in M$ aus $f(m)=f(m')$ schon $m=m'$ folgt.
+  \item $f$ heißt \textbf{surjektiv} oder \textbf{Surjektion}, falls $f(M)=N$ gilt.
+  \item $f$ heißt \textbf{bijektiv} oder \textbf{Bijektion}, falls $f$ injektiv und surjektiv ist.
+\end{enumerate}
+\end{definition}
+
+\begin{ergaenzung}
+Vorsicht: $f^{-1}(B)$ ist immer definiert, auch wenn $f$ keine Umkehrabbildung hat. Das Symbol $f^{-1}$ bedeutet hier nur „Urbild“.
+\end{ergaenzung}
+
+\begin{beispiel}{1.11}{}
+\begin{enumerate}[label=\alph*)]
+  \item Die Inklusionsabbildung $\Z\to\Q$ ist injektiv.
+  \item $\Z\times\Z\to\Z$, $(x,y)\mapsto x+y$ ist surjektiv (aber nicht injektiv: $(0,0)\mapsto 0$, $(1,-1)\mapsto 0$).
+  \item $\R\to\R$, $x\mapsto x^3$ ist bijektiv.
+  \item $f\colon\R\to\R$, $x\mapsto x^2$ ist weder injektiv noch surjektiv. Es gilt
+  \[
+  f(\R) = \R_{\ge 0} = \{x\in\R\mid x\ge 0\}\qquad\text{und}\qquad f^{-1}(9) = \{-3,3\}.
+  \]
+\end{enumerate}
+\end{beispiel}
+
+\begin{definition}{1.12}{Komposition}
+Seien $g\colon L\to M$ und $f\colon M\to N$ Abbildungen. Dann heißt die Abbildung
+\[
+f\circ g\colon L\to N,\qquad (f\circ g)(x) = f(g(x)),
+\]
+die \textbf{Verkettung} oder \textbf{Komposition} von $f$ und $g$.\\
+Ist $L\subseteq M$ und $i\colon L\to M$ die Inklusion, so heißt $f|_L := f\circ i$ die \textbf{Einschränkung} von $f$ auf $L$.
+\end{definition}
+
+\begin{bemerkung}{1.13}{}
+Die Komposition von Abbildungen ist \textbf{assoziativ}: Sind $h\colon K\to L$, $g\colon L\to M$, $f\colon M\to N$ Abbildungen, dann gilt
+\[
+(f\circ g)\circ h = f\circ(g\circ h).
+\]
+Außerdem gilt für alle Abbildungen $f\colon M\to N$, dass $f\circ\id_M = f = \id_N\circ f$.
+\end{bemerkung}
+
+\begin{bemerkung}{1.14}{kommutative Diagramme}
+Man veranschaulicht das Übereinstimmen von Abbildungen durch sogenannte \textbf{kommutative Diagramme}. Dass das Diagramm
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+  \node (M) at (0,1.4) {$M$}; \node (L) at (2.4,1.4) {$L$}; \node (N) at (2.4,0) {$N$};
+  \draw[->] (M) -- node[above] {$g$} (L);
+  \draw[->] (L) -- node[right] {$f$} (N);
+  \draw[->] (M) -- node[below left] {$h$} (N);
+\end{tikzpicture}
+\end{center}
+kommutiert, bedeutet, dass $h = f\circ g$ gilt.
+\end{bemerkung}
+{\small\textcolor{gray}{(Das Diagramm ist auf dem Foto zum Teil weggewischt. Die Beschriftung oben folgt Max' Mitschrift.)}}
+
+\begin{prop}{1.15}{Umkehrabbildung}
+Eine Abbildung $f\colon M\to N$ ist genau dann bijektiv, wenn es eine Abbildung $g\colon N\to M$ gibt, sodass
+\[
+g\circ f = \id_M\qquad\text{und}\qquad f\circ g = \id_N
+\]
+gelten. Die Abbildung $g$ ist eindeutig bestimmt.
+\end{prop}
+
+\begin{beweis}
+Für den ersten Teil haben wir zwei Richtungen zu zeigen:
+\begin{itemize}
+  \item[„$\Rightarrow$“:] Ist $f$ bijektiv, dann existiert eine Umkehrabbildung.
+  \item[„$\Leftarrow$“:] Existiert eine Umkehrabbildung, so ist $f$ bijektiv.
+\end{itemize}
+\textit{Zu „$\Rightarrow$“:} Sei $f$ also bijektiv. Sei $n\in N$. Da $f$ bijektiv ist, gibt es genau ein $m\in M$ mit $f(m)=n$. Setze $g(n)=m$. Dann gilt
+\[
+(f\circ g)(n) = f(g(n)) = f(m) = n\ \text{ nach Konstruktion}\qquad\text{und}\qquad (g\circ f)(m) = g(f(m)) = g(n) = m .
+\]
+Also $f\circ g = \id_N$ und $g\circ f = \id_M$, wie gewünscht.
+
+\textit{Zu „$\Leftarrow$“:} Sei $g\colon N\to M$ mit $g\circ f = \id_M$ und $f\circ g = \id_N$ gegeben. Zu zeigen: $f$ ist a) injektiv und b) surjektiv.
+
+\textit{Zu a):} Angenommen $f(m) = f(m')$. Dann gilt $m = g(f(m)) = g(f(m')) = m'$. Also ist $f$ injektiv.
+
+\textit{Zu b):} Sei $n\in N$ beliebig. Dann gilt $n = f(g(n))$. Also ist $f$ surjektiv.
+
+\textit{Eindeutigkeit:} Bleibt die Eindeutigkeit von $g$ zu zeigen. Sei $g'\colon N\to M$ eine weitere Abbildung mit $g'\circ f = \id_M$ und $f\circ g' = \id_N$. Zu zeigen: $g = g'$. Dazu:
+\[
+g = \id_M\circ g = (g'\circ f)\circ g = g'\circ(f\circ g) = g'\circ\id_N = g'.
+\]
+\end{beweis}
+
+\begin{ergaenzung}
+Im Eindeutigkeitsbeweis steckt die Assoziativität aus Bem.~1.13 (dritte Gleichheit). Man nennt $g$ die \textbf{Umkehrabbildung} von $f$ und schreibt $g = f^{-1}$. Den Namen benutzt die Tafel schon im Beweis, die Notation $f^{-1}$ kommt vermutlich später.
+\end{ergaenzung}
+
+\end{document}

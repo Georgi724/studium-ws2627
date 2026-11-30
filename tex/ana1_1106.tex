@@ -1,0 +1,113 @@
+\input{preamble}
+\setheader{Analysis 1 · WS 26/27}{Woche 3 · Freitag, 06.11.2026}
+\begin{document}
+\skripttitel{Analysis 1}{Woche 3, Freitag}{06.11.2026}{Cantor: $\R$ überabzählbar · $|X|<|2^X|$ · Kontinuumshypothese · Kardinalzahlen · Kap.~2.1 Körperaxiome}
+\quelle{7 Tafelfotos (die ganze Vorlesung, aber oft aus der Ferne) + Kurzskript S.~9--11.}
+
+\begin{satz}{1.19}{Cantor}
+$\R$ ist überabzählbar.
+\end{satz}
+\begin{beweis}
+Es genügt, $[0,1)$ zu betrachten. Schreibe $x = 0{,}x_1x_2\ldots$ mit $x_i\in\{0,1,\dots,9\}$. Z.\,B.\ ist $0{,}3 = 0{,}2999\ldots$, die Darstellung ist also nicht immer eindeutig. Fordert man
+\[
+(\ast)\qquad\text{Es gibt kein } n\in\N \text{ mit } x_\ell = 9\ \forall\ell\ge n,
+\]
+dann ist sie eindeutig, d.\,h.\ eine Folge $x_1,x_2,\ldots$ mit $(\ast)$ definiert eindeutig ein $x\in[0,1)$.
+
+\textit{Annahme:} Es gäbe eine Bijektion $f\colon\N\to[0,1)$:
+\begin{align*}
+f(1) &= 0{,}x_{11}\,x_{12}\,x_{13}\ldots\\
+f(2) &= 0{,}x_{21}\,x_{22}\,x_{23}\ldots\\
+f(3) &= 0{,}x_{31}\,x_{32}\,x_{33}\ldots
+\end{align*}
+Für jedes $n\in\N$ wähle $y_n\in\{0,\dots,8\}\setminus\{x_{nn}\}$ beliebig und setze $y := 0{,}y_1y_2y_3\ldots\in[0,1)$.\\
+Es muss ein $N\in\N$ geben mit $f(N) = y$ $\Rightarrow y = 0{,}y_1y_2y_3\ldots = 0{,}x_{N1}x_{N2}x_{N3}\ldots$
+$\Rightarrow y_1 = x_{N1}$, $y_2 = x_{N2}$, \dots, $y_N = x_{NN}$. Widerspruch, da $y_N\neq x_{NN}$ $\Rightarrow$ es gibt keine Bijektion.
+\end{beweis}
+\begin{ergaenzung}
+Warum $y_n\in\{0,\dots,8\}$ und nicht bis $9$? So hat $y$ keine 9-Enden, erfüllt also $(\ast)$, und seine Darstellung ist eindeutig. Sonst könnte $y$ „eine andere Schreibweise“ von $f(N)$ sein. Das ist das berühmte \textbf{Diagonalargument}: $y$ unterscheidet sich von $f(n)$ an der $n$-ten Stelle, also auf der Diagonalen.
+\end{ergaenzung}
+
+\begin{satz}{1.20}{Cantor}
+Es sei $X$ eine Menge, $\mathcal P(X) = 2^X$ ihre Potenzmenge. Dann gilt $|X|<|2^X|$.\\
+($|X| := \#X$, falls $X$ endlich ist.)
+\end{satz}
+\begin{beweis}
+Die Abbildung $X\to 2^X$, $x\mapsto\{x\}$ ist injektiv $\Rightarrow|X|\le|2^X|$. Es genügt, $|X| = |2^X|$ auszuschließen.
+
+\textit{Annahme:} Es gäbe eine Bijektion $\varphi\colon X\to 2^X$. Setze
+\[
+A := \{x\in X\mid x\notin\varphi(x)\}.
+\]
+$A\neq\emptyset$, denn $\exists\,y\in X$ mit $\varphi(y) = \emptyset$ $\Rightarrow y\notin\varphi(y)\Rightarrow y\in A$.\\
+Da $\varphi$ surjektiv ist: $\exists\,a\in X$ mit $\varphi(a) = A$. „$a\in A$“ ist entweder wahr oder falsch:
+\[
+a\in A\iff a\notin\varphi(a) = A,\quad\text{d.\,h. } a\in A\iff a\notin A.\ \text{ Widerspruch.}
+\]
+$\Rightarrow$ es gibt keine Bijektion $\varphi\colon X\to 2^X$.
+\end{beweis}
+\begin{ergaenzung}
+Das ist dieselbe Idee wie bei der Russellschen Antinomie aus LAG ($\{M\mid M\notin M\}$). Für den Beweis ist $A\neq\emptyset$ übrigens gar nicht nötig, der Widerspruch funktioniert auch so.
+\end{ergaenzung}
+
+\begin{satz}{1.21}{}
+$|\R| = |2^\N|$ \quad (Übung).
+\end{satz}
+
+\textbf{Frage:} Gibt es eine Menge $A$ mit $|\N|<|A|<|\R|$? (1963)\\
+\textbf{Kontinuumshypothese:} Es gibt keine Menge $A$ mit $|\N|<|A|<|\R|$!\\
+Allgemeiner: $|X|<|A|<|2^X|$?\\
+\textbf{Verallgemeinerte Kontinuumshypothese:} Es gibt keine Menge $A$ mit $|X|<|A|<|2^X|$ für beliebige $X$.\\
+Sierpiński: Verallgemeinerte Kontinuumshypothese $\Rightarrow$ Auswahlaxiom.
+
+\begin{ergaenzung}
+„1963“: In diesem Jahr hat Paul Cohen gezeigt, dass sich die Kontinuumshypothese mit den üblichen Axiomen der Mengenlehre weder beweisen noch widerlegen lässt (zusammen mit Gödel 1938). Man kann sie also als Axiom annehmen oder auch nicht.
+\end{ergaenzung}
+
+\begin{satz}{1.22}{}
+Seien $X$ und $Y$ beliebige Mengen. So gilt entweder $|X|\le|Y|$ oder $|Y|\le|X|$.
+\end{satz}
+\textit{Beweis:} Halmos, \emph{Naive Mengenlehre}.
+
+\textbf{Kardinalzahlen} $|X|$: endlich $|X| = \#X$; unendlich: $|\N| = \aleph_0$ (Aleph), $|\R| = \aleph_1$, $|2^\R| = \aleph_2$ usw.\\
+$\aleph_0+\aleph_1 = \aleph_1$, \quad $\aleph_0<\aleph_1<\dots$, \quad $|X\times Y| = \max\{|X|,|Y|\}$ (unendlich).
+\begin{ergaenzung}
+Vorsicht: $|\R| = \aleph_1$ gilt nur unter der Kontinuumshypothese. Ohne sie schreibt man $|\R| = 2^{\aleph_0}$. Die Tafel benutzt hier die Kontinuumshypothese stillschweigend.
+\end{ergaenzung}
+
+\section*{Kapitel 2 \quad Die reellen Zahlen}
+\subsection*{2.1 \quad Körperaxiome}
+
+\begin{definition}{2.1}{Gruppe}
+Eine Menge $G\neq\emptyset$ mit einer Verknüpfung $\cdot\colon G\times G\to G$, $(g_1,g_2)\mapsto g_1\cdot g_2$, heißt \textbf{Gruppe}, falls
+\begin{itemize}
+  \item[(G1)] $(g_1\cdot g_2)\cdot g_3 = g_1\cdot(g_2\cdot g_3)$ \quad (Assoziativität),
+  \item[(G2)] es gibt ein eindeutiges \textbf{neutrales Element} $e\in G$, mit dem $g\cdot e = e\cdot g = g$ $\forall g\in G$ gilt,
+  \item[(G3)] zu jedem $g\in G$ existiert ein eindeutiges \textbf{inverses Element} $g^{-1}\in G$ mit $g\cdot g^{-1} = g^{-1}\cdot g = e$.
+\end{itemize}
+Eine Gruppe heißt \textbf{kommutativ} oder \textbf{abelsch}, falls $g_1\cdot g_2 = g_2\cdot g_1$ $\forall g_1,g_2\in G$.
+\end{definition}
+
+\begin{definition}{2.2}{Körper}
+Eine Menge $\K$ mit zwei Verknüpfungen „$+$“ und „$\cdot$“ heißt \textbf{Körper} (engl.\ \emph{field}), falls
+\begin{itemize}
+  \item[(K1)] $(\K,+)$ ist eine abelsche Gruppe mit Neutralelement $0\in\K$, die Null,
+  \item[(K2)] $(\K\setminus\{0\},\cdot)$ ist eine abelsche Gruppe mit Neutralelement $1\in\K$, die Eins,
+  \item[(K3)] Distributivgesetz: $a\cdot(b+c) = ab+ac$ $\forall a,b,c\in\K$.
+\end{itemize}
+\end{definition}
+
+\begin{beispiel}{}{}
+(1) $\N$ ist kein Körper. (2) $\Z$ ist kein Körper. (3) $\Q$ ist ein Körper.\\
+(4) $\F_2 = \{0,1\}$ ist ein Körper mit
+\[
+\begin{array}{c|cc} + & 0 & 1\\\hline 0&0&1\\ 1&1&0\end{array}\qquad\qquad
+\begin{array}{c|cc} \cdot & 0 & 1\\\hline 0&0&0\\ 1&0&1\end{array}
+\]
+Hier gilt $-1 = 1$, $1^{-1} = 1$.
+\end{beispiel}
+\begin{ergaenzung}
+$\F_2$ ist genau $\Z/2\Z$ aus der LAG (Rechnen mit gerade/ungerade). Im Kurzskript folgt eine Bemerkung mit Rechenregeln ($0\cdot a = 0$, $a(-b) = -(ab)$, \dots) und Def.~2.3 (Halbordnung/Ordnung).
+\end{ergaenzung}
+
+\end{document}

@@ -1,0 +1,147 @@
+\input{preamble}
+\setheader{Lineare Algebra 1 · WS 26/27}{Woche 4 · Montag, 09.11.2026}
+\begin{document}
+\skripttitel{Lineare Algebra 1}{Woche 4, Montag}{09.11.2026}{Nachtrag komplexe Zahlen · Fundamentalsatz der Algebra · Kapitel 3: Vektorräume, Beispiele, Rechenregeln, Unterräume}
+
+\section*{Nachtrag zu den komplexen Zahlen}
+
+\begin{bemerkung}{}{}
+Für $z\in\C$ gilt $z\,\bar z = |z|^2$, also
+\[
+z^{-1} = \frac{\bar z}{|z|^2}\qquad(\text{siehe Beweis letzte Vorlesung}).
+\]
+Außerdem gilt für $z_1,z_2\in\C$:
+\[
+\overline{z_1\cdot z_2} = \bar z_1\cdot\bar z_2 \qquad\text{und}\qquad |z_1\cdot z_2| = |z_1|\cdot|z_2| .
+\]
+\end{bemerkung}
+
+Der Körper $\C$ ist \textbf{algebraisch abgeschlossen}, d.\,h.\ es gilt:
+
+\begin{satz}{2.44}{Fundamentalsatz der Algebra}
+Jede polynomielle Gleichung
+\[
+a_n x^n + a_{n-1}x^{n-1} + \dots + a_1 x + a_0 = 0
+\]
+mit $n>0$ und $a_0,\dots,a_n\in\C$, $a_n\neq 0$, besitzt eine Lösung in $\C$.
+\end{satz}
+(An der Tafel als „Theorem“ bezeichnet.) Der Beweis wird üblicherweise in der Analysis erbracht.
+
+\begin{ergaenzung}
+Über $\R$ ist das falsch: $x^2+1=0$ hat keine reelle Lösung, aber in $\C$ die Lösungen $\pm i$.
+\end{ergaenzung}
+
+\section*{3 \quad Vektorräume und lineare Abbildungen}
+
+In diesem Kapitel sei $K$ stets ein Körper.
+
+\subsection*{Vektorräume}
+
+\textbf{Motivation.} Betrachte ein lineares Gleichungssystem (LGS) mit einer Gleichung und drei Unbekannten:
+\[
+x + 2y + 3z = 0 .
+\]
+(Es ist wichtig, dass rechts eine Null steht. Man sagt: Das LGS ist \textbf{homogen}.)
+Die Lösungsmenge
+\[
+L = \{(x,y,z)\in\R^3 \mid x+2y+3z = 0\}\subseteq\R^3
+\]
+ist eine Ebene. Die Menge $L$ besitzt folgende Eigenschaften:
+
+\luecke{Die Aufzählung der Eigenschaften ist auf den Fotos nicht zu sehen.}
+\begin{ergaenzung}
+Gemeint ist vermutlich: $0\in L$; sind $v,w\in L$, dann ist auch $v+w\in L$; ist $v\in L$ und $\lambda\in\R$, dann ist auch $\lambda v\in L$. Man kann also Lösungen addieren und skalieren und erhält wieder Lösungen. Genau das abstrahiert die folgende Definition.
+\end{ergaenzung}
+
+\begin{definition}{3.1}{Vektorraum}
+Ein \textbf{$K$-Vektorraum} ist eine abelsche Gruppe $(V,+)$ zusammen mit einer Abbildung
+\[
+\cdot\colon K\times V\to V,
+\]
+genannt \textbf{Skalarmultiplikation}, mit folgenden Eigenschaften: Für alle $\lambda,\mu\in K$ und alle $v,w\in V$ gelten
+\begin{align*}
+&\text{(Dist 1)} && (\lambda+\mu)\cdot v = \lambda\cdot v + \mu\cdot v\\
+&\text{(Dist 2)} && \lambda\cdot(v+w) = \lambda\cdot v + \lambda\cdot w\\
+&\text{(Ass)}    && \lambda\cdot(\mu\cdot v) = (\lambda\cdot\mu)\cdot v\\
+&\text{(Eins)}   && 1\cdot v = v
+\end{align*}
+\end{definition}
+
+Die Elemente von $K$ nennt man oft „\textbf{Skalare}“, die von $V$ „\textbf{Vektoren}“.
+
+Beachten Sie, dass $+$ und $\cdot$ in der Definition jeweils zwei verschiedene Bedeutungen haben, z.\,B.\ $+$ in $K$ und $+$ in $V$.
+Genauso werden wir das neutrale Element von $(V,+)$ wie das neutrale Element von $(K,+)$ mit $0$ bezeichnen.
+
+\begin{ergaenzung}
+In (Dist 1) ist das $+$ links die Addition in $K$, rechts die Addition in $V$. In (Ass) ist $\lambda\cdot\mu$ die Multiplikation in $K$, alle anderen Punkte sind Skalarmultiplikationen.
+\end{ergaenzung}
+
+\begin{beispiel}{3.2}{}
+\begin{enumerate}[label=\alph*)]
+  \item $\R^2$, $\R^3$ und die Lösungsmenge $L$ im obigen Beispiel sind $\R$-Vektorräume.
+  \item Der \textbf{Nullraum} $V=\{0\}$ mit der einzig möglichen Skalarmultiplikation ist ein $K$-Vektorraum (VR). Wir bezeichnen ihn auch mit $0$.
+  \item $K$ selbst, mit Skalarmultiplikation $=$ Multiplikation in $K$, ist ein $K$-VR.
+  \item Für $n\in\N$ ist
+  \[
+  K^n = \underbrace{K\times\dots\times K}_{n\text{ Faktoren}}
+  \]
+  mit der Skalarmultiplikation $\lambda(x_1,\dots,x_n) = (\lambda x_1,\dots,\lambda x_n)$ ein $K$-VR.
+  Man schreibt die Elemente von $K^n$ meist als \textbf{Spaltenvektoren}
+  $\begin{pmatrix}x_1\\ \vdots\\ x_n\end{pmatrix}$.
+  \item Ist $I$ eine Menge, dann ist die Menge der Abbildungen $K^I = \operatorname{Abb}(I,K)$ ein $K$-Vektorraum, wobei Addition und Skalarmultiplikation \textbf{punktweise} definiert sind, d.\,h.\ für $\lambda\in K$ und $f,g\colon I\to K$ sind $\lambda\cdot f\in K^I$ und $f+g\in K^I$ definiert durch
+  \[
+  (\lambda\cdot f)(i) = \lambda\cdot f(i),\qquad (f+g)(i) = f(i)+g(i).
+  \]
+  Ist $I=\{1,\dots,n\}$, so erhält man das vorige Beispiel $K^n$.
+  \item Etwas allgemeiner: Ist $V$ ein $K$-VR und ist $I$ eine Menge, dann ist auch $\operatorname{Abb}(I,V)$ mit punktweiser Addition und Skalarmultiplikation ein $K$-VR.
+  \item Die Menge $C(\R,\R)$ der stetigen Funktionen auf $\R$ wird mit punktweiser Addition und Skalarmultiplikation ein $\R$-VR. Genauso die Menge $C^1(\R,\R)$ der stetig differenzierbaren Funktionen.
+  \item $\C$ ist ein $\C$-VR, ein $\R$-VR, ein $\Q$-VR; genauso ist $\R$ ein \dots
+\end{enumerate}
+\end{beispiel}
+
+\begin{ergaenzung}
+Zu e): Ein Element $f\in K^{\{1,\dots,n\}}$ ist durch die $n$ Werte $f(1),\dots,f(n)$ festgelegt, also genau ein $n$-Tupel $(f(1),\dots,f(n))\in K^n$. Zu h): „genauso ist $\R$ ein $\R$-VR und ein $\Q$-VR.“
+\end{ergaenzung}
+
+\begin{prop}{3.3}{}
+Seien $V$ ein $K$-VR, $\lambda\in K$ und $v\in V$. Es gilt:
+\begin{enumerate}[label=\alph*)]
+  \item $0\cdot v = 0$,
+  \item $\lambda\cdot 0 = 0$,
+  \item ist $\lambda\cdot v = 0$, so ist $\lambda = 0$ oder $v=0$,
+  \item $(-1)\cdot v = -v$.
+\end{enumerate}
+\end{prop}
+
+\begin{beweis}
+(a), (b) und (d) gehen ähnlich wie im Beweis von Prop.~2.34; man benutzt, dass für $v\in V$ bzw.\ $\lambda\in K$ die Abbildungen
+\[
+K\to V,\ x\mapsto x v \qquad\text{bzw.}\qquad V\to V,\ w\mapsto\lambda w
+\]
+Gruppenhomomorphismen sind.
+
+(c) Sei $\lambda\cdot v = 0$. Ist $\lambda\neq 0$, dann ist $\lambda$ invertierbar ($K$ Körper!). Multiplikation mit $\lambda^{-1}$ liefert
+\[
+0 \overset{\text{(b)}}{=} \lambda^{-1}\cdot 0 = \lambda^{-1}\cdot(\lambda v) \overset{\text{(Ass)}}{=} (\lambda^{-1}\lambda)\,v = 1\cdot v \overset{\text{(Eins)}}{=} v .
+\]
+\end{beweis}
+
+\begin{notation}{}{}
+Wir werden in Zukunft das Symbol $\cdot$ für die Multiplikation in einem Ring oder die Skalarmultiplikation in einem VR meist weglassen: $xy = x\cdot y$, $\lambda v = \lambda\cdot v$.
+\end{notation}
+
+\subsection*{Unterräume}
+
+\begin{definition}{3.4}{Unterraum}
+Sei $V$ ein $K$-VR. Eine Teilmenge $U\subseteq V$ heißt \textbf{$K$-Untervektorraum} oder \textbf{$K$-Unterraum}, wenn $U\subseteq V$ eine Untergruppe ist und sich die Skalarmultiplikation $K\times V\to V$ zu einer Abbildung $K\times U\to U$ einschränkt (konkret: Für $\lambda\in K$ und $u\in U$ ist auch $\lambda u\in U$).
+\end{definition}
+
+Es ist klar, dass ein $K$-Unterraum selbst ein $K$-VR ist \unsicher{(warum?)}.
+
+\luecke{Der Satz bricht am Ende des letzten Fotos ab.}
+
+\begin{ergaenzung}
+Warum? Die Axiome (Dist 1), (Dist 2), (Ass) und (Eins) gelten für alle Elemente von $V$, also insbesondere für die von $U$. Und $(U,+)$ ist als Untergruppe einer abelschen Gruppe selbst eine abelsche Gruppe.
+\end{ergaenzung}
+
+\end{document}

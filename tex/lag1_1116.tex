@@ -1,0 +1,214 @@
+\input{preamble}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Abb}{Abb}
+\setheader{Lineare Algebra 1 · WS 26/27}{Woche 5 · Montag, 16.11.2026}
+\begin{document}
+\skripttitel{Lineare Algebra 1}{Woche 5, Montag}{16.11.2026}{Lineare Abbildungen · Kern und Bild · $\Hom_K(V,W)$ · Isomorphismen · Ausblick: Basen}
+
+\subsection*{Lineare Abbildungen}
+
+\begin{definition}{3.9}{Lineare Abbildung}
+Seien $V,W$ $K$-Vektorräume.
+\begin{enumerate}[label=\alph*)]
+  \item Eine Abbildung $\varphi\colon V\to W$ heißt \textbf{$K$-linear} oder \textbf{$K$-Vektorraumhomomorphismus}, wenn für alle $u,v\in V$ und $\lambda\in K$ gilt:
+  \begin{align*}
+  \varphi(u+v) &= \varphi(u)+\varphi(v) &&(\to\ \varphi \text{ ist Gruppenhomom.\ } (V,+)\to(W,+))\\
+  \varphi(\lambda u) &= \lambda\cdot\varphi(u).
+  \end{align*}
+  \item Wir bezeichnen die Menge aller $K$-linearen Abbildungen $V\to W$ mit
+  \[
+  \Hom_K(V,W).
+  \]
+\end{enumerate}
+\end{definition}
+
+\begin{beispiel}{3.10}{}
+\begin{enumerate}[label=\alph*)]
+  \item Ist $V$ ein $K$-Vektorraum, dann sind
+  \begin{itemize}
+    \item $0\colon V\to V,\ v\mapsto 0$,
+    \item $\id\colon V\to V,\ v\mapsto v$,
+    \item $\lambda\cdot\_\colon V\to V,\ v\mapsto\lambda v$ für ein festes $\lambda\in K$ („Streckung mit Faktor $\lambda$“)
+  \end{itemize}
+  $K$-linear.
+  \item Beispiele für $\R$-lineare Abbildungen $\R^2\to\R^2$:
+  \begin{center}
+  \begin{tabular}{lll}
+  $\begin{pmatrix}x\\y\end{pmatrix}\mapsto\begin{pmatrix}x\\-y\end{pmatrix}$ & Spiegelung an der $x$-Achse \\[1.2em]
+  $\begin{pmatrix}x\\y\end{pmatrix}\mapsto\begin{pmatrix}-y\\x\end{pmatrix}$ & Drehung um $\pi/2$ um $0$ \\[1.2em]
+  $\begin{pmatrix}x\\y\end{pmatrix}\mapsto\begin{pmatrix}x+y\\y\end{pmatrix}$ & Scherung
+  \end{tabular}
+  \end{center}
+  \begin{center}
+  \begin{tikzpicture}[scale=0.9,>=Stealth]
+   \begin{scope}
+    \draw[->] (-1.6,0)--(2.2,0); \draw[->] (0,-0.3)--(0,2.0);
+    \draw[->,thick] (0,0)--(1.8,0.9) node[right] {$\binom{x}{y}$};
+    \draw[->,thick,blue] (0,0)--(-0.9,1.8) node[left] {$\binom{-y}{x}$};
+    \draw (0.5,0.25) arc (26.6:116.6:0.56);
+    \node at (0.3,-0.5) {\small Drehung um $\pi/2$};
+   \end{scope}
+   \begin{scope}[xshift=6.5cm]
+    \draw[->] (-0.3,0)--(2.6,0); \draw[->] (0,-0.3)--(0,2.0);
+    \draw[thick] (0,0) rectangle (1,1);
+    \draw[thick,blue] (0,0)--(1,0)--(2,1)--(1,1)--cycle;
+    \draw[->,blue] (0.2,1.15)--(0.8,1.15);
+    \node at (1.1,-0.5) {\small Scherung};
+   \end{scope}
+  \end{tikzpicture}
+  \end{center}
+  Die Abbildungen $\begin{pmatrix}x\\y\end{pmatrix}\mapsto xy$ und $\begin{pmatrix}x\\y\end{pmatrix}\mapsto\begin{pmatrix}x\\y\end{pmatrix}+\begin{pmatrix}1\\2\end{pmatrix}$ (Translation um $\binom12$) sind \textbf{nicht} linear.
+  \item Die Abbildung $C^1(\R,\R)\to C(\R,\R)$, $f\mapsto f'$, vom Vektorraum der stetig differenzierbaren Funktionen $\R\to\R$ in die stetigen Funktionen $\R\to\R$ ist $\R$-linear.
+\end{enumerate}
+\end{beispiel}
+
+\begin{ergaenzung}
+Warum sind die beiden nicht linear? Eine lineare Abbildung muss $0\mapsto 0$ erfüllen, und die Translation schickt $0$ auf $\binom12\neq 0$. Bei $(x,y)\mapsto xy$ gilt $\varphi(2\cdot(1,1)) = 4$, aber $2\cdot\varphi(1,1) = 2$. c) gilt wegen der Ableitungsregeln $(f+g)' = f'+g'$ und $(\lambda f)' = \lambda f'$.
+\end{ergaenzung}
+
+\begin{prop}{3.11}{}
+Eine $K$-lineare Abbildung $\varphi\colon V\to W$ zwischen $K$-Vektorräumen ist genau dann injektiv, wenn $\Kern(\varphi) = \{0\}$.
+\end{prop}
+
+\begin{beweis}
+Eine $K$-lineare Abbildung ist ein Gruppenhomomorphismus. Also folgt die Behauptung aus Lemma~2.22.
+\end{beweis}
+
+\begin{prop}{3.12}{}
+Sei $\varphi\colon V\to W$ eine $K$-lineare Abbildung.
+\begin{enumerate}[label=\alph*)]
+  \item Ist $U\subseteq V$ ein $K$-Unterraum, dann ist $\varphi(U)\subseteq W$ ein $K$-Unterraum.
+  \item Ist $U\subseteq W$ ein $K$-Unterraum, dann auch $\varphi^{-1}(U)\subseteq V$.
+\end{enumerate}
+Insbesondere sind $\Bild(\varphi)\subseteq W$ und $\Kern(\varphi)\subseteq V$ $K$-Unterräume.
+\end{prop}
+
+\begin{beweis}
+Beides folgt einfach aus Prop.~3.6. Wir zeigen nur a).
+Da $0\in U$ ist, ist $\varphi(0)\in\varphi(U)$, also $\varphi(U)\neq\emptyset$. Seien $w,w'\in\varphi(U)$, $\lambda\in K$. Wähle $u,u'\in U$ mit $w=\varphi(u)$, $w'=\varphi(u')$. Dann gelten
+\begin{itemize}
+  \item $w+w' = \varphi(u)+\varphi(u') \overset{\varphi\text{ linear}}{=} \varphi(\underbrace{u+u'}_{\in U,\text{ da }U\text{ Unterraum}})\in\varphi(U)$,
+  \item $\lambda w = \lambda\varphi(u) \overset{\varphi\text{ linear}}{=} \varphi(\underbrace{\lambda u}_{\in U,\text{ da }U\text{ Unterraum von }V})\in\varphi(U)$.
+\end{itemize}
+$\overset{\text{Prop.\,3.6}}{\Longrightarrow}$ $\varphi(U)\subseteq W$ ist $K$-Unterraum.
+\end{beweis}
+
+\begin{ergaenzung}
+„Insbesondere“: $\Bild(\varphi) = \varphi(V)$ (a) mit $U=V$) und $\Kern(\varphi) = \varphi^{-1}(\{0\})$ (b) mit $U=\{0\}$).
+\end{ergaenzung}
+
+\luecke{Beispiel 3.13 (eine $\R$-lineare Abbildung $\varphi\colon\R^3\to\R^2$, auf die sich Bsp.~3.17 bezieht) ist auf keinem Foto zu sehen.}
+
+\begin{prop}{3.14}{}
+Seien $U,V,W$ $K$-Vektorräume.
+\begin{enumerate}[label=\alph*)]
+  \item Seien $\varphi,\psi\colon V\to W$ $K$-linear und $\lambda\in K$. Dann sind auch
+  \begin{itemize}
+    \item $\varphi+\psi\colon V\to W,\ v\mapsto(\varphi+\psi)(v) := \varphi(v)+\psi(v)$,
+    \item $\lambda\cdot\varphi\colon V\to W,\ v\mapsto(\lambda\varphi)(v) := \lambda\,\varphi(v)$
+  \end{itemize}
+  $K$-linear.
+  \item Sind $\varphi\colon V\to W$ und $\psi\colon U\to V$ $K$-linear, dann auch $\varphi\circ\psi\colon U\to W$.
+\end{enumerate}
+\end{prop}
+
+\begin{beweis}
+Wir zeigen nur, dass $\varphi+\psi$ $K$-linear ist. Seien $u,v\in V$ und $\lambda\in K$. Dann gelten
+\begin{align*}
+(\varphi+\psi)(u+v) &= \varphi(u+v)+\psi(u+v) && (\text{per Def.})\\
+&= \varphi(u)+\varphi(v)+\psi(u)+\psi(v) && (\varphi,\psi\ K\text{-linear})\\
+&= \varphi(u)+\psi(u)+\varphi(v)+\psi(v) && (+\text{ kommutativ})\\
+&= (\varphi+\psi)(u)+(\varphi+\psi)(v),\\[0.4em]
+(\varphi+\psi)(\lambda u) &= \varphi(\lambda u)+\psi(\lambda u) = \lambda\varphi(u)+\lambda\psi(u) \overset{\text{Dist}}{=} \lambda\bigl(\varphi(u)+\psi(u)\bigr) = \lambda\,(\varphi+\psi)(u).
+\end{align*}
+Also ist $\varphi+\psi$ $K$-linear.
+\end{beweis}
+
+\begin{ergaenzung}
+Zu b): $(\varphi\circ\psi)(u+u') = \varphi(\psi(u)+\psi(u')) = \varphi(\psi(u))+\varphi(\psi(u'))$ und $(\varphi\circ\psi)(\lambda u) = \varphi(\lambda\psi(u)) = \lambda\varphi(\psi(u))$.
+\end{ergaenzung}
+
+\textbf{Erinnerung.} Sind $V,W$ $K$-Vektorräume, dann ist auch $\Abb(V,W)$ ein $K$-Vektorraum bzgl.\ punktweiser Addition und Skalarmultiplikation.
+
+\begin{korollar}{3.15}{}
+Sind $V,W$ $K$-Vektorräume, dann ist $\Hom_K(V,W)\subseteq\Abb(V,W)$ ein $K$-Unterraum. Insbesondere ist $\Hom_K(V,W)$ ein $K$-Vektorraum.
+\end{korollar}
+
+\begin{beweis}
+Die Abbildung $0\colon V\to W$, $v\mapsto 0$, ist $K$-linear, also ist $\Hom_K(V,W)\neq\emptyset$. Damit folgt die Behauptung aus Prop.~3.6 mit Prop.~3.14\,a).
+\end{beweis}
+
+\subsection*{Isomorphismen}
+
+\begin{definition}{3.16}{Isomorphismus}
+Eine $K$-lineare Abbildung $\varphi\colon V\to W$ heißt \textbf{Isomorphismus}, wenn es eine $K$-lineare Abbildung $\psi\colon W\to V$ gibt, sodass $\varphi\circ\psi = \id_W$ und $\psi\circ\varphi = \id_V$ gelten.
+Zwei $K$-Vektorräume $V,W$ heißen \textbf{isomorph} (geschrieben $V\cong W$), wenn es einen Isomorphismus $V\to W$ gibt.
+\end{definition}
+
+\begin{beispiel}{3.17}{}
+Sei $\varphi\colon\R^3\to\R^2$ die $\R$-lineare Abbildung aus Bsp.~3.13. Dann ist
+\[
+\Kern(\varphi) = \left\{\begin{pmatrix}-\tfrac32 z\\ z\\ z\end{pmatrix}\in\R^3 \;\middle|\; z\in\R\right\}\subseteq\R^3
+\]
+isomorph zu $\R$. Ein Isomorphismus ist
+\[
+\alpha\colon\R\to\Kern(\varphi),\quad z\mapsto\begin{pmatrix}-\tfrac32 z\\ z\\ z\end{pmatrix}.
+\]
+Eine Umkehrabbildung $\Kern(\varphi)\to\R$ ist
+\[
+\beta\colon\Kern(\varphi)\to\R,\quad\begin{pmatrix}x\\y\\z\end{pmatrix}\mapsto z.
+\]
+\end{beispiel}
+
+\begin{prop}{3.18}{}
+Sei $\varphi\colon V\to W$ $K$-linear. $\varphi$ ist genau dann ein Isomorphismus, wenn $\varphi$ bijektiv ist.
+\end{prop}
+
+\begin{beweis}
+„$\Rightarrow$“: Ist $\varphi$ ein Isomorphismus, so besitzt $\varphi$ eine Umkehrabbildung, ist also bijektiv ($\to$ Kap.~1).
+
+„$\Leftarrow$“: Sei $\varphi\colon V\to W$ bijektiv. Nach Lemma~2.25 ist die Umkehrabbildung $\psi$ von $\varphi$ ein Gruppenhomomorphismus, erfüllt also $\psi(w+w') = \psi(w)+\psi(w')$ für alle $w,w'\in W$.
+Noch z.\,z.: $\psi(\lambda w) = \lambda\psi(w)$ für alle $w\in W$, $\lambda\in K$. Aber es gilt
+\[
+\varphi\bigl(\psi(\lambda w)\bigr) = \lambda w = \lambda\cdot\varphi\bigl(\psi(w)\bigr) \overset{\varphi\text{ linear}}{=} \varphi\bigl(\lambda\psi(w)\bigr),
+\]
+und da $\varphi$ injektiv ist, gilt $\psi(\lambda w) = \lambda\psi(w)$, wie gewünscht. Damit ist $\psi$ $K$-linear, also $\varphi$ ein Isomorphismus.
+\end{beweis}
+
+\begin{ergaenzung}
+An der Tafel steht „nach Def.\ der Umkehrabbildung“. Gemeint ist: Aus $\varphi(a)=\varphi(b)$ folgt $a=b$, man wendet also $\psi$ auf beide Seiten an.
+\end{ergaenzung}
+
+\subsection*{Erzeugendensysteme, lineare Unabhängigkeit, Basen}
+
+Im $\R^2$ gibt es die ausgezeichneten Vektoren
+\[
+e_1 = \begin{pmatrix}1\\0\end{pmatrix},\qquad e_2 = \begin{pmatrix}0\\1\end{pmatrix}.
+\]
+Ein beliebiger Vektor $v = \binom{v_1}{v_2}\in\R^2$ erfüllt
+\[
+v = v_1 e_1 + v_2 e_2,
+\]
+und diese Schreibweise ist eindeutig. Man sagt: $(e_1,e_2)$ ist eine \textbf{Basis} von $\R^2$.
+
+\textbf{Andere Wahl:} $f_1 = \binom11$, $f_2 = \binom{-1}{1}$. Für diese gilt
+\[
+v = \begin{pmatrix}v_1\\v_2\end{pmatrix} = \frac{v_1+v_2}{2}\,f_1 + \frac{v_2-v_1}{2}\,f_2 .
+\]
+Auch $(f_1,f_2)$ ist eine Basis von $\R^2$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1,>=Stealth]
+  \draw[->] (-1.6,0)--(2.2,0); \draw[->] (0,-0.3)--(0,1.8);
+  \draw[->,thick] (0,0)--(1,0) node[below] {$e_1$};
+  \draw[->,thick] (0,0)--(0,1) node[left] {$e_2$};
+  \draw[->,thick,blue] (0,0)--(1,1) node[above right] {$f_1$};
+  \draw[->,thick,blue] (0,0)--(-1,1) node[above left] {$f_2$};
+\end{tikzpicture}
+\end{center}
+
+\begin{ergaenzung}
+Probe: $\frac{v_1+v_2}{2}\binom11 + \frac{v_2-v_1}{2}\binom{-1}{1} = \binom{\frac{v_1+v_2-v_2+v_1}{2}}{\frac{v_1+v_2+v_2-v_1}{2}} = \binom{v_1}{v_2}$. \checkmark
+\end{ergaenzung}
+
+\end{document}

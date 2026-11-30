@@ -1,0 +1,155 @@
+\input{preamble}
+\setheader{Lineare Algebra 1 · WS 26/27}{Woche 2 · Montag, 26.10.2026}
+\begin{document}
+\skripttitel{Lineare Algebra 1}{Woche 2, Montag}{26.10.2026}{Mächtigkeit · Äquivalenzrelationen und -klassen · Kongruenz modulo $n$, $\Zn$ · Kapitel 2: Verknüpfungen und Gruppen}
+\quelle{8 Tafelfotos (überwiegend aus der Ferne, deshalb vor allem zur Kontrolle genutzt) + Max' Mitschrift (S.\,8--9).}
+
+\begin{beispiel}{1.16}{}
+Die Exponentialfunktion $\exp\colon\R\to\R_{>0}$, $x\mapsto e^x$, wobei $\R_{>0} = \{x\in\R\mid x>0\}$, ist bijektiv (wird in der Analysis gezeigt). Ihre Umkehrabbildung ist der natürliche Logarithmus $\ln = \log\colon\R_{>0}\to\R$.
+\end{beispiel}
+
+\begin{definition}{1.17}{Mächtigkeit}
+Seien $M,N$ Mengen. Wir sagen, $M$ und $N$ haben die \textbf{gleiche Mächtigkeit} oder \textbf{Kardinalität} oder sind \textbf{gleichmächtig}, wenn es eine Bijektion $M\to N$ gibt. Wir schreiben dann $|M| = |N|$.\\
+Ist $n\in\N$ und $|M| = |\{1,2,\dots,n\}|$, dann schreiben wir $|M| = n$. Wir schreiben $|\emptyset| = 0$.
+\end{definition}
+
+\begin{beispiel}{}{}
+$|\N| = |\Z| = |\Q| \neq |\R|$ (siehe Analysis).
+\end{beispiel}
+
+\begin{ergaenzung}
+An der Tafel ist dazu das Cantorsche Diagonal-Schema skizziert: Man ordnet die Brüche $\frac pq$ in einer Tabelle (Zeile $p$, Spalte $q$) an und läuft sie diagonal ab. So bekommt jeder Bruch eine Nummer, also $|\N| = |\Q|$. Für $\R$ geht das nicht (Cantors zweites Diagonalargument).
+\end{ergaenzung}
+
+\subsection*{Äquivalenzrelationen}
+
+\begin{definition}{1.18}{}
+Sei $M$ eine Menge, $R\subseteq M\times M$ eine Relation auf $M$. Dann heißt $R$
+\begin{enumerate}[label=\alph*)]
+  \item \textbf{reflexiv}, wenn $m\sim_R m$ für alle $m\in M$ gilt,
+  \item \textbf{symmetrisch}, wenn aus $m\sim_R n$ auch $n\sim_R m$ folgt. In Zeichen: Für alle $m,n\in M$ gilt $m\sim_R n\iff n\sim_R m$,
+  \item \textbf{transitiv}, wenn aus $m\sim_R n$ und $n\sim_R p$ auch $m\sim_R p$ folgt (kurz: $m\sim_R n$ und $n\sim_R p\Rightarrow m\sim_R p$),
+  \item \textbf{Äquivalenzrelation}, wenn sie reflexiv, symmetrisch und transitiv ist.
+\end{enumerate}
+Ist $R$ eine Äquivalenzrelation auf $M$ und $m\in M$, so heißt
+\[
+[m] := \{n\in M\mid n\sim_R m\}\subseteq M
+\]
+die \textbf{Äquivalenzklasse} von $m$ (bzgl.\ $R$). Jedes $n\in[m]$ heißt \textbf{Repräsentant} (oder Vertreter) von $[m]$. Wir schreiben $M/R = M/\!\sim_R$ (gesprochen „$M$ modulo $R$“) für die Menge aller Äquivalenzklassen bzgl.\ $R$.
+\end{definition}
+
+\begin{beispiel}{1.19}{}
+\begin{enumerate}[label=\alph*)]
+  \item Die Teilmengen $\{(m,m)\mid m\in M\} =: R_1$ und $M\times M =: R_2$ von $M\times M$ sind Äquivalenzrelationen. Die erste ist die \textbf{Gleichheitsrelation}, bei der zweiten sind alle Elemente äquivalent. Bzgl.\ $R_1$: $[m] = \{m\}$. Bzgl.\ $R_2$: $[m] = M$, also $M/R_2 = \{[m]\}$ für ein $m\in M$, falls $M\neq\emptyset$.
+  \item $>$ auf $\R$ ist transitiv, aber weder reflexiv noch symmetrisch, also keine Äquivalenzrelation.
+\end{enumerate}
+\end{beispiel}
+
+\begin{prop}{1.20}{}
+Sei $M$ eine Menge, $R$ eine Äquivalenzrelation auf $M$. Dann gelten:
+\begin{enumerate}[label=\alph*)]
+  \item Für $m,n\in M$ gilt $[m] = [n]$ oder $[m]\cap[n] = \emptyset$.
+  \item $M = \bigcup_{[m]\in M/R}[m]$.
+\end{enumerate}
+Die Äquivalenzklassen sind also paarweise disjunkt, und ihre Vereinigung ist ganz $M$. Man sagt: Die Äquivalenzklassen bilden eine \textbf{Partition} von $M$.
+\end{prop}
+
+\begin{beweis}
+a) Seien $m,n\in M$. Angenommen $[m]\cap[n]\neq\emptyset$. Z.\,z.: $[m] = [n]$. Sei $\ell\in[m]\cap[n]$. Sei $k\in[m]$ beliebig. Also gilt $k\sim_R m$ und $\ell\sim_R m$. Wegen Symmetrie gilt auch $m\sim_R\ell$, wegen Transitivität auch $k\sim_R\ell$, und wegen $\ell\sim_R n$ auch $k\sim_R n$, also $k\in[n]$. Also $[m]\subseteq[n]$. Aus Symmetriegründen gilt auch $[n]\subseteq[m]$.
+
+b) ist klar.
+\end{beweis}
+
+\begin{ergaenzung}
+Zu b): Jedes $m\in M$ liegt in seiner eigenen Klasse $[m]$, weil $R$ reflexiv ist. Umgekehrt ist jede Klasse eine Teilmenge von $M$.
+\end{ergaenzung}
+
+\begin{notation}{1.21}{Teilbarkeit}
+Für ganze Zahlen $x,y$ schreiben wir $x\mid y$ („$x$ teilt $y$“), wenn es ein $k\in\Z$ gibt, sodass $y = kx$.
+\end{notation}
+
+\begin{definition}{1.22}{Kongruenz}
+Sei $n\in\Z$. Wir sagen, $x,y\in\Z$ sind \textbf{kongruent modulo $n$}, geschrieben $x\equiv y \mod n$, wenn $n\mid x-y$. Da $n\mid x-y\iff(-n)\mid x-y$, beschränken wir uns meist auf $n\in\N_0$.
+\end{definition}
+
+\begin{prop}{1.23}{}
+Kongruenz modulo $n$ ist eine Äquivalenzrelation. Ist $n\ge 1$, so gibt es genau $n$ Äquivalenzklassen. Diese werden durch $0,1,\dots,n-1$ repräsentiert.
+\end{prop}
+
+\begin{beweis}
+\textit{Reflexivität} ist klar, da $n\mid x-x = 0$ für alle $x\in\Z$.\\
+\textit{Symmetrie} gilt auch, da $n\mid x-y\iff n\mid y-x$.\\
+\textit{Transitivität:} Gelte $x\equiv y\mod n$ und $y\equiv z\mod n$. Dann gibt es $k,\ell\in\Z$ mit $x-y = kn$ und $y-z = \ell n$. Dann gilt
+\[
+x-z = (x-y)+(y-z) = (k+\ell)\cdot n,
+\]
+also auch $x\equiv z\mod n$.
+
+Sind $x,y\in\{0,1,\dots,n-1\}$, aber $x\neq y$, dann ist $x-y$ nicht durch $n$ teilbar, also $x\not\equiv y\mod n$, also $[x]\cap[y] = \emptyset$.\\
+Ist $x\in\Z$ beliebig, dann schreiben wir $x$ als
+\[
+x = q\cdot n + r\qquad\text{mit } r\in\{0,1,\dots,n-1\}\quad(\text{Teilen mit Rest}).
+\]
+Also $n\mid x-r$, d.\,h.\ $[x] = [r]$.
+\end{beweis}
+
+\begin{notation}{}{}
+Die Menge der Äquivalenzklassen bezeichnen wir mit $\Zn$ oder $\Z/n$ („$\Z$ modulo $n$“).
+\end{notation}
+
+\begin{beispiel}{}{}
+\textbf{$n=2$:} Es gibt genau zwei Äquivalenzklassen, nämlich
+\[
+[0] = \text{Menge aller geraden Zahlen},\qquad [1] = \text{Menge aller ungeraden Zahlen}.
+\]
+Also $\Z/2\Z = \{[0],[1]\}$.\\
+\textbf{$n=3$:} Hier gibt es drei Äquivalenzklassen:
+\begin{align*}
+[0] &= \{\dots,-3,0,3,6,\dots\} = \{x\in\Z\mid x \text{ ist durch } 3 \text{ teilbar}\},\\
+[1] &= \{\dots,-2,1,4,7,\dots\} = \{x\in\Z\mid x \text{ hat beim Teilen durch } 3 \text{ den Rest } 1\},\\
+[2] &= \{\dots,-4,-1,2,5,\dots\} = \{x\in\Z\mid x \text{ hat beim Teilen durch } 3 \text{ den Rest } 2\}.
+\end{align*}
+\begin{center}
+\begin{tikzpicture}[scale=0.65]
+  \draw[->] (-4.6,0)--(5.6,0);
+  \foreach \x in {-4,...,5} {
+    \pgfmathtruncatemacro{\r}{mod(\x+12,3)}
+    \ifnum\r=0 \fill[satzc] (\x,0) circle (4pt); \fi
+    \ifnum\r=1 \fill[defc] (\x,0) circle (4pt); \fi
+    \ifnum\r=2 \fill[bspc] (\x,0) circle (4pt); \fi
+    \node[below=4pt] at (\x,0) {\scriptsize $\x$};
+  }
+  \node[satzc] at (6.6,0.5) {\small $[0]$}; \node[defc] at (6.6,0) {\small $[1]$}; \node[bspc] at (6.6,-0.5) {\small $[2]$};
+\end{tikzpicture}
+\end{center}
+\end{beispiel}
+
+\section*{2 \quad Gruppen, Ringe, Körper}
+\subsection*{Gruppen}
+
+\begin{definition}{2.1}{Verknüpfung}
+Eine \textbf{Verknüpfung} auf einer Menge $M$ ist eine Abbildung $M\times M\to M$. Oft bezeichnet man Verknüpfungen mit $\circ$, $+$, $\cdot$ und schreibt $\circ(m,n) = m\circ n$.
+\end{definition}
+
+\begin{beispiel}{2.2}{}
+Auf $\Z$ hat man die Verknüpfungen $+$ (Addition), $-$ (Subtraktion), $\cdot$ (Multiplikation), $\wedge$ (Minimum: $a\wedge b = \min\{a,b\}$) und viele mehr.\\
+\textbf{Achtung:} Division ist auf $\Z$ nicht definiert.
+\end{beispiel}
+
+\begin{definition}{2.3}{Gruppe}
+Eine \textbf{Gruppe} ist ein Paar $(G,\cdot)$, bestehend aus einer Menge $G$ und einer Verknüpfung $\cdot$ auf $G$, die folgenden Bedingungen genügt:
+\begin{itemize}
+  \item[(Ass)] $\cdot$ ist \textbf{assoziativ}, d.\,h.\ für alle $g,h,k\in G$ gilt $(g\cdot h)\cdot k = g\cdot(h\cdot k)$.
+  \item[(Ntr)] Es gibt ein \textbf{neutrales Element} $e\in G$, d.\,h.\ für alle $g\in G$ gilt $g\cdot e = g = e\cdot g$. (Nach Lemma~2.6 unten ist $e$ dann eindeutig.)
+  \item[(Inv)] Jedes Element $g\in G$ besitzt ein \textbf{Inverses}, d.\,h.\ ein Element $h$ mit $g\cdot h = e = h\cdot g$.
+\end{itemize}
+Eine Gruppe heißt \textbf{abelsch}, wenn sie zusätzlich (Komm) erfüllt, also kommutativ ist, d.\,h.\ für alle $g,h\in G$ gilt $g\cdot h = h\cdot g$.
+\end{definition}
+
+\begin{ergaenzung}
+Standardbeispiele: $(\Z,+)$, $(\Q,+)$, $(\R,+)$ und $(\Q\setminus\{0\},\cdot)$ sind abelsche Gruppen. $(\N,+)$ ist keine Gruppe (kein Inverses), $(\Z,\cdot)$ auch nicht (z.\,B.\ hat $2$ kein Inverses in $\Z$).
+\end{ergaenzung}
+
+\luecke{Max' Mitschrift endet hier mit Def.~2.3. Vermutlich ging die Vorlesung noch etwas weiter, z.\,B.\ mit Beispielen zu Gruppen.}
+
+\end{document}

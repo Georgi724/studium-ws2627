@@ -1,0 +1,102 @@
+\input{preamble}
+\setheader{Analysis 1 · WS 26/27}{Woche 2 · Dienstag, 27.10.2026}
+\begin{document}
+\skripttitel{Analysis 1}{Woche 2, Dienstag}{27.10.2026}{Endliche Mengen · Kap.~1.3 Mächtigkeit: injektiv/surjektiv/bijektiv, gleichmächtig, Satz 1.11, Auswahlaxiom}
+\quelle{8 Tafelfotos + Kurzskript Kap.~1.3 (S.~7--8).}
+
+\luecke{Am Anfang der Vorlesung wurde offenbar der Beweis des binomischen Lehrsatzes noch einmal zusammengefasst (siehe Skript Woche 1, Freitag).}
+
+\subsection*{Endliche Mengen}
+Seien $A,B$ endliche Mengen, $\#A$ = Anzahl von Elementen in $A$.
+\begin{enumerate}[label=(\arabic*)]
+  \item $\#A = \#B \iff$ es gibt eine Bijektion $f\colon A\to B$.
+  \item $\#(A\cup B) + \#(A\cap B) = \#A+\#B$.
+  \item Sei $A\times B = \{(a,b)\mid a\in A,\ b\in B\}$ (\textbf{kartesisches Produkt}). Dann $\#(A\times B) = \#A\cdot\#B$.
+  \item Sei $A^B := \{f\colon B\to A \text{ Abbildung}\}$. Dann $\#A^B = (\#A)^{\#B}$.
+  \item $X\subseteq A\Rightarrow\#X\le\#A$.
+  \item $X\subseteq A$ mit $\#X = \#A\Rightarrow X = A$.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+  \draw (0,0) circle (0.9) node[above=0.95cm] {$A$}; \draw (3,0) circle (0.9) node[above=0.95cm] {$B$};
+  \foreach \p/\l in {(-0.35,0.35)/1,(0.35,0.35)/2,(-0.35,-0.35)/3,(0.35,-0.35)/4} \node[font=\scriptsize] at \p {\l};
+  \foreach \p/\l in {(2.65,0.35)/1,(3.35,0.35)/2,(2.65,-0.35)/3,(3.35,-0.35)/4} \node[font=\scriptsize] at \p {\l};
+  \node[font=\small] at (1.5,-1.3) {$f\colon 1\mapsto 1,\ 2\mapsto 2,\dots$};
+  \begin{scope}[xshift=7cm]
+  \draw (0,0) circle (1); \draw (1.3,0) circle (1);
+  \node at (-0.4,1.2) {$A$}; \node at (1.7,1.2) {$B$};
+  \foreach \p in {(-0.5,0.4),(-0.6,-0.3),(-0.2,-0.6),(0.65,0),(1.8,0.4),(1.9,-0.3),(1.5,-0.6)} \fill \p circle (1.5pt);
+  \node[font=\small,align=left] at (4.2,0) {$\#A+\#B = 7$\\ $\#(A\cup B) = 6$\\ $\#(A\cap B) = 1$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{ergaenzung}
+Zu (2): Die Elemente in $A\cap B$ werden in $\#A+\#B$ doppelt gezählt, in $\#(A\cup B)$ nur einfach. Zu (4): Für jedes der $\#B$ Elemente von $B$ hat man $\#A$ Möglichkeiten, wohin es abgebildet wird.
+\end{ergaenzung}
+
+\section*{1.3 \quad Mächtigkeit}
+
+\begin{definition}{1.8}{}
+Eine Abbildung $f\colon X\to Y$ heißt
+\begin{enumerate}[label=(\arabic*)]
+  \item \textbf{injektiv}, falls für alle $x_1,x_2\in X$, $x_1\neq x_2$ folgt, dass $f(x_1)\neq f(x_2)$ (Injektion),
+  \item \textbf{surjektiv}, falls es zu jedem $y\in Y$ ein $x\in X$ mit $f(x)=y$ gibt (Surjektion),
+  \item \textbf{bijektiv}, falls $f$ injektiv und surjektiv ist (Bijektion).
+\end{enumerate}
+\end{definition}
+
+\begin{definition}{1.9}{}
+Seien $X,Y$ beliebige Mengen.
+\begin{enumerate}[label=(\arabic*)]
+  \item $X$ und $Y$ heißen \textbf{gleichmächtig}, wenn es eine Bijektion $f\colon X\to Y$ gibt. In Zeichen: $|X| = |Y|$.
+  \item $X$ ist \textbf{höchstens so mächtig} wie $Y$, wenn es eine Injektion $f\colon X\to Y$ gibt: $|X|\le|Y|$.
+  \item $X$ ist \textbf{weniger mächtig} als $Y$, falls $|X|\le|Y|$ und es keine Bijektion $f\colon X\to Y$ gibt: $|X|<|Y|$.
+\end{enumerate}
+\end{definition}
+
+\begin{bemerkung}{}{}
+\begin{enumerate}[label=(\arabic*)]
+  \item $\id\colon X\to X$ (identische Abbildung), $x\mapsto x$, ist eine Bijektion $\Rightarrow|X| = |X|$.
+  \item $|X| = |Y|\Rightarrow|Y| = |X|$ ($f^{-1}\colon Y\to X$ ist bijektiv) \quad — Symmetrie.
+  \item Aus $|X| = |Y|$ und $|Y| = |Z|$ folgt $|X| = |Z|$ \quad — Transitivität.
+\end{enumerate}
+\end{bemerkung}
+\begin{beweis}[Beweis von (3)]
+Es gibt eine Bijektion $f\colon X\to Y$ und eine Bijektion $g\colon Y\to Z$ $\Rightarrow$ $(g\circ f)(x) := g(f(x))$, $g\circ f\colon X\to Z$ ist bijektiv $\Rightarrow|X| = |Z|$.
+\end{beweis}
+
+\begin{ergaenzung}
+Im Kurzskript stehen außerdem noch Bem.\ (4), (5) (für endliche Mengen bedeutet „gleichmächtig“ gleiche Anzahl) und Satz~1.10: $|X|=|Y|\Rightarrow|X|\le|Y|$ und $|X|\le|Y|,\ |Y|\le|Z|\Rightarrow|X|\le|Z|$. Auf den Fotos ist das nicht zu sehen.
+\end{ergaenzung}
+
+\begin{satz}{1.11}{}
+Es seien $X,Y$ Mengen, $X\neq\emptyset$, $Y\neq\emptyset$. Die folgenden Aussagen sind äquivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item Es gibt eine Injektion $f\colon X\to Y$.
+  \item Es gibt eine Surjektion $g\colon Y\to X$.
+\end{enumerate}
+\end{satz}
+
+\begin{beweis}
+(1)$\Rightarrow$(2): Sei $f\colon X\to Y$ injektiv. Sei $A = f(X) = \{f(x)\mid x\in X\}\subseteq Y$ das Bild von $f$. $\Rightarrow f\colon X\to A$ ist bijektiv $\Rightarrow f\colon X\to A$ besitzt eine eindeutige Umkehrabbildung $h\colon A\to X$, d.\,h.\ $h\circ f = \id_X$. Wähle ein $x_0\in X$ beliebig und setze
+\[
+g(y) := \begin{cases} h(y), & y\in A,\\ x_0, & y\in Y\setminus A.\end{cases}
+\]
+Die Abbildung $g\colon Y\to X$ ist surjektiv, denn: Sei $x\in X$ beliebig $\Rightarrow z = f(x)\in A\Rightarrow g(z) = h(z) = h(f(x)) = x$.
+
+(2)$\Rightarrow$(1): Sei $g\colon Y\to X$ surjektiv $\Rightarrow$ zu jedem $x\in X$ ist die Urbildmenge $A_x := \{y\in Y\mid g(y) = x\}\neq\emptyset$. \textbf{Wähle aus jeder Menge $A_x\subseteq Y$ ein Element $a_x\in A_x$.} Definiere $f\colon X\to Y$ durch $f(x) = a_x\Rightarrow g(f(x)) = x$.\\
+$f\colon X\to Y$ ist injektiv, denn: Hätten wir $f(x_1) = f(x_2)$, so folgte $x_1 = g(f(x_1)) = g(f(x_2)) = x_2\Rightarrow x_1 = x_2$.
+\end{beweis}
+
+\begin{bemerkung}{}{Auswahlaxiom}
+Für jede Menge $M$ nichtleerer Mengen existiert eine \textbf{Auswahlfunktion} $F$, die jedem Element $X\in M$ ein Element $F(X)\in X$ zuordnet.\\
+Literatur: P.~Halmos, \emph{Naive Mengenlehre}.
+\end{bemerkung}
+
+\begin{ergaenzung}
+Im Beweis von (2)$\Rightarrow$(1) steckt das Auswahlaxiom im markierten Schritt „wähle aus jeder Menge $A_x$ ein Element“. Bei unendlich vielen Mengen ist das nicht selbstverständlich. Das Kurzskript (S.~8) gibt Beispiele, in denen man die Auswahl explizit angeben kann: $F(X) = \min X$ für $X\subseteq\N$ (Wohlordnung), $F([a,b]) = \frac{a+b}2$. Im Allgemeinen lässt sich die Existenz einer Auswahlfunktion aus den übrigen Axiomen weder beweisen noch widerlegen.
+\end{ergaenzung}
+
+\end{document}

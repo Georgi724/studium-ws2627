@@ -1,0 +1,146 @@
+\input{preamble}
+\setheader{Analysis 1 · WS 26/27}{Vorbereitung Dienstag, 24.11.2026}
+\newcommand{\sign}{\operatorname{sign}}
+\begin{document}
+\skripttitel{Analysis 1}{Vorbereitung Woche 6, Dienstag}{24.11.2026}{Teil A: Vorlesung (Wiederholung + was kommt) · Teil B: Übung Blatt 5 (Wegweiser, keine Lösungen)}
+\quelle{Skripte Woche 5 (Di 17.11., Fr 20.11.), Kurzskript S.~14--18, Blatt 5.}
+
+\section*{Teil A \quad Vorlesung}
+
+\subsection*{A1. Das musst du parat haben (Stand Freitag)}
+
+\begin{definition}{2.14}{Dedekindscher Schnitt}
+$(A,B)$ mit $A,B\subseteq\K$, $A\cup B = \K$, $A\cap B = \emptyset$, $A,B\neq\emptyset$ und $a\le b$ für alle $a\in A$, $b\in B$.
+\textbf{Schnittzahl:} $s$ mit $A\le s\le B$. Davon gibt es höchstens eine (Satz~2.15, Mittelwert-Trick).
+\end{definition}
+
+\begin{definition}{2.16}{Schranken, Supremum, Infimum}
+$a$ \textbf{obere Schranke} von $M$: $x\le a$ für alle $x\in M$.\\
+$a = \sup M$: kleinste obere Schranke, d.\,h.\ (i) $a$ ist obere Schranke und (ii) $a\le s$ für jede obere Schranke $s$.\\
+$\max M$: ein Supremum, das in $M$ liegt. Analog $\inf$ und $\min$.
+\end{definition}
+
+\begin{bemerkung}{}{Arbeitsform des Supremums (wichtig für die Übung!)}
+$a = \sup M$ $\iff$ (i) $x\le a$ für alle $x\in M$ \textbf{und} (ii') für jedes $\varepsilon>0$ gibt es ein $x\in M$ mit $x>a-\varepsilon$.\\
+In Worten: Knapp unter $a$ liegt immer noch ein Element von $M$, also ist $a-\varepsilon$ keine obere Schranke mehr.
+\end{bemerkung}
+
+\begin{satz}{2.17}{}
+Gilt in $\K$ das Axiom vom Dedekindschen Schnitt, dann hat jede nichtleere, nach oben beschränkte Menge ein (eindeutiges) Supremum. Für das Infimum gilt $\inf M = -\sup(-M)$.\\
+\textit{Beweisidee:} $B := \{x\mid x>M\}$, $A := \K\setminus B$. Dann ist $(A,B)$ ein Schnitt, und die Schnittzahl ist das Supremum.
+\end{satz}
+
+\begin{satz}{2.18}{}
+Dedekind $\Rightarrow$ archimedisch. \textit{Idee:} Wäre $\N$ beschränkt, wäre $s = \sup\N$ und $s-1$ keine Schranke, also $n>s-1$, also $n+1>s$. Widerspruch.
+\end{satz}
+
+\textbf{Konstruktion von $\R$ (Fr):} $\R := $ Menge aller Dedekindschen Schnitte $(A,B)$ in $\Q$, bei denen eine eventuelle rationale Schnittzahl in $A$ liegt. Addition: $(A,B)+(A',B') := (A+A',B+B')$. Null: der Schnitt mit Schnittzahl $0$.
+
+\subsection*{A2. Was morgen sehr wahrscheinlich kommt}
+
+\textbf{1. Rest der Konstruktion von $\R$} (Kurzskript S.~15--16)
+\begin{itemize}
+  \item \textbf{Negatives:} $M := \{q\in\Q\mid -q\notin B\}$. Hat $M$ ein Minimum $\tilde q$, nimm es heraus. Dann $-(A,B) := (\Q\setminus\tilde M,\tilde M)$.
+  \item \textbf{Positiv:} $(A,B)>0$ $:\iff$ $B$ hat eine rationale untere Schranke $s>0$.
+  \item \textbf{Multiplikation} zuerst für positive: $(A,B)\cdot(A',B') := (\Q\setminus BB',\ BB')$ mit $BB' = \{bb'\}$. Allgemein über Vorzeichen und Betrag: $x\cdot y := \sign x\cdot\sign y\cdot(|x|\cdot|y|)$.
+  \item \textbf{Inverses} für positive: $M := \{q>0\mid q^{-1}\notin B\}$, ggf.\ Minimum entfernen. Hier braucht man das Archimedische Axiom für $\Q$.
+  \item \textbf{Anordnung:} $(A,B)\le(A',B')$ $:\iff$ $A\subseteq A'$.
+\end{itemize}
+
+\begin{ergaenzung}
+\textbf{Warum so umständlich?} Bei der Multiplikation von $B$-Mengen mit negativen Zahlen würden sich die Ungleichungen umdrehen. Deshalb definiert man erst für positive Zahlen und erweitert dann über das Vorzeichen. Das Muster „erst positive Fälle, dann mit $\sign$ und $|\cdot|$ erweitern“ kennst du schon von Def.~2.8.\\
+\textbf{Intuition:} Denk dir $(A,B)$ als „die Zahl an der Trennstelle“. Dann sind alle Definitionen das, was man erwartet: $A+A'$ ist alles links von $x+y$ usw.
+\end{ergaenzung}
+
+\textbf{2. Satz 2.19 (Eindeutigkeit von $\R$).} Je zwei angeordnete Körper mit Dedekind-Axiom sind isomorph. Es gibt eine Bijektion $\varphi$, die $+$, $\cdot$, $0$, $1$, Negative, Inverse und $\le$ erhält.\\
+\emph{Bedeutung:} Es gibt „nur ein“ $\R$. Egal wie man es konstruiert (Dedekind, Cantor), man bekommt dasselbe.
+
+\textbf{3. Satz 2.20 ($n$-te Wurzel).} Für $x\ge0$, $n\in\N$ gibt es genau ein $y\ge0$ mit $y^n = x$, geschrieben $\sqrt[n]x$.\\
+\textbf{Lemma 2.21.} Für $y,z\ge0$: $y>z\iff y^n>z^n$ (Monotonie von Potenzen).
+\begin{ergaenzung}
+\textbf{So läuft der Beweis typischerweise:} Eindeutigkeit folgt aus Lemma~2.21: Zwei verschiedene $y\neq z$ hätten verschiedene $n$-te Potenzen. Existenz: Setze $y := \sup\{t\ge0\mid t^n\le x\}$ (existiert nach Satz~2.17). Dann zeigt man, dass $y^n<x$ und $y^n>x$ jeweils zu einem Widerspruch führen. Das ist dieselbe Idee wie beim $\sqrt2$-Schnitt, nur jetzt \emph{mit} Vollständigkeit. In $\Q$ ging das schief, in $\R$ klappt es.\\
+\textbf{Lemma 2.21} beweist man mit $y^n-z^n = (y-z)(y^{n-1}+y^{n-2}z+\dots+z^{n-1})$. Der zweite Faktor ist $>0$.
+\end{ergaenzung}
+
+\textbf{4. Vielleicht schon Kapitel 3: Folgen} (Kurzskript S.~17)
+\begin{itemize}
+  \item \textbf{Def.~3.1:} Eine Folge ist eine Abbildung $\N\to\R$, $n\mapsto a_n$.
+  \item \textbf{Def.~3.2:} $\varepsilon$-Umgebung $U_\varepsilon(a) = \{x\mid|x-a|<\varepsilon\}$.
+  \item \textbf{Def.~3.3:} $a_n\to a$ $:\iff$ $\forall\varepsilon>0\ \exists n_0\ \forall n\ge n_0$: $|a_n-a|<\varepsilon$.
+  \item \textbf{Satz~3.4:} Grenzwerte sind eindeutig. \textbf{Satz~3.5:} Konvergente Folgen sind beschränkt.
+  \item \textbf{Beispiele:} $\frac1n\to0$ (genau Satz 2.13\,(3)!), $q^n\to0$ für $|q|<1$ (Satz 2.13\,(4)), $(-1)^n$ divergent, $q^n$ für $|q|>1$ unbeschränkt.
+\end{itemize}
+\begin{ergaenzung}
+\textbf{Vorher wiederholen:} Satz 2.13 (Archimedes-Folgerungen) und die Dreiecksungleichung. Genau die braucht man für die ersten Konvergenzbeweise. Lies die Definition 3.3 laut: „Egal wie klein $\varepsilon$ ist, ab einem Index liegen \emph{alle} Folgenglieder näher als $\varepsilon$ an $a$.“
+\end{ergaenzung}
+
+\clearpage
+\section*{Teil B \quad Übung: Blatt 5}
+\textit{Pro Aufgabe: was du brauchst und wie du anfängst. Keine Lösungen.}
+
+\subsection*{Präsenzaufgaben}
+
+\begin{beispiel}{}{Aufgabe 1 — Umkehrung von Satz 2.17}
+Sei $\K$ angeordnet und besitze jede nach oben beschränkte Teilmenge ein Supremum. Zeige: Dann gilt das Axiom vom Dedekindschen Schnitt.
+\end{beispiel}
+\textbf{Du brauchst:} Def.~2.14 (Schnitt, Schnittzahl), Def.~2.16 (Supremum).\\
+\textbf{Ansatz:} Nimm einen beliebigen Schnitt $(A,B)$. Kandidat für die Schnittzahl: $s := \sup A$.
+\begin{enumerate}[label=\arabic*.]
+  \item Warum existiert $\sup A$? ($A\neq\emptyset$ und nach oben beschränkt durch \dots?)
+  \item $A\le s$: folgt direkt aus „obere Schranke“.
+  \item $s\le B$: Jedes $b\in B$ ist eine obere Schranke von $A$, also \dots{} (Teil (ii) der Supremumsdefinition).
+\end{enumerate}
+\textbf{Stolperfalle:} Nicht beweisen, was man nicht muss. Eindeutigkeit der Schnittzahl ist schon Satz~2.15.
+
+\begin{beispiel}{}{Aufgabe 2 — Supremum und Infimum bestimmen}
+(a) $A = \{\frac1n\mid n\in\N\}$, \ (b) $B = \{\frac1n-\frac1m\mid n,m\in\N\}$, \ (c) $C = \{\frac{n^2-4n+5}{n^2-4n+6}\mid n\in\N\}$.
+\end{beispiel}
+\textbf{Rezept für jede Teilaufgabe:}
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{Raten:} Die ersten Glieder hinschreiben ($n=1,2,3,\dots$) und schauen, was passiert, wenn $n$ groß wird.
+  \item \textbf{Schranke zeigen:} $x\le s$ für alle $x$ der Menge.
+  \item \textbf{Optimalität zeigen:} Entweder $s$ liegt in der Menge (dann ist es sogar Max/Min, fertig), oder mit der $\varepsilon$-Form: Zu jedem $\varepsilon>0$ ein Element finden, das näher als $\varepsilon$ an $s$ liegt. Dafür \textbf{Archimedes} (Satz 2.13\,(3): $\frac1n<\varepsilon$).
+\end{enumerate}
+\textbf{Hinweise:}\\
+(a) Ein Wert wird angenommen, der andere nur „angestrebt“.\\
+(b) Überlege, wie groß bzw.\ klein $\frac1n-\frac1m$ höchstens werden kann. Welche Wahl von $n$ bzw.\ $m$ macht den Ausdruck groß? Wird die Grenze erreicht?\\
+(c) Substituiere $k := n^2-4n+5 = (n-2)^2+1$. Dann ist der Ausdruck $\frac{k}{k+1} = 1-\frac1{k+1}$. Welche Werte nimmt $k$ für $n\in\N$ an? Wo ist $k$ am kleinsten?
+\textbf{Stolperfalle:} „$\sup = 1$, weil es gegen 1 geht“ reicht nicht als Begründung. Man muss beide Teile der Definition zeigen.
+
+\begin{beispiel}{}{Aufgabe 3 — Fixpunkt monotoner Funktionen}
+Jedes monoton wachsende $f\colon[0,1]\to[0,1]$ hat ein $x$ mit $f(x) = x$. Hinweis: $X := \{x\in[0,1]\mid x\le f(x)\}$.
+\end{beispiel}
+\textbf{Du brauchst:} Existenz von Suprema in $\R$ (Satz 2.17), Monotonie.\\
+\textbf{Ansatz:}
+\begin{enumerate}[label=\arabic*.]
+  \item $X\neq\emptyset$ (welches Element liegt sicher drin?) und $X$ ist beschränkt. Also gibt es $s := \sup X$, und $s\in[0,1]$.
+  \item Zeige $s\le f(s)$: Für jedes $x\in X$ ist $x\le f(x)\le f(s)$ (warum das zweite $\le$?). Also ist $f(s)$ eine obere Schranke von $X$.
+  \item Zeige $f(s)\le s$: Wende $f$ auf $s\le f(s)$ an. Was folgt dann über $f(s)$ und $X$?
+\end{enumerate}
+\textbf{Tipp:} Das ist der Satz von Knaster-Tarski in klein. Dieselbe Idee steckt im Beweis von Schröder-Bernstein (Fixpunkt einer monotonen Mengenabbildung).
+
+\subsection*{Hausaufgaben}
+
+\begin{beispiel}{}{Aufgabe 4 — Beweisen oder widerlegen}
+(a) Jede nach oben beschränkte Teilmenge von $\R$ hat ein Maximum.\\
+(b) $\sup(-A) = -\inf A$ und $\inf(-A) = -\sup A$.\\
+(c) $\sup(A\cup B) = \max(\sup A,\sup B)$.\\
+(d) $\sup(A+x) = \sup A+x$, $\inf(A+x) = \inf A+x$.\\
+(e) Es gibt eine kleinste positive reelle Zahl.
+\end{beispiel}
+\textbf{Strategie:} Erst entscheiden: wahr oder falsch? Bei „falsch“ reicht \textbf{ein} Gegenbeispiel. Bei „wahr“: Schranke und Optimalität zeigen.\\
+(a) Denk an Aufgabe 2. Gibt es dort eine Menge ohne Maximum? Und an leere Mengen.\\
+(b) Multiplikation mit $-1$ dreht $\le$ um. Zeige: $-\inf A$ ist eine obere Schranke von $-A$ und die kleinste.\\
+(c) Zwei Richtungen: $\max(\dots)$ ist eine obere Schranke von $A\cup B$; jede obere Schranke von $A\cup B$ ist auch eine von $A$ und von $B$.\\
+(d) Verschieben erhält Abstände: $a\le s\iff a+x\le s+x$.\\
+(e) Angenommen, $x$ wäre die kleinste. Was ist mit $\frac x2$?\\
+\textbf{Stolperfalle bei (c):} Die Voraussetzung „nicht leer“ ist wichtig. Prüfe immer, wo man sie benutzt.
+
+\begin{beispiel}{}{Aufgabe 5 — Widerlegen}
+„Jede nach oben beschränkte, nichtleere $A\subseteq\Q$ hat ein Supremum in $\Q$.“
+\end{beispiel}
+\textbf{Du brauchst:} Das $\sqrt2$-Beispiel aus der Vorlesung (Di 17.11./Fr 20.11.).\\
+\textbf{Ansatz:} $A := \{q\in\Q\mid q^2<2\}$ oder ähnlich. Zeige: Ein Supremum $s\in\Q$ müsste $s^2 = 2$ erfüllen, oder benutze direkt den Trick mit $u = \frac{2s+2}{s+2}$ aus der Vorlesung: Ist $s^2<2$, gibt es in $A$ ein größeres Element. Ist $s^2>2$, gibt es eine kleinere obere Schranke.\\
+\textbf{Achtung:} Dass $\sqrt2$ irrational ist, darfst du vermutlich benutzen. Schreib es aber dazu.
+
+\end{document}

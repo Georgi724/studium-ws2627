@@ -1,0 +1,97 @@
+\input{preamble}
+\setheader{Analysis 1 · WS 26/27}{Woche 5 · Freitag, 20.11.2026}
+\begin{document}
+\skripttitel{Analysis 1}{Woche 5, Freitag}{20.11.2026}{$\sqrt2$-Schnitt (Ende) · Supremum/Infimum · Satz 2.17 · Archimedes aus Dedekind · Kap.~2.4 Konstruktion von $\R$}
+\quelle{8 Tafelfotos + Kurzskript S.~14--15.}
+
+\subsection*{Wiederholung: Der Schnitt $(A,B)$ in $\Q$ hat keine Schnittzahl}
+$A = \{x\in\Q\mid x^2<2 \text{ oder } x<0\}$, \quad $B := \Q\setminus A = \{x\in\Q\mid x^2\ge2 \text{ und } x>0\}$.\\
+$(A,B)$ ist ein Dedekindscher Schnitt. Es gibt keine Schnittzahl von $(A,B)$ in $\Q$.
+
+\textit{Annahme:} Es gäbe eine Schnittzahl $s\in\Q$.\\
+\textbf{Beh.~1:} $s\notin A$ (siehe Dienstag).\\
+\textbf{Beh.~2:} $s\notin B$. Angenommen, es wäre $s\in B$, d.\,h.\ $s^2>2$. Setze
+\[
+u := s-\frac{s^2-2}{s+2} = \frac{s(s+2)-s^2+2}{s+2} = \frac{2s+2}{s+2}\ \Rightarrow u<s,
+\]
+\[
+u^2-2 = \frac{(2s+2)^2}{(s+2)^2}-2\frac{(s+2)^2}{(s+2)^2} = \frac{4s^2+8s+4-2s^2-8s-8}{(s+2)^2} = \frac{2s^2-4}{(s+2)^2} = 2\frac{s^2-2}{(s+2)^2}>0,
+\]
+d.\,h.\ $u^2>2\Rightarrow u\in B$, $u<s$. Widerspruch zu $b\ge s$ $\forall b\in B$. $\square$
+
+\begin{ergaenzung}
+Warum ist $s^2>2$ und nicht nur $\ge2$? Weil $s^2 = 2$ in $\Q$ unmöglich ist ($\sqrt2$ ist irrational).
+\end{ergaenzung}
+
+\begin{definition}{2.16}{}
+Sei $(\K,+,\cdot,\le)$ ein angeordneter Körper, $A\subseteq\K$, $A\neq\emptyset$ beliebig, $a\in\K$.
+\begin{enumerate}[label=(\arabic*)]
+  \item $a$ heißt \textbf{obere Schranke} von $A$, falls $A\le a$, d.\,h.\ $b\le a$ $\forall b\in A$.
+  \item $A$ heißt \textbf{nach oben beschränkt}, falls es eine obere Schranke gibt.
+  \item $a$ heißt \textbf{kleinste obere Schranke} oder \textbf{Supremum}, wenn $a$ eine obere Schranke von $A$ ist und wenn für jede andere obere Schranke $s$ gilt: $a\le s$. In Zeichen $a = \sup(A)$.
+  \item $a$ heißt \textbf{Maximum} von $A$, falls $a$ eine kleinste obere Schranke von $A$ ist und $a\in A$ gilt. In Zeichen $a = \max(A)$.
+  \item[(5)--(8)] Analog: untere Schranke, nach unten beschränkt, größte untere Schranke = \textbf{Infimum} $a = \inf(A)$, \textbf{Minimum} $a = \min(A)$.
+\end{enumerate}
+\end{definition}
+
+\begin{beispiel}{}{}
+$A = (0,1)\cap\Q$. Es gilt $x\le2$, $x\le\frac32$, $x\le1$ $\forall x\in A$ (alles obere Schranken). $\sup A = 1$, aber $1\notin A$, also hat $A$ kein Maximum.
+\end{beispiel}
+
+\begin{satz}{2.17}{}
+Sei $(\K,+,\cdot,\le)$ ein angeordneter Körper, in dem das \textbf{Axiom des Dedekindschen Schnitts} gilt:
+\begin{itemize}
+  \item Zu jedem Dedekindschen Schnitt in $\K$ gibt es eine Schnittzahl.
+\end{itemize}
+Dann hat jede nichtleere nach oben beschränkte Teilmenge von $\K$ ein eindeutiges Supremum, jede nach unten beschränkte Teilmenge ein eindeutiges Infimum.
+\end{satz}
+\begin{beweis}
+Sei $M\subseteq\K$, $M\neq\emptyset$, $s$ sei eine obere Schranke von $M$.
+
+(1) \textit{Eindeutigkeit.} Seien $a,b\in\K$ Suprema von $M$ $\Rightarrow b$ ist eine obere Schranke von $M$, $a$ ist die kleinste obere Schranke $\Rightarrow a\le b$. Analog $b\le a\Rightarrow a = b$.
+
+(2) \textit{Existenz.} Setze $B := \{x\in\K\mid x>M\}\Rightarrow s+1\in B\Rightarrow B\neq\emptyset$.\\
+Setze $A := \K\setminus B\Rightarrow A\neq\emptyset$, denn $M\subseteq A$.\\
+\textbf{Beh.} $A<B$. \textit{Bew.} Annahme: Es gäbe $a\in A$ und $b\in B$ mit $a\ge b\overset{b>M}{\Rightarrow}a>M$, also $a\in B$. Widerspruch zu $A\cap B = \emptyset$.\\
+Also ist $(A,B)$ ein Dedekindscher Schnitt $\Rightarrow\exists$ eine Schnittzahl $t\Rightarrow A\le t\le B\overset{M\subseteq A}{\Rightarrow}t$ ist eine obere Schranke für die Menge $M$.\\
+Angenommen, $t'$ wäre eine andere obere Schranke von $M$ mit $t'<t$. Setze $u := \frac{t+t'}2\Rightarrow t'<u<t$. Aus $t'<u$ folgt, dass $u>M\Rightarrow u\in B$. Die Ungleichung $u<t$ widerspricht $t\le B$. $\Rightarrow t = \sup M$.
+
+(3) \textit{Infimum.} Sei $M\subseteq\K$, $M\neq\emptyset$, nach unten beschränkt $\Rightarrow-M = \{-x\mid x\in M\}$ ist nach oben beschränkt $\Rightarrow\sup(-M)$ existiert $\Rightarrow\inf(M) = -\sup(-M)$.
+\end{beweis}
+{\small\textcolor{gray}{(An der Tafel steht „$s\in B$“. Das gilt aber nur, wenn $s\notin M$. Mit $s+1$ funktioniert es immer.)}}
+
+\begin{bemerkung}{}{}
+Die Umkehrung von Satz 2.17 gilt auch.
+\end{bemerkung}
+\begin{ergaenzung}
+Kurzskript: Ist $(A,B)$ ein Schnitt, dann ist $\sup A = \inf B$ die Schnittzahl. Man kann also „Axiom vom Dedekindschen Schnitt“ und „Supremumsaxiom“ (jede beschränkte Menge hat ein Supremum) gleichwertig benutzen. In der Praxis arbeitet man fast immer mit dem Supremum.
+\end{ergaenzung}
+
+\begin{satz}{2.18}{}
+Sei $(\K,+,\cdot,\le)$ ein angeordneter Körper, in dem das Axiom vom Dedekindschen Schnitt gilt. Dann gilt auch das Archimedische Axiom, d.\,h.\ für jedes $x\in\K$ existiert ein $n\in\N$ mit $n>x$.
+\end{satz}
+\begin{beweis}
+Annahme: Es gäbe ein $x\in\K$ mit $n\le x$ $\forall n\in\N\Rightarrow\N$ ist nach oben beschränkt. Sei $s = \sup\N\Rightarrow s-1$ ist keine obere Schranke von $\N$ $\Rightarrow$ es gibt ein $n\in\N$ mit $s-1<n\Rightarrow s<n+1\in\N$. Widerspruch zu $s = \sup\N$.
+\end{beweis}
+
+\section*{2.4 \quad Die reellen Zahlen}
+Konstruktionen: (1) nach Dedekind, (2) nach Cantor.
+
+Setze
+\[
+\R := \bigl\{(A,B)\ \bigm|\ (A,B) \text{ Dedekindscher Schnitt},\ A\subseteq\Q,\ B\subseteq\Q\bigr\}
+\]
+mit der \textbf{Eigenschaft}: Besitzt der Schnitt $(A,B)$ eine Schnittzahl $s\in\Q$, so gilt $s\in A$.
+
+\textbf{Addition:} $(A,B)+(A',B') = (A+A',\,B+B')$ mit $A+A' = \{a+a'\mid a\in A,\ a'\in A'\}$.\\
+\textbf{Nullelement:} $0_\R = (A,B)$ mit Schnittzahl $0_\Q$.\\
+Zu $(A,B)$ setze $M = \{q\in\Q\mid -q\notin B\}$ \dots
+
+\luecke{Die Konstruktion bricht auf dem letzten Foto ab. Sie steht vollständig im Kurzskript S.~15--16: das Negative $-(A,B)$, die Multiplikation über Vorzeichen und Betrag, das Inverse und die Anordnung $(A,B)\le(A',B'):\iff A\subseteq A'$.}
+
+\begin{ergaenzung}
+\textbf{Die Idee:} Eine reelle Zahl \emph{ist} ein Schnitt in $\Q$. $\sqrt2$ ist z.\,B.\ der Schnitt $(A,B)$ von oben, für den es in $\Q$ keine Schnittzahl gibt. Die „Eigenschaft“ sorgt dafür, dass eine rationale Zahl $s$ nicht doppelt vorkommt (einmal mit $s\in A$, einmal mit $s\in B$).\\
+\textbf{Ausblick (Kurzskript):} Satz 2.19: Bis auf Isomorphie gibt es genau \emph{einen} angeordneten Körper mit dem Dedekind-Axiom, nämlich $\R$. Satz 2.20: Für $x\ge0$ und $n\in\N$ existiert genau ein $y\ge0$ mit $y^n = x$, also $\sqrt[n]x$.
+\end{ergaenzung}
+
+\end{document}

@@ -1,0 +1,98 @@
+\input{preamble}
+\setheader{Analysis 1 · WS 26/27}{Woche 3 · Dienstag, 03.11.2026}
+\begin{document}
+\skripttitel{Analysis 1}{Woche 3, Dienstag}{03.11.2026}{$\N\times\N$ abzählbar · $\Z$ abzählbar · Konstruktion von $\Q$ · $\Q$ abzählbar · Cantor: $\R$ überabzählbar}
+\quelle{2 Tafelfotos aus dem zweiten Teil der Vorlesung + Kurzskript S.~8--9.}
+
+\luecke{Den Anfang der Vorlesung gibt es auf keinem Foto: Def.~1.14 (abzählbar), Satz~1.15, die Konstruktion von $\Z$ als $(\N_0\times\N_0)/\!\sim$ und den ersten Beweis von Satz~1.16. Die Aussagen stehen unten in Kurzfassung aus dem Kurzskript.}
+
+\begin{definition}{1.14}{Kurzskript}
+Eine Menge $X$ heißt \textbf{abzählbar unendlich}, wenn $|X| = |\N|$. Eine Menge heißt \textbf{abzählbar}, wenn sie endlich oder abzählbar unendlich ist. Eine Menge, die nicht abzählbar ist, heißt \textbf{überabzählbar}.
+\end{definition}
+
+\begin{satz}{1.15}{Kurzskript}
+Sei $X\neq\emptyset$. Äquivalent sind: (1) $X$ ist abzählbar; (2) es gibt eine Injektion $X\to\N$; (3) es gibt eine Surjektion $\N\to X$.
+\end{satz}
+
+\begin{ergaenzung}
+\textbf{Konstruktion von $\Z$ (Kurzskript S.~9):} Auf $\N_0\times\N_0$ setzt man $(m,n)\sim(p,q):\iff m+q = n+p$ und definiert $\Z := (\N_0\times\N_0)/\!\sim$. Die Klasse $[(m,n)]$ steht für die Differenz $m-n$. Das ist dieselbe Idee wie bei $\Q$ unten.
+\end{ergaenzung}
+
+\begin{satz}{1.16}{}
+Das Produkt $\N\times\N$ ist abzählbar unendlich.
+\end{satz}
+
+\textbf{Zweiter Beweis:} Setze $g\colon\N\times\N\to\N$, $(n,m)\mapsto 2^n\cdot 3^m$.
+
+\textbf{Beh.:} $g$ ist injektiv.\\
+\textit{Bew.:} Angenommen, $g$ wäre nicht injektiv $\Rightarrow 2^n3^m = 2^{n'}3^{m'}$ für gewisse $(n,m)\neq(n',m')$. O.\,B.\,d.\,A.\ sei $n\le n'$
+\[
+\Rightarrow 3^m = 2^{n'-n}\cdot 3^{m'}.
+\]
+Die linke Seite ist ungerade $\Rightarrow$ die rechte Seite ist ungerade $\Rightarrow n' = n$ und $3^m = 3^{m'}\Rightarrow(n,m) = (n',m')$. Widerspruch.
+
+\begin{ergaenzung}
+Mit Satz~1.15 (2) ist $\N\times\N$ damit abzählbar. Unendlich ist es, weil schon $\{(n,1)\mid n\in\N\}$ unendlich ist. Die Idee: Die Primfaktorzerlegung ist eindeutig, also kann man aus $2^n3^m$ die Zahlen $n$ und $m$ ablesen.
+\end{ergaenzung}
+
+\begin{bemerkung}{}{}
+Es gilt $|X\times X| = |X|$ für beliebige unendliche Mengen $X$ (Halmos, \emph{Naive Mengenlehre}).
+\end{bemerkung}
+
+\begin{satz}{1.17}{}
+$\Z$ ist abzählbar unendlich.
+\end{satz}
+\begin{beweis}
+Setze $f\colon\Z\to\N_0\times\N_0$, $\Z\ni[(n,m)]\mapsto(n,m)$, wobei $(n,m)$, $n,m\in\N_0$, ein (fest gewählter) Vertreter der Klasse $[(n,m)]$ ist.\\
+$\Rightarrow f$ ist injektiv $\overset{\text{Satz 1.15}}{\Longrightarrow}\Z$ ist abzählbar.
+\end{beweis}
+\begin{ergaenzung}
+Genau genommen braucht man noch eine Injektion $\N_0\times\N_0\to\N$, z.\,B.\ $(n,m)\mapsto 2^n3^m$ (funktioniert auch mit $0$). Zusammengesetzt ergibt das eine Injektion $\Z\to\N$.
+\end{ergaenzung}
+
+\subsection*{Rationale Zahlen}
+\[
+\Q := \Bigl\{\frac pq\ \Bigm|\ p,q\in\Z,\ q\neq0\Bigr\}\quad(\text{rationale Zahlen}).
+\]
+$\frac39 = \frac13$ ist eine Lösung von $3x = 1$.
+
+\textbf{Axiomatische Definition.} Auf $\Z\times\N$ definiere
+\[
+(m,n)\sim(p,q) :\iff m\cdot q = n\cdot p\qquad\Bigl(\tfrac mn = \tfrac pq\iff mq = np\Bigr).
+\]
+$\sim$ ist eine Äquivalenzrelation (selbst!). \quad $\Q := (\Z\times\N)/\!\sim$.
+
+\textbf{Einbettung von $\Z$ in $\Q$:} $\Z\ni n\mapsto[(n,1)]$ $\bigl(=\frac n1\bigr)$.
+
+\textbf{Addition und Multiplikation:}
+\begin{align*}
+[(m,n)]+[(p,q)] &:= [(m\cdot q+n\cdot p,\ n\cdot q)] && \Bigl(\tfrac mn+\tfrac pq = \tfrac{mq+pn}{nq}\Bigr)\\
+[(m,n)]\cdot[(p,q)] &:= [(m\cdot p,\ n\cdot q)] && \Bigl(\tfrac mn\cdot\tfrac pq = \tfrac{mp}{nq}\Bigr)
+\end{align*}
+
+\begin{ergaenzung}
+„Selbst!“ heißt Übung. Reflexiv und symmetrisch sind klar. Transitiv: Aus $mq = np$ und $ps = qr$ folgt $mqs = nps = nqr$, also $q(ms-nr) = 0$, wegen $q\neq0$ also $ms = nr$. (Hier braucht man, dass im Nenner $q\in\N$ steht, also $q\neq 0$.)
+\end{ergaenzung}
+
+\begin{satz}{1.18}{}
+$\Q$ ist abzählbar.
+\end{satz}
+\begin{beweis}
+Es gibt Bijektionen $f\colon\N\to\Z$, $g\colon\N\to\N\times\N$. Setze $h\colon\Z\times\N\to\Q$, $(n,m)\mapsto[(n,m)]$, $h$ ist surjektiv. Setze
+\[
+\varphi\colon\N\xrightarrow{\ g\ }\N\times\N\xrightarrow{\ f\times\id_\N\ }\Z\times\N\xrightarrow{\ h\ }\Q,
+\]
+$\varphi$ ist surjektiv. Dabei ist $f\times\id_\N\colon(n,m)\mapsto(f(n),m)$, d.\,h.\ $\varphi(n) = h\bigl((f\times\id_\N)(g(n))\bigr)$.\\
+Satz~1.15 $\Rightarrow\Q$ ist abzählbar.
+\end{beweis}
+
+\begin{satz}{1.19}{Cantor}
+$\R$ ist überabzählbar.
+\end{satz}
+\textbf{Beweis (Anfang):} Es genügt zu zeigen, dass $[0,1) = \{t\mid 0\le t<1\}$ überabzählbar ist.\\
+Jedes $x\in[0,1)$ besitzt eine Dezimalbruchdarstellung $x = 0{,}x_1x_2x_3\ldots$ mit $x_i\in\{0,1,\dots,9\}$. Diese ist im Allgemeinen nicht eindeutig: $\frac1{10} = 0{,}10000\ldots = 0{,}0999\ldots$\\
+Die Darstellung ist eindeutig, falls es kein $n\in\N$ gibt mit $x_\ell = 9$ $\forall\ell\ge n$.
+
+\textit{Der Beweis geht am Freitag weiter (siehe Skript Woche 3, Freitag).}
+
+\end{document}

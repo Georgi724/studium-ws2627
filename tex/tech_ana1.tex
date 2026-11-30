@@ -1,0 +1,31 @@
+\newcommand{\technik}[2]{\par\smallskip\noindent\textbf{#1}\par\nopagebreak\noindent #2\par}
+
+\technik{1. Vollständige Induktion (IA, IV, IS)}{Induktionsanfang, Induktionsvoraussetzung und Induktionsschritt sauber getrennt aufschreiben. Im Schritt die IV gezielt \emph{einsetzen}, z.\,B.\ $(1+x)^{n+1} = (1+x)(1+x)^n$. \emph{Vorkommen:} Binomischer Lehrsatz, Bernoulli (Satz 2.7), Satz 2.6, Großübung (5).}
+
+\technik{2. Starke Induktion}{Wenn man für $A(n)$ nicht nur $A(n-1)$, sondern „irgendein kleineres“ $A(k)$ braucht (Satz 1.7). \emph{Vorkommen:} Primfaktorzerlegung.}
+
+\technik{3. Indexverschiebung bei Summen}{$\sum_{j=0}^{n-1}a_{j+1} = \sum_{\ell=1}^na_\ell$ mit $\ell = j+1$. So bringt man zwei Summen auf dieselbe Form und kann sie zusammenfassen. \emph{Vorkommen:} Beweis des binomischen Lehrsatzes.}
+
+\technik{4. Abschätzen durch Gruppieren}{Viele Summanden durch den kleinsten nach unten abschätzen: $\sum_{k=2^n+1}^{2^{n+1}}\frac1k\ge2^n\cdot\frac1{2^{n+1}} = \frac12$. \emph{Vorkommen:} harmonische Teilsummen, Großübung (5).}
+
+\technik{5. Gleichmächtigkeit: Injektionen in beide Richtungen}{Statt einer Bijektion reichen zwei Injektionen $A\to B$ und $B\to A$ (Schröder-Bernstein, Satz 1.12). \emph{Vorkommen:} $|(0,1)| = |[0,1]|$. Für „abzählbar“ reicht eine Injektion nach $\N$ oder eine Surjektion von $\N$ aus (Satz 1.15).}
+
+\technik{6. Injektion konstruieren über eindeutige Zerlegung}{$(n,m)\mapsto2^n3^m$ ist injektiv wegen der eindeutigen Primfaktorzerlegung (Satz 1.16, zweiter Beweis). Allgemeines Muster: Gerade/ungerade bzw.\ Teilbarkeit vergleichen.}
+
+\technik{7. Diagonalargument}{Zu einer angenommenen Aufzählung $f(1),f(2),\dots$ ein Objekt bauen, das sich von $f(n)$ an der $n$-ten Stelle unterscheidet (Satz 1.19). Abstrakte Variante: $A = \{x\mid x\notin\varphi(x)\}$ (Satz 1.20).}
+
+\technik{8. Rekursive Konstruktion (mit Auswahl)}{$f(n+1)$ aus $f(1),\dots,f(n)$ definieren, z.\,B.\ als ein noch nicht benutztes Element (Satz 1.13). Achtung: Hier steckt das Auswahlaxiom drin.}
+
+\technik{9. Ungleichungen in angeordneten Körpern}{Nur die Axiome aus Def.~2.4 und die Regeln aus Satz 2.5 benutzen: $a<b\iff b-a>0$. Mit positiven Zahlen multiplizieren erhält die Ungleichung, mit negativen dreht sie sich um. Quadrate sind $\ge0$.}
+
+\technik{10. Dreiecksungleichung und Betrag}{$|x+y|\le|x|+|y|$, $\bigl||x|-|y|\bigr|\le|x\pm y|$ (Satz 2.10, Kor.~2.11). Der Trick „Null addieren“ $x = (x+y)+(-y)$ liefert die inverse Version.}
+
+\technik{11. Archimedisches Axiom anwenden}{„Wähle $n>\frac1\varepsilon$“ oder „wähle $n>\frac ag$“, dann umformen (Satz 2.13). Ist das Grundmuster für alle späteren $\varepsilon$-Beweise (Folgen, Kap.~3).}
+
+\technik{12. Mittelwert-Trick}{Zwischen zwei Zahlen $s<s'$ liegt $t = \frac{s+s'}2$. Damit zeigt man Eindeutigkeit (Schnittzahl, Satz 2.15) und „$t$ ist die kleinste obere Schranke“ (Satz 2.17).}
+
+\technik{13. Supremum nachweisen}{Zwei Schritte: (i) $s$ ist eine obere Schranke; (ii) jede kleinere Zahl ist keine obere Schranke, d.\,h.\ für $t<s$ gibt es ein $x\in M$ mit $x>t$. Infimum über $\inf M = -\sup(-M)$.}
+
+\technik{14. „Lücke“ in $\Q$ zeigen}{Für einen Kandidaten $s$ ein besseres $u = \frac{2s+2}{s+2}$ konstruieren, das noch in derselben Menge liegt, aber näher an $\sqrt2$ ist. Widerspruch zur Extremalität von $s$.}
+
+\technik{15. Bild von Schnitt/Vereinigung}{$f(\bigcup M_i) = \bigcup f(M_i)$ immer; $f(\bigcap M_i)\subseteq\bigcap f(M_i)$ und „$=$“ nur bei injektivem $f$ (Großübung (3), (4)). Gegenbeispiel mit nicht injektivem $f$ immer parat haben.}

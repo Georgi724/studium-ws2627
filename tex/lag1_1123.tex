@@ -1,0 +1,176 @@
+\input{preamble}
+\setheader{Lineare Algebra 1 · WS 26/27}{Woche 6 · Montag, 23.11.2026}
+\begin{document}
+\skripttitel{Lineare Algebra 1}{Woche 6, Montag}{23.11.2026}{Universelle Eigenschaft von $K^{(I)}$ · EZS/Unabhängigkeit/Basis über $\varphi_v$ · lineare Abbildungen auf Basen · Charakterisierung von Basen}
+
+\begin{prop}{3.32}{Universelle Eigenschaft von $K^{(I)}$ — Wiederholung}
+Sei $I$ eine Menge, $V$ ein $K$-Vektorraum, $v = (v_i)_{i\in I}$ eine Familie in $V$. Dann gibt es genau eine $K$-lineare Abbildung
+\[
+\varphi_v\colon K^{(I)}\to V\qquad\text{mit}\qquad\varphi_v(e_i) = v_i\ \text{ für alle } i\in I.
+\]
+Konkret: $\varphi_v\bigl((\lambda_i)_{i\in I}\bigr) = \sum_{i\in I}\lambda_i v_i$.
+\end{prop}
+
+\begin{beweis}
+\textit{Eindeutigkeit.} Sei $\varphi\colon K^{(I)}\to V$ $K$-linear mit $\varphi(e_i) = v_i$ für alle $i\in I$. Sei $x = (x_i)_{i\in I}\in K^{(I)}$ beliebig. Dann gilt $x = \sum_{i\in I}x_i e_i$. Da $\varphi$ $K$-linear ist, folgt
+\[
+(\ast)\qquad \varphi(x) = \varphi\Bigl(\sum_{i\in I}x_i e_i\Bigr) = \sum_{i\in I}x_i\,\varphi(e_i) = \sum_{i\in I}x_i v_i .
+\]
+Also ist $\varphi$ eindeutig durch $\varphi(e_i) = v_i$ bestimmt.
+
+\textit{Existenz.} Wir definieren $\varphi_v$ durch $(\ast)$. Z.\,z.: $\varphi_v$ ist $K$-linear. Seien dazu $x = (x_i)_{i\in I}$, $y = (y_i)_{i\in I}\in K^{(I)}$. Dann
+\[
+\varphi_v(x+y) = \sum_{i\in I}(x_i+y_i)\,v_i \overset{\text{(Dist)}}{=} \sum_{i\in I}x_i v_i + \sum_{i\in I}y_i v_i = \varphi_v(x)+\varphi_v(y).\ \checkmark
+\]
+Genauso: Für $\lambda\in K$ gilt $\varphi_v(\lambda x) = \lambda\,\varphi_v(x)$. \checkmark\\
+Also ist $\varphi_v$ $K$-linear, und $\varphi_v(e_i) = v_i$.
+\end{beweis}
+
+\luecke{Eine Prop.~3.33 ist auf den Fotos nicht zu sehen (von 3.32 geht es direkt zu 3.34). Vielleicht wurde die Nummer nur übersprungen.}
+
+\begin{prop}{3.34}{}
+Sei $V$ ein $K$-Vektorraum, $v = (v_i)_{i\in I}$ eine Familie in $V$, $\varphi_v\colon K^{(I)}\to V$ die nach Prop.~3.32 zugehörige $K$-lineare Abbildung. Dann gelten:
+\begin{enumerate}[label=\alph*)]
+  \item $(v_i)_{i\in I}$ ist ein EZS $\iff$ $\varphi_v$ surjektiv,
+  \item $(v_i)_{i\in I}$ ist linear unabhängig $\iff$ $\varphi_v$ injektiv,
+  \item $(v_i)_{i\in I}$ ist eine Basis $\iff$ $\varphi_v$ ist bijektiv, also ein Isomorphismus.
+\end{enumerate}
+\end{prop}
+
+\begin{beweis}
+c) folgt aus a) und b). \checkmark
+
+a) „$\Rightarrow$“: Sei $v=(v_i)_{i\in I}$ ein EZS von $V$. Sei $w\in V$ beliebig. Da $(v_i)_{i\in I}$ ein EZS sind, gibt es $x_i\in K$, fast alle $x_i = 0$, sodass $w = \sum_{i\in I}x_i v_i$. Also $w = \varphi_v\bigl((x_i)_{i\in I}\bigr)$. D.\,h.\ $\varphi_v$ ist surjektiv.
+
+„$\Leftarrow$“: Sei $\varphi_v$ surjektiv. Sei $w\in V$ beliebig. Da $\varphi_v$ surjektiv ist, gibt es ein $x = (x_i)_{i\in I}\in K^{(I)}$ mit
+\[
+w = \varphi_v(x) = \sum_{i\in I}x_i v_i .
+\]
+Also ist $w$ eine Linearkombination der $(v_i)_{i\in I}$. Also ist $(v_i)_{i\in I}$ ein EZS von $V$.
+
+b) \textit{Erinnerung:} $\varphi_v$ injektiv $\iff\Kern(\varphi_v) = 0$.
+
+„$\Rightarrow$“: Sei $(v_i)_{i\in I}$ linear unabhängig. Z.\,z.: $\Kern(\varphi_v) = 0$. Sei $x = (x_i)_{i\in I}\in\Kern(\varphi_v)$. Dann gilt
+\[
+0 = \varphi_v(x) = \sum_{i\in I}x_i v_i .
+\]
+Da $(v_i)_{i\in I}$ linear unabhängig ist, folgt $x_i = 0$ für alle $i\in I$, also $x=0$. Also $\Kern(\varphi_v) = 0$. \checkmark
+
+„$\Leftarrow$“: Sei $\Kern(\varphi_v) = 0$ und seien $x_i\in K$, $i\in I$, fast alle $x_i=0$, mit $\sum_{i\in I}x_i v_i = 0$. Dann gilt $x = (x_i)_{i\in I}\in\Kern(\varphi_v)$. Also gilt $x=0$, d.\,h.\ $x_i = 0$ für alle $i\in I$. Also ist $(v_i)_{i\in I}$ linear unabhängig.
+\end{beweis}
+
+\begin{bemerkung}{3.35}{Der Fall $I = \{1,\dots,n\}$}
+Ein $n$-Tupel $(v_1,\dots,v_n)$ in einem $K$-Vektorraum $V$ ist genau dann eine Basis, wenn
+\[
+\varphi\colon K^n\to V,\qquad\begin{pmatrix}x_1\\ \vdots\\ x_n\end{pmatrix}\mapsto\sum_{i=1}^n x_i v_i,
+\]
+ein Isomorphismus ist.
+\end{bemerkung}
+
+\begin{ergaenzung}
+Das heißt: Jeder Vektorraum mit einer Basis aus $n$ Vektoren „sieht aus wie“ $K^n$. Die Koordinaten bezüglich der Basis sind genau $\varphi^{-1}(v)$.
+\end{ergaenzung}
+
+\begin{korollar}{3.36}{}
+Sei $\psi\colon V\to W$ eine $K$-lineare Abbildung von $K$-Vektorräumen, und $v = (v_i)_{i\in I}$ eine Familie in $V$.
+\begin{enumerate}[label=\alph*)]
+  \item Ist $\psi$ injektiv und $(v_i)_{i\in I}$ linear unabhängig, so ist auch $(\psi(v_i))_{i\in I}$ linear unabhängig.
+  \item Ist $\psi$ surjektiv und $(v_i)_{i\in I}$ ein EZS, so ist auch $(\psi(v_i))_{i\in I}$ ein EZS.
+  \item Ist $\psi$ bijektiv und $(v_i)_{i\in I}$ eine Basis von $V$, so ist $(\psi(v_i))_{i\in I}$ eine Basis von $W$.
+\end{enumerate}
+\end{korollar}
+
+\begin{beweis}
+Seien $\varphi_v\colon K^{(I)}\to V$, $\varphi_{\psi(v)}\colon K^{(I)}\to W$ die zu $(v_i)_{i\in I}$ bzw.\ $(\psi(v_i))_{i\in I}$ gehörenden $K$-linearen Abbildungen. Dann kommutiert das Diagramm
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+  \node (V) at (0,1.5) {$V$};
+  \node (W) at (2.6,1.5) {$W$};
+  \node (K) at (0,0) {$K^{(I)}$};
+  \draw[->] (V) -- node[above] {$\psi$} (W);
+  \draw[->] (K) -- node[left] {$\varphi_v$} (V);
+  \draw[->] (K) -- node[below right] {$\varphi_{\psi(v)}$} (W);
+\end{tikzpicture}
+\end{center}
+Daran kann man alles ablesen. Bsp.: $\psi$ injektiv, $(v_i)_{i\in I}$ linear unabhängig $\Rightarrow$ $\varphi_v$ injektiv $\Rightarrow$ $\varphi_{\psi(v)} = \psi\circ\varphi_v$ injektiv.
+\end{beweis}
+
+\begin{ergaenzung}
+„Kommutiert“ heißt $\varphi_{\psi(v)} = \psi\circ\varphi_v$. Das stimmt nach der Eindeutigkeit in Prop.~3.32, weil beide Seiten linear sind und $e_i\mapsto\psi(v_i)$ schicken. Dann folgen a)–c) aus Prop.~3.34 und den Fakten: Verkettungen injektiver (surjektiver, bijektiver) Abbildungen sind wieder injektiv (surjektiv, bijektiv).
+\end{ergaenzung}
+
+\begin{korollar}{3.37}{lineare Abbildung auf Basis — wichtig!}
+Seien $V,W$ $K$-Vektorräume, $v = (v_i)_{i\in I}$ eine Basis von $V$, und sei $w = (w_i)_{i\in I}$ eine Familie in $W$ (gleiche Indexmenge $I$!). Dann gibt es genau eine $K$-lineare Abbildung $\psi\colon V\to W$ so, dass
+\[
+\psi(v_i) = w_i\qquad\text{für alle } i\in I.
+\]
+\end{korollar}
+
+\begin{beweis}
+Seien $\varphi_v\colon K^{(I)}\to V$, $\varphi_w\colon K^{(I)}\to W$ die zu $v$ bzw.\ $w$ gehörenden $K$-linearen Abbildungen (Prop.~3.32). Da $(v_i)_{i\in I}$ eine Basis von $V$ ist, ist $\varphi_v$ ein Isomorphismus (Prop.~3.34). Daher gibt es genau eine $K$-lineare Abbildung $\psi\colon V\to W$, die das folgende Diagramm kommutativ macht (nämlich $\psi := \varphi_w\circ\varphi_v^{-1}$):
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+  \node (V) at (0,1.5) {$v_i\in V$};
+  \node (W) at (3.2,1.5) {$W\ni w_i$};
+  \node (K) at (0,0) {$e_i\in K^{(I)}$};
+  \draw[->,dashed] (V) -- node[above] {$\exists!\,\psi$} (W);
+  \draw[->] (K) -- node[left] {$\varphi_v\ \cong$} (V);
+  \draw[->] (K) -- node[below right] {$\varphi_w$} (W);
+\end{tikzpicture}
+\end{center}
+Also gibt es genau ein $K$-lineares $\psi\colon V\to W$ mit $\psi(v_i) = w_i$ für alle $i\in I$.
+\end{beweis}
+
+\begin{ergaenzung}
+Auf dem Foto sieht die Formel aus wie „$\psi := \varphi_v\circ\varphi_v^{-1}$“. Gemeint ist sicher $\psi := \varphi_w\circ\varphi_v^{-1}$, denn $\varphi_v\circ\varphi_v^{-1} = \id_V$ ergibt hier keinen Sinn.\\
+\textbf{Merksatz:} Eine lineare Abbildung ist durch ihre Werte auf einer Basis eindeutig festgelegt, und diese Werte darf man beliebig vorgeben.
+\end{ergaenzung}
+
+\subsection*{Der Austauschsatz von Steinitz und die Existenz von Basen}
+
+\begin{lemma}{3.38}{}
+Sei $V$ ein $K$-Vektorraum, $(v_i)_{i\in I}$ eine Familie in $V$.
+\begin{enumerate}[label=\alph*)]
+  \item Ist $(v_i)_{i\in I}$ linear unabhängig und für ein $v\in V$ die zusammengesetzte Familie $\bigl(v,(v_i)_{i\in I}\bigr)$ linear abhängig, dann gilt $v\in\langle v_i\mid i\in I\rangle_K$.
+  \item Ist $v\in\langle v_i\mid i\in I\rangle_K$, so ist $\bigl(v,(v_i)_{i\in I}\bigr)$ linear abhängig.
+\end{enumerate}
+\end{lemma}
+
+\begin{beweis}
+a) Da $\bigl(v,(v_i)_{i\in I}\bigr)$ linear abhängig ist, gibt es $\lambda\in K$, $\lambda_i\in K$, $i\in I$, fast alle $\lambda_i = 0$, aber nicht alle $\lambda$ und $\lambda_i = 0$, sodass
+\[
+\lambda v + \sum_{i\in I}\lambda_i v_i = 0 .
+\]
+Wäre $\lambda = 0$, dann wäre $\sum_{i\in I}\lambda_i v_i = 0$ eine nicht-triviale Linearkombination der $0$ aus den $(v_i)_{i\in I}$. Widerspruch zur linearen Unabhängigkeit der $(v_i)_{i\in I}$. Also $\lambda\neq 0$.
+\[
+\Longrightarrow\quad v = -\frac1\lambda\cdot\Bigl(\sum_{i\in I}\lambda_i v_i\Bigr)\in\langle v_i\mid i\in I\rangle_K .
+\]
+
+b) Da $v\in\langle v_i\mid i\in I\rangle_K$, gibt es $\lambda_i\in K$, $i\in I$, fast alle $\lambda_i = 0$, mit $v = \sum_{i\in I}\lambda_i v_i$. Dann ist
+\[
+(-1)\,v + \sum_{i\in I}\lambda_i v_i = 0
+\]
+eine nicht-triviale Linearkombination der $0$, also $\bigl(v,(v_i)_{i\in I}\bigr)$ linear abhängig.
+\end{beweis}
+
+\begin{prop}{3.39}{Charakterisierung von Basen — wichtig!}
+Sei $V$ ein $K$-Vektorraum, $(v_i)_{i\in I}$ eine Familie in $V$. Dann sind äquivalent:
+\begin{enumerate}[label=\alph*)]
+  \item $(v_i)_{i\in I}$ ist eine Basis.
+  \item $(v_i)_{i\in I}$ ist \textbf{maximal linear unabhängig}, d.\,h.\ $(v_i)_{i\in I}$ ist linear unabhängig und für jedes $v\in V$ ist $\bigl(v,(v_i)_{i\in I}\bigr)$ linear abhängig.
+  \item $(v_i)_{i\in I}$ ist ein \textbf{minimales EZS}, d.\,h.\ $(v_i)_{i\in I}$ ist ein EZS, aber für jede echte Teilmenge $J\subsetneq I$ ist $(v_i)_{i\in J}$ kein EZS.
+\end{enumerate}
+\end{prop}
+
+\begin{beweis}
+a) $\Rightarrow$ b): Sei $(v_i)_{i\in I}$ eine Basis, d.\,h.\ linear unabhängig und ein EZS. Ist $v\in V$ beliebig, dann gilt $v\in\langle v_i\mid i\in I\rangle_K = V$, nach dem Lemma also $\bigl(v,(v_i)_{i\in I}\bigr)$ linear abhängig.
+\end{beweis}
+
+\luecke{Die restlichen Implikationen (b $\Rightarrow$ a, a $\Leftrightarrow$ c) sind auf den Fotos nicht mehr zu sehen. Vermutlich kommen sie am Freitag.}
+
+\begin{ergaenzung}
+\textit{Skizze b) $\Rightarrow$ a):} Ist $(v_i)$ maximal linear unabhängig und $v\in V$, dann ist $(v,(v_i))$ linear abhängig, also nach Lemma~3.38\,a) $v\in\langle v_i\rangle_K$. Damit ist $(v_i)$ ein EZS, also eine Basis.\\
+\textit{Skizze a) $\Rightarrow$ c):} Wäre $(v_i)_{i\in J}$ mit $J\subsetneq I$ noch ein EZS, wähle $j\in I\setminus J$. Dann ist $v_j\in\langle v_i\mid i\in J\rangle_K$, also wäre die Familie nach Lemma~3.38\,b) linear abhängig. Widerspruch.
+\end{ergaenzung}
+
+\end{document}

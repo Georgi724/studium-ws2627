@@ -1,0 +1,690 @@
+(() => {
+'use strict';
+const D = window.DATA;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const app = $('#app');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ================= Speicher ================= */
+const KEY = 'studium.ws2627.v1';
+let S = {};
+try { S = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { S = {}; }
+S.done = S.done || {}; S.lec = S.lec || {}; S.ui = S.ui || {}; S.place = S.place || {}; S.custom = S.custom || {};
+const save = () => { S.savedAt = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} if (window.__sync) window.__sync.schedule(); };
+const isDone = id => !!S.done[id];
+const setDone = (id, v) => { if (v) S.done[id] = Date.now(); else delete S.done[id]; save(); };
+
+/* ================= Theme ================= */
+const setTheme = t => { document.documentElement.dataset.theme = t; S.ui.theme = t; save();
+  $('meta[name=theme-color]').content = t === 'dark' ? '#0c0b0b' : '#f6f5f3'; };
+setTheme(S.ui.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+$('#themeBtn').onclick = () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+
+/* ================= Datum ================= */
+const WD = ['So','Mo','Di','Mi','Do','Fr','Sa'];
+const WDL = ['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+const MON = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const pad = n => String(n).padStart(2, '0');
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate()+n); return x; };
+const monday = d => addDays(d, -((d.getDay()+6)%7));
+const today = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); };
+const fmtShort = d => `${WD[d.getDay()]} ${pad(d.getDate())}.${pad(d.getMonth()+1)}.`;
+const fmtLong = d => `${WDL[d.getDay()]}, ${d.getDate()}. ${MON[d.getMonth()]}`;
+const toMin = hm => { const [h, m] = hm.split(':').map(Number); return h * 60 + m; };
+const hm = m => `${pad(Math.floor(m / 60))}:${pad(m % 60)}`;
+const nowMin = () => { const n = new Date(); return n.getHours() * 60 + n.getMinutes(); };
+const P = D.plan;
+const inBreak = d => P.breaks.some(b => iso(d) >= b.from && iso(d) <= b.to);
+const breakLabel = d => (P.breaks.find(b => iso(d) >= b.from && iso(d) <= b.to) || {}).label;
+const inSemester = d => iso(d) >= P.semStart && iso(d) <= P.semEnd;
+function lectureWeek(d) { let k = 0, m = parse(P.semStart); const mo = monday(d); while (m <= mo) { if (!inBreak(m)) k++; m = addDays(m, 7); } return k; }
+const courseName = c => (D.courses[c] || P.extraCourses[c] || {name: 'Allgemein'}).name;
+const courseShort = c => (D.courses[c] || P.extraCourses[c] || {short: 'Alle'}).short;
+const chip = c => `<span class="chip cc c-${c}">${esc(courseShort(c))}</span>`;
+
+/* ================= Vorlesungen laden ================= */
+const LEC = {}; const pending = {};
+window.__lec = (id, blocks) => { LEC[id] = blocks; (pending[id] || []).forEach(f => f(blocks)); delete pending[id]; };
+function loadLec(id) {
+  if (LEC[id]) return Promise.resolve(LEC[id]);
+  return new Promise((res, rej) => {
+    (pending[id] = pending[id] || []).push(res);
+    if (pending[id].length > 1) return;
+    const s = document.createElement('script'); s.src = `data/lec/${id}.js`; s.onerror = rej; document.head.appendChild(s);
+  });
+}
+const allLecs = c => D.lectures[c];
+const lecById = id => { for (const c in D.lectures) { const l = D.lectures[c].find(x => x.id === id); if (l) return l; } };
+const lecByDate = (c, date) => (D.lectures[c] || []).find(l => l.date === date);
+const secById = id => { for (const c in D.topics) { const s = D.topics[c].find(x => x.id === id); if (s) return s; } };
+const PLAIN = {}; D.search.forEach(r => PLAIN[r[1]] = r[5]);
+const lecLink = l => `#/skript/${l.course}/${l.secs[0]}/lm-${l.id}`;
+const secLabel = s => (s.num ? s.num + ' ' : '') + s.title;
+
+/* ================= Router ================= */
+const routes = { heute: viewHeute, woche: viewWoche, skript: viewSkript, uebersicht: viewUebersicht, ueben: viewUeben };
+function route() {
+  const h = location.hash.replace(/^#\/?/, '') || 'heute';
+  const [name, ...args] = h.split('/');
+  const f = routes[name] || viewHeute;
+  $$('[data-tab]').forEach(a => a.classList.toggle('on', a.dataset.tab === (routes[name] ? name : 'heute')));
+  hidePop(); selected = null;
+  f(...args.map(decodeURIComponent));
+}
+window.addEventListener('hashchange', route);
+
+/* ================= Aufgaben-Modell ================= */
+const TASKS = {};
+Object.entries(P.tasks).forEach(([date, lst]) => lst.forEach(t => TASKS[t.id] = {...t, date}));
+const effDate = t => (S.place[t.id] && S.place[t.id].date) || t.date;
+function tasksOn(dateIso) {
+  const out = Object.values(TASKS).filter(t => effDate(t) === dateIso && !(S.place[t.id] && S.place[t.id].hidden));
+  return out;
+}
+const customOn = dateIso => Object.values(S.custom).filter(c => c.date === dateIso);
+const slotsFor = d => (!inSemester(d) || inBreak(d)) ? [] : P.timetable.filter(s => s.day === WD[d.getDay()]);
+const weekOf = d => P.weeks.find(w => iso(d) >= w.mon && iso(d) <= w.sun);
+const weekMonIso = dIso => iso(monday(parse(dIso)));
+
+function taskHref(t) {
+  const r = t.ref || {};
+  if (r.course && r.date) { const l = lecByDate(r.course, r.date); return l ? lecLink(l) : ''; }
+  if (r.ladder) return `#/ueben/${weekMonIso(t.date)}/${r.ladder}`;
+  if (r.sheet) return `#/ueben/${weekMonIso(t.date)}/${r.sheet}`;
+  return '';
+}
+function taskLinkText(t, d) {
+  const r = t.ref || {};
+  if (r.course && r.date) {
+    const l = lecByDate(r.course, r.date);
+    if (l) return `<a href="${lecLink(l)}">Zum Skript →</a>`;
+    return d <= today() ? '<span>Skript folgt, sobald die Fotos hochgeladen sind</span>' : '';
+  }
+  if (r.ladder) { const L = D.ueb.ladders.find(x => x.id === r.ladder); return `<a href="${taskHref(t)}">${L ? L.title : 'Üben'} →</a>`; }
+  if (r.sheet) { const has = D.ueb.sheets.some(x => x.id === r.sheet); return `<a href="${taskHref(t)}">${has ? 'Wegweiser' : 'Zur Woche'} →</a>`; }
+  return '';
+}
+
+/* ---------- Ereignisse eines Tages (Vorlesungen, Aufgaben, eigene Blöcke) ---------- */
+const GRID_S = 8 * 60, GRID_E = 18 * 60;
+const lecKey = (dIso, i) => `L|${dIso}|${i}`;
+const lecBase = key => { const [, dIso, i] = key.split('|'); return {dIso, slot: P.timetable[+i]}; };
+function lecturesOn(d) {
+  const di = iso(d), out = [];
+  // eigene Vorlesungen dieses Tages (nicht weggeschoben)
+  if (inSemester(d) && !inBreak(d)) P.timetable.forEach((s, i) => { if (s.day !== WD[d.getDay()]) return; const k = lecKey(di, i); const p = S.place[k];
+    if (!p) out.push({key: k, s, start: toMin(s.start), end: toMin(s.end), moved: false});
+    else if (!p.tray && !p.hidden && p.date === di) out.push({key: k, s, start: p.start, end: p.start + p.dur, moved: true}); });
+  // von anderen Tagen hierher verschoben
+  Object.entries(S.place).forEach(([k, p]) => { if (!k.startsWith('L|') || p.tray || p.hidden || p.date !== di) return; const b = lecBase(k); if (b.dIso === di) return; out.push({key: k, s: b.slot, start: p.start, end: p.start + p.dur, moved: true}); });
+  return out;
+}
+const lecTrayOn = di => Object.entries(S.place).filter(([k, p]) => k.startsWith('L|') && p.tray && p.date === di).map(([k]) => ({key: k, s: lecBase(k).slot}));
+function dayLayout(d) {
+  const di = iso(d);
+  const slots = lecturesOn(d).map(x => ({kind: 'lec', ...x}));
+  const busy = slots.map(x => [x.start, x.end]);
+  const blocks = [], tray = [];
+  const ts = tasksOn(di);
+  ts.forEach(t => { const p = S.place[t.id];
+    if (p && p.hidden) return;
+    if (p && p.tray) tray.push(t);
+    else if (p && p.start != null) { const du = p.dur || t.dur; blocks.push({kind: 'task', t, key: t.id, start: p.start, end: p.start + du, sugg: false}); busy.push([p.start, p.start + du]); } });
+  customOn(di).forEach(c => { blocks.push({kind: 'custom', c, key: c.id, start: c.start, end: c.start + c.dur}); busy.push([c.start, c.start + c.dur]); });
+  ts.filter(t => !S.place[t.id]).forEach(t => tray.push(t));
+  return {slots, blocks, tray, lecTray: lecTrayOn(di)};
+}
+function lanes(evs) {
+  evs.sort((a, b) => a.start - b.start || b.end - a.end);
+  let cluster = [], cEnd = -1;
+  const flush = () => { const cols = []; cluster.forEach(e => { let i = cols.findIndex(end => end <= e.start); if (i < 0) { i = cols.length; cols.push(0); } cols[i] = e.end; e.lane = i; }); cluster.forEach(e => e.lanes = cols.length); cluster = []; };
+  evs.forEach(e => { if (e.start >= cEnd) { flush(); cEnd = -1; } cluster.push(e); cEnd = Math.max(cEnd, e.end); });
+  flush();
+  return evs;
+}
+
+/* ================= Kalender-Raster (8–18 Uhr, ohne Scrollen) ================= */
+const HOUR = () => innerWidth < 860 ? 46 : 52;
+const clampT = m => Math.max(GRID_S, Math.min(GRID_E, m));
+function gridHTML(days, opts = {}) {
+  const H = HOUR(), td = iso(today()), nm = nowMin();
+  const hours = []; for (let h = GRID_S / 60; h < GRID_E / 60; h++) hours.push(h);
+  const head = days.map(d => {
+    const dl = P.deadlines.filter(x => x.date === iso(d));
+    return `<div class="gh ${iso(d) === td ? 'today' : ''}"><a href="#/heute/${iso(d)}"><b>${WD[d.getDay()]}</b> <span>${d.getDate()}.${d.getMonth()+1}.</span></a>
+      ${dl.map(x => `<span class="flag c-${x.course}" title="${esc(x.text)}">⚑ ${esc(x.text.replace('Abgabeaufgaben', 'Abgabe'))}${x.time && x.time !== '23:59' ? ' · ' + x.time : ''}</span>`).join('')}
+      ${inBreak(d) ? '<span class="dim small">vorlesungsfrei</span>' : ''}</div>`; }).join('');
+  const cols = days.map(d => {
+    const L = dayLayout(d);
+    const evs = lanes([...L.slots, ...L.blocks]).filter(e => e.end > GRID_S && e.start < GRID_E);
+    const body = evs.map(e => {
+      const s0 = clampT(e.start), e0 = clampT(e.end);
+      const top = (s0 - GRID_S) / 60 * H, h = Math.max(22, (e0 - s0) / 60 * H - 2);
+      const w = 100 / e.lanes, left = e.lane * w;
+      const pos = `top:${top}px;height:${h}px;left:calc(${left}% + 2px);width:calc(${w}% - 4px)`;
+      const small = (e.end - e.start) <= 30 ? 'sm' : '';
+      if (e.kind === 'lec') return `<div class="ev lec c-${e.s.course} ${small} ${e.moved ? 'moved' : ''}" style="${pos}" data-drag="lec" data-key="${e.key}" title="${esc(courseName(e.s.course))} ${esc(e.s.type)}"><b>${esc(courseShort(e.s.course))} ${esc(e.s.type)}</b><span>${hm(e.start)}–${hm(e.end)}${e.s.room ? ' · ' + esc(e.s.room) : ''}</span><button class="evx" data-rm="lec" data-k="${e.key}" title="Diese Woche entfernen">×</button><i class="rs"></i></div>`;
+      if (e.kind === 'custom') return `<div class="ev blk custom c-all ${small}" style="${pos}" data-drag="custom" data-key="${e.c.id}"><span class="evt">${esc(e.c.title)}</span><span class="evm">${hm(e.start)}–${hm(e.end)}</span><button class="evx" data-rm="custom" data-k="${e.c.id}" title="Löschen">×</button><i class="rs"></i></div>`;
+      const t = e.t, done = isDone(t.id), href = taskHref(t);
+      return `<div class="ev blk c-${t.course} k-${t.kind} ${done ? 'done' : ''} ${e.sugg ? 'sugg' : ''} ${small}" style="${pos}" data-drag="task" data-key="${t.id}" title="${esc(t.text)}">
+        <input type="checkbox" class="chk" data-task="${t.id}" ${done ? 'checked' : ''}><span class="evt">${esc(t.short)}</span><span class="evm">${hm(e.start)}–${hm(e.end)}</span>${href ? `<a class="evl" href="${href}" title="Öffnen">↗</a>` : ''}<button class="evx" data-rm="task" data-k="${t.id}" title="Zurück in die Seitenleiste">×</button><i class="rs"></i></div>`;
+    }).join('');
+    const now = iso(d) === td && nm > GRID_S && nm < GRID_E ? `<div class="nowline" style="top:${(nm - GRID_S) / 60 * H}px"></div>` : '';
+    return `<div class="daycol ${iso(d) === td ? 'today' : ''}" data-date="${iso(d)}" style="height:${(GRID_E - GRID_S) / 60 * H}px">${hours.map(h => `<div class="hl" style="top:${(h * 60 - GRID_S) / 60 * H}px;--hh:${H / 2}px"></div>`).join('')}${body}${now}</div>`;
+  }).join('');
+  return `<div class="cal ${opts.single ? 'single' : ''}" style="--n:${days.length}">
+    <div class="cal-h"><div class="gut"></div>${head}</div>
+    <div class="cal-b"><div class="gut">${hours.map(h => `<div class="hr" style="top:${(h * 60 - GRID_S) / 60 * H}px">${pad(h)}:00</div>`).join('')}</div>${cols}</div></div>`;
+}
+function trayHTML(tasks, lecs = []) {
+  const n = tasks.length + lecs.length;
+  return `<div class="tray" data-tray="1"><div class="tray-h">Ohne Uhrzeit</div>
+    ${lecs.map(l => `<div class="tchip lecchip c-${l.s.course}" data-drag="lec" data-key="${l.key}"><span class="dot"></span><span>${esc(courseShort(l.s.course))} ${esc(l.s.type)}</span><span class="dim small">${fmtShort(parse(l.key.split('|')[1]))}</span><button class="tx" data-rm="lechide" data-k="${l.key}" title="Löschen">×</button></div>`).join('')}
+    ${tasks.map(t => `<div class="tchip c-${t.course} ${isDone(t.id) ? 'done' : ''}" title="${esc(t.text)}" data-drag="task" data-key="${t.id}"><input type="checkbox" class="chk" data-task="${t.id}" ${isDone(t.id) ? 'checked' : ''}><span class="dot"></span><span>${esc(t.short)}</span><span class="dim small">${fmtShort(parse(effDate(t)))}</span><button class="tx" data-rm="hide" data-k="${t.id}" title="Löschen">×</button></div>`).join('')}
+    <button class="btn sm ghost addblk" id="addBlk">+ eigener Block</button></div>`;
+}
+
+/* ---------- Ziehen & Ablegen ---------- */
+let drag = null, selected = null, rerender = null;
+const snap = m => Math.round(m / 15) * 15;
+function evInfo(kind, key) {
+  if (kind === 'custom') { const c = S.custom[key]; return {date: c.date, start: c.start, dur: c.dur}; }
+  if (kind === 'lec') { const p = S.place[key]; const b = lecBase(key); if (p && !p.tray) return {date: p.date, start: p.start, dur: p.dur}; return {date: (p && p.date) || b.dIso, start: toMin(b.slot.start), dur: toMin(b.slot.end) - toMin(b.slot.start)}; }
+  const t = TASKS[key], p = S.place[key];
+  if (p && p.start != null) return {date: p.date, start: p.start, dur: p.dur || t.dur};
+  return {date: effDate(t), start: null, dur: t.dur};
+}
+function setEv(kind, key, v) {
+  if (kind === 'custom') Object.assign(S.custom[key], {date: v.date, start: v.start, dur: v.dur});
+  else S.place[key] = v;
+  save();
+}
+function toTray(kind, key) { if (kind === 'custom') return; const i = evInfo(kind, key); S.place[key] = {tray: true, date: i.date}; save(); }
+function colAt(x, y) {
+  const els = document.elementsFromPoint(x, y);
+  const col = els.find(n => n.classList && n.classList.contains('daycol'));
+  if (col) return {col};
+  if (els.find(n => n.dataset && n.dataset.tray)) return {tray: true};
+  return null;
+}
+function bindGrid(root, re) {
+  rerender = re;
+  $$('input[data-task]', root).forEach(cb => { cb.onpointerdown = e => e.stopPropagation(); cb.onchange = () => { setDone(cb.dataset.task, cb.checked); re(); }; });
+  $$('[data-rm]', root).forEach(b => { b.onpointerdown = e => e.stopPropagation(); b.onclick = e => { e.stopPropagation(); const k = b.dataset.k, m = b.dataset.rm;
+    if (m === 'custom') delete S.custom[k];
+    else if (m === 'task') S.place[k] = {tray: true, date: effDate(TASKS[k])};
+    else if (m === 'hide') S.place[k] = {hidden: true, date: effDate(TASKS[k])};
+    else if (m === 'lec') { const i = evInfo('lec', k); S.place[k] = {tray: true, date: i.date}; }
+    else if (m === 'lechide') S.place[k] = {hidden: true, date: (S.place[k] || {}).date || lecBase(k).dIso};
+    save(); re(); }; });
+  $$('.evl', root).forEach(a => a.onpointerdown = e => e.stopPropagation());
+  $$('[data-drag]', root).forEach(el => el.addEventListener('pointerdown', onDown));
+  $$('.daycol', root).forEach(col => {
+    col.addEventListener('click', e => {
+      if (!selected || (e.target !== col && !e.target.classList.contains('hl'))) return;
+      const r = col.getBoundingClientRect(); const i = evInfo(selected.kind, selected.key);
+      const st = Math.max(GRID_S, Math.min(GRID_E - i.dur, snap((e.clientY - r.top) / HOUR() * 60 + GRID_S - i.dur / 2)));
+      setEv(selected.kind, selected.key, {date: col.dataset.date, start: st, dur: i.dur}); selected = null; re();
+    });
+    col.addEventListener('dblclick', e => {
+      if (e.target !== col && !e.target.classList.contains('hl')) return;
+      const r = col.getBoundingClientRect(); addCustom(col.dataset.date, Math.max(GRID_S, Math.min(GRID_E - 60, snap((e.clientY - r.top) / HOUR() * 60 + GRID_S - 30))), re);
+    });
+  });
+  const tray = $('[data-tray]', root);
+  if (tray) tray.addEventListener('click', e => { if (selected && !e.target.closest('[data-drag],button,input')) { toTray(selected.kind, selected.key); selected = null; re(); } });
+  const ab = $('#addBlk', root); if (ab) ab.onclick = () => addCustom(root.dataset.day || iso(today()), null, re);
+}
+function addCustom(dateIso, start, re) {
+  const title = prompt('Titel für den Block (z. B. „Arbeit iC-Haus“, „Sport“):'); if (!title) return;
+  if (start == null) { const L = dayLayout(parse(dateIso)); let st = GRID_S; const busy = [...L.slots, ...L.blocks].map(e => [e.start, e.end]); while (st < GRID_E - 60 && !busy.every(([a, b]) => st + 60 <= a || st >= b)) st += 15; start = st; }
+  const id = 'c' + Date.now().toString(36);
+  S.custom[id] = {id, date: dateIso, start, dur: 60, title}; save(); re();
+}
+function onDown(e) {
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  const el = e.currentTarget, kind = el.dataset.drag, key = el.dataset.key;
+  const resize = e.target.classList.contains('rs');
+  if (e.pointerType === 'touch') {           // Touch: antippen, dann Ziel antippen
+    if (resize) return;
+    const was = selected && selected.key === key;
+    $$('.sel').forEach(x => x.classList.remove('sel'));
+    if (was) { selected = null; return; }
+    selected = {kind, key}; el.classList.add('sel');
+    
+    return;
+  }
+  e.preventDefault();
+  endDrag();
+  const r = el.getBoundingClientRect();
+  drag = {el, kind, key, resize, x0: e.clientX, y0: e.clientY, offY: Math.min(e.clientY - r.top, 20), moved: false, h0: r.height, info: evInfo(kind, key)};
+  window.addEventListener('pointermove', onMove);
+  window.addEventListener('pointerup', onUp);
+  window.addEventListener('blur', endDrag);
+}
+function onMove(e) {
+  if (!drag) return;
+  const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+  if (!drag.moved && Math.hypot(dx, dy) < 5) return;
+  drag.moved = true;
+  const H = HOUR();
+  if (drag.resize) {
+    const st = drag.info.start == null ? GRID_S : drag.info.start;
+    const dur = Math.max(15, Math.min(GRID_E - st, snap((drag.h0 + dy) / H * 60)));
+    drag.el.style.height = (dur / 60 * H - 2) + 'px'; drag.newDur = dur;
+    const m = drag.el.querySelector('.evm, span:not(.evt)'); if (m) m.textContent = `${hm(st)}–${hm(st + dur)}`;
+    return;
+  }
+  drag.el.classList.add('dragging');
+  document.body.classList.add('is-dragging');
+  const t = colAt(e.clientX, e.clientY);
+  $$('.over').forEach(x => x.classList.remove('over'));
+  let pv = $('#dropPrev');
+  if (t && t.col) {
+    const cr = t.col.getBoundingClientRect(), dur = drag.info.dur;
+    const st = Math.max(GRID_S, Math.min(GRID_E - dur, snap((e.clientY - cr.top - drag.offY) / H * 60 + GRID_S)));
+    if (!pv || pv.parentElement !== t.col) { if (pv) pv.remove(); pv = document.createElement('div'); pv.id = 'dropPrev'; t.col.appendChild(pv); }
+    pv.style.top = ((st - GRID_S) / 60 * H) + 'px'; pv.style.height = (dur / 60 * H - 2) + 'px';
+    pv.textContent = `${hm(st)}–${hm(st + dur)}`;
+    drag.target = {date: t.col.dataset.date, start: st, dur};
+  } else {
+    if (pv) pv.remove();
+    drag.target = t && t.tray ? 'tray' : null;
+    if (t && t.tray) $('[data-tray]').classList.add('over');
+  }
+}
+function onUp() {
+  if (!drag) return;
+  const d = drag; endDrag();
+  if (!d.moved) return;
+  if (d.resize && d.newDur) { const i = d.info; setEv(d.kind, d.key, {date: i.date, start: i.start == null ? GRID_S : i.start, dur: d.newDur}); }
+  else if (d.target === 'tray') toTray(d.kind, d.key);
+  else if (d.target) setEv(d.kind, d.key, d.target);
+  rerender && rerender();
+}
+function endDrag() {
+  window.removeEventListener('pointermove', onMove); window.removeEventListener('pointerup', onUp); window.removeEventListener('blur', endDrag);
+  const pv = $('#dropPrev'); if (pv) pv.remove();
+  $$('.over,.dragging').forEach(x => x.classList.remove('over', 'dragging'));
+  document.body.classList.remove('is-dragging');
+  drag = null;
+}
+window.addEventListener('hashchange', endDrag);
+
+/* ================= Heute ================= */
+function viewHeute(dateStr) {
+  const d = dateStr ? parse(dateStr) : today();
+  const di = iso(d), isToday = di === iso(today());
+  const w = lectureWeek(d);
+  const L = dayLayout(d);
+  const tasks = tasksOn(di).sort((a, b) => { const sa = (L.blocks.find(x => x.t === a) || {start: 9999}).start, sb = (L.blocks.find(x => x.t === b) || {start: 9999}).start; return sa - sb; });
+  const open = [];
+  for (let k = 1; k <= 7; k++) { const dd = iso(addDays(d, -k)); tasksOn(dd).forEach(t => { if (!isDone(t.id)) open.push(t); }); }
+  const doneN = tasks.filter(t => isDone(t.id)).length;
+  const pct = tasks.length ? Math.round(100 * doneN / tasks.length) : 0;
+  const nowTs = Date.now();
+  const dls = P.deadlines.map(x => ({...x, ts: new Date(`${x.date}T${x.time}:00`).getTime()})).filter(x => x.ts > (isToday ? nowTs : d.getTime())).sort((a, b) => a.ts - b.ts).slice(0, 3);
+  const cd = ts => { const h = (ts - (isToday ? nowTs : d.getTime())) / 36e5; if (h < 24) return [`${Math.max(1, Math.round(h))} Std`, true]; const dd = Math.round(h / 24); return [dd === 1 ? 'morgen' : `${dd} Tage`, dd <= 2]; };
+  const breakTxt = inBreak(d) ? breakLabel(d) : (!inSemester(d) ? 'Außerhalb der Vorlesungszeit' : '');
+  const startOf = t => { const b = L.blocks.find(x => x.t && x.t.id === t.id); return b ? hm(b.start) : ''; };
+  const lastLecs = ['ana', 'lag'].map(c => { const l = [...allLecs(c)].filter(x => x.date <= di).pop(); return l ? [c, l] : null; }).filter(Boolean);
+  const draw = () => { const y = scrollY; viewHeute(dateStr); scrollTo(0, y); };
+
+  app.innerHTML = `
+  <div class="page-h">
+    <div><div class="hero-date">${isToday ? 'Heute' : (di < iso(today()) ? 'Vergangener Tag' : 'Vorschau')}${w && !breakTxt ? ` · Woche ${w}` : ''}</div><h1>${fmtLong(d)}</h1>${breakTxt ? `<div class="sub">${esc(breakTxt)}</div>` : ''}</div>
+    <div class="right daynav"><a class="btn" href="#/heute/${iso(addDays(d,-1))}">←</a>${isToday ? '' : '<a class="btn" href="#/heute">Heute</a>'}<a class="btn" href="#/heute/${iso(addDays(d,1))}">→</a></div>
+  </div>
+  <div class="heute">
+    <section class="card cal-card" data-day="${di}">${trayHTML(L.tray, L.lecTray)}${gridHTML([d], {single: true})}</section>
+    <div class="stack">
+      <section class="card"><h2>Checkliste ${tasks.length ? `<span class="cnt">${doneN}/${tasks.length}</span><span class="ring" style="--p:${pct}"><span>${pct}%</span></span>` : ''}</h2>
+        ${tasks.length ? tasks.map(t => `<div class="task ${isDone(t.id) ? 'done' : ''}"><input type="checkbox" class="chk" data-task="${t.id}" ${isDone(t.id) ? 'checked' : ''}>
+          <div class="tb"><div class="tt">${esc(t.text)}</div><div class="tm">${chip(t.course)}${startOf(t) ? `<span>${startOf(t)}</span>` : ''}${taskLinkText(t, d)}</div></div></div>`).join('') : '<div class="empty">Für diesen Tag ist nichts geplant.</div>'}
+      </section>
+      ${open.length ? `<section class="card"><h2>Noch offen <span class="cnt">${open.length}</span></h2>${open.map(t => `<div class="task"><input type="checkbox" class="chk" data-task="${t.id}">
+          <div class="tb"><div class="tt">${esc(t.short)}</div><div class="tm">${chip(t.course)}<span>${fmtShort(parse(effDate(t)))}</span><a href="#" data-moveto="${t.id}">auf ${isToday ? 'heute' : 'diesen Tag'} legen</a>${taskLinkText(t, d)}</div></div></div>`).join('')}</section>` : ''}
+      <section class="card"><h2>Nächste Abgaben</h2>
+        ${dls.length ? dls.map(x => { const [t, urg] = cd(x.ts); return `<div class="dl c-${x.course} ${urg ? 'urgent' : ''}"><span class="dot"></span><div><div style="font-weight:600">${esc(x.text)}</div><div class="small dim">${fmtShort(parse(x.date))}${x.assumed ? '' : ' ' + x.time}</div></div><div class="cd">${t}</div></div>`; }).join('') : '<div class="empty">Keine anstehenden Abgaben.</div>'}
+      </section>
+      <section class="card"><h2>Zuletzt in der Vorlesung</h2>
+        ${lastLecs.map(([c, l]) => `<a class="lastlec c-${c}" href="${lecLink(l)}"><div class="h">${chip(c)} ${esc(l.dayLong)}, ${esc(l.dateLabel.slice(0, 6))} ${S.lec[l.id] ? '· <span style="color:var(--ok)">nachgearbeitet ✓</span>' : ''}</div><div class="topics">${l.topics}</div></a>`).join('')}
+      </section>
+    </div>
+  </div>`;
+  bindGrid($('.cal-card'), draw);
+  $$('.stack input[data-task]').forEach(cb => cb.onchange = () => { setDone(cb.dataset.task, cb.checked); draw(); });
+  $$('[data-moveto]').forEach(a => a.onclick = e => { e.preventDefault(); S.place[a.dataset.moveto] = {date: di, tray: true}; save(); draw();  });
+}
+
+/* ================= Woche ================= */
+function viewWoche(dateStr) {
+  const d = dateStr ? parse(dateStr) : today();
+  const mo = monday(d), w = lectureWeek(mo);
+  const days = [...Array(7)].map((_, k) => addDays(mo, k));
+  const lays = days.map(dd => dayLayout(dd)); const trayTasks = lays.flatMap(x => x.tray), trayLecs = lays.flatMap(x => x.lecTray);
+  const draw = () => { const y = scrollY; viewWoche(dateStr); scrollTo(0, y); };
+  app.innerHTML = `
+  <div class="page-h"><div><div class="hero-date">${inBreak(mo) ? esc(breakLabel(mo)) : (w ? 'Woche ' + w : '')}</div><h1>${fmtShort(days[0])} – ${fmtShort(days[6])}</h1></div>
+    <div class="right daynav"><button class="btn sm ghost" id="resetW" title="Alle eigenen Verschiebungen dieser Woche zurücksetzen">Zurücksetzen</button>
+      <a class="btn" href="#/woche/${iso(addDays(mo,-7))}">←</a>${iso(monday(today())) === iso(mo) ? '' : '<a class="btn" href="#/woche">Diese Woche</a>'}<a class="btn" href="#/woche/${iso(addDays(mo,7))}">→</a></div></div>
+  <div class="woche" data-day="${iso(today()) >= iso(mo) && iso(today()) <= iso(days[6]) ? iso(today()) : iso(mo)}">
+    <div class="card cal-card wide">${gridHTML(days)}</div>
+    ${trayHTML(trayTasks, trayLecs)}
+  </div>`;
+  bindGrid($('.woche'), draw);
+  $('#resetW').onclick = () => { if (!confirm('Eigene Verschiebungen dieser Woche zurücksetzen?')) return; const inW = x => x >= iso(mo) && x <= iso(days[6]); Object.keys(S.place).forEach(k => { const p = S.place[k]; const orig = k.startsWith('L|') ? k.split('|')[1] : (TASKS[k] || {}).date; if (inW(p.date || '') || inW(orig || '')) delete S.place[k]; }); save(); draw(); };
+}
+
+/* ================= Skript (nach Themen) ================= */
+function courseSeg(c, base) {
+  return `<div class="seg">${['ana', 'lag'].map(x => `<a href="#/${base}/${x}" class="${x === c ? 'on' : ''}">${x === 'ana' ? 'Analysis 1' : 'Lin. Algebra 1'}</a>`).join('')}</div>`;
+}
+function blockHTML(b, c) {
+  const k = b.kind;
+  if (k === 'heading') return b.secHead ? '' : `<div class="bh ${b.level} blk" id="${b.id}">${b.html}</div>`;
+  if (k === 'text') return `<div class="blk k-text" id="${b.id}">${b.html}</div>`;
+  if (k === 'beweis') return `<details class="proof blk" id="${b.id}"><summary>${b.title || 'Beweis'}</summary>${b.html}<div class="qed">□</div></details>`;
+  if (k === 'ergaenzung') return `<div class="side-note erg blk" id="${b.id}"><div class="nl">Ergänzung</div><div class="nb">${b.html}</div></div>`;
+  if (k === 'zsf') return `<div class="side-note zsf blk" id="${b.id}"><div class="nl">Aus der Zusammenfassung</div><div class="nb">${b.html}</div></div>`;
+  if (k === 'luecke') return `<div class="luecke blk" id="${b.id}"><b>Lücke:</b> ${b.html.replace(/^<p>|<\/p>$/g, '')}</div>`;
+  return `<section class="box k-${k} blk c-${c}" id="${b.id}"><div class="bt"><span class="lb">${esc(b.label)}${b.nr ? ' ' + esc(b.nr) : ''}</span>${b.title ? `<span class="ti">${b.title}</span>` : ''}<a class="lnk" href="#" data-copy="${b.id}" title="Link kopieren">#</a></div><div class="bb">${b.html}</div></section>`;
+}
+function viewSkript(c = 'ana', sid, anchor) {
+  if (!D.courses[c]) c = 'ana';
+  const secs = D.topics[c];
+  // Alt-Links: Vorlesungs-ID
+  if (sid && /^\w+-\d{4}$/.test(sid)) { const l = lecById(sid); if (l) { anchor = anchor || 'lm-' + l.id; sid = l.secs[0]; } }
+  if (sid && sid.startsWith('lm-')) { anchor = sid; sid = null; }
+  let sec = secs.find(s => s.id === sid);
+  if (!sec) { sec = secs.find(s => s.id === S.ui['sec-' + c]) || secs.filter(s => s.chap !== 'G').pop(); }
+  S.ui['sec-' + c] = sec.id; save();
+  const main = secs.filter(s => s.chap !== 'G'), idx = main.indexOf(sec);
+  const prev = idx > 0 ? main[idx - 1] : null, next = idx >= 0 && idx < main.length - 1 ? main[idx + 1] : null;
+  const chaps = []; secs.forEach(s => { let ch = chaps.find(x => x.chap === s.chap); if (!ch) chaps.push(ch = {chap: s.chap, title: s.chapTitle, secs: []}); ch.secs.push(s); });
+  const lecDates = sec.parts.map(p => lecById(p.lec)).filter((l, i, a) => a.indexOf(l) === i);
+  app.innerHTML = `<div class="skript c-${c}">
+    <aside class="side" id="side">${courseSeg(c, 'skript')}
+      <button class="btn side-toggle" id="sideT"><span>${esc(secLabel(sec))}</span><span class="dim">Inhalt ▾</span></button>
+      <div class="lecs">${chaps.map(ch => `<h4>${ch.chap === 'G' ? '' : 'Kapitel ' + esc(ch.chap) + ' · '}${esc(ch.title)}</h4>${ch.secs.map(s => `<a class="lec ${s.id === sec.id ? 'on' : ''}" href="#/skript/${c}/${s.id}"><b>${esc(secLabel(s))}</b></a>`).join('')}`).join('')}</div>
+    </aside>
+    <article class="doc">
+      <div class="doc-h"><div class="k">${chip(c)}<span>${sec.chap === 'G' ? '' : 'Kapitel ' + esc(sec.chap) + ' · '}${esc(sec.chapTitle)}</span></div>
+        <h1>${esc(secLabel(sec))}</h1>
+        <div class="q">aus ${lecDates.map(l => `<a href="#" data-goto="lm-${l.id}">${esc(l.day)} ${esc(l.dateLabel.slice(0, 6))}</a>`).join(', ')}</div></div>
+      <div class="content" id="content"><div class="loading">Lade …</div></div>
+      <div class="lec-foot">${prev ? `<a class="btn" href="#/skript/${c}/${prev.id}">← ${esc(secLabel(prev))}</a>` : '<span></span>'}${next ? `<a class="btn" href="#/skript/${c}/${next.id}">${esc(secLabel(next))} →</a>` : ''}</div>
+    </article>
+    <nav class="toc" id="toc"></nav></div>`;
+  $('#sideT').onclick = () => $('#side').classList.toggle('open');
+  $$('.doc-h [data-goto]').forEach(a => a.onclick = e => { e.preventDefault(); goBlock(a.dataset.goto); });
+  Promise.all(sec.parts.map(p => loadLec(p.lec))).then(() => {
+    if (S.ui['sec-' + c] !== sec.id || !$('#content')) return;
+    let html = '', items = [];
+    const seen = {};
+    sec.parts.forEach(p => {
+      const l = lecById(p.lec); const blocks = LEC[p.lec]; const ids = new Set(p.ids);
+      const mid = seen[l.id] ? '' : `id="lm-${l.id}"`; seen[l.id] = 1;
+      html += `<div class="lecmark" ${mid}><span>Vorlesung ${esc(l.dayLong)}, ${esc(l.dateLabel)} · Woche ${l.week}</span><label title="Als nachgearbeitet markieren"><input type="checkbox" class="chk mini" data-lec="${l.id}" ${S.lec[l.id] ? 'checked' : ''}>nachgearbeitet</label></div>`;
+      blocks.filter(b => ids.has(b.id)).forEach(b => { html += blockHTML(b, c); if (b.label && b.nr) items.push(b); else if (b.kind === 'heading' && !b.secHead) items.push({id: b.id, head: b.html}); });
+    });
+    $('#content').innerHTML = html;
+    $('#toc').innerHTML = items.length ? `<h4>In diesem Abschnitt</h4>${items.map(t => t.head ? `<a href="#" class="h" data-goto="${t.id}">${stripTags(t.head)}</a>` : `<a href="#" data-goto="${t.id}">${esc(t.label)} ${esc(t.nr)}</a>`).join('')}` : '';
+    $$('#toc a').forEach(a => a.onclick = e => { e.preventDefault(); goBlock(a.dataset.goto); });
+    $$('[data-copy]').forEach(a => a.onclick = e => { e.preventDefault(); const u = location.href.split('#')[0] + `#/skript/${c}/${sec.id}/${a.dataset.copy}`; navigator.clipboard && navigator.clipboard.writeText(u); toast('Link kopiert'); });
+    $$('input[data-lec]').forEach(cb => cb.onchange = () => { if (cb.checked) S.lec[cb.dataset.lec] = Date.now(); else delete S.lec[cb.dataset.lec]; save(); $$(`input[data-lec="${cb.dataset.lec}"]`).forEach(x => x.checked = cb.checked); toast(cb.checked ? 'Als nachgearbeitet markiert' : 'Markierung entfernt'); });
+    bindXrefs($('#content'));
+    if (anchor) setTimeout(() => goBlock(anchor), 60); else window.scrollTo(0, 0);
+    spy();
+  });
+}
+function goBlock(id) {
+  const el = document.getElementById(id); if (!el) return;
+  if (el.tagName === 'DETAILS') el.open = true;
+  el.scrollIntoView({behavior: 'smooth', block: 'start'});
+  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+}
+function spy() {
+  const links = $$('#toc a'); if (!links.length || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(ents => ents.forEach(en => { if (en.isIntersecting) links.forEach(l => l.classList.toggle('act', l.dataset.goto === en.target.id)); }), {rootMargin: '-90px 0px -70% 0px'});
+  links.forEach(l => { const t = document.getElementById(l.dataset.goto); if (t) io.observe(t); });
+}
+const stripTags = h => { const t = document.createElement('div'); t.innerHTML = h; $$('.katex-mathml', t).forEach(x => x.remove()); return esc(t.textContent.replace(/\s+/g, ' ').trim()); };
+
+/* ================= Querverweise ================= */
+function bindXrefs(root) {
+  $$('a.xref[data-ref]', root).forEach(a => {
+    const r = D.index[a.dataset.ref];
+    if (!r) { a.removeAttribute('data-ref'); a.classList.add('unres'); return; }
+    const c = a.dataset.ref.split(':')[0];
+    a.href = `#/skript/${c}/${r.sec}/${r.id}`;
+    a.onclick = e => { if (document.getElementById(r.id) && location.hash.startsWith(`#/skript/${c}/${r.sec}`)) { e.preventDefault(); history.replaceState(null, '', a.href); goBlock(r.id); } };
+    a.onmouseenter = () => showPop(a, c, r);
+    a.onmouseleave = () => { popTimer = setTimeout(hidePop, 200); };
+  });
+}
+let popTimer;
+const pop = $('#pop');
+pop.onmouseenter = () => clearTimeout(popTimer);
+pop.onmouseleave = () => { popTimer = setTimeout(hidePop, 200); };
+function hidePop() { pop.hidden = true; }
+function showPop(a, c, r) {
+  if (matchMedia('(hover: none)').matches) return;
+  clearTimeout(popTimer);
+  loadLec(r.lec).then(blocks => {
+    const b = blocks.find(x => x.id === r.id); if (!b) return;
+    const s = secById(r.sec);
+    pop.innerHTML = blockHTML(b, c).replace('<div class="bb">', `<div class="bb"><div class="small dim" style="margin:4px 0">${s ? esc(secLabel(s)) : ''}</div>`);
+    pop.hidden = false;
+    const rc = a.getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight;
+    let x = Math.min(Math.max(8, rc.left), innerWidth - pw - 8), y = rc.bottom + 8;
+    if (y + ph > innerHeight - 8) y = Math.max(8, rc.top - ph - 8);
+    pop.style.left = x + 'px'; pop.style.top = y + 'px';
+  });
+}
+
+/* ================= Übersicht ================= */
+const GROUPS = {alle: null, def: ['definition', 'notation'], saetze: ['satz', 'prop', 'lemma', 'korollar'], bem: ['bemerkung'], bsp: ['beispiel']};
+function viewUebersicht(c = 'ana', mode) {
+  if (!D.courses[c]) c = 'ana';
+  if (mode === 'technik') return viewTechnik(c);
+  const g = S.ui.ovGroup || 'saetze';
+  app.innerHTML = `<div class="page-h"><div><h1>Übersicht</h1></div>
+    <div class="right">${courseSeg(c, 'uebersicht')}</div></div>
+    <div class="filters"><div class="seg" id="grp">${[['saetze', 'Sätze'], ['def', 'Definitionen'], ['bem', 'Bemerkungen'], ['bsp', 'Beispiele'], ['alle', 'Alle']].map(([k, n]) => `<button data-g="${k}" class="${k === g ? 'on' : ''}">${n}</button>`).join('')}</div>
+      <input id="ovq" placeholder="Filtern: Nummer oder Stichwort …" value="${esc(S.ui.ovq || '')}">
+      <a class="btn" href="#/uebersicht/${c}/technik">Beweistechniken →</a></div>
+    <div id="ovl"><div class="loading">Lade …</div></div>`;
+  $$('#grp button').forEach(b => b.onclick = () => { S.ui.ovGroup = b.dataset.g; save(); viewUebersicht(c); });
+  Promise.all(allLecs(c).map(l => loadLec(l.id))).then(() => {
+    const draw = () => {
+      const q = ($('#ovq').value || '').toLowerCase().trim(); S.ui.ovq = q; save();
+      const kinds = GROUPS[S.ui.ovGroup || 'saetze'];
+      let html = '';
+      D.topics[c].forEach(sec => {
+        let part = '';
+        sec.parts.forEach(p => { const ids = new Set(p.ids); const l = lecById(p.lec); LEC[p.lec].forEach(b => {
+          if (!ids.has(b.id) || !b.label || (kinds && !kinds.includes(b.kind))) return;
+          if (b.title && b.title.includes('Wiederholung')) return;
+          if (q) { const txt = (b.label + ' ' + b.nr + ' ' + stripTags(b.title || '') + ' ' + (PLAIN[b.id] || '')).toLowerCase(); if (!q.split(/\s+/).every(w => txt.includes(w))) return; }
+          part += `<details class="ov-item k-${b.kind} c-${c}"><summary><span class="lb">${esc(b.label)} ${esc(b.nr)}</span><span class="ti">${b.title || `<span class="dim">${esc((PLAIN[b.id] || '').slice(0, 100))}…</span>`}</span><span class="wk">${esc(l.day)} ${esc(l.dateLabel.slice(0, 6))}</span></summary>
+            <div class="ob">${b.html}<div class="go"><a href="#/skript/${c}/${sec.id}/${b.id}">im Skript öffnen →</a></div></div></details>`;
+        }); });
+        if (part) html += `<div class="ov-week">${esc(secLabel(sec))}</div>` + part;
+      });
+      $('#ovl').innerHTML = html || '<div class="empty">Keine Treffer.</div>';
+      bindXrefs($('#ovl'));
+    };
+    let tm; $('#ovq').oninput = () => { clearTimeout(tm); tm = setTimeout(draw, 120); };
+    draw();
+  });
+}
+function viewTechnik(c) {
+  app.innerHTML = `<div class="page-h"><div><h1>Beweistechniken</h1></div><div class="right">${courseSeg(c, 'uebersicht').replace(/#\/uebersicht\/(\w+)/g, '#/uebersicht/$1/technik')}</div></div>
+    <p><a class="btn sm" href="#/uebersicht/${c}">← Sätze &amp; Definitionen</a></p>
+    <div class="tech c-${c}">${D.tech[c].map(t => `<div class="card"><h3>${t.title}</h3><div class="content" style="font-size:15px">${t.html}</div></div>`).join('')}</div>`;
+  bindXrefs(app);
+}
+
+/* ================= Üben (aktuelle Woche) ================= */
+function viewUeben(a1, focus) {
+  let d = today();
+  if (a1 && /^\d{4}-\d{2}-\d{2}$/.test(a1)) d = parse(a1); else if (a1 && !['ana', 'lag'].includes(a1)) focus = a1;
+  if (['ana', 'lag'].includes(a1) && focus) {}
+  let W = weekOf(d);
+  if (!W) { const fut = P.weeks.find(x => x.mon > iso(d)); W = fut || P.weeks[P.weeks.length - 1]; }
+  const mo = parse(W.mon), su = parse(W.sun), isCur = iso(monday(today())) === W.mon;
+  const idx = P.weeks.indexOf(W), prevW = P.weeks[idx - 1], nextW = P.weeks[idx + 1];
+  const sheetById = id => D.ueb.sheets.find(s => s.id === id);
+  const itemCard = (it, big) => {
+    const sh = sheetById(it.sheet); const dd = parse(it.due); const past = it.due < iso(today());
+    const tasks = sh ? sh.tasks.filter(t => it.type === 'Abgabe' ? t.typ !== 'Präsenz' : t.typ === 'Präsenz') : [];
+    return `<article class="wk-item ${big ? 'big' : ''} c-${it.course} ${past ? 'past' : ''}" id="${esc(it.sheet)}-${it.type === 'Abgabe' ? 'a' : 'p'}">
+      <div class="wk-h"><span class="tag ${it.type === 'Abgabe' ? 'abg' : ''}">${it.type === 'Abgabe' ? '⚑ Abgabe' : 'Präsenz'}</span>${chip(it.course)}<b>${esc(it.title)}</b>
+        <span class="due">${it.type === 'Abgabe' ? 'fällig ' : ''}${fmtShort(dd)}${it.dueTime && it.dueTime !== '23:59' ? ' ' + it.dueTime : ''}</span></div>
+      ${it.where ? `<div class="small dim">${esc(it.where)}</div>` : ''}
+      ${sh ? tasks.map(t => `<details class="wg"><summary><span class="nr">${esc(t.nr)}</span>${t.title}</summary><div class="content">
+          <div class="wt"><div>Aufgabe</div><div>${t.statement}</div><div>Du brauchst</div><div>${t.needs}</div><div>Ansatz</div><div>${t.approach}</div><div>Stolperfalle</div><div>${t.pitfall}</div></div></div></details>`).join('')
+        : `<div class="nosheet">Das Blatt liegt noch nicht im Ordner. Sobald es da ist, kommt hier der Wegweiser rein.</div>`}
+    </article>`;
+  };
+  const abg = W.items.filter(i => i.type === 'Abgabe'), pr = W.items.filter(i => i.type === 'Präsenz');
+  const lads = W.ladders.map(id => D.ueb.ladders.find(L => L.id === id)).filter(Boolean);
+  app.innerHTML = `<div class="ueben-wk">
+    <div class="page-h"><div><div class="hero-date">${isCur ? 'Diese Woche' : 'Woche ' + W.w}</div><h1>Üben</h1><div class="sub">${fmtShort(mo)} – ${fmtShort(su)}</div></div>
+      <div class="right daynav">${prevW ? `<a class="btn sm ghost" href="#/ueben/${prevW.mon}">←</a>` : ''}${isCur ? '' : '<a class="btn sm" href="#/ueben">Diese Woche</a>'}${nextW ? `<a class="btn sm ghost" href="#/ueben/${nextW.mon}">→</a>` : ''}</div></div>
+    <h2 class="wk-sec">Abgaben</h2>${abg.map(i => itemCard(i, true)).join('') || '<div class="empty">Keine Abgaben.</div>'}
+    <h2 class="wk-sec">Training</h2>
+    ${lads.map(L => { const dn = L.tasks.filter(t => isDone(t.id)).length;
+      return `<section class="ladder c-${L.course}" id="${L.id}"><div class="ladder-h">${chip(L.course)}<h3>${L.title}</h3><div class="prog"><i style="width:${100 * dn / L.tasks.length}%"></i></div><span class="small dim">${dn}/${L.tasks.length}</span></div>
+        ${L.tasks.map((t, k) => `<details class="ex ${isDone(t.id) ? 'done' : ''}" id="${t.id}"><summary><span class="lvl lvl${t.level}">L${t.level}</span><span class="ti">${t.title}</span><label><input type="checkbox" class="chk" data-ex="${t.id}" ${isDone(t.id) ? 'checked' : ''}></label></summary>
+          <div class="ex-b content">${t.statement}<div class="reveal"><button class="btn sm" data-rv="hint">Tipp</button><button class="btn sm" data-rv="sol">Lösung</button></div>
+          <div class="rv hint" hidden><div class="nl">Tipp</div>${t.hint}</div><div class="rv sol" hidden><div class="nl">Lösung</div>${t.solution}</div></div></details>`).join('')}
+      </section>`; }).join('') || '<div class="empty">Für diese Woche gibt es noch keine Übungsleiter.</div>'}
+    <h2 class="wk-sec">Präsenzaufgaben</h2>${pr.map(i => itemCard(i, false)).join('') || '<div class="empty">Keine.</div>'}
+  </div>`;
+  $$('[data-rv]').forEach(b => b.onclick = () => { const box = b.closest('.ex-b').querySelector('.rv.' + b.dataset.rv); box.hidden = !box.hidden; b.classList.toggle('on', !box.hidden); });
+  $$('[data-ex]').forEach(cb => { cb.onclick = e => e.stopPropagation(); cb.onchange = () => { setDone(cb.dataset.ex, cb.checked); const L = cb.closest('.ladder'); const ex = cb.closest('details'); ex.classList.toggle('done', cb.checked); const tot = $$('[data-ex]', L).length, dn = $$('[data-ex]:checked', L).length; $('.prog i', L).style.width = (100 * dn / tot) + '%'; $('.ladder-h .small', L).textContent = `${dn}/${tot}`; }; });
+  bindXrefs(app);
+  if (focus) setTimeout(() => { const el = document.getElementById(focus) || document.getElementById(focus + '-a') || document.getElementById(focus + '-p'); if (el) { if (el.tagName === 'DETAILS') el.open = true; el.scrollIntoView({block: 'start'}); el.classList.add('flash'); } }, 30);
+  else window.scrollTo(0, 0);
+}
+
+/* ================= Suche ================= */
+const ov = $('#searchOv'), si = $('#searchInput'), sr = $('#searchRes');
+let sel = 0, hits = [];
+function openSearch() { ov.hidden = false; si.value = ''; sr.innerHTML = '<div class="sr"><div class="s">Begriff oder Nummer, z. B. „2.17“ oder „Dimension“.</div></div>'; si.focus(); }
+function closeSearch() { ov.hidden = true; }
+$('#searchBtn').onclick = openSearch;
+ov.onclick = e => { if (e.target === ov) closeSearch(); };
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+si.oninput = () => {
+  const q = norm(si.value.trim()); if (!q) { sr.innerHTML = ''; return; }
+  const ws = q.split(/\s+/);
+  hits = [];
+  for (const [lid, bid, label, nr, title, text] of D.search) {
+    const hay = norm(`${label} ${nr} ${title} ${text}`);
+    if (!ws.every(w => hay.includes(w))) continue;
+    let score = 0; if (nr && ws.includes(norm(nr))) score += 10; if (label && label !== 'Beweis') score += 3; if (ws.every(w => norm(title).includes(w))) score += 8; if (['Definition', 'Satz', 'Proposition', 'Lemma', 'Korollar'].includes(label)) score += 2;
+    hits.push({lid, bid, label, nr, title, text, score});
+  }
+  hits.sort((a, b) => b.score - a.score); hits = hits.slice(0, 40); sel = 0;
+  const mark = s => { let r = esc(s); ws.forEach(w => { if (w.length > 1) r = r.replace(new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'ig'), m => `<mark>${m}</mark>`); }); return r; };
+  const snip = t => { const i = norm(t).indexOf(ws[0]); const a = Math.max(0, i - 60); return (a ? '…' : '') + t.slice(a, a + 180); };
+  sr.innerHTML = hits.length ? hits.map((h, k) => { const l = lecById(h.lid); const s = secById(D.blockSec[h.bid]);
+    return `<a class="sr ${k === 0 ? 'sel' : ''}" href="#/skript/${l.course}/${D.blockSec[h.bid]}/${h.bid}"><div class="h">${chip(l.course)}<b>${esc(h.label || 'Text')} ${esc(h.nr)}</b>${h.title ? `<span>${mark(h.title)}</span>` : ''}<span style="margin-left:auto">${s ? esc(secLabel(s)) : ''}</span></div><div class="s">${mark(snip(h.text))}</div></a>`; }).join('')
+    : '<div class="sr"><div class="s">Keine Treffer.</div></div>';
+  $$('.sr', sr).forEach(a => a.onclick = closeSearch);
+};
+si.onkeydown = e => {
+  const items = $$('a.sr', sr);
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length; items.forEach((x, k) => x.classList.toggle('sel', k === sel)); items[sel] && items[sel].scrollIntoView({block: 'nearest'}); }
+  if (e.key === 'Enter' && items[sel]) { location.hash = items[sel].getAttribute('href'); closeSearch(); }
+};
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { endDrag(); closeSearch(); $('#menuOv').hidden = true; hidePop(); selected = null; $$('.sel').forEach(x => x.classList.remove('sel')); }
+  if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); openSearch(); }
+  if ((e.metaKey || e.ctrlKey) && e.key === 'k') { e.preventDefault(); openSearch(); }
+});
+
+/* ================= Menü ================= */
+$('#menuBtn').onclick = () => { $('#menuOv').hidden = false; $('#builtInfo').textContent = `Inhalte zuletzt aktualisiert: ${D.built}`; window.__sync && window.__sync.paint(); };
+$('#menuClose').onclick = () => $('#menuOv').hidden = true;
+$('#menuOv').onclick = e => { if (e.target.id === 'menuOv') $('#menuOv').hidden = true; };
+$('#expBtn').onclick = () => { const b = new Blob([JSON.stringify(S, null, 1)], {type: 'application/json'}); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `studium-fortschritt-${iso(today())}.json`; a.click(); };
+$('#impFile').onchange = e => { const f = e.target.files[0]; if (!f) return; f.text().then(t => { try { const x = JSON.parse(t); ['done', 'lec', 'place', 'custom'].forEach(k => S[k] = {...S[k], ...(x[k] || {})}); save(); toast('Fortschritt importiert'); route(); } catch (er) { toast('Datei ungültig'); } }); };
+function toast(t) { const el = $('#toast'); el.textContent = t; el.hidden = false; clearTimeout(el._t); el._t = setTimeout(() => el.hidden = true, 2000); }
+document.addEventListener('click', e => { const nl = e.target.closest('.side-note .nl'); if (nl) nl.parentElement.classList.toggle('collapsed'); });
+window.addEventListener('resize', () => { clearTimeout(window._rz); window._rz = setTimeout(() => { if (/^#\/(heute|woche)/.test(location.hash) || !location.hash) route(); }, 250); });
+
+/* ================= Sync (Supabase) ================= */
+(() => {
+  const URL_ = 'https://dzmwhyzqtonyaznwehzv.supabase.co';
+  const KEY_ = 'sb_publishable_CsBQ2x9r0vMq6o5Cxefo6Q_d5bB9MxO';
+  const AK = 'studium.auth.v1';
+  let A = null; try { A = JSON.parse(localStorage.getItem(AK) || 'null'); } catch (e) {}
+  let timer = null, last = null, busy = false;
+  const setA = a => { A = a; if (a) localStorage.setItem(AK, JSON.stringify(a)); else localStorage.removeItem(AK); paint(); };
+  const hdr = (extra = {}) => ({apikey: KEY_, 'Content-Type': 'application/json', ...(A ? {Authorization: 'Bearer ' + A.access_token} : {}), ...extra});
+  async function auth(path, body) {
+    const r = await fetch(`${URL_}/auth/v1/${path}`, {method: 'POST', headers: {apikey: KEY_, 'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.msg || j.error_description || j.message || ('Fehler ' + r.status));
+    return j;
+  }
+  const keep = j => ({access_token: j.access_token, refresh_token: j.refresh_token, expires_at: Date.now() + (j.expires_in || 3600) * 1000, email: (j.user || {}).email || (A || {}).email, uid: (j.user || {}).id || (A || {}).uid});
+  async function fresh() {
+    if (!A) return false;
+    if (Date.now() < A.expires_at - 60000) return true;
+    try { setA(keep(await auth('token?grant_type=refresh_token', {refresh_token: A.refresh_token}))); return true; }
+    catch (e) { setA(null); return false; }
+  }
+  async function pull(force) {
+    if (!(await fresh())) return;
+    const r = await fetch(`${URL_}/rest/v1/progress?select=data,updated_at`, {headers: hdr()});
+    if (!r.ok) return;
+    const rows = await r.json(); last = Date.now(); paint();
+    if (!rows.length) { push(); return; }
+    const remote = rows[0].data || {};
+    if (force || (remote.savedAt || 0) > (S.savedAt || 0)) {
+      ['done', 'lec', 'place', 'custom'].forEach(k => S[k] = remote[k] || {});
+      S.savedAt = remote.savedAt || Date.now();
+      try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+      if (!drag) route();
+    } else if ((remote.savedAt || 0) < (S.savedAt || 0)) push();
+  }
+  async function push() {
+    if (busy || !(await fresh())) return; busy = true;
+    try {
+      const data = {done: S.done, lec: S.lec, place: S.place, custom: S.custom, savedAt: S.savedAt || Date.now()};
+      const r = await fetch(`${URL_}/rest/v1/progress?on_conflict=user_id`, {method: 'POST', headers: hdr({Prefer: 'resolution=merge-duplicates,return=minimal'}), body: JSON.stringify({user_id: A.uid, data, updated_at: new Date().toISOString()})});
+      if (r.ok) { last = Date.now(); paint(); }
+    } finally { busy = false; }
+  }
+  function paint() {
+    const st = $('#syncState'); if (!st) return;
+    if (A) { st.innerHTML = `Angemeldet als <b>${esc(A.email || '')}</b>${last ? ` · synchronisiert ${new Date(last).toLocaleTimeString('de-DE', {hour: '2-digit', minute: '2-digit'})}` : ''}`; $('#loginForm').hidden = true; $('#logoutBtn').hidden = false; }
+    else { st.textContent = 'Nicht angemeldet: Fortschritt nur auf diesem Gerät.'; $('#loginForm').hidden = false; $('#logoutBtn').hidden = true; }
+    $('#syncDot').classList.toggle('on', !!A);
+  }
+  window.__sync = { schedule() { if (!A) return; clearTimeout(timer); timer = setTimeout(push, 1200); }, paint };
+  document.addEventListener('submit', async e => {
+    if (e.target.id !== 'loginForm') return; e.preventDefault();
+    const email = $('#lgMail').value.trim(), password = $('#lgPw').value, mode = e.submitter && e.submitter.dataset.mode;
+    const msg = $('#lgMsg'); msg.textContent = '…';
+    try {
+      if (mode === 'signup') { const j = await auth('signup', {email, password}); if (j.access_token) { setA(keep(j)); await pull(); msg.textContent = ''; } else msg.textContent = 'Fast fertig: Bestätige die E-Mail, dann hier anmelden.'; }
+      else { setA(keep(await auth('token?grant_type=password', {email, password}))); msg.textContent = ''; await pull(); toast('Angemeldet, Fortschritt wird synchronisiert'); }
+    } catch (er) { msg.textContent = er.message; }
+  });
+  document.addEventListener('click', e => { if (e.target.id === 'logoutBtn') { setA(null); toast('Abgemeldet'); } });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') pull(); });
+  paint(); pull();
+  setInterval(() => { if (document.visibilityState === 'visible') pull(); }, 60000);
+})();
+
+route();
+})();

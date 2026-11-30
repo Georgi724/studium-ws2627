@@ -1,0 +1,152 @@
+\input{preamble}
+\setheader{Analysis 1 · WS 26/27}{Woche 5 · Dienstag, 17.11.2026}
+\begin{document}
+\skripttitel{Analysis 1}{Woche 5, Dienstag}{17.11.2026}{Einbettung $\Z\hookrightarrow\K$ · Betrag, Dreiecksungleichung · Kap.~2.2 Archimedisches Axiom · Kap.~2.3 Dedekindscher Schnitt · $\sqrt2\notin\Q$}
+\quelle{10 Tafelfotos + Kurzskript S.~12--14.}
+
+\subsection*{Zu Beginn: Fortsetzung von Satz 2.6 (Übungsaufgabe?)}
+{\small\textcolor{gray}{Die Tafel ist mit \textcircled{3} nummeriert, darüber steht ein Teil „(e) Sei $a>0$. Dann $a\neq0\Rightarrow\exists$ multiplikatives Inverses $a^{-1}\neq0$“. Vermutlich wurden Übungsaufgaben besprochen (vgl.\ Blatt 4, Aufgabe 1 zu Satz 2.5).}}
+
+\textbf{\textcircled{3} Einbettung $g\colon\Z\to\K$.} Sei $f$ die Einbettung von $\N_0$ in $\K$ (Satz 2.6); $f$ injektiv, $f(m+n) = f(m)+f(n)$, $f(m\cdot n) = f(m)\cdot f(n)$. Setze
+\[
+g(n) = \begin{cases} f(n) & \text{für } n\in\N_0,\\ -f(-n) & \text{für } n<0.\end{cases}
+\]
+$g$ ist injektiv: Seien $n,n'\in\Z$ mit $g(n) = g(n')$.\\
+1.~Fall $n,n'\in\N_0$: $g(n) = f(n) = f(n') = g(n')$ $\Rightarrow n = n'$ ($f$ injektiv). \checkmark\\
+2.~Fall $n,n'<0$: $g(n) = -f(-n) = -f(-n') = g(n')\Rightarrow f(-n) = f(-n')$ \checkmark\\
+3.~Fall $n\in\N_0$, $n'<0$: $g(n) = f(n)\ge0$, $g(n') = -f(-n')<0$ $\Rightarrow$ kommt nicht vor.
+
+\begin{ergaenzung}
+Damit enthält jeder angeordnete Körper eine Kopie von $\Z$, und mit $\frac pq\mapsto g(p)g(q)^{-1}$ sogar eine Kopie von $\Q$. $\Q$ ist also der „kleinste“ angeordnete Körper.
+\end{ergaenzung}
+
+\subsection*{Betrag}
+\luecke{Def.~2.8 (Signum und Betrag) ist auf keinem Foto. Aus dem Kurzskript:}
+\begin{definition}{2.8}{Kurzskript}
+In einem angeordneten Körper: $\operatorname{sign}x := 1$ für $x>0$, $0$ für $x=0$, $-1$ für $x<0$, und
+\[
+|x| := (\operatorname{sign}x)\cdot x = \begin{cases} x, & x\ge0,\\ -x, & x<0.\end{cases}\qquad\text{Bem.: } |x| = \max\{x,-x\}.
+\]
+\end{definition}
+
+\begin{satz}{2.9}{}
+Sei $(\K,+,\cdot,\le)$ ein angeordneter Körper. Dann gilt $\forall x,y\in\K$:
+\begin{enumerate}[label=(\arabic*)]
+  \item $|x|\ge0$, \qquad (2) $|x| = 0\iff x = 0$,
+  \setcounter{enumi}{2}
+  \item $|-x| = |x|$, \qquad (4) $x\le|x|$, $-x\le|x|$,
+  \setcounter{enumi}{4}
+  \item $|x\cdot y| = |x|\cdot|y|$, \qquad (6) $\left|\dfrac xy\right| = \dfrac{|x|}{|y|}$, $y\neq0$.
+\end{enumerate}
+\end{satz}
+
+\begin{satz}{2.10}{Dreiecksungleichung}
+Sei $(\K,+,\cdot,\le)$ ein angeordneter Körper. Dann gilt: $|x+y|\le|x|+|y|$.
+\end{satz}
+\begin{korollar}{2.11}{inverse Dreiecksungleichung}
+$\bigl||x|-|y|\bigr|\le|x+y|$.
+\end{korollar}
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.9]
+  \coordinate (A) at (0,0); \coordinate (C) at (0.5,1.4); \coordinate (B) at (3,1.7);
+  \draw[->] (A)--(C); \draw[->] (C)--(B); \draw[->] (A)--(B);
+  \node[below left] at (A) {$A$}; \node[above] at (C) {$C$}; \node[right] at (B) {$B$};
+\end{tikzpicture}
+\end{center}
+\begin{ergaenzung}
+Beweisidee 2.10 (nicht an der Tafel): Nach (4) ist $x+y\le|x|+|y|$ und $-(x+y) = (-x)+(-y)\le|x|+|y|$, und $|x+y|$ ist eine der beiden Zahlen. Korollar~2.11: $|x| = |(x+y)+(-y)|\le|x+y|+|y|$, also $|x|-|y|\le|x+y|$. Genauso mit vertauschten Rollen.\\
+Die Dreiecksungleichung ist \emph{das} Werkzeug der Analysis, vor allem bei Grenzwerten (Kap.~3).
+\end{ergaenzung}
+
+\section*{2.2 \quad Das Archimedische Axiom}
+
+\begin{definition}{2.12}{}
+Ein Körper $(\K,+,\cdot)$ heißt \textbf{archimedisch angeordnet}, wenn er angeordnet ist und das \textbf{Archimedische Axiom} gilt: Für jedes $x\in\K$ existiert ein $n\in\N$ mit $n>x$.
+\end{definition}
+\begin{beispiel}{}{}
+(1) $\Q$, denn $\frac pq<p+1$ (für $p\ge0$, $q\in\N$).\\
+(2) Es gibt nicht-archimedische Körper.
+\end{beispiel}
+\begin{ergaenzung}
+Ein Beispiel für (2) steht im Kurzskript S.~13: die rationalen Funktionen $\R(X)$. Dort ist $X$ „unendlich groß“, d.\,h.\ $X>n$ für alle $n\in\N$.
+\end{ergaenzung}
+
+\begin{satz}{2.13}{}
+$(\K,+,\cdot)$ sei archimedisch angeordnet. Dann gilt:
+\begin{enumerate}[label=(\arabic*)]
+  \item Es sei $g\in\K$, $g>0$. Zu jedem $a\in\K$ existiert ein $n\in\N$ mit $n\cdot g>a$.
+  \item Es sei $g\in\K$, $g>1$. Zu jedem $a\in\K$ existiert ein $n\in\N$ mit $g^n = \underbrace{g\cdot g\cdots g}_{n\text{-mal}}>a$.
+  \item Zu jedem $\varepsilon\in\K$, $\varepsilon>0$, existiert ein $n\in\N$ mit $0<\frac1n<\varepsilon$.
+  \item Zu jedem $\varepsilon\in\K$, $\varepsilon>0$, und jedem $g\in\K$, $0<g<1$, existiert ein $n\in\N$ mit $0<g^n<\varepsilon$.
+\end{enumerate}
+\end{satz}
+\begin{beweis}
+($\N\subseteq\K$ via Satz 2.6.)\\
+(1) Es gibt ein $n\in\N$ mit $n>\frac ag\Rightarrow n\cdot g>\frac ag\cdot g = a$.\\
+(2) $g>1\Rightarrow g-1>0$, $g^n = (1+\underbrace{(g-1)}_{>0})^n\overset{\text{Bernoulli}}{\ge}1+n(g-1)>1+a>a$,\\
+\phantom{(2)} denn es gibt ein $n\in\N$ mit $n\cdot(g-1)>a$ (nach (1)).\\
+(3) Es gibt ein $n\in\N$ mit $n>\frac1\varepsilon\overset{\varepsilon>0}{\Rightarrow}\varepsilon n>1\overset{\frac1n>0}{\Rightarrow}\varepsilon>\frac1n>0$.\\
+(4) $0<g<1\Rightarrow\frac1g>1\Rightarrow$ es gibt ein $n\in\N$ mit $\left(\frac1g\right)^n = \frac1{g^n}>\frac1\varepsilon$ (nach (2)) $\Rightarrow0<g^n<\varepsilon$.
+\end{beweis}
+\begin{ergaenzung}
+(3) und (4) sind später die Grundlage für $\frac1n\to0$ und $g^n\to0$ für $0<g<1$ (Kap.~3, Folgen).
+\end{ergaenzung}
+
+\section*{2.3 \quad Der Dedekindsche Schnitt}
+
+\begin{definition}{2.14}{}
+Es sei $(\K,+,\cdot,\le)$ ein angeordneter Körper. Ein \textbf{Dedekindscher Schnitt} ist $(A,B)$, $A\subseteq\K$, $B\subseteq\K$, mit folgenden Eigenschaften:
+\begin{enumerate}[label=(\arabic*)]
+  \item $A\cup B = \K$, $A\cap B = \emptyset$,
+  \item für alle $a\in A$ und $b\in B$ gilt $a\le b$ \quad ($A\le B$),
+  \item $A\neq\emptyset$, $B\neq\emptyset$.
+\end{enumerate}
+Ein $s\in\K$ heißt \textbf{Schnittzahl} zum Dedekindschen Schnitt $(A,B)$, falls $a\le s$ $\forall a\in A$ und $b\ge s$ $\forall b\in B$.
+\end{definition}
+
+\begin{satz}{2.15}{}
+Zu jedem Dedekindschen Schnitt $(A,B)$ gibt es höchstens eine Schnittzahl.
+\end{satz}
+\begin{beweis}
+Annahme: $s$ und $s'$ seien zwei Schnittzahlen zum $(A,B)$ und $s\neq s'$. O.\,B.\,d.\,A.\ sei $s<s'$. Setze $t := \frac{s+s'}2\Rightarrow s<t<s'$.\\
+Wäre $t\in A$, so hätte man $t\le s$. Widerspruch.\\
+Wäre $t\in B$, so hätte man $t\ge s'$. Widerspruch.\\
+$\Rightarrow s = s'$.
+\end{beweis}
+
+\begin{beispiel}{}{$\sqrt2$ fehlt in $\Q$}
+Sei $\K = \Q$,
+\[
+A := \{x\in\Q\mid x^2<2 \text{ oder } x<0\},\qquad B := \Q\setminus A = \{x\in\Q\mid x^2\ge2 \text{ und } x>0\}.
+\]
+$(A,B)$ ist ein Dedekindscher Schnitt.
+\begin{center}
+\begin{tikzpicture}
+  \draw[thick] (-3,0)--(3.5,0) node[right] {$\Q$};
+  \draw (0,0.1)--(0,-0.1) node[below] {$0$};
+  \draw (1.414,0.15)--(1.414,-0.15) node[below] {$\sqrt2$};
+  \node[above] at (-1,0.1) {$A$}; \node[above] at (2.5,0.1) {$B$};
+\end{tikzpicture}
+\end{center}
+\textbf{Beh.:} Es gibt keine Schnittzahl $s\in\Q$ zum $(A,B)$.
+\end{beispiel}
+\begin{beweis}
+(1) Annahme: Es gibt eine Schnittzahl $s\in\Q\Rightarrow$ entweder $s\in A$ (2) oder $s\in B$ (3).
+
+(2) $s\in A\Rightarrow s\ge a$ $\forall a\in A$ $\Rightarrow s^2<2$ und $a\le s$ $\forall a\in A$. Setze
+\[
+u := s+\frac{2-s^2}{s+2} = \frac{s^2+2s+2-s^2}{s+2} = \frac{2s+2}{s+2}
+\]
+$\Rightarrow u\in\Q$, $u>s$ und
+\[
+u^2-2 = 4\frac{(s+1)^2}{(s+2)^2}-2\frac{(s+2)^2}{(s+2)^2} = 2\,\frac{2s^2+4s+2-s^2-4s-4}{(s+2)^2} = 2\,\frac{s^2-2}{(s+2)^2}<0\Rightarrow u^2<2 .
+\]
+Also $u\in A$ und $u>s$. Widerspruch zu $s\ge a$ $\forall a\in A$.
+\end{beweis}
+\textit{Fall (3) $s\in B$ kommt am Freitag (siehe Skript Woche 5, Freitag).}
+
+\begin{ergaenzung}
+\textbf{Moral:} In $\Q$ hat nicht jeder Schnitt eine Schnittzahl, es gibt also „Löcher“ wie $\sqrt2$. $\R$ wird genau so gebaut, dass es keine Löcher hat (Axiom vom Dedekindschen Schnitt, Satz 2.17).
+\end{ergaenzung}
+
+\end{document}

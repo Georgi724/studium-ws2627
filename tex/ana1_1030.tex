@@ -1,0 +1,100 @@
+\input{preamble}
+\setheader{Analysis 1 · WS 26/27}{Woche 2 · Freitag, 30.10.2026}
+\begin{document}
+\skripttitel{Analysis 1}{Woche 2, Freitag}{30.10.2026}{Schröder-Bernstein · $(0,1)$ und $[0,1]$ gleichmächtig · Satz 1.13 · (Großübung?) Bilder von Schnitten/Vereinigungen, Induktion}
+\quelle{5 Tafelfotos. Die 2 Fotos um 9:27/9:33 Uhr stammen aus der Vorlesung. Die 3 Fotos ab 11:29 Uhr wurden in einem anderen Hörsaal gemacht, die Aufgaben sind dort mit (3), (4), (5) nummeriert. Wahrscheinlich ist das die \textbf{Großübung} (passt zu „Grossuebung 1.pdf“). Dazu das Kurzskript S.~8.}
+
+\luecke{Der Anfang der Vorlesung ist nicht auf den Fotos. Den Beweis von Satz~1.12 habe ich aus der Zusammenfassung ergänzt.}
+
+\begin{satz}{1.12}{Äquivalenzsatz von Schröder-Bernstein -- Kurzskript S.~8}
+Es seien $A$ und $B$ Mengen mit $|A|\le|B|$ und $|B|\le|A|$. Dann gilt $|A| = |B|$.
+\end{satz}
+
+\begin{zsf}
+\textbf{Beweis (Fixpunktmethode).} Seien $f\colon A\to B$, $g\colon B\to A$ injektiv. Definiere $F\colon\mathcal P(A)\to\mathcal P(A)$, $F(X) := A\setminus g\bigl(B\setminus f(X)\bigr)$. $F$ ist monoton: $X\subseteq Y\Rightarrow F(X)\subseteq F(Y)$. Also $A\supseteq F(A)\supseteq F^{(2)}(A)\supseteq\dots$. Setze $X_0 := \bigcap_{i\in\N}F^{(i)}(A)$. Weil $f,g$ injektiv sind, vertauscht $F$ mit diesen Schnitten (vgl.\ Aufgabe (3) unten). Also $F(X_0) = X_0$, d.\,h.\ $A\setminus X_0 = g(B\setminus f(X_0))$. Dann ist
+\[
+h(a) := \begin{cases} f(a), & a\in X_0,\\ g^{-1}(a), & a\in A\setminus X_0\end{cases}
+\]
+eine Bijektion $A\to B$.
+\end{zsf}
+\textbf{Ende des Beweises (Tafel), Schritt $F(X_0) = X_0$:}
+\[
+F(X_0) = F\Bigl(\bigcap_{i\in\N}F^{(i)}(A)\Bigr) = \bigcap_{i\in\N}F^{(i+1)}(A) \overset{\ell = i+1}{=} \bigcap_{\ell=2}^\infty F^{(\ell)}(A) \overset{F(A)\supseteq F^{(\ell)}}{=} \bigcap_{\ell=1}^\infty F^{(\ell)}(A) = X_0 .
+\]
+
+\begin{beispiel}{}{}
+$(0,1)\subseteq\R$ und $[0,1]\subseteq\R$ sind gleichmächtig.
+\end{beispiel}
+\begin{beweis}
+$f\colon[0,1]\to(0,1)$, $x\mapsto\frac x2+\frac13$ ist injektiv ($x=0\mapsto\frac13$, $x=1\mapsto\frac56$).\\
+$g\colon(0,1)\to[0,1]$, $x\mapsto x$ ist injektiv.\\
+$\overset{\text{Satz 1.12}}{\Longrightarrow}$ $\exists\,h\colon[0,1]\to(0,1)$ bijektiv.
+\end{beweis}
+\begin{ergaenzung}
+Im Kurzskript steht als Formel „$2x+\frac13$“. Das ist ein Tippfehler, denn $2\cdot 1+\frac13\notin(0,1)$. Die Tafel hat es richtig: $\frac x2+\frac13$. Bemerkenswert: Eine \emph{explizite} Bijektion $[0,1]\to(0,1)$ ist gar nicht so leicht anzugeben. Schröder-Bernstein liefert ihre Existenz trotzdem ohne Mühe.
+\end{ergaenzung}
+
+\begin{satz}{1.13}{}
+Sei $X$ eine unendliche Menge. Dann ist $|\N|\le|X|$, d.\,h.\ es gibt eine Injektion $f\colon\N\to X$.
+\end{satz}
+\begin{beweis}
+Sei $A\subseteq X$ eine endliche Menge $\Rightarrow X\setminus A\neq\emptyset$ $\Rightarrow$ es gibt ein Element $x_A\in X\setminus A$.\\
+Definiere $f\colon\N\to X$ rekursiv: $f(1) := x_\emptyset$,
+\[
+f(n+1) := x_{\{f(1),f(2),\dots,f(n)\}}\ \Rightarrow\ f(n+1)\notin\{f(1),f(2),\dots,f(n)\}\quad\forall n\in\N\ \Rightarrow f\text{ ist injektiv.}
+\]
+\end{beweis}
+\begin{ergaenzung}
+Auch hier steckt das Auswahlaxiom drin: Für jede endliche Teilmenge $A$ wird ein $x_A$ gewählt. Weiter im Kurzskript: Def.~1.14 (abzählbar/überabzählbar), Satz~1.15.
+\end{ergaenzung}
+
+\section*{Vermutlich Großübung (ab ca.\ 11:30 Uhr)}
+
+\textbf{Ende einer Aufgabe (2):} \dots{} $\Rightarrow n+1\in M$ und $m>n$ $\forall m\in M$ $\Rightarrow n+1$ ist das kleinste Element von $M$. Widerspruch zur Annahme $\Rightarrow N = \N_0$. $\square$
+\luecke{Die Aufgabenstellung von (2) ist nicht zu sehen. Es geht wohl um ein Induktions- oder Wohlordnungsargument (vgl.\ Satz 1.2/1.4).}
+
+\begin{beispiel}{(3)}{Bild eines Schnitts}
+Es sei $A\neq\emptyset$ eine Menge. Seien $M_i\subseteq A$, $i\in I$, beliebige Teilmengen von $A$, $f\colon A\to B$ eine Abbildung. Dann gilt
+\[
+f\Bigl(\bigcap_{i\in I}M_i\Bigr)\subseteq\bigcap_{i\in I}f(M_i).
+\]
+Ist $f$ injektiv, so gilt „$=$“ statt „$\subseteq$“.
+\end{beispiel}
+\textbf{Bsp.} Sei $A=B=\{1,2,3\}$, $f(1)=1$, $f(2)=2$, $f(3)=1$ (nicht injektiv). $M_1 := \{1,2\}$, $M_2 := \{2,3\}$ $\Rightarrow f(M_1) = \{1,2\}$, $f(M_2) = \{1,2\}$ $\Rightarrow f(M_1)\cap f(M_2) = \{1,2\}$, aber $f(M_1\cap M_2) = f(\{2\}) = \{2\}$.
+
+\begin{beweis}
+Sei $a\in\bigcap_{i\in I}M_i$ beliebig $\iff a\in M_i\ \forall i\in I\Rightarrow f(a)\in f(M_i)\ \forall i\in I\Rightarrow f(a)\in\bigcap_{i\in I}f(M_i)$
+$\Rightarrow f\bigl(\bigcap M_i\bigr)\subseteq\bigcap f(M_i)$.
+
+Sei $f$ injektiv. Sei $b\in\bigcap_{i\in I}f(M_i)$ beliebig, d.\,h.\ $b\in f(M_i)\ \forall i\in I$. Es gibt genau ein $a\in A$ mit $f(a) = b$. Also gilt $f(a)\in f(M_i)\ \forall i\in I$, d.\,h.\ $a\in M_i\ \forall i\in I$ (sonst wäre $f(a) = b\notin f(M_i)$, Widerspruch)
+$\Rightarrow\bigcap f(M_i)\subseteq f\bigl(\bigcap M_i\bigr)$.
+\end{beweis}
+
+\begin{beispiel}{(4)}{Bild einer Vereinigung}
+Es sei $A\neq\emptyset$ eine Menge, $M_i\subseteq A$, $i\in I$, beliebig, $f\colon A\to B$ eine Abbildung. Dann gilt
+\[
+f\Bigl(\bigcup_{i\in I}M_i\Bigr) = \bigcup_{i\in I}f(M_i).
+\]
+\end{beispiel}
+\begin{beweis}
+„$\subseteq$“: Sei $a\in\bigcup M_i$ beliebig $\Rightarrow a\in M_i$ für ein $i\in I\Rightarrow f(a)\in f(M_i)$ für ein $i\in I\Rightarrow f(a)\in\bigcup f(M_i)$.\\
+„$\supseteq$“: Sei $b\in\bigcup f(M_i)$ beliebig $\Rightarrow b\in f(M_i)$ für ein $i\in I\Rightarrow\exists$ ein $a\in M_i$ mit $f(a) = b$ $\Rightarrow b\in f\bigl(\bigcup M_i\bigr)$.
+\end{beweis}
+
+\begin{beispiel}{(5)}{Induktion}
+$\displaystyle 1+\frac12+\frac13+\frac14+\dots+\frac1{2^n}\ \ge\ 1+\frac n2\qquad\forall n\in\N.$
+\end{beispiel}
+\begin{beweis}
+\textit{Induktionsanfang} ($n=1$): $1+\frac12 = \frac32 = 1+\frac12$. \checkmark\\
+\textit{Induktionsschritt:}
+\[
+\underbrace{1+\frac12+\dots+\frac1{2^n}}_{\ge 1+\frac n2\ \text{(IV)}} + \underbrace{\frac1{2^n+1}+\frac1{2^n+2}+\dots+\frac1{2^{n+1}}}_{2^n\text{ Summanden, jeder }\ge\frac1{2^{n+1}}}
+\ \ge\ 1+\frac n2 + 2^n\cdot\frac1{2^{n+1}} = 1+\frac{n+1}2 .
+\]
+Anzahl der Summanden: $2^{n+1}-2^n = 2^n(2-1) = 2^n$.
+\end{beweis}
+\begin{ergaenzung}
+Daraus folgt: Die harmonische Reihe $\sum\frac1k$ wächst über jede Schranke (sie \emph{divergiert}). Das kommt in Kapitel 5 wieder.
+\end{ergaenzung}
+
+\end{document}

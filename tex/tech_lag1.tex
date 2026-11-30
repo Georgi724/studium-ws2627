@@ -1,0 +1,31 @@
+\newcommand{\technik}[2]{\par\smallskip\noindent\textbf{#1}\par\nopagebreak\noindent #2\par}
+
+\technik{1. Mengengleichheit $A = B$: beide Inklusionen}{Zeige $A\subseteq B$ und $B\subseteq A$, jeweils mit „Sei $x\in A$ beliebig \dots\ also $x\in B$“. \emph{Vorkommen:} Prop.~1.20, Prop.~3.23 (erzeugter Unterraum = Linearkombinationen).}
+
+\technik{2. Injektivität: $f(x) = f(y)\Rightarrow x = y$}{Direkt aus der Definition (Def.~1.10). Oder mit einer Linksinversen: Ist $g\circ f = \id$, dann $x = g(f(x)) = g(f(y)) = y$ (Prop.~1.15).}
+
+\technik{3. Injektivität bei Homomorphismen: Kern prüfen}{Für Gruppenhomomorphismen und lineare Abbildungen gilt: injektiv $\iff\Kern = \{0\}$ (Prop.~2.22, 3.11). Man muss also nur zeigen: $\varphi(x) = 0\Rightarrow x = 0$. \emph{Vorkommen:} Prop.~2.38, Prop.~3.34\,b).}
+
+\technik{4. Surjektivität: Urbild konstruieren}{Zu beliebigem $y$ ein $x$ angeben mit $f(x) = y$. Oder mit einer Rechtsinversen: $f\circ g = \id\Rightarrow y = f(g(y))$.}
+
+\technik{5. Endlich + injektiv $\Rightarrow$ surjektiv (Schubfach)}{Für $f\colon M\to M$ mit $M$ endlich. \emph{Vorkommen:} $\Z/p\Z$ ist ein Körper (Prop.~2.38): Linksmultiplikation ist injektiv, also surjektiv, also trifft sie die $1$.}
+
+\technik{6. Wohldefiniertheit auf Äquivalenzklassen}{Wenn man auf Klassen $\cls x$ über einen Repräsentanten $x$ definiert, muss man zeigen, dass das Ergebnis nicht vom Repräsentanten abhängt: Aus $\cls x = \cls{x'}$ und $\cls y = \cls{y'}$ folgt $\cls{x+y} = \cls{x'+y'}$. \emph{Vorkommen:} Prop.~2.11 ($+$ auf $\Zn$), Prop.~2.36 ($\cdot$ auf $\Zn$). Typischer Trick: $xy-x'y' = (x-x')y+x'(y-y')$.}
+
+\technik{7. Eindeutigkeit: Zwei Kandidaten annehmen und gleichsetzen}{Seien $e,e'$ beide neutral: $e = ee' = e'$ (Lemma 2.6). Seien $g,g'$ beide invers: $g = g\circ\id = g\circ(f\circ g') = (g\circ f)\circ g' = g'$ (Prop.~1.15). Immer dasselbe Muster: neutrales Element einschieben und Assoziativität benutzen.}
+
+\technik{8. Unterstruktur-Kriterien statt alle Axiome}{Untergruppe: $U\neq\emptyset$ und $u,v\in U\Rightarrow uv^{-1}\in U$ (Lemma 2.18). Unterraum: $U\neq\emptyset$, abgeschlossen unter $+$ und Skalarmultiplikation (Prop.~3.6). Praktisch: Prüfe $0\in U$, das zeigt gleich $U\neq\emptyset$.}
+
+\technik{9. Bild/Urbild/Kern sind wieder Unterstrukturen}{Kern und Bild eines Homomorphismus sind Untergruppen bzw.\ Unterräume (Lemma 2.21, Prop.~3.12). Standardbeweis: Kriterium aus 8. benutzen und die Homomorphismus-Eigenschaft einsetzen.}
+
+\technik{10. Homomorphismus-Eigenschaften „transportieren“}{$\varphi(e) = e$ und $\varphi(g^{-1}) = \varphi(g)^{-1}$ (Lemma 2.14). Trick für $\varphi(e) = e$: $\varphi(e) = \varphi(ee) = \varphi(e)\varphi(e)$, dann mit $\varphi(e)^{-1}$ kürzen. Genauso: $0\cdot x = 0$ in Ringen und Vektorräumen (Prop.~2.34, 3.3), weil $y\mapsto yx$ ein Homomorphismus ist.}
+
+\technik{11. Bijektiv $\iff$ Umkehrabbildung existiert}{Für einen Isomorphismus reicht es, Bijektivität zu zeigen (Lemma 2.25, Prop.~3.18). Die Linearität der Umkehrabbildung bekommt man geschenkt: $\varphi(\psi(\lambda w)) = \lambda w = \varphi(\lambda\psi(w))$, und $\varphi$ ist injektiv.}
+
+\technik{12. Widerspruch durch Selbstbezug (Diagonalisierung)}{Russellsche Antinomie (Bem.~1.4): $X = \{M\mid M\notin M\}$. Dieselbe Idee steckt in Cantors $|X|<|\mathcal P(X)|$ (Analysis Satz 1.20).}
+
+\technik{13. Lineare Unabhängigkeit prüfen}{Ansatz $\sum\lambda_iv_i = 0$ hinschreiben und $\lambda_i = 0$ folgern. Oft komponentenweise vergleichen (Standardbasis, Bsp.~3.30). Gegenbeispiel finden: Ist ein $v_j$ Linearkombination der anderen, dann ist die Familie abhängig (Lemma 3.38\,b).}
+
+\technik{14. Lineare Abbildungen über ihre Werte auf einer Basis}{Eine lineare Abbildung ist durch die Bilder der Basisvektoren eindeutig festgelegt, und diese darf man frei wählen (Kor.~3.37). Zum Zeigen von „$\varphi = \psi$“ reicht deshalb $\varphi(v_i) = \psi(v_i)$ für eine Basis.}
+
+\technik{15. Kommutative Diagramme lesen}{„Das Diagramm kommutiert“ heißt: Alle Wege zwischen zwei Ecken ergeben dieselbe Abbildung. Damit überträgt man Eigenschaften wie injektiv oder surjektiv entlang der Pfeile (Kor.~3.36, 3.37).}

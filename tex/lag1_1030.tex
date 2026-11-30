@@ -1,0 +1,85 @@
+\input{preamble}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\setheader{Lineare Algebra 1 · WS 26/27}{Woche 2 · Freitag, 30.10.2026}
+\begin{document}
+\skripttitel{Lineare Algebra 1}{Woche 2, Freitag}{30.10.2026}{Gruppen (Fortsetzung) · $(\Zn,+)$ als Gruppe · Gruppenhomomorphismen · Endomorphismen}
+\quelle{Nur 4 Tafelfotos aus den letzten 20 Minuten (ab ca.\ 13:38 Uhr). Max' Mitschrift hat zu diesem Termin nichts.}
+
+\luecke{Der Großteil dieser Vorlesung ist nicht auf den Fotos. Die Nummern 2.4--2.11 sind unten aus der Zusammenfassung ergänzt.}
+\begin{zsf}
+\textbf{Bsp.~2.4.} $(\Z,+)$ ist eine abelsche Gruppe. $(\Z,\cdot)$ erfüllt (Ass), (Ntr) mit $e=1$ und (Komm), aber nicht (Inv): $2$ hat kein Inverses.\\
+\textbf{Bsp.~2.5.} a) $(\Q\setminus\{0\},\cdot)$, $(\R\setminus\{0\},\cdot)$, $(\R_{>0},\cdot)$ sind abelsche Gruppen. b) Sind $G,H$ Gruppen, so ist $G\times H$ mit $(g,h)(g',h') := (gg',hh')$ eine Gruppe (neutral $(e_G,e_H)$, invers $(g^{-1},h^{-1})$). c) $(\R^n,+)$ ist eine abelsche Gruppe.
+
+\textbf{Lemma 2.6.} In einer Gruppe $G$ gilt: a) Es gibt genau ein neutrales Element. b) Zu jedem $g$ gibt es genau ein Inverses, geschrieben $g^{-1}$.\\
+\textit{Beweis.} a) $e = e\cdot e' = e'$. b) Sind $h,h'$ invers zu $g$: $h = he = h(gh') = (hg)h' = eh' = h'$.
+
+\textbf{Bem.~2.7 (Notation).} Man schreibt $gh$ statt $g\cdot h$. Abelsche Gruppen schreibt man oft additiv: $+$, $0$, $-g$, $g-h := g+(-h)$. Wegen (Ass) darf man Klammern weglassen.
+
+\textbf{Lemma 2.8.} Für $g,h,k\in G$: a) $gh = gk\Rightarrow h=k$, $hg = kg\Rightarrow h=k$ (Kürzen); b) $gh = e\Rightarrow h = g^{-1}$; c) $(g^{-1})^{-1} = g$; d) $(gh)^{-1} = h^{-1}g^{-1}$.\\
+\textit{Beweis.} a) Von links mit $g^{-1}$ multiplizieren. b) $h = g^{-1}gh = g^{-1}e = g^{-1}$. c) $g^{-1}g = e$ und b). d) $(gh)(h^{-1}g^{-1}) = g(hh^{-1})g^{-1} = e$ und b).
+
+\textbf{2.9--2.11 ($\Zn$ als Gruppe).} Auf $\Zn$ setze $\cls x+\cls y := \cls{x+y}$. \emph{Wohldefiniert:} Ist $x' = x+kn$, $y' = y+\ell n$, dann $x'+y' = (x+y)+(k+\ell)n$. Neutral: $\cls0$, invers zu $\cls x$: $\cls{-x}$. $(\Zn,+)$ ist eine abelsche Gruppe mit $n$ Elementen.
+\end{zsf}
+
+\subsection*{Ende des Beweises: $(\Zn,+)$ ist eine abelsche Gruppe}
+\dots{} Also gilt $\cls{x+y} = \cls{x'+y'}$, d.\,h.\ $+$ ist \textbf{wohldefiniert}.
+
+(Ass), (Ntr), (Inv), (Komm) folgen jetzt direkt aus den entsprechenden Eigenschaften für $(\Z,+)$, z.\,B.
+\begin{align*}
+\bigl(\cls{x}+\cls{y}\bigr)+\cls{z} &= \cls{x+y}+\cls{z} && (\text{Def.\ von } +)\\
+&= \cls{(x+y)+z} && (\text{Def.\ von } +)\\
+&= \cls{x+(y+z)} && (\text{Ass in } \Z)\\
+&= \cls{x}+\cls{y+z} && (\text{Def.\ von } +)\\
+&= \cls{x}+\bigl(\cls{y}+\cls{z}\bigr) && (\text{Def.\ von } +) \qquad\square
+\end{align*}
+
+\begin{ergaenzung}
+Der Anfang der Wohldefiniertheit geht vermutlich so: Ist $\cls{x} = \cls{x'}$ und $\cls{y} = \cls{y'}$, dann $n\mid x-x'$ und $n\mid y-y'$, also $n\mid(x+y)-(x'+y') = (x-x')+(y-y')$. „Wohldefiniert“ heißt: Das Ergebnis hängt nicht davon ab, welche Repräsentanten man wählt. Neutral ist $\cls{0}$, invers zu $\cls{x}$ ist $\cls{-x}$.
+\end{ergaenzung}
+
+\subsection*{Homomorphismen}
+
+\begin{definition}{2.12}{Gruppenhomomorphismus}
+Seien $(G,\cdot)$, $(H,\cdot)$ Gruppen. Eine Abbildung $\varphi\colon G\to H$ heißt \textbf{Gruppenhomomorphismus} oder kurz \textbf{Homomorphismus}, falls für alle $g,g'\in G$ gilt
+\[
+\varphi(\underbrace{g\cdot g'}_{\text{in } G}) = \underbrace{\varphi(g)\cdot\varphi(g')}_{\text{in } H}.
+\]
+Die Menge aller Homomorphismen $(G,\cdot)\to(H,\cdot)$ bezeichnen wir mit $\Hom(G,H)$. Ein Homomorphismus von $G$ nach $G$ heißt \textbf{Endomorphismus}; die Menge aller Endomorphismen von $(G,\cdot)$ bezeichnen wir mit $\End(G)$.
+\end{definition}
+
+\begin{beispiel}{2.13}{}
+\begin{enumerate}[label=\alph*)]
+  \item $\id_\Z\colon\Z\to\Z$ ist ein Endomorphismus von $(\Z,+)$. Die Abbildung $2\cdot\_\colon\Z\to\Z$, $x\mapsto 2x$ auch. Die Abbildung $2+\_\colon\Z\to\Z$, $x\mapsto 2+x$ \textbf{nicht}, da $2+(x+y)\neq(2+x)+(2+y)$.
+  \item Die \textbf{kanonische Projektion} $p\colon\Z\to\Zn$, $x\mapsto\cls{x}$, ist ein Homomorphismus (klar nach Konstruktion von $+$ auf $\Zn$).
+  \item $\exp\colon(\R,+)\to(\R_{>0},\cdot)$, $x\mapsto e^x$, ist ein Homomorphismus, da $e^{x+y} = e^x\cdot e^y$.
+  \item Sind $G,H,K$ Gruppen und $\varphi\colon G\to H$, $\psi\colon H\to K$ Homomorphismen, so auch $\psi\circ\varphi\colon G\to K$.
+\end{enumerate}
+\end{beispiel}
+
+\begin{ergaenzung}
+Zu c): Hier werden zwei \emph{verschiedene} Verknüpfungen verbunden: $+$ links und $\cdot$ rechts. Ein Homomorphismus übersetzt die eine in die andere.\\
+Zu d): $(\psi\circ\varphi)(gg') = \psi(\varphi(g)\varphi(g')) = \psi(\varphi(g))\,\psi(\varphi(g'))$.
+\end{ergaenzung}
+
+\begin{lemma}{2.14}{}
+Sei $\varphi\colon G\to H$ ein Gruppenhomomorphismus. Dann gelten:
+\begin{enumerate}[label=\alph*)]
+  \item $\varphi(e_G) = e_H$,
+  \item ist $g\in G$, dann $\varphi(g^{-1}) = \varphi(g)^{-1}$.
+\end{enumerate}
+Hier ist $e_G$ das neutrale Element von $G$, $e_H$ das von $H$.
+\end{lemma}
+
+\begin{beweis}
+a) $e_G = e_G\,e_G \Rightarrow \varphi(e_G) = \varphi(e_G\,e_G) \overset{\varphi\text{ Homom.}}{=} \varphi(e_G)\cdot\varphi(e_G) \overset{\text{Mult.\ mit }\varphi(e_G)^{-1}}{\Longrightarrow} e_H = \varphi(e_G)$.
+
+b) $\varphi(g)\cdot\varphi(g^{-1}) \overset{\varphi\text{ Homom.}}{=} \varphi(g\cdot g^{-1}) = \varphi(e_G) \overset{\text{a)}}{=} e_H$.\\
+Aus Lemma~2.8 folgt $\varphi(g^{-1}) = \varphi(g)^{-1}$.
+\end{beweis}
+
+\begin{ergaenzung}
+In b) reicht eine Seite ($\varphi(g)\varphi(g^{-1}) = e_H$), weil nach Lemma~2.8 in einer Gruppe ein einseitiges Inverses schon das Inverse ist.
+\end{ergaenzung}
+
+\end{document}

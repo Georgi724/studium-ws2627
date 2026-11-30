@@ -1,0 +1,1245 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,margin=2.3cm,top=2.2cm,bottom=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,angles,quotes}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlist{itemsep=0.2em,topsep=0.3em}
+
+\definecolor{defc}{HTML}{1F5FA8}
+\definecolor{satzc}{HTML}{B03A2E}
+\definecolor{bemc}{HTML}{5D6D7E}
+\definecolor{bspc}{HTML}{1E8449}
+\definecolor{ergc}{HTML}{B9770E}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\Zn}[1][n]{\Z/#1\Z}
+\newcommand{\cls}[1]{[#1]}
+\DeclareMathOperator{\Real}{Re}
+\DeclareMathOperator{\Imag}{Im}
+\DeclareMathOperator{\Kern}{ker}
+\DeclareMathOperator{\Bild}{im}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\Spann}{span}
+\DeclareMathOperator{\Rang}{rang}
+
+% Boxen: \begin{definition}{2.37}{Primzahl} ... \end{definition}
+\newtcolorbox{mybox}[3]{enhanced,breakable,colback=#1!5,colframe=#1,boxrule=0.6pt,
+  arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries,
+  coltitle=white,colbacktitle=#1,title={#2\if\relax\detokenize{#3}\relax\else\ (#3)\fi},
+  before skip=0.8em,after skip=0.8em}
+\newenvironment{definition}[2]{\begin{mybox}{defc}{Definition #1}{#2}}{\end{mybox}}
+\newenvironment{satz}[2]{\begin{mybox}{satzc}{Satz #1}{#2}}{\end{mybox}}
+\newenvironment{prop}[2]{\begin{mybox}{satzc}{Proposition #1}{#2}}{\end{mybox}}
+\newenvironment{lemma}[2]{\begin{mybox}{satzc}{Lemma #1}{#2}}{\end{mybox}}
+\newenvironment{korollar}[2]{\begin{mybox}{satzc}{Korollar #1}{#2}}{\end{mybox}}
+\newenvironment{notation}[2]{\begin{mybox}{defc}{Notation #1}{#2}}{\end{mybox}}
+\newenvironment{bemerkung}[2]{\begin{mybox}{bemc}{Bemerkung #1}{#2}}{\end{mybox}}
+\newenvironment{beispiel}[2]{\begin{mybox}{bspc}{Beispiel #1}{#2}}{\end{mybox}}
+
+\newenvironment{beweis}[1][Beweis]{\par\textit{#1.}\ }{\hfill$\square$\par}
+
+% Eigene Ergänzungen (nicht von der Tafel)
+\newtcolorbox{ergaenzung}{enhanced,breakable,colback=ergc!6,colframe=ergc,boxrule=0.4pt,
+  borderline west={2.5pt}{0pt}{ergc},sharp corners,left=6pt,
+  fontupper=\small,before upper={\textbf{\textcolor{ergc}{Ergänzung (nicht von der Tafel):}}\ }}
+\newcommand{\luecke}[1]{\par\noindent\colorbox{red!10}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small\textbf{\textcolor{red!70!black}{Lücke:}} #1}}\par}
+\newcommand{\unsicher}[1]{\textcolor{red!70!black}{#1\textsuperscript{\,[?]}}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\setheader}[2]{\fancyhead[L]{\small #1}\fancyhead[R]{\small #2}}
+\fancyfoot[C]{\small\thepage}
+
+\newcommand{\skripttitel}[4]{% Fach, Woche/Tag, Datum, Themen
+  \begin{center}
+  {\LARGE\bfseries #1}\\[0.3em]
+  {\large #2 \,·\, #3}\\[0.5em]
+  {\small\textit{#4}}
+  \end{center}
+  \vspace{0.3em}
+  \noindent{\footnotesize\textcolor{gray}{Abschrift der Tafelbilder. Nummerierung wie an der Tafel.
+  \textcolor{ergc}{Orange Kästen} = eigene Ergänzungen, \textcolor{red!70!black}{rot} = unleserlich bzw.\ Lücke in den Fotos.}}
+  \par\vspace{0.4em}\hrule\vspace{0.6em}}
+
+\newcommand{\quelle}[1]{\noindent{\footnotesize\textcolor{gray}{\textbf{Quellen:} #1}}\par\vspace{0.4em}}
+\definecolor{zsfc}{HTML}{6C3483}
+\newtcolorbox{zsf}{enhanced,breakable,colback=zsfc!5,colframe=zsfc,boxrule=0.4pt,
+  borderline west={2.5pt}{0pt}{zsfc},sharp corners,left=6pt,
+  before upper={\textbf{\textcolor{zsfc}{Aus der Zusammenfassung (nicht auf den Fotos):}}\par}}
+\DeclareMathOperator{\sign}{sign}
+
+\usepackage{tocloft}\renewcommand{\contentsname}{Inhalt}\setcounter{secnumdepth}{0}\setcounter{tocdepth}{1}
+\fancyhead[L]{\small Analysis 1 · Gesamtskript}\fancyhead[R]{\small\leftmark}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\begin{document}
+\begin{titlepage}\centering\vspace*{4cm}
+{\Huge\bfseries Analysis 1\par}\vspace{1em}{\Large Gesamtskript nach Vorlesungen · WS 26/27\par}\vspace{2em}
+{\small Abschrift der Tafelbilder, ergänzt durch Mitschrift und Zusammenfassung.\\
+Stand: 28.11.2026\par}\vspace{2em}
+\begin{minipage}{0.8\textwidth}\small
+\textbf{Legende:}\\[0.3em]
+\textcolor{ergc}{\rule{2.5pt}{8pt}} \textbf{Ergänzung}: eigene Erklärung, nicht von der Tafel\\
+\textcolor{zsfc}{\rule{2.5pt}{8pt}} \textbf{Aus der Zusammenfassung}: Stoff, der nicht auf den Fotos ist\\
+\textcolor{red!70!black}{\rule{2.5pt}{8pt}} \textbf{Lücke}: fehlt in allen Quellen
+\end{minipage}
+\end{titlepage}
+\tableofcontents\clearpage
+
+\section{Woche 1, Freitag (23.10.2026)}
+{\small\textit{Binomischer Lehrsatz · Pascalsches Dreieck (Kurzskript Kap.~1.2)}}\par\medskip
+\quelle{Nur 1 Tafelfoto (gegen Ende der Vorlesung) + Kurzskript Kap.~1.1--1.2 für Aussagen und Nummerierung.}
+
+\luecke{Zu Woche 1 gibt es nur ein einziges Foto. Kap.~1.1--1.2 ist unten aus der Zusammenfassung ergänzt.}
+\begin{zsf}
+\textbf{1.1 Peano-Axiome.} $\N := \{1,2,3,\dots\}$, $\N_0 := \N\cup\{0\}$. $\N_0$ hat ein ausgezeichnetes Element $0$ und eine Nachfolgerabbildung $f\colon\N_0\to\N_0$ mit\\
+(P1) $0$ ist kein Nachfolger, und $f$ ist injektiv;\\
+(P2) (Induktionsaxiom) Ist $M\subseteq\N_0$ mit $0\in M$ und $n\in M\Rightarrow f(n)\in M$, so ist $M = \N_0$.\\
+Rekursiv: $n+0 := n$, $n+f(m) := f(n+m)$; \ $n\cdot0 := 0$, $n\cdot f(m) := n\cdot m+n$; \ $n\le m:\iff\exists d\in\N_0$ mit $n+d = m$ (dann $m-n := d$).
+
+\textbf{Satz 1.1 (Division mit Rest).} Zu $m\in\N$, $n\in\N_0$ gibt es eindeutige $k,\ell\in\N_0$, $\ell<m$, mit $n = km+\ell$.\\
+\textit{Beweis.} Existenz per Induktion über $n$: $n=0$: $k=\ell=0$. Aus $n = km+\ell$ folgt $n+1 = km+(\ell+1)$; ist $\ell+1<m$ fertig, ist $\ell+1 = m$, dann $n+1 = (k+1)m+0$. Eindeutigkeit: Aus $k_1m+\ell_1 = k_2m+\ell_2$ mit $k_1>k_2$ folgt $m\le(k_1-k_2)m = \ell_2-\ell_1<m$. Widerspruch, also $k_1=k_2$, $\ell_1=\ell_2$.
+
+\textbf{Satz 1.2 (Wohlordnung).} Jede nichtleere $M\subseteq\N_0$ hat ein kleinstes Element.\\
+\textit{Beweis.} Hat $M$ kein Minimum, zeige per Induktion, dass $N := \{n\mid n<m\ \forall m\in M\} = \N_0$. Dann wäre $m<m$ für jedes $m\in M$. Widerspruch.
+
+\textbf{Satz 1.3.} $\N_0$ ist nicht nach oben beschränkt.
+
+\textbf{Satz 1.4 (Vollständige Induktion).} Ist $A(0)$ wahr und gilt $A(n)\Rightarrow A(n+1)$ für alle $n$, so gilt $A(n)$ für alle $n\in\N_0$. \textit{Beweis:} (P2) mit $M := \{n\mid A(n)\text{ wahr}\}$.\\
+\textit{Bem.:} Induktion kann auch bei $n_0\in\Z$ beginnen.
+
+\textbf{Satz 1.5, 1.6.} Assoziativität und Kommutativität der Addition auf $\N_0$ (per Induktion).
+
+\textbf{Satz 1.7 (starke Induktion).} Ist $A(1)$ wahr und folgt für jedes $k>1$ aus allen $A(p)$, $1\le p<k$, auch $A(k)$, so gilt $A(n)$ für alle $n\in\N$.\\
+Anwendung: Jedes $n\ge2$ ist ein Produkt von Primzahlen (ist $n = m\ell$ mit $1<m,\ell<n$, wende die Annahme auf $m$ und $\ell$ an).
+
+\textbf{Beispiele:} $\sum_{k=1}^n k = \frac{n(n+1)}2$; \ $\sum_{k=0}^n x^k = \frac{1-x^{n+1}}{1-x}$ ($x\neq1$); \ $n^2-1\le 2^n$.
+\end{zsf}
+
+\begin{beispiel}{}{Binomischer Lehrsatz -- Kurzskript S.~7}
+Es sei $n\in\N_0$ und $a,b\in\R$. Dann gilt
+\[
+(a+b)^n = \sum_{j=0}^n\binom nj a^j b^{n-j}\qquad\text{mit}\qquad \binom nj = \frac{n!}{j!\,(n-j)!}.
+\]
+Hier ist $n! := 1\cdot 2\cdot\ldots\cdot n$ für $n\in\N$ und $0! = 1$.
+\end{beispiel}
+
+\begin{beweis}[Beweis (Induktion nach $n$)]
+\textit{Induktionsanfang} $n=0$: $(a+b)^0 = 1 = \binom00 a^0b^0$.
+
+\textit{Induktionsschritt} $n\to n+1$: Es gelte die Formel für $n$. Dann
+\[
+(a+b)^{n+1} = (a+b)^n\cdot a + (a+b)^n\cdot b .
+\]
+Für die beiden Summanden gilt
+\begin{align*}
+(a+b)^n\cdot a &= \sum_{j=0}^n\binom nj a^{j+1}b^{n-j} = \binom nn a^{n+1} + \sum_{j=0}^{n-1}\binom nj a^{j+1}b^{n-j} \overset{\ell = j+1}{=} a^{n+1} + \sum_{\ell=1}^{n}\binom n{\ell-1}a^\ell b^{n-\ell+1},\\
+(a+b)^n\cdot b &= \sum_{j=0}^n\binom nj a^{j}b^{n-j+1} = b^{n+1} + \sum_{j=1}^{n}\binom nj a^{j}b^{n-j+1} \overset{\ell = j}{=} b^{n+1} + \sum_{\ell=1}^{n}\binom n\ell a^\ell b^{n-\ell+1}.
+\end{align*}
+Zusammen:
+\[
+(a+b)^{n+1} = a^{n+1} + \sum_{\ell=1}^n\left(\binom n{\ell-1}+\binom n\ell\right)a^\ell b^{n-\ell+1} + b^{n+1}\qquad(\ast)
+\]
+\textbf{Behauptung:} $\displaystyle\binom n{\ell-1}+\binom n\ell = \binom{n+1}\ell$.
+
+\textit{Beweis der Behauptung:}
+\begin{align*}
+\binom n{\ell-1}+\binom n\ell &= \frac{n!}{(\ell-1)!\,(n-\ell+1)!} + \frac{n!}{\ell!\,(n-\ell)!}
+= \frac{n!}{(\ell-1)!\,(n-\ell)!}\left(\frac1{n-\ell+1}+\frac1\ell\right)\\
+&= \frac{n!}{(\ell-1)!\,(n-\ell)!}\cdot\underbrace{\frac{\ell+n-\ell+1}{\ell\,(n-\ell+1)}}_{=\frac{n+1}{\ell(n-\ell+1)}}
+= \frac{(n+1)!}{\ell!\,(n-\ell+1)!} = \binom{n+1}\ell .
+\end{align*}
+Setzt man das in $(\ast)$ ein, und benutzt $a^{n+1} = \binom{n+1}{n+1}a^{n+1}b^0$, $b^{n+1} = \binom{n+1}0a^0b^{n+1}$, so folgt
+\[
+(a+b)^{n+1} = \sum_{\ell=0}^{n+1}\binom{n+1}\ell a^\ell b^{n+1-\ell}.
+\]
+\end{beweis}
+
+\subsubsection*{Pascalsches Dreieck}
+Die Formel $\binom n{\ell-1}+\binom n\ell = \binom{n+1}\ell$ begründet das Pascalsche Dreieck: Jede Zahl ist die Summe der beiden darüber.
+\begin{center}
+\begin{tabular}{lc@{\hspace{2.2cm}}c}
+$n=0$ & $1$ & $\binom00$\\[2pt]
+$n=1$ & $1\quad 1$ & $\binom10\ \binom11$\\[2pt]
+$n=2$ & $1\quad 2\quad 1$ & $\binom20\ \binom21\ \binom22$\\[2pt]
+$n=3$ & $1\quad 3\quad 3\quad 1$ & $\binom30\ \binom31\ \binom32\ \binom33$
+\end{tabular}
+\end{center}
+
+\begin{ergaenzung}
+Kontrolle: $(a+b)^2 = a^2+2ab+b^2$ (Zeile $n=2$), $(a+b)^3 = a^3+3a^2b+3ab^2+b^3$ (Zeile $n=3$).\\
+Typischer Trick im Beweis: Indexverschiebung $\ell = j+1$, damit beide Summen dieselben Potenzen $a^\ell b^{n-\ell+1}$ haben und man sie zusammenfassen kann.
+\end{ergaenzung}
+
+
+\clearpage
+
+\section{Woche 2, Dienstag (27.10.2026)}
+{\small\textit{Endliche Mengen · Kap.~1.3 Mächtigkeit: injektiv/surjektiv/bijektiv, gleichmächtig, Satz 1.11, Auswahlaxiom}}\par\medskip
+\quelle{8 Tafelfotos + Kurzskript Kap.~1.3 (S.~7--8).}
+
+\luecke{Am Anfang der Vorlesung wurde offenbar der Beweis des binomischen Lehrsatzes noch einmal zusammengefasst (siehe Skript Woche 1, Freitag).}
+
+\subsubsection*{Endliche Mengen}
+Seien $A,B$ endliche Mengen, $\#A$ = Anzahl von Elementen in $A$.
+\begin{enumerate}[label=(\arabic*)]
+  \item $\#A = \#B \iff$ es gibt eine Bijektion $f\colon A\to B$.
+  \item $\#(A\cup B) + \#(A\cap B) = \#A+\#B$.
+  \item Sei $A\times B = \{(a,b)\mid a\in A,\ b\in B\}$ (\textbf{kartesisches Produkt}). Dann $\#(A\times B) = \#A\cdot\#B$.
+  \item Sei $A^B := \{f\colon B\to A \text{ Abbildung}\}$. Dann $\#A^B = (\#A)^{\#B}$.
+  \item $X\subseteq A\Rightarrow\#X\le\#A$.
+  \item $X\subseteq A$ mit $\#X = \#A\Rightarrow X = A$.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+  \draw (0,0) circle (0.9) node[above=0.95cm] {$A$}; \draw (3,0) circle (0.9) node[above=0.95cm] {$B$};
+  \foreach \p/\l in {(-0.35,0.35)/1,(0.35,0.35)/2,(-0.35,-0.35)/3,(0.35,-0.35)/4} \node[font=\scriptsize] at \p {\l};
+  \foreach \p/\l in {(2.65,0.35)/1,(3.35,0.35)/2,(2.65,-0.35)/3,(3.35,-0.35)/4} \node[font=\scriptsize] at \p {\l};
+  \node[font=\small] at (1.5,-1.3) {$f\colon 1\mapsto 1,\ 2\mapsto 2,\dots$};
+  \begin{scope}[xshift=7cm]
+  \draw (0,0) circle (1); \draw (1.3,0) circle (1);
+  \node at (-0.4,1.2) {$A$}; \node at (1.7,1.2) {$B$};
+  \foreach \p in {(-0.5,0.4),(-0.6,-0.3),(-0.2,-0.6),(0.65,0),(1.8,0.4),(1.9,-0.3),(1.5,-0.6)} \fill \p circle (1.5pt);
+  \node[font=\small,align=left] at (4.2,0) {$\#A+\#B = 7$\\ $\#(A\cup B) = 6$\\ $\#(A\cap B) = 1$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{ergaenzung}
+Zu (2): Die Elemente in $A\cap B$ werden in $\#A+\#B$ doppelt gezählt, in $\#(A\cup B)$ nur einfach. Zu (4): Für jedes der $\#B$ Elemente von $B$ hat man $\#A$ Möglichkeiten, wohin es abgebildet wird.
+\end{ergaenzung}
+
+\subsection*{1.3 \quad Mächtigkeit}
+
+\begin{definition}{1.8}{}
+Eine Abbildung $f\colon X\to Y$ heißt
+\begin{enumerate}[label=(\arabic*)]
+  \item \textbf{injektiv}, falls für alle $x_1,x_2\in X$, $x_1\neq x_2$ folgt, dass $f(x_1)\neq f(x_2)$ (Injektion),
+  \item \textbf{surjektiv}, falls es zu jedem $y\in Y$ ein $x\in X$ mit $f(x)=y$ gibt (Surjektion),
+  \item \textbf{bijektiv}, falls $f$ injektiv und surjektiv ist (Bijektion).
+\end{enumerate}
+\end{definition}
+
+\begin{definition}{1.9}{}
+Seien $X,Y$ beliebige Mengen.
+\begin{enumerate}[label=(\arabic*)]
+  \item $X$ und $Y$ heißen \textbf{gleichmächtig}, wenn es eine Bijektion $f\colon X\to Y$ gibt. In Zeichen: $|X| = |Y|$.
+  \item $X$ ist \textbf{höchstens so mächtig} wie $Y$, wenn es eine Injektion $f\colon X\to Y$ gibt: $|X|\le|Y|$.
+  \item $X$ ist \textbf{weniger mächtig} als $Y$, falls $|X|\le|Y|$ und es keine Bijektion $f\colon X\to Y$ gibt: $|X|<|Y|$.
+\end{enumerate}
+\end{definition}
+
+\begin{bemerkung}{}{}
+\begin{enumerate}[label=(\arabic*)]
+  \item $\id\colon X\to X$ (identische Abbildung), $x\mapsto x$, ist eine Bijektion $\Rightarrow|X| = |X|$.
+  \item $|X| = |Y|\Rightarrow|Y| = |X|$ ($f^{-1}\colon Y\to X$ ist bijektiv) \quad — Symmetrie.
+  \item Aus $|X| = |Y|$ und $|Y| = |Z|$ folgt $|X| = |Z|$ \quad — Transitivität.
+\end{enumerate}
+\end{bemerkung}
+\begin{beweis}[Beweis von (3)]
+Es gibt eine Bijektion $f\colon X\to Y$ und eine Bijektion $g\colon Y\to Z$ $\Rightarrow$ $(g\circ f)(x) := g(f(x))$, $g\circ f\colon X\to Z$ ist bijektiv $\Rightarrow|X| = |Z|$.
+\end{beweis}
+
+\begin{ergaenzung}
+Im Kurzskript stehen außerdem noch Bem.\ (4), (5) (für endliche Mengen bedeutet „gleichmächtig“ gleiche Anzahl) und Satz~1.10: $|X|=|Y|\Rightarrow|X|\le|Y|$ und $|X|\le|Y|,\ |Y|\le|Z|\Rightarrow|X|\le|Z|$. Auf den Fotos ist das nicht zu sehen.
+\end{ergaenzung}
+
+\begin{satz}{1.11}{}
+Es seien $X,Y$ Mengen, $X\neq\emptyset$, $Y\neq\emptyset$. Die folgenden Aussagen sind äquivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item Es gibt eine Injektion $f\colon X\to Y$.
+  \item Es gibt eine Surjektion $g\colon Y\to X$.
+\end{enumerate}
+\end{satz}
+
+\begin{beweis}
+(1)$\Rightarrow$(2): Sei $f\colon X\to Y$ injektiv. Sei $A = f(X) = \{f(x)\mid x\in X\}\subseteq Y$ das Bild von $f$. $\Rightarrow f\colon X\to A$ ist bijektiv $\Rightarrow f\colon X\to A$ besitzt eine eindeutige Umkehrabbildung $h\colon A\to X$, d.\,h.\ $h\circ f = \id_X$. Wähle ein $x_0\in X$ beliebig und setze
+\[
+g(y) := \begin{cases} h(y), & y\in A,\\ x_0, & y\in Y\setminus A.\end{cases}
+\]
+Die Abbildung $g\colon Y\to X$ ist surjektiv, denn: Sei $x\in X$ beliebig $\Rightarrow z = f(x)\in A\Rightarrow g(z) = h(z) = h(f(x)) = x$.
+
+(2)$\Rightarrow$(1): Sei $g\colon Y\to X$ surjektiv $\Rightarrow$ zu jedem $x\in X$ ist die Urbildmenge $A_x := \{y\in Y\mid g(y) = x\}\neq\emptyset$. \textbf{Wähle aus jeder Menge $A_x\subseteq Y$ ein Element $a_x\in A_x$.} Definiere $f\colon X\to Y$ durch $f(x) = a_x\Rightarrow g(f(x)) = x$.\\
+$f\colon X\to Y$ ist injektiv, denn: Hätten wir $f(x_1) = f(x_2)$, so folgte $x_1 = g(f(x_1)) = g(f(x_2)) = x_2\Rightarrow x_1 = x_2$.
+\end{beweis}
+
+\begin{bemerkung}{}{Auswahlaxiom}
+Für jede Menge $M$ nichtleerer Mengen existiert eine \textbf{Auswahlfunktion} $F$, die jedem Element $X\in M$ ein Element $F(X)\in X$ zuordnet.\\
+Literatur: P.~Halmos, \emph{Naive Mengenlehre}.
+\end{bemerkung}
+
+\begin{ergaenzung}
+Im Beweis von (2)$\Rightarrow$(1) steckt das Auswahlaxiom im markierten Schritt „wähle aus jeder Menge $A_x$ ein Element“. Bei unendlich vielen Mengen ist das nicht selbstverständlich. Das Kurzskript (S.~8) gibt Beispiele, in denen man die Auswahl explizit angeben kann: $F(X) = \min X$ für $X\subseteq\N$ (Wohlordnung), $F([a,b]) = \frac{a+b}2$. Im Allgemeinen lässt sich die Existenz einer Auswahlfunktion aus den übrigen Axiomen weder beweisen noch widerlegen.
+\end{ergaenzung}
+
+
+\clearpage
+
+\section{Woche 2, Freitag (30.10.2026)}
+{\small\textit{Schröder-Bernstein · $(0,1)$ und $[0,1]$ gleichmächtig · Satz 1.13 · (Großübung?) Bilder von Schnitten/Vereinigungen, Induktion}}\par\medskip
+\quelle{5 Tafelfotos. Die 2 Fotos um 9:27/9:33 Uhr stammen aus der Vorlesung. Die 3 Fotos ab 11:29 Uhr wurden in einem anderen Hörsaal gemacht, die Aufgaben sind dort mit (3), (4), (5) nummeriert. Wahrscheinlich ist das die \textbf{Großübung} (passt zu „Grossuebung 1.pdf“). Dazu das Kurzskript S.~8.}
+
+\luecke{Der Anfang der Vorlesung ist nicht auf den Fotos. Den Beweis von Satz~1.12 habe ich aus der Zusammenfassung ergänzt.}
+
+\begin{satz}{1.12}{Äquivalenzsatz von Schröder-Bernstein -- Kurzskript S.~8}
+Es seien $A$ und $B$ Mengen mit $|A|\le|B|$ und $|B|\le|A|$. Dann gilt $|A| = |B|$.
+\end{satz}
+
+\begin{zsf}
+\textbf{Beweis (Fixpunktmethode).} Seien $f\colon A\to B$, $g\colon B\to A$ injektiv. Definiere $F\colon\mathcal P(A)\to\mathcal P(A)$, $F(X) := A\setminus g\bigl(B\setminus f(X)\bigr)$. $F$ ist monoton: $X\subseteq Y\Rightarrow F(X)\subseteq F(Y)$. Also $A\supseteq F(A)\supseteq F^{(2)}(A)\supseteq\dots$. Setze $X_0 := \bigcap_{i\in\N}F^{(i)}(A)$. Weil $f,g$ injektiv sind, vertauscht $F$ mit diesen Schnitten (vgl.\ Aufgabe (3) unten). Also $F(X_0) = X_0$, d.\,h.\ $A\setminus X_0 = g(B\setminus f(X_0))$. Dann ist
+\[
+h(a) := \begin{cases} f(a), & a\in X_0,\\ g^{-1}(a), & a\in A\setminus X_0\end{cases}
+\]
+eine Bijektion $A\to B$.
+\end{zsf}
+\textbf{Ende des Beweises (Tafel), Schritt $F(X_0) = X_0$:}
+\[
+F(X_0) = F\Bigl(\bigcap_{i\in\N}F^{(i)}(A)\Bigr) = \bigcap_{i\in\N}F^{(i+1)}(A) \overset{\ell = i+1}{=} \bigcap_{\ell=2}^\infty F^{(\ell)}(A) \overset{F(A)\supseteq F^{(\ell)}}{=} \bigcap_{\ell=1}^\infty F^{(\ell)}(A) = X_0 .
+\]
+
+\begin{beispiel}{}{}
+$(0,1)\subseteq\R$ und $[0,1]\subseteq\R$ sind gleichmächtig.
+\end{beispiel}
+\begin{beweis}
+$f\colon[0,1]\to(0,1)$, $x\mapsto\frac x2+\frac13$ ist injektiv ($x=0\mapsto\frac13$, $x=1\mapsto\frac56$).\\
+$g\colon(0,1)\to[0,1]$, $x\mapsto x$ ist injektiv.\\
+$\overset{\text{Satz 1.12}}{\Longrightarrow}$ $\exists\,h\colon[0,1]\to(0,1)$ bijektiv.
+\end{beweis}
+\begin{ergaenzung}
+Im Kurzskript steht als Formel „$2x+\frac13$“. Das ist ein Tippfehler, denn $2\cdot 1+\frac13\notin(0,1)$. Die Tafel hat es richtig: $\frac x2+\frac13$. Bemerkenswert: Eine \emph{explizite} Bijektion $[0,1]\to(0,1)$ ist gar nicht so leicht anzugeben. Schröder-Bernstein liefert ihre Existenz trotzdem ohne Mühe.
+\end{ergaenzung}
+
+\begin{satz}{1.13}{}
+Sei $X$ eine unendliche Menge. Dann ist $|\N|\le|X|$, d.\,h.\ es gibt eine Injektion $f\colon\N\to X$.
+\end{satz}
+\begin{beweis}
+Sei $A\subseteq X$ eine endliche Menge $\Rightarrow X\setminus A\neq\emptyset$ $\Rightarrow$ es gibt ein Element $x_A\in X\setminus A$.\\
+Definiere $f\colon\N\to X$ rekursiv: $f(1) := x_\emptyset$,
+\[
+f(n+1) := x_{\{f(1),f(2),\dots,f(n)\}}\ \Rightarrow\ f(n+1)\notin\{f(1),f(2),\dots,f(n)\}\quad\forall n\in\N\ \Rightarrow f\text{ ist injektiv.}
+\]
+\end{beweis}
+\begin{ergaenzung}
+Auch hier steckt das Auswahlaxiom drin: Für jede endliche Teilmenge $A$ wird ein $x_A$ gewählt. Weiter im Kurzskript: Def.~1.14 (abzählbar/überabzählbar), Satz~1.15.
+\end{ergaenzung}
+
+\subsection*{Vermutlich Großübung (ab ca.\ 11:30 Uhr)}
+
+\textbf{Ende einer Aufgabe (2):} \dots{} $\Rightarrow n+1\in M$ und $m>n$ $\forall m\in M$ $\Rightarrow n+1$ ist das kleinste Element von $M$. Widerspruch zur Annahme $\Rightarrow N = \N_0$. $\square$
+\luecke{Die Aufgabenstellung von (2) ist nicht zu sehen. Es geht wohl um ein Induktions- oder Wohlordnungsargument (vgl.\ Satz 1.2/1.4).}
+
+\begin{beispiel}{(3)}{Bild eines Schnitts}
+Es sei $A\neq\emptyset$ eine Menge. Seien $M_i\subseteq A$, $i\in I$, beliebige Teilmengen von $A$, $f\colon A\to B$ eine Abbildung. Dann gilt
+\[
+f\Bigl(\bigcap_{i\in I}M_i\Bigr)\subseteq\bigcap_{i\in I}f(M_i).
+\]
+Ist $f$ injektiv, so gilt „$=$“ statt „$\subseteq$“.
+\end{beispiel}
+\textbf{Bsp.} Sei $A=B=\{1,2,3\}$, $f(1)=1$, $f(2)=2$, $f(3)=1$ (nicht injektiv). $M_1 := \{1,2\}$, $M_2 := \{2,3\}$ $\Rightarrow f(M_1) = \{1,2\}$, $f(M_2) = \{1,2\}$ $\Rightarrow f(M_1)\cap f(M_2) = \{1,2\}$, aber $f(M_1\cap M_2) = f(\{2\}) = \{2\}$.
+
+\begin{beweis}
+Sei $a\in\bigcap_{i\in I}M_i$ beliebig $\iff a\in M_i\ \forall i\in I\Rightarrow f(a)\in f(M_i)\ \forall i\in I\Rightarrow f(a)\in\bigcap_{i\in I}f(M_i)$
+$\Rightarrow f\bigl(\bigcap M_i\bigr)\subseteq\bigcap f(M_i)$.
+
+Sei $f$ injektiv. Sei $b\in\bigcap_{i\in I}f(M_i)$ beliebig, d.\,h.\ $b\in f(M_i)\ \forall i\in I$. Es gibt genau ein $a\in A$ mit $f(a) = b$. Also gilt $f(a)\in f(M_i)\ \forall i\in I$, d.\,h.\ $a\in M_i\ \forall i\in I$ (sonst wäre $f(a) = b\notin f(M_i)$, Widerspruch)
+$\Rightarrow\bigcap f(M_i)\subseteq f\bigl(\bigcap M_i\bigr)$.
+\end{beweis}
+
+\begin{beispiel}{(4)}{Bild einer Vereinigung}
+Es sei $A\neq\emptyset$ eine Menge, $M_i\subseteq A$, $i\in I$, beliebig, $f\colon A\to B$ eine Abbildung. Dann gilt
+\[
+f\Bigl(\bigcup_{i\in I}M_i\Bigr) = \bigcup_{i\in I}f(M_i).
+\]
+\end{beispiel}
+\begin{beweis}
+„$\subseteq$“: Sei $a\in\bigcup M_i$ beliebig $\Rightarrow a\in M_i$ für ein $i\in I\Rightarrow f(a)\in f(M_i)$ für ein $i\in I\Rightarrow f(a)\in\bigcup f(M_i)$.\\
+„$\supseteq$“: Sei $b\in\bigcup f(M_i)$ beliebig $\Rightarrow b\in f(M_i)$ für ein $i\in I\Rightarrow\exists$ ein $a\in M_i$ mit $f(a) = b$ $\Rightarrow b\in f\bigl(\bigcup M_i\bigr)$.
+\end{beweis}
+
+\begin{beispiel}{(5)}{Induktion}
+$\displaystyle 1+\frac12+\frac13+\frac14+\dots+\frac1{2^n}\ \ge\ 1+\frac n2\qquad\forall n\in\N.$
+\end{beispiel}
+\begin{beweis}
+\textit{Induktionsanfang} ($n=1$): $1+\frac12 = \frac32 = 1+\frac12$. \checkmark\\
+\textit{Induktionsschritt:}
+\[
+\underbrace{1+\frac12+\dots+\frac1{2^n}}_{\ge 1+\frac n2\ \text{(IV)}} + \underbrace{\frac1{2^n+1}+\frac1{2^n+2}+\dots+\frac1{2^{n+1}}}_{2^n\text{ Summanden, jeder }\ge\frac1{2^{n+1}}}
+\ \ge\ 1+\frac n2 + 2^n\cdot\frac1{2^{n+1}} = 1+\frac{n+1}2 .
+\]
+Anzahl der Summanden: $2^{n+1}-2^n = 2^n(2-1) = 2^n$.
+\end{beweis}
+\begin{ergaenzung}
+Daraus folgt: Die harmonische Reihe $\sum\frac1k$ wächst über jede Schranke (sie \emph{divergiert}). Das kommt in Kapitel 5 wieder.
+\end{ergaenzung}
+
+
+\clearpage
+
+\section{Woche 3, Dienstag (03.11.2026)}
+{\small\textit{$\N\times\N$ abzählbar · $\Z$ abzählbar · Konstruktion von $\Q$ · $\Q$ abzählbar · Cantor: $\R$ überabzählbar}}\par\medskip
+\quelle{2 Tafelfotos aus dem zweiten Teil der Vorlesung + Kurzskript S.~8--9.}
+
+\luecke{Den Anfang der Vorlesung gibt es auf keinem Foto: Def.~1.14 (abzählbar), Satz~1.15, die Konstruktion von $\Z$ als $(\N_0\times\N_0)/\!\sim$ und den ersten Beweis von Satz~1.16. Die Aussagen stehen unten in Kurzfassung aus dem Kurzskript.}
+
+\begin{definition}{1.14}{Kurzskript}
+Eine Menge $X$ heißt \textbf{abzählbar unendlich}, wenn $|X| = |\N|$. Eine Menge heißt \textbf{abzählbar}, wenn sie endlich oder abzählbar unendlich ist. Eine Menge, die nicht abzählbar ist, heißt \textbf{überabzählbar}.
+\end{definition}
+
+\begin{satz}{1.15}{Kurzskript}
+Sei $X\neq\emptyset$. Äquivalent sind: (1) $X$ ist abzählbar; (2) es gibt eine Injektion $X\to\N$; (3) es gibt eine Surjektion $\N\to X$.
+\end{satz}
+
+\begin{ergaenzung}
+\textbf{Konstruktion von $\Z$ (Kurzskript S.~9):} Auf $\N_0\times\N_0$ setzt man $(m,n)\sim(p,q):\iff m+q = n+p$ und definiert $\Z := (\N_0\times\N_0)/\!\sim$. Die Klasse $[(m,n)]$ steht für die Differenz $m-n$. Das ist dieselbe Idee wie bei $\Q$ unten.
+\end{ergaenzung}
+
+\begin{satz}{1.16}{}
+Das Produkt $\N\times\N$ ist abzählbar unendlich.
+\end{satz}
+
+\textbf{Zweiter Beweis:} Setze $g\colon\N\times\N\to\N$, $(n,m)\mapsto 2^n\cdot 3^m$.
+
+\textbf{Beh.:} $g$ ist injektiv.\\
+\textit{Bew.:} Angenommen, $g$ wäre nicht injektiv $\Rightarrow 2^n3^m = 2^{n'}3^{m'}$ für gewisse $(n,m)\neq(n',m')$. O.\,B.\,d.\,A.\ sei $n\le n'$
+\[
+\Rightarrow 3^m = 2^{n'-n}\cdot 3^{m'}.
+\]
+Die linke Seite ist ungerade $\Rightarrow$ die rechte Seite ist ungerade $\Rightarrow n' = n$ und $3^m = 3^{m'}\Rightarrow(n,m) = (n',m')$. Widerspruch.
+
+\begin{ergaenzung}
+Mit Satz~1.15 (2) ist $\N\times\N$ damit abzählbar. Unendlich ist es, weil schon $\{(n,1)\mid n\in\N\}$ unendlich ist. Die Idee: Die Primfaktorzerlegung ist eindeutig, also kann man aus $2^n3^m$ die Zahlen $n$ und $m$ ablesen.
+\end{ergaenzung}
+
+\begin{bemerkung}{}{}
+Es gilt $|X\times X| = |X|$ für beliebige unendliche Mengen $X$ (Halmos, \emph{Naive Mengenlehre}).
+\end{bemerkung}
+
+\begin{satz}{1.17}{}
+$\Z$ ist abzählbar unendlich.
+\end{satz}
+\begin{beweis}
+Setze $f\colon\Z\to\N_0\times\N_0$, $\Z\ni[(n,m)]\mapsto(n,m)$, wobei $(n,m)$, $n,m\in\N_0$, ein (fest gewählter) Vertreter der Klasse $[(n,m)]$ ist.\\
+$\Rightarrow f$ ist injektiv $\overset{\text{Satz 1.15}}{\Longrightarrow}\Z$ ist abzählbar.
+\end{beweis}
+\begin{ergaenzung}
+Genau genommen braucht man noch eine Injektion $\N_0\times\N_0\to\N$, z.\,B.\ $(n,m)\mapsto 2^n3^m$ (funktioniert auch mit $0$). Zusammengesetzt ergibt das eine Injektion $\Z\to\N$.
+\end{ergaenzung}
+
+\subsubsection*{Rationale Zahlen}
+\[
+\Q := \Bigl\{\frac pq\ \Bigm|\ p,q\in\Z,\ q\neq0\Bigr\}\quad(\text{rationale Zahlen}).
+\]
+$\frac39 = \frac13$ ist eine Lösung von $3x = 1$.
+
+\textbf{Axiomatische Definition.} Auf $\Z\times\N$ definiere
+\[
+(m,n)\sim(p,q) :\iff m\cdot q = n\cdot p\qquad\Bigl(\tfrac mn = \tfrac pq\iff mq = np\Bigr).
+\]
+$\sim$ ist eine Äquivalenzrelation (selbst!). \quad $\Q := (\Z\times\N)/\!\sim$.
+
+\textbf{Einbettung von $\Z$ in $\Q$:} $\Z\ni n\mapsto[(n,1)]$ $\bigl(=\frac n1\bigr)$.
+
+\textbf{Addition und Multiplikation:}
+\begin{align*}
+[(m,n)]+[(p,q)] &:= [(m\cdot q+n\cdot p,\ n\cdot q)] && \Bigl(\tfrac mn+\tfrac pq = \tfrac{mq+pn}{nq}\Bigr)\\
+[(m,n)]\cdot[(p,q)] &:= [(m\cdot p,\ n\cdot q)] && \Bigl(\tfrac mn\cdot\tfrac pq = \tfrac{mp}{nq}\Bigr)
+\end{align*}
+
+\begin{ergaenzung}
+„Selbst!“ heißt Übung. Reflexiv und symmetrisch sind klar. Transitiv: Aus $mq = np$ und $ps = qr$ folgt $mqs = nps = nqr$, also $q(ms-nr) = 0$, wegen $q\neq0$ also $ms = nr$. (Hier braucht man, dass im Nenner $q\in\N$ steht, also $q\neq 0$.)
+\end{ergaenzung}
+
+\begin{satz}{1.18}{}
+$\Q$ ist abzählbar.
+\end{satz}
+\begin{beweis}
+Es gibt Bijektionen $f\colon\N\to\Z$, $g\colon\N\to\N\times\N$. Setze $h\colon\Z\times\N\to\Q$, $(n,m)\mapsto[(n,m)]$, $h$ ist surjektiv. Setze
+\[
+\varphi\colon\N\xrightarrow{\ g\ }\N\times\N\xrightarrow{\ f\times\id_\N\ }\Z\times\N\xrightarrow{\ h\ }\Q,
+\]
+$\varphi$ ist surjektiv. Dabei ist $f\times\id_\N\colon(n,m)\mapsto(f(n),m)$, d.\,h.\ $\varphi(n) = h\bigl((f\times\id_\N)(g(n))\bigr)$.\\
+Satz~1.15 $\Rightarrow\Q$ ist abzählbar.
+\end{beweis}
+
+\begin{satz}{1.19}{Cantor}
+$\R$ ist überabzählbar.
+\end{satz}
+\textbf{Beweis (Anfang):} Es genügt zu zeigen, dass $[0,1) = \{t\mid 0\le t<1\}$ überabzählbar ist.\\
+Jedes $x\in[0,1)$ besitzt eine Dezimalbruchdarstellung $x = 0{,}x_1x_2x_3\ldots$ mit $x_i\in\{0,1,\dots,9\}$. Diese ist im Allgemeinen nicht eindeutig: $\frac1{10} = 0{,}10000\ldots = 0{,}0999\ldots$\\
+Die Darstellung ist eindeutig, falls es kein $n\in\N$ gibt mit $x_\ell = 9$ $\forall\ell\ge n$.
+
+\textit{Der Beweis geht am Freitag weiter (siehe Skript Woche 3, Freitag).}
+
+
+\clearpage
+
+\section{Woche 3, Freitag (06.11.2026)}
+{\small\textit{Cantor: $\R$ überabzählbar · $|X|<|2^X|$ · Kontinuumshypothese · Kardinalzahlen · Kap.~2.1 Körperaxiome}}\par\medskip
+\quelle{7 Tafelfotos (die ganze Vorlesung, aber oft aus der Ferne) + Kurzskript S.~9--11.}
+
+\begin{satz}{1.19}{Cantor}
+$\R$ ist überabzählbar.
+\end{satz}
+\begin{beweis}
+Es genügt, $[0,1)$ zu betrachten. Schreibe $x = 0{,}x_1x_2\ldots$ mit $x_i\in\{0,1,\dots,9\}$. Z.\,B.\ ist $0{,}3 = 0{,}2999\ldots$, die Darstellung ist also nicht immer eindeutig. Fordert man
+\[
+(\ast)\qquad\text{Es gibt kein } n\in\N \text{ mit } x_\ell = 9\ \forall\ell\ge n,
+\]
+dann ist sie eindeutig, d.\,h.\ eine Folge $x_1,x_2,\ldots$ mit $(\ast)$ definiert eindeutig ein $x\in[0,1)$.
+
+\textit{Annahme:} Es gäbe eine Bijektion $f\colon\N\to[0,1)$:
+\begin{align*}
+f(1) &= 0{,}x_{11}\,x_{12}\,x_{13}\ldots\\
+f(2) &= 0{,}x_{21}\,x_{22}\,x_{23}\ldots\\
+f(3) &= 0{,}x_{31}\,x_{32}\,x_{33}\ldots
+\end{align*}
+Für jedes $n\in\N$ wähle $y_n\in\{0,\dots,8\}\setminus\{x_{nn}\}$ beliebig und setze $y := 0{,}y_1y_2y_3\ldots\in[0,1)$.\\
+Es muss ein $N\in\N$ geben mit $f(N) = y$ $\Rightarrow y = 0{,}y_1y_2y_3\ldots = 0{,}x_{N1}x_{N2}x_{N3}\ldots$
+$\Rightarrow y_1 = x_{N1}$, $y_2 = x_{N2}$, \dots, $y_N = x_{NN}$. Widerspruch, da $y_N\neq x_{NN}$ $\Rightarrow$ es gibt keine Bijektion.
+\end{beweis}
+\begin{ergaenzung}
+Warum $y_n\in\{0,\dots,8\}$ und nicht bis $9$? So hat $y$ keine 9-Enden, erfüllt also $(\ast)$, und seine Darstellung ist eindeutig. Sonst könnte $y$ „eine andere Schreibweise“ von $f(N)$ sein. Das ist das berühmte \textbf{Diagonalargument}: $y$ unterscheidet sich von $f(n)$ an der $n$-ten Stelle, also auf der Diagonalen.
+\end{ergaenzung}
+
+\begin{satz}{1.20}{Cantor}
+Es sei $X$ eine Menge, $\mathcal P(X) = 2^X$ ihre Potenzmenge. Dann gilt $|X|<|2^X|$.\\
+($|X| := \#X$, falls $X$ endlich ist.)
+\end{satz}
+\begin{beweis}
+Die Abbildung $X\to 2^X$, $x\mapsto\{x\}$ ist injektiv $\Rightarrow|X|\le|2^X|$. Es genügt, $|X| = |2^X|$ auszuschließen.
+
+\textit{Annahme:} Es gäbe eine Bijektion $\varphi\colon X\to 2^X$. Setze
+\[
+A := \{x\in X\mid x\notin\varphi(x)\}.
+\]
+$A\neq\emptyset$, denn $\exists\,y\in X$ mit $\varphi(y) = \emptyset$ $\Rightarrow y\notin\varphi(y)\Rightarrow y\in A$.\\
+Da $\varphi$ surjektiv ist: $\exists\,a\in X$ mit $\varphi(a) = A$. „$a\in A$“ ist entweder wahr oder falsch:
+\[
+a\in A\iff a\notin\varphi(a) = A,\quad\text{d.\,h. } a\in A\iff a\notin A.\ \text{ Widerspruch.}
+\]
+$\Rightarrow$ es gibt keine Bijektion $\varphi\colon X\to 2^X$.
+\end{beweis}
+\begin{ergaenzung}
+Das ist dieselbe Idee wie bei der Russellschen Antinomie aus LAG ($\{M\mid M\notin M\}$). Für den Beweis ist $A\neq\emptyset$ übrigens gar nicht nötig, der Widerspruch funktioniert auch so.
+\end{ergaenzung}
+
+\begin{satz}{1.21}{}
+$|\R| = |2^\N|$ \quad (Übung).
+\end{satz}
+
+\textbf{Frage:} Gibt es eine Menge $A$ mit $|\N|<|A|<|\R|$? (1963)\\
+\textbf{Kontinuumshypothese:} Es gibt keine Menge $A$ mit $|\N|<|A|<|\R|$!\\
+Allgemeiner: $|X|<|A|<|2^X|$?\\
+\textbf{Verallgemeinerte Kontinuumshypothese:} Es gibt keine Menge $A$ mit $|X|<|A|<|2^X|$ für beliebige $X$.\\
+Sierpiński: Verallgemeinerte Kontinuumshypothese $\Rightarrow$ Auswahlaxiom.
+
+\begin{ergaenzung}
+„1963“: In diesem Jahr hat Paul Cohen gezeigt, dass sich die Kontinuumshypothese mit den üblichen Axiomen der Mengenlehre weder beweisen noch widerlegen lässt (zusammen mit Gödel 1938). Man kann sie also als Axiom annehmen oder auch nicht.
+\end{ergaenzung}
+
+\begin{satz}{1.22}{}
+Seien $X$ und $Y$ beliebige Mengen. So gilt entweder $|X|\le|Y|$ oder $|Y|\le|X|$.
+\end{satz}
+\textit{Beweis:} Halmos, \emph{Naive Mengenlehre}.
+
+\textbf{Kardinalzahlen} $|X|$: endlich $|X| = \#X$; unendlich: $|\N| = \aleph_0$ (Aleph), $|\R| = \aleph_1$, $|2^\R| = \aleph_2$ usw.\\
+$\aleph_0+\aleph_1 = \aleph_1$, \quad $\aleph_0<\aleph_1<\dots$, \quad $|X\times Y| = \max\{|X|,|Y|\}$ (unendlich).
+\begin{ergaenzung}
+Vorsicht: $|\R| = \aleph_1$ gilt nur unter der Kontinuumshypothese. Ohne sie schreibt man $|\R| = 2^{\aleph_0}$. Die Tafel benutzt hier die Kontinuumshypothese stillschweigend.
+\end{ergaenzung}
+
+\subsection*{Kapitel 2 \quad Die reellen Zahlen}
+\subsubsection*{2.1 \quad Körperaxiome}
+
+\begin{definition}{2.1}{Gruppe}
+Eine Menge $G\neq\emptyset$ mit einer Verknüpfung $\cdot\colon G\times G\to G$, $(g_1,g_2)\mapsto g_1\cdot g_2$, heißt \textbf{Gruppe}, falls
+\begin{itemize}
+  \item[(G1)] $(g_1\cdot g_2)\cdot g_3 = g_1\cdot(g_2\cdot g_3)$ \quad (Assoziativität),
+  \item[(G2)] es gibt ein eindeutiges \textbf{neutrales Element} $e\in G$, mit dem $g\cdot e = e\cdot g = g$ $\forall g\in G$ gilt,
+  \item[(G3)] zu jedem $g\in G$ existiert ein eindeutiges \textbf{inverses Element} $g^{-1}\in G$ mit $g\cdot g^{-1} = g^{-1}\cdot g = e$.
+\end{itemize}
+Eine Gruppe heißt \textbf{kommutativ} oder \textbf{abelsch}, falls $g_1\cdot g_2 = g_2\cdot g_1$ $\forall g_1,g_2\in G$.
+\end{definition}
+
+\begin{definition}{2.2}{Körper}
+Eine Menge $\K$ mit zwei Verknüpfungen „$+$“ und „$\cdot$“ heißt \textbf{Körper} (engl.\ \emph{field}), falls
+\begin{itemize}
+  \item[(K1)] $(\K,+)$ ist eine abelsche Gruppe mit Neutralelement $0\in\K$, die Null,
+  \item[(K2)] $(\K\setminus\{0\},\cdot)$ ist eine abelsche Gruppe mit Neutralelement $1\in\K$, die Eins,
+  \item[(K3)] Distributivgesetz: $a\cdot(b+c) = ab+ac$ $\forall a,b,c\in\K$.
+\end{itemize}
+\end{definition}
+
+\begin{beispiel}{}{}
+(1) $\N$ ist kein Körper. (2) $\Z$ ist kein Körper. (3) $\Q$ ist ein Körper.\\
+(4) $\F_2 = \{0,1\}$ ist ein Körper mit
+\[
+\begin{array}{c|cc} + & 0 & 1\\\hline 0&0&1\\ 1&1&0\end{array}\qquad\qquad
+\begin{array}{c|cc} \cdot & 0 & 1\\\hline 0&0&0\\ 1&0&1\end{array}
+\]
+Hier gilt $-1 = 1$, $1^{-1} = 1$.
+\end{beispiel}
+\begin{ergaenzung}
+$\F_2$ ist genau $\Z/2\Z$ aus der LAG (Rechnen mit gerade/ungerade). Im Kurzskript folgt eine Bemerkung mit Rechenregeln ($0\cdot a = 0$, $a(-b) = -(ab)$, \dots) und Def.~2.3 (Halbordnung/Ordnung).
+\end{ergaenzung}
+
+
+\clearpage
+
+\section{Woche 4, Dienstag (10.11.2026)}
+{\small\textit{Halbordnung und Ordnung · angeordnete Körper · Satz 2.5 Rechenregeln · $\N_0\hookrightarrow\K$ · Bernoullische Ungleichung}}\par\medskip
+\quelle{5 Tafelfotos (komplette Vorlesung) + Kurzskript S.~11--12.}
+
+\begin{definition}{2.3}{}
+Es sei $X$ eine Menge und „$\le$“ eine Relation auf $X$. Man nennt „$\le$“ eine \textbf{Halbordnung} und $(X,\le)$ eine \textbf{halbgeordnete Menge}, falls für alle $a,b,c\in X$ Folgendes erfüllt ist:
+\begin{enumerate}[label=(\arabic*)]
+  \item $a\le a$ \quad (Reflexivität),
+  \item $a\le b$, $b\le a\Rightarrow a = b$ \quad (Antisymmetrie),
+  \item $a\le b$, $b\le c\Rightarrow a\le c$ \quad (Transitivität).
+\end{enumerate}
+Die Relation „$\le$“ heißt \textbf{Ordnung} (Totalordnung) und $(X,\le)$ eine \textbf{geordnete Menge} (total geordnete Menge), falls zusätzlich gilt:
+\begin{enumerate}[label=(\arabic*),start=4]
+  \item Für alle $a,b\in X$ gilt $a\le b$ oder $b\le a$.
+\end{enumerate}
+\end{definition}
+
+\begin{beispiel}{}{}
+Sei $M$ eine Menge mit $|M|\ge2$. Für $A,B\subseteq M$ definiere $A\le B:\iff A\subseteq B$. Somit ist $(2^M,\le)$ eine halbgeordnete Menge.\\
+Seien $a,b\in M$, $a\neq b$, $A := \{a\}$, $B := \{b\}$. Es gilt weder $A\subseteq B$ noch $B\subseteq A$. Somit ist $(2^M,\le)$ nicht total geordnet.
+\end{beispiel}
+
+\textbf{Schreibweisen:} $a<b:\iff a\le b$ und $a\neq b$; \quad $a\ge b:\iff b\le a$; \quad $a>b:\iff b<a$.
+
+\begin{ergaenzung}
+Vergleich zu LAG: Eine Äquivalenzrelation ist reflexiv, \emph{symmetrisch}, transitiv. Eine Halbordnung ist reflexiv, \emph{antisymmetrisch}, transitiv. Der einzige Unterschied ist Punkt (2).
+\end{ergaenzung}
+
+\begin{definition}{2.4}{angeordneter Körper}
+Es sei $(\K,+,\cdot)$ ein Körper mit einer Ordnungsrelation $\le$. Dann heißt $\K$ \textbf{angeordnet}, falls für alle $a,b\in\K$ gilt:
+\begin{enumerate}[label=(\arabic*)]
+  \item $a>b\iff a-b>0$,
+  \item $a>0$, $b>0\Rightarrow a\cdot b>0$.
+\end{enumerate}
+\end{definition}
+
+\begin{satz}{2.5}{}
+Es sei $\K$ ein angeordneter Körper. Für alle $a,a',b,b',c\in\K$ gilt:
+\begin{enumerate}[label=(\arabic*)]
+  \item $a<b$, $b<c\Rightarrow a<c$ \quad (Transitivität),
+  \item $a<b$, $c$ beliebig $\Rightarrow a+c<b+c$,
+  \item $a<b$, $a'<b'\Rightarrow a+a'<b+b'$,
+  \item $a<b$, $c>0\Rightarrow a\cdot c<b\cdot c$;\quad $a<b$, $c<0\Rightarrow a\cdot c>b\cdot c$,
+  \item $0\le a<b$, $0\le a'<b'\Rightarrow 0\le a\cdot a'<b\cdot b'$,
+  \item $a\neq0\Rightarrow a^2>0$,
+  \item $1>0$,
+  \item $a>0\Rightarrow a^{-1}>0$,
+  \item $0<a<b\Rightarrow 0<b^{-1}<a^{-1}$.
+\end{enumerate}
+\end{satz}
+
+\begin{beweis}
+(1) $a<b\Rightarrow a\le b$ und $b<c\Rightarrow b\le c\Rightarrow a\le c$. Zu zeigen: $a\neq c$.\\
+Annahme: $a = c\Rightarrow a<b$, $b<a\Rightarrow\underbrace{a\le b,\ b\le a}_{\Rightarrow a=b}$, $a\neq b$. Widerspruch.
+
+(2) $a<b\Rightarrow 0<b-a\Rightarrow(b+c)-(a+c)>0\Rightarrow a+c<b+c$.
+
+(3) $\left.\begin{array}{l} a<b\overset{(2)}{\Rightarrow}a+a'<b+a'\\ a'<b'\Rightarrow a'+b<b+b'\end{array}\right\}\overset{(1)}{\Rightarrow} a+a'<b+a' = a'+b<b+b'$.
+\end{beweis}
+
+\begin{ergaenzung}
+Die übrigen Teile wurden nicht vorgeführt. Zwei kurze Beispiele:\\
+(6): Ist $a>0$, dann $a^2 = a\cdot a>0$ nach Def.~2.4\,(2). Ist $a<0$, dann $-a>0$ und $a^2 = (-a)(-a)>0$.\\
+(7): $1 = 1^2>0$ nach (6), da $1\neq0$.\\
+(8): $a^{-1} = a\cdot(a^{-1})^2$, und beide Faktoren sind $>0$ (der zweite nach (6)).
+\end{ergaenzung}
+
+\begin{beispiel}{}{}
+\begin{enumerate}[label=(\arabic*)]
+  \item $\Q$ ist ein angeordneter Körper.
+  \item Nicht jeder Körper besitzt eine Anordnung: $(\F_2,+,\cdot)$ (mod 2) mit
+  \[
+  \begin{array}{c|cc} + & 0 & 1\\\hline 0&0&1\\ 1&1&0\end{array}\qquad
+  \begin{array}{c|cc} \cdot & 0 & 1\\\hline 0&0&0\\ 1&0&1\end{array}
+  \]
+  Hier gilt $1+1 = 0$. Aber $1>0\overset{(2)}{\Rightarrow}1+1>1\Rightarrow 0>1$. Widerspruch.
+\end{enumerate}
+\end{beispiel}
+
+\begin{satz}{2.6}{}
+Sei $(\K,+,\cdot,\le)$ ein angeordneter Körper. Dann gibt es eine Injektion $f\colon\N_0\to\K$ mit den Eigenschaften
+\begin{enumerate}[label=(\arabic*)]
+  \item $f(0_{\N_0}) = 0_\K$,
+  \item $f(n+1_{\N_0}) = f(n)+1_\K$ $\forall n\in\N_0$.
+\end{enumerate}
+Insbesondere gilt $f(1_{\N_0}) = 1_\K$.
+\end{satz}
+\begin{beweis}
+Es genügt, die Injektivität von $f$ zu zeigen (definiert ist $f$ rekursiv durch (1), (2)).\\
+\textit{Induktionsanfang} $n=0$: $f(0_{\N_0}) = 0_\K\overset{(7)}{<}1_\K = f(1_{\N_0})\Rightarrow f(1_{\N_0})\neq f(0_{\N_0})$.\\
+\textit{Induktionsannahme:} Für alle $k<n$, $k\in\N_0$, gilt $f(k)<f(n)$.\\
+\textit{Induktionsschritt:} $f(k)<f(n)<f(n)+1_\K = f(n+1_{\N_0})\Rightarrow f(k)<f(n+1_{\N_0})$ $\forall k<n+1$.
+\end{beweis}
+\begin{ergaenzung}
+Also ist $f$ streng monoton wachsend und damit injektiv. Folgerung (Kurzskript): Jeder angeordnete Körper enthält eine Kopie von $\N_0$ und ist insbesondere unendlich. Darum kann z.\,B.\ $\F_2$ nicht angeordnet sein.
+\end{ergaenzung}
+
+\begin{satz}{2.7}{Bernoullische Ungleichung}
+Ist $(\K,+,\cdot,\le)$ ein angeordneter Körper, so gilt $\forall x\in\K$, $x>-1$, $x\neq0$ und $n\in\N$, $n\ge2$:
+\[
+(1+x)^n > 1+n\cdot x .
+\]
+\end{satz}
+\begin{bemerkung}{}{}
+Für $x\ge-1$ und $n\in\N_0$ gilt $(1+x)^n\ge1+n\cdot x$.
+\end{bemerkung}
+\begin{beweis}
+\textit{Induktionsanfang} $n=2$: $(1+x)^2 = 1+2x+x^2>1+2x$, da $x\neq0\overset{(6)}{\Rightarrow}x^2>0$.\\
+\textit{Induktionsannahme:} $(1+x)^n>1+n x$ für ein $n\in\N$.\\
+\textit{Induktionsschritt:} $x>-1\Rightarrow1+x>0\Rightarrow$
+\[
+(1+x)^{n+1} = \underbrace{(1+x)}_{>0}\cdot(1+x)^n > (1+x)(1+nx) = 1+nx+x+nx^2 = 1+(n+1)x+\underbrace{nx^2}_{>0} > 1+(n+1)x .
+\]
+\end{beweis}
+\begin{ergaenzung}
+Im Schritt „$>$“ benutzt man Satz 2.5\,(4) mit $c = 1+x>0$. Deshalb braucht man $x>-1$. Bernoulli wird später oft gebraucht, z.\,B.\ für $q^n\to\infty$ bei $q>1$ (setze $q = 1+x$).
+\end{ergaenzung}
+
+\textit{Die Vorlesung am Freitag (13.11.) ist ausgefallen.}
+
+
+\clearpage
+
+\section{Woche 5, Dienstag (17.11.2026)}
+{\small\textit{Einbettung $\Z\hookrightarrow\K$ · Betrag, Dreiecksungleichung · Kap.~2.2 Archimedisches Axiom · Kap.~2.3 Dedekindscher Schnitt · $\sqrt2\notin\Q$}}\par\medskip
+\quelle{10 Tafelfotos + Kurzskript S.~12--14.}
+
+\subsubsection*{Zu Beginn: Fortsetzung von Satz 2.6 (Übungsaufgabe?)}
+{\small\textcolor{gray}{Die Tafel ist mit \textcircled{3} nummeriert, darüber steht ein Teil „(e) Sei $a>0$. Dann $a\neq0\Rightarrow\exists$ multiplikatives Inverses $a^{-1}\neq0$“. Vermutlich wurden Übungsaufgaben besprochen (vgl.\ Blatt 4, Aufgabe 1 zu Satz 2.5).}}
+
+\textbf{\textcircled{3} Einbettung $g\colon\Z\to\K$.} Sei $f$ die Einbettung von $\N_0$ in $\K$ (Satz 2.6); $f$ injektiv, $f(m+n) = f(m)+f(n)$, $f(m\cdot n) = f(m)\cdot f(n)$. Setze
+\[
+g(n) = \begin{cases} f(n) & \text{für } n\in\N_0,\\ -f(-n) & \text{für } n<0.\end{cases}
+\]
+$g$ ist injektiv: Seien $n,n'\in\Z$ mit $g(n) = g(n')$.\\
+1.~Fall $n,n'\in\N_0$: $g(n) = f(n) = f(n') = g(n')$ $\Rightarrow n = n'$ ($f$ injektiv). \checkmark\\
+2.~Fall $n,n'<0$: $g(n) = -f(-n) = -f(-n') = g(n')\Rightarrow f(-n) = f(-n')$ \checkmark\\
+3.~Fall $n\in\N_0$, $n'<0$: $g(n) = f(n)\ge0$, $g(n') = -f(-n')<0$ $\Rightarrow$ kommt nicht vor.
+
+\begin{ergaenzung}
+Damit enthält jeder angeordnete Körper eine Kopie von $\Z$, und mit $\frac pq\mapsto g(p)g(q)^{-1}$ sogar eine Kopie von $\Q$. $\Q$ ist also der „kleinste“ angeordnete Körper.
+\end{ergaenzung}
+
+\subsubsection*{Betrag}
+\luecke{Def.~2.8 (Signum und Betrag) ist auf keinem Foto. Aus dem Kurzskript:}
+\begin{definition}{2.8}{Kurzskript}
+In einem angeordneten Körper: $\operatorname{sign}x := 1$ für $x>0$, $0$ für $x=0$, $-1$ für $x<0$, und
+\[
+|x| := (\operatorname{sign}x)\cdot x = \begin{cases} x, & x\ge0,\\ -x, & x<0.\end{cases}\qquad\text{Bem.: } |x| = \max\{x,-x\}.
+\]
+\end{definition}
+
+\begin{satz}{2.9}{}
+Sei $(\K,+,\cdot,\le)$ ein angeordneter Körper. Dann gilt $\forall x,y\in\K$:
+\begin{enumerate}[label=(\arabic*)]
+  \item $|x|\ge0$, \qquad (2) $|x| = 0\iff x = 0$,
+  \setcounter{enumi}{2}
+  \item $|-x| = |x|$, \qquad (4) $x\le|x|$, $-x\le|x|$,
+  \setcounter{enumi}{4}
+  \item $|x\cdot y| = |x|\cdot|y|$, \qquad (6) $\left|\dfrac xy\right| = \dfrac{|x|}{|y|}$, $y\neq0$.
+\end{enumerate}
+\end{satz}
+
+\begin{satz}{2.10}{Dreiecksungleichung}
+Sei $(\K,+,\cdot,\le)$ ein angeordneter Körper. Dann gilt: $|x+y|\le|x|+|y|$.
+\end{satz}
+\begin{korollar}{2.11}{inverse Dreiecksungleichung}
+$\bigl||x|-|y|\bigr|\le|x+y|$.
+\end{korollar}
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.9]
+  \coordinate (A) at (0,0); \coordinate (C) at (0.5,1.4); \coordinate (B) at (3,1.7);
+  \draw[->] (A)--(C); \draw[->] (C)--(B); \draw[->] (A)--(B);
+  \node[below left] at (A) {$A$}; \node[above] at (C) {$C$}; \node[right] at (B) {$B$};
+\end{tikzpicture}
+\end{center}
+\begin{ergaenzung}
+Beweisidee 2.10 (nicht an der Tafel): Nach (4) ist $x+y\le|x|+|y|$ und $-(x+y) = (-x)+(-y)\le|x|+|y|$, und $|x+y|$ ist eine der beiden Zahlen. Korollar~2.11: $|x| = |(x+y)+(-y)|\le|x+y|+|y|$, also $|x|-|y|\le|x+y|$. Genauso mit vertauschten Rollen.\\
+Die Dreiecksungleichung ist \emph{das} Werkzeug der Analysis, vor allem bei Grenzwerten (Kap.~3).
+\end{ergaenzung}
+
+\subsection*{2.2 \quad Das Archimedische Axiom}
+
+\begin{definition}{2.12}{}
+Ein Körper $(\K,+,\cdot)$ heißt \textbf{archimedisch angeordnet}, wenn er angeordnet ist und das \textbf{Archimedische Axiom} gilt: Für jedes $x\in\K$ existiert ein $n\in\N$ mit $n>x$.
+\end{definition}
+\begin{beispiel}{}{}
+(1) $\Q$, denn $\frac pq<p+1$ (für $p\ge0$, $q\in\N$).\\
+(2) Es gibt nicht-archimedische Körper.
+\end{beispiel}
+\begin{ergaenzung}
+Ein Beispiel für (2) steht im Kurzskript S.~13: die rationalen Funktionen $\R(X)$. Dort ist $X$ „unendlich groß“, d.\,h.\ $X>n$ für alle $n\in\N$.
+\end{ergaenzung}
+
+\begin{satz}{2.13}{}
+$(\K,+,\cdot)$ sei archimedisch angeordnet. Dann gilt:
+\begin{enumerate}[label=(\arabic*)]
+  \item Es sei $g\in\K$, $g>0$. Zu jedem $a\in\K$ existiert ein $n\in\N$ mit $n\cdot g>a$.
+  \item Es sei $g\in\K$, $g>1$. Zu jedem $a\in\K$ existiert ein $n\in\N$ mit $g^n = \underbrace{g\cdot g\cdots g}_{n\text{-mal}}>a$.
+  \item Zu jedem $\varepsilon\in\K$, $\varepsilon>0$, existiert ein $n\in\N$ mit $0<\frac1n<\varepsilon$.
+  \item Zu jedem $\varepsilon\in\K$, $\varepsilon>0$, und jedem $g\in\K$, $0<g<1$, existiert ein $n\in\N$ mit $0<g^n<\varepsilon$.
+\end{enumerate}
+\end{satz}
+\begin{beweis}
+($\N\subseteq\K$ via Satz 2.6.)\\
+(1) Es gibt ein $n\in\N$ mit $n>\frac ag\Rightarrow n\cdot g>\frac ag\cdot g = a$.\\
+(2) $g>1\Rightarrow g-1>0$, $g^n = (1+\underbrace{(g-1)}_{>0})^n\overset{\text{Bernoulli}}{\ge}1+n(g-1)>1+a>a$,\\
+\phantom{(2)} denn es gibt ein $n\in\N$ mit $n\cdot(g-1)>a$ (nach (1)).\\
+(3) Es gibt ein $n\in\N$ mit $n>\frac1\varepsilon\overset{\varepsilon>0}{\Rightarrow}\varepsilon n>1\overset{\frac1n>0}{\Rightarrow}\varepsilon>\frac1n>0$.\\
+(4) $0<g<1\Rightarrow\frac1g>1\Rightarrow$ es gibt ein $n\in\N$ mit $\left(\frac1g\right)^n = \frac1{g^n}>\frac1\varepsilon$ (nach (2)) $\Rightarrow0<g^n<\varepsilon$.
+\end{beweis}
+\begin{ergaenzung}
+(3) und (4) sind später die Grundlage für $\frac1n\to0$ und $g^n\to0$ für $0<g<1$ (Kap.~3, Folgen).
+\end{ergaenzung}
+
+\subsection*{2.3 \quad Der Dedekindsche Schnitt}
+
+\begin{definition}{2.14}{}
+Es sei $(\K,+,\cdot,\le)$ ein angeordneter Körper. Ein \textbf{Dedekindscher Schnitt} ist $(A,B)$, $A\subseteq\K$, $B\subseteq\K$, mit folgenden Eigenschaften:
+\begin{enumerate}[label=(\arabic*)]
+  \item $A\cup B = \K$, $A\cap B = \emptyset$,
+  \item für alle $a\in A$ und $b\in B$ gilt $a\le b$ \quad ($A\le B$),
+  \item $A\neq\emptyset$, $B\neq\emptyset$.
+\end{enumerate}
+Ein $s\in\K$ heißt \textbf{Schnittzahl} zum Dedekindschen Schnitt $(A,B)$, falls $a\le s$ $\forall a\in A$ und $b\ge s$ $\forall b\in B$.
+\end{definition}
+
+\begin{satz}{2.15}{}
+Zu jedem Dedekindschen Schnitt $(A,B)$ gibt es höchstens eine Schnittzahl.
+\end{satz}
+\begin{beweis}
+Annahme: $s$ und $s'$ seien zwei Schnittzahlen zum $(A,B)$ und $s\neq s'$. O.\,B.\,d.\,A.\ sei $s<s'$. Setze $t := \frac{s+s'}2\Rightarrow s<t<s'$.\\
+Wäre $t\in A$, so hätte man $t\le s$. Widerspruch.\\
+Wäre $t\in B$, so hätte man $t\ge s'$. Widerspruch.\\
+$\Rightarrow s = s'$.
+\end{beweis}
+
+\begin{beispiel}{}{$\sqrt2$ fehlt in $\Q$}
+Sei $\K = \Q$,
+\[
+A := \{x\in\Q\mid x^2<2 \text{ oder } x<0\},\qquad B := \Q\setminus A = \{x\in\Q\mid x^2\ge2 \text{ und } x>0\}.
+\]
+$(A,B)$ ist ein Dedekindscher Schnitt.
+\begin{center}
+\begin{tikzpicture}
+  \draw[thick] (-3,0)--(3.5,0) node[right] {$\Q$};
+  \draw (0,0.1)--(0,-0.1) node[below] {$0$};
+  \draw (1.414,0.15)--(1.414,-0.15) node[below] {$\sqrt2$};
+  \node[above] at (-1,0.1) {$A$}; \node[above] at (2.5,0.1) {$B$};
+\end{tikzpicture}
+\end{center}
+\textbf{Beh.:} Es gibt keine Schnittzahl $s\in\Q$ zum $(A,B)$.
+\end{beispiel}
+\begin{beweis}
+(1) Annahme: Es gibt eine Schnittzahl $s\in\Q\Rightarrow$ entweder $s\in A$ (2) oder $s\in B$ (3).
+
+(2) $s\in A\Rightarrow s\ge a$ $\forall a\in A$ $\Rightarrow s^2<2$ und $a\le s$ $\forall a\in A$. Setze
+\[
+u := s+\frac{2-s^2}{s+2} = \frac{s^2+2s+2-s^2}{s+2} = \frac{2s+2}{s+2}
+\]
+$\Rightarrow u\in\Q$, $u>s$ und
+\[
+u^2-2 = 4\frac{(s+1)^2}{(s+2)^2}-2\frac{(s+2)^2}{(s+2)^2} = 2\,\frac{2s^2+4s+2-s^2-4s-4}{(s+2)^2} = 2\,\frac{s^2-2}{(s+2)^2}<0\Rightarrow u^2<2 .
+\]
+Also $u\in A$ und $u>s$. Widerspruch zu $s\ge a$ $\forall a\in A$.
+\end{beweis}
+\textit{Fall (3) $s\in B$ kommt am Freitag (siehe Skript Woche 5, Freitag).}
+
+\begin{ergaenzung}
+\textbf{Moral:} In $\Q$ hat nicht jeder Schnitt eine Schnittzahl, es gibt also „Löcher“ wie $\sqrt2$. $\R$ wird genau so gebaut, dass es keine Löcher hat (Axiom vom Dedekindschen Schnitt, Satz 2.17).
+\end{ergaenzung}
+
+
+\clearpage
+
+\section{Woche 5, Freitag (20.11.2026)}
+{\small\textit{$\sqrt2$-Schnitt (Ende) · Supremum/Infimum · Satz 2.17 · Archimedes aus Dedekind · Kap.~2.4 Konstruktion von $\R$}}\par\medskip
+\quelle{8 Tafelfotos + Kurzskript S.~14--15.}
+
+\subsubsection*{Wiederholung: Der Schnitt $(A,B)$ in $\Q$ hat keine Schnittzahl}
+$A = \{x\in\Q\mid x^2<2 \text{ oder } x<0\}$, \quad $B := \Q\setminus A = \{x\in\Q\mid x^2\ge2 \text{ und } x>0\}$.\\
+$(A,B)$ ist ein Dedekindscher Schnitt. Es gibt keine Schnittzahl von $(A,B)$ in $\Q$.
+
+\textit{Annahme:} Es gäbe eine Schnittzahl $s\in\Q$.\\
+\textbf{Beh.~1:} $s\notin A$ (siehe Dienstag).\\
+\textbf{Beh.~2:} $s\notin B$. Angenommen, es wäre $s\in B$, d.\,h.\ $s^2>2$. Setze
+\[
+u := s-\frac{s^2-2}{s+2} = \frac{s(s+2)-s^2+2}{s+2} = \frac{2s+2}{s+2}\ \Rightarrow u<s,
+\]
+\[
+u^2-2 = \frac{(2s+2)^2}{(s+2)^2}-2\frac{(s+2)^2}{(s+2)^2} = \frac{4s^2+8s+4-2s^2-8s-8}{(s+2)^2} = \frac{2s^2-4}{(s+2)^2} = 2\frac{s^2-2}{(s+2)^2}>0,
+\]
+d.\,h.\ $u^2>2\Rightarrow u\in B$, $u<s$. Widerspruch zu $b\ge s$ $\forall b\in B$. $\square$
+
+\begin{ergaenzung}
+Warum ist $s^2>2$ und nicht nur $\ge2$? Weil $s^2 = 2$ in $\Q$ unmöglich ist ($\sqrt2$ ist irrational).
+\end{ergaenzung}
+
+\begin{definition}{2.16}{}
+Sei $(\K,+,\cdot,\le)$ ein angeordneter Körper, $A\subseteq\K$, $A\neq\emptyset$ beliebig, $a\in\K$.
+\begin{enumerate}[label=(\arabic*)]
+  \item $a$ heißt \textbf{obere Schranke} von $A$, falls $A\le a$, d.\,h.\ $b\le a$ $\forall b\in A$.
+  \item $A$ heißt \textbf{nach oben beschränkt}, falls es eine obere Schranke gibt.
+  \item $a$ heißt \textbf{kleinste obere Schranke} oder \textbf{Supremum}, wenn $a$ eine obere Schranke von $A$ ist und wenn für jede andere obere Schranke $s$ gilt: $a\le s$. In Zeichen $a = \sup(A)$.
+  \item $a$ heißt \textbf{Maximum} von $A$, falls $a$ eine kleinste obere Schranke von $A$ ist und $a\in A$ gilt. In Zeichen $a = \max(A)$.
+  \item[(5)--(8)] Analog: untere Schranke, nach unten beschränkt, größte untere Schranke = \textbf{Infimum} $a = \inf(A)$, \textbf{Minimum} $a = \min(A)$.
+\end{enumerate}
+\end{definition}
+
+\begin{beispiel}{}{}
+$A = (0,1)\cap\Q$. Es gilt $x\le2$, $x\le\frac32$, $x\le1$ $\forall x\in A$ (alles obere Schranken). $\sup A = 1$, aber $1\notin A$, also hat $A$ kein Maximum.
+\end{beispiel}
+
+\begin{satz}{2.17}{}
+Sei $(\K,+,\cdot,\le)$ ein angeordneter Körper, in dem das \textbf{Axiom des Dedekindschen Schnitts} gilt:
+\begin{itemize}
+  \item Zu jedem Dedekindschen Schnitt in $\K$ gibt es eine Schnittzahl.
+\end{itemize}
+Dann hat jede nichtleere nach oben beschränkte Teilmenge von $\K$ ein eindeutiges Supremum, jede nach unten beschränkte Teilmenge ein eindeutiges Infimum.
+\end{satz}
+\begin{beweis}
+Sei $M\subseteq\K$, $M\neq\emptyset$, $s$ sei eine obere Schranke von $M$.
+
+(1) \textit{Eindeutigkeit.} Seien $a,b\in\K$ Suprema von $M$ $\Rightarrow b$ ist eine obere Schranke von $M$, $a$ ist die kleinste obere Schranke $\Rightarrow a\le b$. Analog $b\le a\Rightarrow a = b$.
+
+(2) \textit{Existenz.} Setze $B := \{x\in\K\mid x>M\}\Rightarrow s+1\in B\Rightarrow B\neq\emptyset$.\\
+Setze $A := \K\setminus B\Rightarrow A\neq\emptyset$, denn $M\subseteq A$.\\
+\textbf{Beh.} $A<B$. \textit{Bew.} Annahme: Es gäbe $a\in A$ und $b\in B$ mit $a\ge b\overset{b>M}{\Rightarrow}a>M$, also $a\in B$. Widerspruch zu $A\cap B = \emptyset$.\\
+Also ist $(A,B)$ ein Dedekindscher Schnitt $\Rightarrow\exists$ eine Schnittzahl $t\Rightarrow A\le t\le B\overset{M\subseteq A}{\Rightarrow}t$ ist eine obere Schranke für die Menge $M$.\\
+Angenommen, $t'$ wäre eine andere obere Schranke von $M$ mit $t'<t$. Setze $u := \frac{t+t'}2\Rightarrow t'<u<t$. Aus $t'<u$ folgt, dass $u>M\Rightarrow u\in B$. Die Ungleichung $u<t$ widerspricht $t\le B$. $\Rightarrow t = \sup M$.
+
+(3) \textit{Infimum.} Sei $M\subseteq\K$, $M\neq\emptyset$, nach unten beschränkt $\Rightarrow-M = \{-x\mid x\in M\}$ ist nach oben beschränkt $\Rightarrow\sup(-M)$ existiert $\Rightarrow\inf(M) = -\sup(-M)$.
+\end{beweis}
+{\small\textcolor{gray}{(An der Tafel steht „$s\in B$“. Das gilt aber nur, wenn $s\notin M$. Mit $s+1$ funktioniert es immer.)}}
+
+\begin{bemerkung}{}{}
+Die Umkehrung von Satz 2.17 gilt auch.
+\end{bemerkung}
+\begin{ergaenzung}
+Kurzskript: Ist $(A,B)$ ein Schnitt, dann ist $\sup A = \inf B$ die Schnittzahl. Man kann also „Axiom vom Dedekindschen Schnitt“ und „Supremumsaxiom“ (jede beschränkte Menge hat ein Supremum) gleichwertig benutzen. In der Praxis arbeitet man fast immer mit dem Supremum.
+\end{ergaenzung}
+
+\begin{satz}{2.18}{}
+Sei $(\K,+,\cdot,\le)$ ein angeordneter Körper, in dem das Axiom vom Dedekindschen Schnitt gilt. Dann gilt auch das Archimedische Axiom, d.\,h.\ für jedes $x\in\K$ existiert ein $n\in\N$ mit $n>x$.
+\end{satz}
+\begin{beweis}
+Annahme: Es gäbe ein $x\in\K$ mit $n\le x$ $\forall n\in\N\Rightarrow\N$ ist nach oben beschränkt. Sei $s = \sup\N\Rightarrow s-1$ ist keine obere Schranke von $\N$ $\Rightarrow$ es gibt ein $n\in\N$ mit $s-1<n\Rightarrow s<n+1\in\N$. Widerspruch zu $s = \sup\N$.
+\end{beweis}
+
+\subsection*{2.4 \quad Die reellen Zahlen}
+Konstruktionen: (1) nach Dedekind, (2) nach Cantor.
+
+Setze
+\[
+\R := \bigl\{(A,B)\ \bigm|\ (A,B) \text{ Dedekindscher Schnitt},\ A\subseteq\Q,\ B\subseteq\Q\bigr\}
+\]
+mit der \textbf{Eigenschaft}: Besitzt der Schnitt $(A,B)$ eine Schnittzahl $s\in\Q$, so gilt $s\in A$.
+
+\textbf{Addition:} $(A,B)+(A',B') = (A+A',\,B+B')$ mit $A+A' = \{a+a'\mid a\in A,\ a'\in A'\}$.\\
+\textbf{Nullelement:} $0_\R = (A,B)$ mit Schnittzahl $0_\Q$.\\
+Zu $(A,B)$ setze $M = \{q\in\Q\mid -q\notin B\}$ \dots
+
+\luecke{Die Konstruktion bricht auf dem letzten Foto ab. Sie steht vollständig im Kurzskript S.~15--16: das Negative $-(A,B)$, die Multiplikation über Vorzeichen und Betrag, das Inverse und die Anordnung $(A,B)\le(A',B'):\iff A\subseteq A'$.}
+
+\begin{ergaenzung}
+\textbf{Die Idee:} Eine reelle Zahl \emph{ist} ein Schnitt in $\Q$. $\sqrt2$ ist z.\,B.\ der Schnitt $(A,B)$ von oben, für den es in $\Q$ keine Schnittzahl gibt. Die „Eigenschaft“ sorgt dafür, dass eine rationale Zahl $s$ nicht doppelt vorkommt (einmal mit $s\in A$, einmal mit $s\in B$).\\
+\textbf{Ausblick (Kurzskript):} Satz 2.19: Bis auf Isomorphie gibt es genau \emph{einen} angeordneten Körper mit dem Dedekind-Axiom, nämlich $\R$. Satz 2.20: Für $x\ge0$ und $n\in\N$ existiert genau ein $y\ge0$ mit $y^n = x$, also $\sqrt[n]x$.
+\end{ergaenzung}
+
+
+\clearpage
+
+\section{Woche 6, Dienstag (24.11.2026)}
+{\small\textit{Konstruktion von $\R$ (Negatives, Multiplikation, Anordnung) · Satz 2.20 $n$-te Wurzel · Lemma 2.21}}\par\medskip
+\quelle{4 Tafelfotos + Kurzskript S.~15--16.}
+
+\luecke{Die Fotos beginnen mitten in der Vorlesung. Der Anfang (Definition des Negativen $-(A,B)$ über $M = \{q\in\Q\mid -q\notin B\}$ und vermutlich Satz~2.19) ist nicht fotografiert. Den Stoff gibt es unten aus dem Kurzskript.}
+
+\begin{zsf}
+\textbf{Negatives (Kurzskript):} Zu $(A,B)\in\R$ setze $M := \{q\in\Q\mid -q\notin B\}$. Hat $M$ ein kleinstes Element $\tilde q$, setze $\tilde M := M\setminus\{\tilde q\}$, sonst $\tilde M := M$. Dann
+\[
+-(A,B) := (\Q\setminus\tilde M,\ \tilde M).
+\]
+\textbf{Satz 2.19 (Kurzskript):} Je zwei angeordnete Körper $K_1,K_2$, in denen das Axiom vom Dedekindschen Schnitt gilt, sind isomorph: Es gibt eine Bijektion $\varphi\colon K_1\to K_2$, die $+$, $\cdot$, $0$, $1$, Negative, Inverse und $\le$ erhält. „Es gibt nur ein $\R$.“
+\end{zsf}
+
+\begin{beispiel}{}{Negatives von $1_\R$}
+Für $(A,B) = 1_\R = (\{x\in\Q\mid x\le1\},\{x\in\Q\mid x>1\})$ ist
+\[
+-(A,B) = \bigl(\{x\in\Q\mid x\le-1\},\ \{x\in\Q\mid x>-1\}\bigr)
+\]
+und
+\[
+(A,B)+(-(A,B)) = \bigl(\underbrace{\{x\le1\}+\{x\le-1\}}_{=\{x\in\Q\mid x\le0\}},\ \underbrace{\{x>1\}+\{x>-1\}}_{=\{x\in\Q\mid x>0\}}\bigr) = 0_\R .
+\]
+\end{beispiel}
+
+\subsubsection*{Multiplikation}
+\begin{definition}{}{Positive Elemente}
+$(A,B)>0\ :\iff\ B\subseteq\Q$ hat eine untere Schranke $s\in\Q$ mit $s>0$.
+\end{definition}
+
+Für $(A,B)>0$, $(A',B')>0$:
+\[
+(A,B)\cdot(A',B') := (\Q\setminus B\cdot B',\ B\cdot B') \quad\text{mit}\quad B\cdot B' := \{b\cdot b'\mid b\in B,\ b'\in B'\}.
+\]
+Vorzeichen und Betrag:
+\[
+\sign(A,B) := \begin{cases}1 & (A,B)>0\\ 0 & (A,B) = 0_\R\\ -1 & (A,B)<0\end{cases}
+\qquad
+|(A,B)| := \begin{cases}(A,B) & (A,B)>0\\ 0_\R & (A,B) = 0_\R\\ -(A,B) & (A,B)<0\end{cases}
+\]
+Nun setze allgemein
+\[
+(A,B)\cdot(A',B') := \sign(A,B)\cdot\sign(A',B')\cdot\bigl(|(A,B)|\cdot|(A',B')|\bigr).
+\]
+\textbf{Eins:} $1_\R = (A,B)$ mit $A = \{x\in\Q\mid x\le1\}$, $B = \{x\in\Q\mid x>1\}$.
+
+\begin{zsf}
+\textbf{Inverses (Kurzskript):} Für $(A,B)>0$ setze $M := \{q\in\Q,\ q>0\mid q^{-1}\notin B\}$, entferne ggf.\ das kleinste Element ($\to\tilde M$) und setze $(A,B)^{-1} := (\Q\setminus\tilde M,\tilde M)$. Allgemein: $(A,B)^{-1} := \sign(A,B)\,|(A,B)|^{-1}$. Für den Beweis von $(A,B)\cdot(A,B)^{-1} = 1_\R$ braucht man das Archimedische Axiom für $\Q$.
+\end{zsf}
+
+\textbf{Anordnung von $\R$:} $(A,B)\le(A',B')\ :\iff\ A\subseteq A'$.
+
+\begin{ergaenzung}
+\textbf{Warum zuerst nur positive?} Mit negativen Zahlen dreht Multiplizieren Ungleichungen um. Dann wäre $B\cdot B'$ nicht mehr „alles rechts vom Produkt“. Deshalb definiert man das Produkt erst für positive Schnitte und überträgt es mit $\sign$ und $|\cdot|$ auf alle (so wie bei der Konstruktion von $\Z$ und $\Q$).
+\end{ergaenzung}
+
+\subsection*{$n$-te Wurzeln}
+
+\begin{satz}{2.20}{}
+Es sei $x\in\R$, $x\ge0$ und $n\in\N$. Dann existiert eine eindeutig bestimmte Zahl $y\in\R$, $y\ge0$, mit $y^n = x$, die \textbf{$n$-te Wurzel} von $x$: $y = \sqrt[n]x$. (Für $n = 2$: $\sqrt[2]x = \sqrt x$.)
+\end{satz}
+
+\begin{lemma}{2.21}{}
+Es seien $y,z\in\R$, $y,z\ge0$ und $n\in\N$. Dann gilt $y>z\Rightarrow y^n>z^n$.
+\end{lemma}
+\textit{Beweis: selbst} (an der Tafel als Übung gelassen).
+\begin{ergaenzung}
+\textbf{Möglicher Beweis:} Induktion nach $n$. Für $n = 1$ klar. Ist $y^n>z^n$, dann gilt $y^{n+1} = y\cdot y^n\ge y\cdot z^n\ge z\cdot z^n = z^{n+1}$, und mindestens eine der Ungleichungen ist echt (die zweite, falls $z^n>0$, sonst die erste wegen $y^{n+1}>0$). Oder direkt: $y^n-z^n = (y-z)(y^{n-1}+y^{n-2}z+\dots+z^{n-1})$ mit beiden Faktoren $>0$.\\
+Die Umkehrung „$y^n>z^n\Rightarrow y>z$“ folgt daraus durch Kontraposition.
+\end{ergaenzung}
+
+\begin{beweis}[Beweis von Satz 2.20]
+\textbf{(1) Eindeutigkeit.} Annahme: Es gäbe $y,z\in\R$, $y,z>0$, $y\neq z$ mit $y^n = z^n = x$. O.\,B.\,d.\,A.\ sei $y>z$. Nach Lemma~2.21 folgt $y^n>z^n$. Widerspruch.
+
+\textbf{(2) Existenz.} Setze $A := \{z\in\R\mid z\ge0,\ z^n\le x\}$. Wegen $0\in A$ ist $A\neq\emptyset$.
+
+\textit{Beh.: $A$ ist nach oben beschränkt.} Sei $u := \max\{1,x\}$. Dann $u\ge x$ und $u^n\ge x$, denn aus $u\ge1$ folgt $u^n\ge u$. Angenommen, es gäbe ein $z\in A$ mit $z>u$. Nach Lemma~2.21 folgt $z^n>u^n\ge x$, also $z\notin A$. Widerspruch. Also ist $u$ eine obere Schranke von $A$.
+
+Sei $y := \sup A$ (existiert nach Satz~2.17). Wir wollen zeigen: $y^n = x$.
+
+\textit{Fall $y^n>x$.} Setze
+\[
+C := n y^{n-1}+\binom n2 y^{n-2}+\dots+1 \quad\text{und}\quad \varepsilon := \min\Bigl\{1,\frac{y^n-x}{C}\Bigr\}
+\ \Rightarrow\ \varepsilon C = \min\{C,\ y^n-x\}\le y^n-x .
+\]
+Betrachte (binomischer Lehrsatz, negative Terme nach unten abschätzen, dann $\varepsilon\le1$):
+\begin{align*}
+(y-\varepsilon)^n &= y^n-ny^{n-1}\varepsilon\pm\binom n2 y^{n-2}\varepsilon^2\pm\dots+(-1)^n\varepsilon^n\\
+&\ge y^n-ny^{n-1}\varepsilon-\binom n2 y^{n-2}\varepsilon^2-\dots-\varepsilon^n
+= y^n-\varepsilon\Bigl(ny^{n-1}+\binom n2 y^{n-2}\varepsilon+\dots+\varepsilon^{n-1}\Bigr)\\
+&\ge y^n-\varepsilon\Bigl(ny^{n-1}+\binom n2 y^{n-2}+\dots+1\Bigr) = y^n-\varepsilon C\ge y^n-(y^n-x) = x .
+\end{align*}
+$\Rightarrow(y-\varepsilon)^n\ge x\Rightarrow y-\varepsilon$ ist eine obere Schranke von $A$. Widerspruch zu $y = \sup A$.
+
+\textit{Fall $y^n<x$.} Sei $C$ wie oben und $0<\varepsilon<\min\bigl\{1,\frac{x-y^n}{C}\bigr\}$ beliebig $\Rightarrow\varepsilon C<\min\{C,x-y^n\}\le x-y^n$ \dots
+\end{beweis}
+
+\luecke{Der Fall $y^n<x$ bricht auf dem letzten Foto ab.}
+\begin{ergaenzung}
+\textbf{So endet der Beweis:} Wie oben, nur ohne Vorzeichenwechsel:
+\[
+(y+\varepsilon)^n = y^n+\varepsilon\Bigl(ny^{n-1}+\binom n2y^{n-2}\varepsilon+\dots+\varepsilon^{n-1}\Bigr)\le y^n+\varepsilon C<y^n+(x-y^n) = x .
+\]
+Also ist $y+\varepsilon\in A$, aber $y+\varepsilon>y = \sup A$. Widerspruch. Beide Fälle sind unmöglich, also $y^n = x$.\\[0.3em]
+\textbf{Kleinigkeiten zum ersten Fall:} $y>0$ wegen $y^n>x\ge0$. Damit Lemma~2.21 anwendbar ist, braucht man $y-\varepsilon\ge0$. Ist $y-\varepsilon<0$, dann ist $y-\varepsilon$ sowieso eine obere Schranke, weil alle Elemente von $A$ $\ge0$ sind. Und „$y-\varepsilon$ ist obere Schranke“ heißt genau: Für $z\in A$ ist $z^n\le x\le(y-\varepsilon)^n$, also nach Lemma~2.21 (Kontraposition) $z\le y-\varepsilon$.\\[0.3em]
+\textbf{Die Idee:} Das ist dieselbe Strategie wie beim $\sqrt2$-Schnitt. Dort scheitert sie in $\Q$, weil $\sup A$ nicht existiert. In $\R$ existiert das Supremum, und man zeigt: Weder $y^n>x$ noch $y^n<x$ ist möglich.
+\end{ergaenzung}
+
+
+\clearpage
+
+\section{Woche 6, Freitag (27.11.2026)}
+{\small\textit{Kap.~3 Folgen · $\varepsilon$-Umgebung · Konvergenz · Eindeutigkeit des Grenzwerts · Beispiele · Beschränktheit · Grenzwertsätze}}\par\medskip
+\quelle{6 Tafelfotos + Kurzskript S.~17--18.}
+
+\luecke{Der Anfang der Vorlesung ist nicht fotografiert. Wahrscheinlich das Ende des Beweises von Satz~2.20 (Fall $y^n<x$, siehe Skript vom Dienstag) und Def.~3.1. Def.~3.1 steht unten aus dem Kurzskript.}
+
+\subsection*{Kapitel 3 \quad Folgen}
+\subsubsection*{3.1 \quad Folgen und ihre Grenzwerte}
+
+\begin{zsf}
+\textbf{Definition 3.1 (Kurzskript).} Eine Abbildung $f\colon\N\to\R$ (oder $\N_0\to\R$ oder $\Z\to\R$) heißt \textbf{Folge}. Ist $a_n := f(n)$, so schreibt man $(a_n)$ oder $(a_n)_{n\in\N}$ statt $f$.
+\end{zsf}
+
+\begin{definition}{3.2}{$\varepsilon$-Umgebung}
+Es sei $a\in\R$ und $\varepsilon>0$. Die Menge
+\[
+U_\varepsilon(a) = \{x\in\R\mid |x-a|<\varepsilon\}
+\]
+heißt \textbf{$\varepsilon$-Umgebung} von $a$.
+\end{definition}
+
+\begin{definition}{3.3}{Konvergenz}
+Eine Folge $(a_n)$ mit $a_n\in\R$ heißt \textbf{konvergent} mit \textbf{Grenzwert} $a\in\R$, wenn es zu jedem $\varepsilon>0$ ein $n_0 = n_0(\varepsilon)\in\N$ mit der Eigenschaft gibt, dass
+\[
+a_n\in U_\varepsilon(a)\quad\forall n\ge n_0 .
+\]
+In diesem Fall schreibt man $a = \lim\limits_{n\to\infty}a_n$ oder $a_n\xrightarrow[n\to\infty]{}a$.\\
+Ist $a = 0$, so heißt $(a_n)$ \textbf{Nullfolge}. Eine nicht konvergente Folge heißt \textbf{divergent}.
+\end{definition}
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw[->] (0,0)--(8,0);
+\foreach \x/\l in {0.8/a_1,2/a_2,3.1/a_3,5.2/a_n} {\draw (\x,0.1)--(\x,-0.1) node[below]{$\l$};}
+\draw[thick] (5.7,0.15)--(5.7,-0.15) node[below]{$a$};
+\draw (4.9,0.25) node{(}; \draw (6.5,0.25) node{)};
+\node[above] at (5.7,0.35) {\small $U_\varepsilon(a)$};
+\end{tikzpicture}
+\end{center}
+
+\begin{ergaenzung}
+\textbf{So liest man Def.~3.3:} „Egal wie klein $\varepsilon$ ist, ab einem Index $n_0$ liegen \emph{alle} Folgenglieder näher als $\varepsilon$ an $a$.“ Das $n_0$ darf von $\varepsilon$ abhängen, deshalb $n_0(\varepsilon)$. Gleichwertig: $|a_n-a|<\varepsilon$ für alle $n\ge n_0$.\\
+\textbf{Typisches Missverständnis:} „Kommt beliebig nah ran“ reicht nicht. Die Folge muss ab $n_0$ \emph{für immer} in der Umgebung bleiben. Endlich viele Ausreißer am Anfang sind dagegen egal.
+\end{ergaenzung}
+
+\begin{satz}{3.4}{}
+Ist $(a_n)$ eine konvergente Folge, so ist der Grenzwert eindeutig bestimmt.
+\end{satz}
+\begin{beweis}
+Annahme: Es gäbe zwei Grenzwerte $a\neq a'$. Setze $\delta := |a-a'|>0$. Dann gibt es ein $n_1\in\N$ mit $|a_n-a|<\delta/2$ $\forall n\ge n_1$, und es gibt ein $n_2\in\N$ mit $|a_n-a'|<\delta/2$ $\forall n\ge n_2$. Setze $n_3 := \max\{n_1,n_2\}$. Für alle $n\ge n_3$ gilt
+\[
+\delta = |a-a'| = |a-a_n-(a'-a_n)|\le|a-a_n|+|a'-a_n|<\frac\delta2+\frac\delta2 = \delta .
+\]
+Widerspruch.
+\end{beweis}
+
+\begin{beispiel}{}{}
+\begin{enumerate}[label=(\arabic*)]
+  \item Sei $a_n = a$ $\forall n\in\N$ (konstante Folge) $\Rightarrow\lim\limits_{n\to\infty}a_n = a$.
+  \item Sei $a_n = (-1)^n$ $\forall n\in\N$. Diese Folge ist \textbf{divergent}.\\
+  Annahme: $\lim a_n = a$ für ein $a\in\R$. Dann gibt es für jedes $\varepsilon$ mit $0<\varepsilon<1$ ein $n_0\in\N$ mit $a_n\in U_\varepsilon(a)$ $\forall n\ge n_0$. Widerspruch.
+  \item $a_n = \frac1n$ $\forall n\in\N$ (\textbf{harmonische Folge}) ist eine Nullfolge.
+  \item $a_n = a^n$ (\textbf{geometrische Folge}), $a\in\R$ beliebig, siehe unten.
+\end{enumerate}
+\end{beispiel}
+
+\begin{ergaenzung}
+\textbf{Warum (2) ein Widerspruch ist:} Für $n\ge n_0$ liegen $a_n$ und $a_{n+1}$ beide in $U_\varepsilon(a)$. Aber sie haben Abstand $2$:
+$2 = |a_n-a_{n+1}|\le|a_n-a|+|a-a_{n+1}|<2\varepsilon<2$.
+\end{ergaenzung}
+
+\begin{beweis}[Beweis zu (3)]
+Sei $\varepsilon>0$ beliebig. Dann gibt es ein $n_0\in\N$ mit $\frac1{n_0}<\varepsilon$ (Archimedisches Axiom, Satz~2.13\,(3)). Für alle $n\in\N$, $n\ge n_0$, gilt $\frac1n\le\frac1{n_0}<\varepsilon$, also $a_n = \frac1n\in U_\varepsilon(0)$ $\forall n\ge n_0$.
+\end{beweis}
+
+\textbf{(4) Geometrische Folge $a_n = a^n$.}\\
+\textbf{(a)} Sei $a\neq0$, $0<|a|<1$, und sei $\varepsilon>0$ beliebig. Dann gibt es ein $n_0\in\N$ mit $|a^{n_0}|<\varepsilon$ (Satz~2.13\,(4)). Für alle $n\in\N_0$, $n\ge n_0$, gilt
+\[
+|a^n| = |a^{n_0}\cdot a^{n-n_0}| = |a^{n_0}|\cdot\underbrace{|a|^{n-n_0}}_{\le1}<\varepsilon\quad\Rightarrow\quad\lim_{n\to\infty}a_n = 0 .
+\]
+(Für $a = 0$ ist die Folge ohnehin konstant $0$.)\\
+\textbf{(b)} Sei $|a| = 1$, also $a = 1$ oder $a = -1$. Für $a = 1$ ist $a_n = 1$, konvergent mit Grenzwert $1$. Für $a = -1$ ist $a_n = (-1)^n$, divergent.\\
+\textbf{(c)} Sei $|a|>1$. Zu jedem $N\in\N$ gibt es ein $n\in\N$ mit $|a^n|>N$ (Satz~2.13\,(2)). Also ist $(a_n)$ unbeschränkt und deshalb nach Satz~3.5 divergent.
+
+\begin{satz}{3.5}{}
+Jede konvergente Folge ist beschränkt, d.\,h.\ $\{a_n\mid n\in\N\}$ ist beschränkt.
+\end{satz}
+\begin{beweis}
+Sei $(a_n)$ eine konvergente Folge mit $a = \lim a_n$. Wähle $\varepsilon = 1$: Es gibt ein $n_0\in\N$ mit $|a-a_n|<1$ $\forall n\ge n_0$. Daraus folgt
+\[
+|a_n| = |a+(a_n-a)|\le|a|+|a_n-a|<|a|+1\quad\forall n\ge n_0 .
+\]
+Also ist $S := \max\{|a|+1,\ |a_1|,\dots,|a_{n_0-1}|\}$ eine Schranke für $(a_n)$, d.\,h.\ $|a_n|\le S$ $\forall n$.
+\end{beweis}
+\begin{ergaenzung}
+\textbf{Kontraposition, sehr nützlich:} \emph{Eine unbeschränkte Folge ist divergent.} Die Umkehrung gilt nicht: $(-1)^n$ ist beschränkt, aber divergent.
+\end{ergaenzung}
+
+\begin{satz}{3.6}{}
+Es seien $(a_n)$ und $(b_n)$ konvergente Folgen. Dann gilt:
+\begin{enumerate}[label=(\arabic*)]
+  \item $(a_n+b_n)$ ist konvergent mit $\lim\limits_{n\to\infty}(a_n+b_n) = \lim\limits_{n\to\infty}a_n+\lim\limits_{n\to\infty}b_n$.
+  \item $(a_n-b_n)$ ist konvergent mit $\lim\limits_{n\to\infty}(a_n-b_n) = \lim\limits_{n\to\infty}a_n-\lim\limits_{n\to\infty}b_n$.
+\end{enumerate}
+\end{satz}
+\begin{beweis}
+(1) Es sei $a := \lim a_n$, $b := \lim b_n$, und $\varepsilon>0$ beliebig. Dann gibt es $n_1,n_2\in\N$ mit $|a_n-a|<\frac\varepsilon2$ $\forall n\ge n_1$ und $|b_n-b|<\frac\varepsilon2$ $\forall n\ge n_2$. Setze $n_0 := \max\{n_1,n_2\}$. Für alle $n\ge n_0$ gilt
+\[
+|(a+b)-(a_n+b_n)| = |a-a_n+b-b_n|\le|a-a_n|+|b-b_n|<\frac\varepsilon2+\frac\varepsilon2 = \varepsilon .
+\]
+(2) genauso.
+\end{beweis}
+\begin{ergaenzung}
+\textbf{Der $\varepsilon/2$-Trick} und „$n_0 := \max\{n_1,n_2\}$“ kommen in fast jedem Beweis mit zwei Folgen vor: Jede Folge bekommt die Hälfte der Toleranz, und man wartet, bis \emph{beide} nah genug sind.
+\end{ergaenzung}
+
+\begin{satz}{3.7}{}
+Es seien $(a_n)$ und $(b_n)$ konvergent mit $a = \lim a_n$, $b = \lim b_n$ und $\lambda\in\R$ beliebig. Dann gilt:
+\begin{enumerate}[label=(\arabic*)]
+  \item $(a_n\cdot b_n)$ ist konvergent mit $\lim\limits_{n\to\infty}a_nb_n = a\cdot b$.
+  \item Die Folge $(\lambda a_n)$ ist konvergent mit $\lim\limits_{n\to\infty}(\lambda a_n) = \lambda\cdot a$.
+  \item Gilt $b_n\neq0$ $\forall n\in\N$ und $b\neq0$, so ist $(1/b_n)$ konvergent und $\lim\limits_{n\to\infty}\frac1{b_n} = \frac1b$.
+  \item Gilt $b_n\neq0$ $\forall n\in\N$ und $b\neq0$, so ist $\bigl(\frac{a_n}{b_n}\bigr)$ konvergent mit $\lim\limits_{n\to\infty}\frac{a_n}{b_n} = \frac ab$.
+\end{enumerate}
+\end{satz}
+\begin{beweis}[Beweis (Anfang an der Tafel)]
+(1)\ $|ab-a_nb_n| = |a\,(b-b_n)+b_n\,(a-a_n)|\le|a|\cdot|b-b_n|+\underbrace{|b_n|}_{\le S}\cdot|a-a_n|$ für ein $S\ge0$ (Satz~3.5) \dots
+\end{beweis}
+
+\luecke{Der Rest des Beweises ist nicht fotografiert. Auf dem letzten Foto steht der Vermerk „Beweise fehlen!“.}
+\begin{ergaenzung}
+\textbf{Vervollständigung (Standardbeweis):}\\
+\textbf{(1)} Sei $\varepsilon>0$. Wähle $n_1$ mit $|b-b_n|<\frac{\varepsilon}{2(|a|+1)}$ und $n_2$ mit $|a-a_n|<\frac{\varepsilon}{2(S+1)}$ für alle $n$ ab dort. Für $n\ge\max\{n_1,n_2\}$:
+\[
+|ab-a_nb_n|\le|a|\frac{\varepsilon}{2(|a|+1)}+S\frac{\varepsilon}{2(S+1)}<\frac\varepsilon2+\frac\varepsilon2 = \varepsilon .
+\]
+(Das „$+1$“ im Nenner verhindert Division durch $0$, falls $a = 0$ oder $S = 0$.)\\
+\textbf{(2)} Folgt aus (1) mit der konstanten Folge $b_n = \lambda$.\\
+\textbf{(3)} Wegen $b\neq0$ gibt es $n_1$ mit $|b_n-b|<\frac{|b|}2$ für $n\ge n_1$, also $|b_n|\ge|b|-|b-b_n|>\frac{|b|}2$. Zu $\varepsilon>0$ wähle $n_2$ mit $|b_n-b|<\frac{\varepsilon|b|^2}2$. Für $n\ge\max\{n_1,n_2\}$:
+\[
+\Bigl|\frac1{b_n}-\frac1b\Bigr| = \frac{|b-b_n|}{|b_n|\,|b|}<\frac{2}{|b|^2}\,|b-b_n|<\varepsilon .
+\]
+\textbf{(4)} $\frac{a_n}{b_n} = a_n\cdot\frac1{b_n}$, also (1) und (3).
+\end{ergaenzung}
+
+\begin{zsf}
+\textbf{Anwendung (Kurzskript):} Bei Brüchen durch die höchste Potenz von $n$ kürzen und dann die Sätze 3.6/3.7 benutzen:
+\[
+\lim_{n\to\infty}\frac{(n+1)(n^2-1)}{(2n+1)(3n^2+1)} = \lim_{n\to\infty}\frac{(1+\frac1n)(1-\frac1{n^2})}{(2+\frac1n)(3+\frac1{n^2})} = \frac{1\cdot1}{2\cdot3} = \frac16 .
+\]
+\end{zsf}
+
+
+\clearpage
+\end{document}
