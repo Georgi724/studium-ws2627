@@ -1,4 +1,11 @@
 # Wegweiser zu Übungsblättern und Übungsleitern (TeX-Fragmente).
+# FORMULIERUNG (verbindlich):
+# * Aufgaben aus Übungsblättern ('statement' in SHEETS): EXAKT der Wortlaut des Blattes
+#   (inkl. Hinweisen), nichts kürzen oder umformulieren. Nur die Kurz-'title' sind eigene.
+# * Unteraufgaben immer als \begin{enumerate}[label=(\alph*)] (Ana) bzw. [label=\alph*)] (LAG),
+#   je eine Zeile; längere Formeln abgesetzt mit \[ ... \]. Nichts zusammenquetschen.
+# * Eigene Übungsleitern: Formulierung wie auf den Blättern der Professoren
+#   („Zeigen Sie, dass …“, „Man bestimme (mit Begründung) …“, „Es sei …“ / „Seien K ein Körper …“).
 # Level: 1 = direkt Vorlesung, 2 = leicht weitergedacht, 3 = mittel, 4 = Abgabe-Niveau
 
 SHEETS = [
@@ -6,7 +13,7 @@ SHEETS = [
   'topic': r'''Supremum, Infimum, Vollständigkeit (Kap.~2.3)''',
   'tasks': [
    {'nr''': 'P1''', 'typ': 'Präsenz', 'title': r'''Umkehrung von Satz 2.17''',
-    'statement': r'''Sei $\K$ angeordnet und besitze jede nach oben beschränkte Teilmenge ein Supremum. Zeige: Dann gilt das Axiom vom Dedekindschen Schnitt.''',
+    'statement': r'''Zeigen Sie die Umkehrung von Satz~2.17: Es sei $(\K,+,\cdot,\le)$ ein angeordneter Körper. Besitzt jede nach oben beschränkte Teilmenge $M\subseteq\K$ ein eindeutiges Supremum, so gilt auch das Axiom vom Dedekindschen Schnitt.''',
     'needs': r'''Def.~2.14 (Schnitt, Schnittzahl), Def.~2.16 (Supremum).''',
     'approach': r'''Nimm einen beliebigen Schnitt $(A,B)$. Kandidat für die Schnittzahl: $s := \sup A$.
 \begin{enumerate}
@@ -16,13 +23,20 @@ SHEETS = [
 \end{enumerate}''',
     'pitfall': r'''Die Eindeutigkeit der Schnittzahl ist schon Satz~2.15, die musst du nicht nochmal zeigen.'''},
    {'nr''': 'P2''', 'typ': 'Präsenz', 'title': r'''sup und inf bestimmen''',
-    'statement': r'''(a) $A = \{\frac1n\mid n\in\N\}$, (b) $B = \{\frac1n-\frac1m\mid n,m\in\N\}$, (c) $C = \{\frac{n^2-4n+5}{n^2-4n+6}\mid n\in\N\}$.''',
+    'statement': r'''Man bestimme (mit Begründung) das Supremum und das Infimum folgender Mengen in $\R$:
+\begin{enumerate}[label=(\alph*)]
+\item $\displaystyle A = \Bigl\{\frac1n \Bigm| n\in\N\Bigr\}$.
+\item $\displaystyle B = \Bigl\{\frac1n-\frac1m \Bigm| n,m\in\N\Bigr\}$.
+\item $\displaystyle C = \Bigl\{\frac{n^2-4n+5}{n^2-4n+6} \Bigm| n\in\N\Bigr\}$
+\end{enumerate}''',
     'needs': r'''Def.~2.16, Archimedes (Satz~2.13\,(3): $\frac1n<\varepsilon$).''',
     'approach': r'''Rezept: (1) erste Glieder hinschreiben und raten, (2) Schranke zeigen, (3) Optimalität: Entweder liegt der Kandidat in der Menge (dann ist er sogar Max/Min), oder du findest zu jedem $\varepsilon>0$ ein Element näher als $\varepsilon$.\\
 (a) Ein Wert wird angenommen, der andere nur „angestrebt“. (b) Welche Wahl von $n$ bzw.\ $m$ macht $\frac1n-\frac1m$ groß bzw.\ klein? (c) Substituiere $k := (n-2)^2+1$, dann ist der Ausdruck $1-\frac1{k+1}$. Welche Werte nimmt $k$ an?''',
     'pitfall': r'''„$\sup = 1$, weil es gegen $1$ geht“ reicht nicht. Beide Teile der Definition zeigen!'''},
    {'nr''': 'P3''', 'typ': 'Präsenz', 'title': r'''Fixpunkt monotoner Funktionen''',
-    'statement': r'''Jedes monoton wachsende $f\colon[0,1]\to[0,1]$ hat ein $x$ mit $f(x) = x$. Hinweis: $X := \{x\in[0,1]\mid x\le f(x)\}$.''',
+    'statement': r'''Eine Funktion $f\colon[0,1]\to[0,1]$ heißt monoton wachsend, wenn für alle $x,y\in[0,1]$ mit $x\le y$ auch $f(x)\le f(y)$ gilt. Zeigen Sie, dass jede monoton wachsende Funktion $f\colon[0,1]\to[0,1]$ einen Fixpunkt besitzt, das heißt es existiert ein $x\in[0,1]$ mit $f(x) = x$.
+
+\emph{Hinweis:} Betrachten Sie die Menge $X := \{x\in[0,1]\mid x\le f(x)\}$.''',
     'needs': r'''Existenz von Suprema (Satz~2.17), Monotonie.''',
     'approach': r'''\begin{enumerate}
 \item $X\neq\emptyset$ (welches Element liegt sicher drin?), also existiert $s := \sup X\in[0,1]$.
@@ -31,13 +45,23 @@ SHEETS = [
 \end{enumerate}''',
     'pitfall': r'''Begründe bei 2., warum $f(x)\le f(s)$ gilt. Dafür brauchst du $x\le s$.'''},
    {'nr''': 'H4''', 'typ': 'Haus', 'title': r'''Beweisen oder widerlegen''',
-    'statement': r'''(a) Jede nach oben beschränkte Teilmenge von $\R$ hat ein Maximum. (b) $\sup(-A) = -\inf A$, $\inf(-A) = -\sup A$. (c) $\sup(A\cup B) = \max(\sup A,\sup B)$. (d) $\sup(A+x) = \sup A+x$, $\inf(A+x) = \inf A+x$. (e) Es gibt eine kleinste positive reelle Zahl.''',
+    'statement': r'''Beweisen oder widerlegen Sie die folgenden Aussagen:
+\begin{enumerate}[label=(\alph*)]
+\item Jede nach oben beschränkte Teilmenge von $\R$ besitzt ein Maximum.
+\item Es sei $A\subseteq\R$ eine nach oben und unten beschränkte Menge. Dann gilt $\sup(-A) = -\inf(A)$ und $\inf(-A) = -\sup(A)$.
+\item Es seien $A$ und $B$ zwei nach oben beschränkte nicht leere Teilmengen von $\R$. Dann gilt
+\[ \sup(A\cup B) = \max(\sup(A),\sup(B)). \]
+\item Es sei $A\subseteq\R$ eine nach oben und unten beschränkte Menge und $x\in\R$. Dann gilt $\sup(A+x) = \sup(A)+x$ und $\inf(A+x) = \inf(A)+x$.
+\item Es gibt eine kleinste reelle positive Zahl, das heißt es existiert ein $0<x\in\R$ mit $y\ge x$ für alle $0<y\in\R$.
+\end{enumerate}''',
     'needs': r'''Def.~2.16, Gegenbeispiele aus Aufgabe 2.''',
     'approach': r'''Erst entscheiden: wahr oder falsch? Bei „falsch“ reicht \emph{ein} Gegenbeispiel.\\
 (a) Gibt es in Aufgabe 2 eine Menge ohne Maximum? (b) Multiplikation mit $-1$ dreht $\le$ um. (c) Zwei Richtungen: $\max(\dots)$ ist obere Schranke; jede obere Schranke von $A\cup B$ ist eine von $A$ und von $B$. (d) $a\le s\iff a+x\le s+x$. (e) Was ist mit $\frac x2$?''',
     'pitfall': r'''Bei (c) „nicht leer“ beachten und prüfen, wo du es benutzt.'''},
    {'nr''': 'H5''', 'typ': 'Haus', 'title': r'''$\Q$ ist nicht vollständig''',
-    'statement': r'''Widerlege: Jede nach oben beschränkte, nichtleere $A\subseteq\Q$ hat ein Supremum in $\Q$.''',
+    'statement': r'''Widerlegen Sie die folgende Aussage:
+
+Jede nach oben beschränkte nicht leere Teilmenge $A\subseteq\Q$ besitzt ein Supremum in $\Q$.''',
     'needs': r'''$\sqrt2$-Schnitt aus der Vorlesung (17./20.11.).''',
     'approach': r'''$A := \{q\in\Q\mid q^2<2\}$. Ein Supremum $s\in\Q$ führt mit $u = \frac{2s+2}{s+2}$ zum Widerspruch: Ist $s^2<2$, gibt es ein größeres Element in $A$; ist $s^2>2$, eine kleinere obere Schranke.''',
     'pitfall': r'''Dass $s^2 = 2$ in $\Q$ unmöglich ist, kurz begründen (irrational).'''},
@@ -140,37 +164,46 @@ LADDERS = [
   'intro': r'''Von „Definition anwenden“ bis Abgabe-Niveau. Werkzeug: Für $s = \sup M$ zeigt man (i) $x\le s$ für alle $x\in M$ und (ii) zu jedem $\varepsilon>0$ gibt es ein $x\in M$ mit $x>s-\varepsilon$.''',
   'tasks': [
    {'level': 1, 'title': r'''Halboffenes Intervall''',
-    'statement': r'''Bestimme $\sup$, $\inf$, $\max$ und $\min$ (falls existent) von $M = [0,1)\subseteq\R$.''',
+    'statement': r'''Man bestimme (mit Begründung) Supremum, Infimum, Maximum und Minimum der Menge $M = [0,1)\subseteq\R$, sofern sie existieren.''',
     'hint': r'''Was ist das größte Element? Gibt es eines? Für (ii) probiere $x = 1-\frac\varepsilon2$.''',
     'solution': r'''$\min M = \inf M = 0$, denn $0\in M$ und $0\le x$ für alle $x\in M$.\\
 $\sup M = 1$: (i) $x<1$ für alle $x\in M$. (ii) Sei $0<\varepsilon\le1$. Dann ist $x := 1-\frac\varepsilon2\in M$ und $x>1-\varepsilon$. (Für $\varepsilon>1$ nimm $x = 0$.) Ein Maximum gibt es nicht, da $1\notin M$.'''},
    {'level': 1, 'title': r'''Archimedes einsetzen''',
-    'statement': r'''Bestimme $\sup$ und $\inf$ von $M = \{1-\frac1n\mid n\in\N\}$. Werden sie angenommen?''',
+    'statement': r'''Man bestimme (mit Begründung) das Supremum und das Infimum der Menge
+\[ M = \{1-\tfrac1n \mid n\in\N\}. \]
+Werden Supremum und Infimum angenommen?''',
     'hint': r'''Für $\sup$: Zu $\varepsilon>0$ ein $n$ mit $\frac1n<\varepsilon$ wählen (Satz~2.13).''',
     'solution': r'''$\inf M = \min M = 0$ (für $n = 1$), da $1-\frac1n\ge0$.\\
 $\sup M = 1$: (i) $1-\frac1n<1$. (ii) Zu $\varepsilon>0$ gibt es nach Archimedes ein $n$ mit $\frac1n<\varepsilon$, also $1-\frac1n>1-\varepsilon$. Da $1\notin M$, gibt es kein Maximum.'''},
    {'level': 2, 'title': r'''Mit Vorzeichenwechsel''',
-    'statement': r'''Bestimme $\sup$ und $\inf$ von $M = \{(-1)^n+\frac1n\mid n\in\N\}$.''',
+    'statement': r'''Man bestimme (mit Begründung) das Supremum und das Infimum der Menge
+\[ M = \{(-1)^n+\tfrac1n \mid n\in\N\}. \]''',
     'hint': r'''Getrennt nach geraden und ungeraden $n$ betrachten. Die ersten Werte: $0,\ \frac32,\ -\frac23,\ \frac54,\dots$''',
     'solution': r'''Gerade $n$: $1+\frac1n\le1+\frac12 = \frac32$, Gleichheit bei $n = 2$. Ungerade $n$: $-1+\frac1n\le0$. Also $\sup M = \max M = \frac32$.\\
 Alle Elemente sind $>-1$ (ungerade: $-1+\frac1n>-1$; gerade: $>1$). Zu $\varepsilon>0$ wähle ein ungerades $n>\frac1\varepsilon$, dann $-1+\frac1n<-1+\varepsilon$. Also $\inf M = -1$, kein Minimum.'''},
    {'level': 2, 'title': r'''Monotonie des Supremums''',
-    'statement': r'''Seien $\emptyset\neq A\subseteq B\subseteq\R$ und $B$ nach oben beschränkt. Zeige: $\sup A\le\sup B$.''',
+    'statement': r'''Es seien $A, B\subseteq\R$ mit $\emptyset\neq A\subseteq B$, und $B$ sei nach oben beschränkt. Zeigen Sie, dass $\sup A\le\sup B$ gilt.''',
     'hint': r'''Ist $\sup B$ eine obere Schranke von $A$?''',
     'solution': r'''$A$ ist nach oben beschränkt (durch jede obere Schranke von $B$), also existiert $\sup A$. Für $a\in A$ gilt $a\in B$, also $a\le\sup B$. Damit ist $\sup B$ eine obere Schranke von $A$, und da $\sup A$ die \emph{kleinste} ist: $\sup A\le\sup B$.'''},
    {'level': 3, 'title': r'''sup = inf''',
-    'statement': r'''Sei $M\subseteq\R$ nichtleer und beschränkt mit $\sup M = \inf M$. Zeige: $M$ hat genau ein Element.''',
+    'statement': r'''Es sei $M\subseteq\R$ eine nicht leere, beschränkte Menge mit $\sup M = \inf M$. Zeigen Sie, dass $M$ genau ein Element besitzt.''',
     'hint': r'''Für jedes $x\in M$ gilt $\inf M\le x\le\sup M$.''',
     'solution': r'''Sei $s := \sup M = \inf M$. Für jedes $x\in M$ gilt $s = \inf M\le x\le\sup M = s$, also $x = s$. Da $M\neq\emptyset$, ist $M = \{s\}$.'''},
    {'level': 3, 'title': r'''Produkt positiver Mengen''',
-    'statement': r'''Seien $A,B\subseteq(0,\infty)$ nichtleer und nach oben beschränkt, $A\cdot B := \{ab\mid a\in A,\ b\in B\}$. Zeige: $\sup(A\cdot B) = \sup A\cdot\sup B$.''',
+    'statement': r'''Es seien $A, B\subseteq(0,\infty)$ nicht leere, nach oben beschränkte Mengen und
+\[ A\cdot B := \{ab \mid a\in A,\ b\in B\}. \]
+Zeigen Sie, dass $\sup(A\cdot B) = \sup A\cdot\sup B$ gilt.''',
     'hint': r'''Obere Schranke ist leicht. Für (ii): $a>s-\delta$, $b>t-\delta$ wählen und $(s-\delta)(t-\delta)$ ausmultiplizieren.''',
     'solution': r'''Sei $s = \sup A$, $t = \sup B$ (beide $>0$). (i) $ab\le st$, da $0<a\le s$, $0<b\le t$.\\
 (ii) Sei $\varepsilon>0$. Wähle $0<\delta<\min\{s,t\}$ mit $\delta(s+t)\le\varepsilon$. Es gibt $a\in A$, $b\in B$ mit $a>s-\delta>0$, $b>t-\delta>0$. Dann
 \[ab>(s-\delta)(t-\delta) = st-\delta(s+t)+\delta^2>st-\varepsilon.\]
 Also ist $st = \sup(A\cdot B)$.'''},
    {'level': 4, 'title': r'''Getrennte Mengen (Abgabe-Niveau)''',
-    'statement': r'''Seien $A,B\subseteq\R$ nichtleer mit $a\le b$ für alle $a\in A$, $b\in B$. Zeige: (a) $\sup A\le\inf B$. (b) $\sup A = \inf B$ $\iff$ für jedes $\varepsilon>0$ gibt es $a\in A$, $b\in B$ mit $b-a<\varepsilon$.''',
+    'statement': r'''Es seien $A, B\subseteq\R$ nicht leere Mengen mit $a\le b$ für alle $a\in A$ und $b\in B$. Zeigen Sie:
+\begin{enumerate}[label=(\alph*)]
+\item $\sup A\le\inf B$.
+\item Es gilt genau dann $\sup A = \inf B$, wenn es zu jedem $\varepsilon>0$ Elemente $a\in A$ und $b\in B$ mit $b-a<\varepsilon$ gibt.
+\end{enumerate}''',
     'hint': r'''(a): Jedes $b$ ist obere Schranke von $A$, also $\sup A\le b$ für alle $b$. Was heißt das für $\inf B$? (b) „$\Rightarrow$“ mit $\frac\varepsilon2$ auf beiden Seiten; „$\Leftarrow$“ per Widerspruch mit $\varepsilon := \inf B-\sup A$.''',
     'solution': r'''(a) $A$ ist durch jedes $b\in B$ nach oben beschränkt, also $\sup A\le b$ für alle $b\in B$. Damit ist $\sup A$ eine untere Schranke von $B$, also $\sup A\le\inf B$.\\
 (b) „$\Rightarrow$“: Sei $s = \sup A = \inf B$, $\varepsilon>0$. Es gibt $a\in A$ mit $a>s-\frac\varepsilon2$ und $b\in B$ mit $b<s+\frac\varepsilon2$. Dann $b-a<\varepsilon$.\\
@@ -181,39 +214,45 @@ Also ist $st = \sup(A\cdot B)$.'''},
   'intro': r'''Das Muster für fast alle Konvergenzbeweise: \emph{$\varepsilon>0$ vorgeben, $|a_n-a|$ nach oben durch etwas Einfaches abschätzen, $n_0$ mit Archimedes wählen.}''',
   'tasks': [
    {'level': 1, 'title': r'''Definition direkt''',
-    'statement': r'''Zeige mit Def.~3.3: $a_n = 3+\frac1n$ konvergiert gegen $3$.''',
+    'statement': r'''Zeigen Sie mithilfe von Definition~3.3, dass die Folge $(a_n)$ mit $a_n = 3+\frac1n$ gegen $3$ konvergiert.''',
     'hint': r'''$|a_n-3| = \frac1n$. Jetzt wie bei $\frac1n\to0$.''',
     'solution': r'''Sei $\varepsilon>0$. Wähle $n_0$ mit $\frac1{n_0}<\varepsilon$ (Archimedes). Für $n\ge n_0$: $|a_n-3| = \frac1n\le\frac1{n_0}<\varepsilon$.'''},
    {'level': 1, 'title': r'''Abschätzen nach oben''',
-    'statement': r'''Zeige: $\frac1{n^2}\to0$.''',
+    'statement': r'''Zeigen Sie, dass $\bigl(\frac1{n^2}\bigr)$ eine Nullfolge ist.''',
     'hint': r'''$n^2\ge n$ für $n\in\N$.''',
     'solution': r'''Sei $\varepsilon>0$, $n_0$ mit $\frac1{n_0}<\varepsilon$. Für $n\ge n_0$: $\bigl|\frac1{n^2}\bigr| = \frac1{n^2}\le\frac1n\le\frac1{n_0}<\varepsilon$.'''},
    {'level': 2, 'title': r'''Bruch mit $\varepsilon$''',
-    'statement': r'''Zeige mit der Definition: $a_n = \frac{2n+1}{n+3}\to2$.''',
+    'statement': r'''Zeigen Sie mithilfe der Definition, dass
+\[ a_n = \frac{2n+1}{n+3} \]
+gegen $2$ konvergiert.''',
     'hint': r'''Erst $a_n-2$ auf einen Bruch bringen. Dann den Nenner verkleinern: $n+3>n$.''',
     'solution': r'''$|a_n-2| = \bigl|\frac{2n+1-2n-6}{n+3}\bigr| = \frac5{n+3}<\frac5n$. Zu $\varepsilon>0$ wähle $n_0>\frac5\varepsilon$. Für $n\ge n_0$: $|a_n-2|<\frac5n\le\frac5{n_0}<\varepsilon$.'''},
    {'level': 2, 'title': r'''Grenzwertsätze anwenden''',
-    'statement': r'''Berechne (mit Begründung durch Satz~3.6/3.7): (a) $\lim\frac{3n^2-n}{n^2+5}$, (b) $\lim\frac{n+1}{n^2+1}$.''',
+    'statement': r'''Man bestimme die folgenden Grenzwerte und begründe sie mit den Sätzen~3.6 und~3.7:
+\begin{enumerate}[label=(\alph*)]
+\item $\displaystyle\lim_{n\to\infty}\frac{3n^2-n}{n^2+5}$,
+\item $\displaystyle\lim_{n\to\infty}\frac{n+1}{n^2+1}$.
+\end{enumerate}''',
     'hint': r'''Durch die höchste Potenz von $n$ \emph{im Nenner} kürzen.''',
     'solution': r'''(a) $\frac{3-\frac1n}{1+\frac5{n^2}}\to\frac{3-0}{1+0} = 3$ (Satz~3.6, 3.7\,(4); $\frac5{n^2} = 5\cdot\frac1n\cdot\frac1n\to0$).\\
 (b) $\frac{\frac1n+\frac1{n^2}}{1+\frac1{n^2}}\to\frac{0}{1} = 0$.'''},
    {'level': 3, 'title': r'''Nullfolge mal beschränkt''',
-    'statement': r'''Sei $(a_n)$ eine Nullfolge und $(b_n)$ beschränkt. Zeige: $(a_nb_n)$ ist eine Nullfolge. Folgere $\frac{(-1)^n}{n}\to0$.''',
+    'statement': r'''Es sei $(a_n)$ eine Nullfolge und $(b_n)$ eine beschränkte Folge. Zeigen Sie, dass $(a_nb_n)$ eine Nullfolge ist, und folgern Sie, dass $\frac{(-1)^n}{n}\to0$.''',
     'hint': r'''$|b_n|\le S$. Wende die Definition für $(a_n)$ mit $\frac\varepsilon{S}$ an (Vorsicht bei $S = 0$).''',
     'solution': r'''Sei $|b_n|\le S$ mit $S>0$ (o.\,B.\,d.\,A.). Zu $\varepsilon>0$ gibt es $n_0$ mit $|a_n|<\frac\varepsilon S$ für $n\ge n_0$. Dann $|a_nb_n|\le S|a_n|<\varepsilon$.\\
 Mit $a_n = \frac1n$, $b_n = (-1)^n$ ($|b_n| = 1$) folgt $\frac{(-1)^n}n\to0$.\\
 \emph{Achtung:} Satz~3.7 hilft hier nicht direkt, weil $(b_n)$ nicht konvergieren muss.'''},
    {'level': 3, 'title': r'''Indexverschiebung''',
-    'statement': r'''Zeige: Aus $a_n\to a$ folgt $a_{n+1}\to a$ und $a_{2n}\to a$.''',
+    'statement': r'''Es sei $(a_n)$ eine Folge mit $a_n\to a$. Zeigen Sie, dass dann auch $a_{n+1}\to a$ und $a_{2n}\to a$ gilt.''',
     'hint': r'''Nimm das $n_0$ aus der Definition für $(a_n)$. Für welche $n$ ist dann $n+1\ge n_0$ bzw.\ $2n\ge n_0$?''',
     'solution': r'''Sei $\varepsilon>0$ und $n_0$ mit $|a_n-a|<\varepsilon$ für $n\ge n_0$. Für $n\ge n_0$ ist auch $n+1\ge n_0$ und $2n\ge n\ge n_0$, also $|a_{n+1}-a|<\varepsilon$ und $|a_{2n}-a|<\varepsilon$.'''},
    {'level': 4, 'title': r'''Weg von der Null''',
-    'statement': r'''Sei $a_n\to a$ mit $a>0$. Zeige: Es gibt ein $n_0$ mit $a_n>\frac a2$ für alle $n\ge n_0$.''',
+    'statement': r'''Es sei $(a_n)$ eine Folge mit $a_n\to a$ und $a>0$. Zeigen Sie, dass ein $n_0\in\N$ existiert mit $a_n>\frac a2$ für alle $n\ge n_0$.''',
     'hint': r'''Def.~3.3 mit $\varepsilon = \frac a2$.''',
     'solution': r'''Mit $\varepsilon = \frac a2$ gibt es $n_0$ mit $|a_n-a|<\frac a2$ für $n\ge n_0$, also $a_n>a-\frac a2 = \frac a2$.\\
 \emph{Wofür man das braucht:} Satz~3.7\,(3) (Kehrwert) und Wurzel-Aufgaben. Man weiß dann, dass man ab $n_0$ nicht durch $0$ teilt.'''},
    {'level': 4, 'title': r'''Exponentiell schlägt linear''',
-    'statement': r'''Zeige: $\frac n{2^n}\to0$.''',
+    'statement': r'''Zeigen Sie, dass $\bigl(\frac n{2^n}\bigr)$ eine Nullfolge ist.''',
     'hint': r'''Binomischer Lehrsatz: $2^n = (1+1)^n\ge\binom n2 = \frac{n(n-1)}2$ für $n\ge2$.''',
     'solution': r'''Für $n\ge2$: $2^n = \sum_k\binom nk\ge\binom n2 = \frac{n(n-1)}2$, also $0<\frac n{2^n}\le\frac{2}{n-1}$.\\
 Zu $\varepsilon>0$ wähle $n_0\ge2$ mit $n_0-1>\frac2\varepsilon$. Für $n\ge n_0$: $\frac n{2^n}\le\frac2{n-1}\le\frac2{n_0-1}<\varepsilon$.'''},
@@ -223,38 +262,51 @@ Zu $\varepsilon>0$ wähle $n_0\ge2$ mit $n_0-1>\frac2\varepsilon$. Für $n\ge n_
   'intro': r'''Werkzeuge: Lemma~3.38, Prop.~3.39, Austauschsatz~3.40, Kor.~3.48. \emph{Faustregel:} Kennst du die Dimension, reicht \emph{eine} Eigenschaft (linear unabhängig \emph{oder} EZS).''',
   'tasks': [
    {'level': 1, 'title': r'''Basis von $\R^2$''',
-    'statement': r'''Ist $\left(\begin{pmatrix}1\\2\end{pmatrix},\begin{pmatrix}3\\4\end{pmatrix}\right)$ eine Basis von $\R^2$?''',
+    'statement': r'''Ist
+\[ \left(\begin{pmatrix}1\\2\end{pmatrix},\begin{pmatrix}3\\4\end{pmatrix}\right) \]
+eine Basis des $\R$-Vektorraums $\R^2$? Begründen Sie Ihre Antwort.''',
     'hint': r'''Lineare Unabhängigkeit prüfen, dann Kor.~3.48\,c).''',
     'solution': r'''$\lambda\begin{pmatrix}1\\2\end{pmatrix}+\mu\begin{pmatrix}3\\4\end{pmatrix} = 0$ heißt $\lambda+3\mu = 0$, $2\lambda+4\mu = 0$. Aus der ersten: $\lambda = -3\mu$, eingesetzt: $-2\mu = 0$, also $\mu = \lambda = 0$. Linear unabhängig, $2 = \dim\R^2$ Vektoren, also nach Kor.~3.48\,c) eine Basis.'''},
    {'level': 1, 'title': r'''Abhängigkeit erkennen''',
-    'statement': r'''Sind $\begin{pmatrix}1\\0\\1\end{pmatrix},\begin{pmatrix}0\\1\\1\end{pmatrix},\begin{pmatrix}1\\1\\2\end{pmatrix}$ linear unabhängig?''',
+    'statement': r'''Sind die Vektoren
+\[ \begin{pmatrix}1\\0\\1\end{pmatrix},\quad\begin{pmatrix}0\\1\\1\end{pmatrix},\quad\begin{pmatrix}1\\1\\2\end{pmatrix}\in\R^3 \]
+linear unabhängig?''',
     'hint': r'''Addiere die ersten beiden.''',
     'solution': r'''Nein: $v_1+v_2-v_3 = 0$ ist eine nicht-triviale Linearkombination der $0$.'''},
    {'level': 2, 'title': r'''Basisergänzung''',
-    'statement': r'''Ergänze $\begin{pmatrix}1\\1\\0\end{pmatrix},\begin{pmatrix}0\\1\\1\end{pmatrix}$ zu einer Basis von $\R^3$ und begründe.''',
+    'statement': r'''Ergänzen Sie die Familie
+\[ \left(\begin{pmatrix}1\\1\\0\end{pmatrix},\begin{pmatrix}0\\1\\1\end{pmatrix}\right) \]
+zu einer Basis von $\R^3$ und begründen Sie, dass es sich um eine Basis handelt.''',
     'hint': r'''Probiere einen Einheitsvektor, z.\,B.\ $e_1$, und prüfe lineare Unabhängigkeit.''',
     'solution': r'''Mit $e_1$: $\lambda(1,1,0)+\mu(0,1,1)+\nu(1,0,0) = 0$ liefert $z$: $\mu = 0$; $y$: $\lambda+\mu = 0\Rightarrow\lambda = 0$; $x$: $\lambda+\nu = 0\Rightarrow\nu = 0$. Linear unabhängig und $3 = \dim\R^3$ Vektoren, also Basis (Kor.~3.48\,c)).'''},
    {'level': 2, 'title': r'''Dimension eines Unterraums''',
-    'statement': r'''Bestimme eine Basis und die Dimension von $U = \{(x,y,z)^T\in\R^3\mid x+y+z = 0\}$.''',
+    'statement': r'''Bestimmen Sie eine Basis und die Dimension des Unterraums
+\[ U = \bigl\{(x,y,z)^T\in\R^3 \bigm| x+y+z = 0\bigr\}\subseteq\R^3. \]''',
     'hint': r'''$z$ ist durch $x$ und $y$ festgelegt. Schreibe einen allgemeinen Vektor aus $U$ als Linearkombination.''',
     'solution': r'''$(x,y,z)^T\in U\iff z = -x-y$, also $(x,y,-x-y)^T = x(1,0,-1)^T+y(0,1,-1)^T$. Die beiden Vektoren erzeugen $U$ und sind linear unabhängig (erste zwei Koordinaten). Basis $\bigl((1,0,-1)^T,(0,1,-1)^T\bigr)$, $\dim U = 2$.'''},
    {'level': 3, 'title': r'''Wahr oder falsch?''',
-    'statement': r'''Sei $\dim_KV = 3$ und $v_1,\dots,v_4\in V$. (a) $(v_1,\dots,v_4)$ ist linear abhängig. (b) $(v_1,v_2)$ ist kein EZS. (c) Ist $(v_1,v_2,v_3)$ ein EZS, dann eine Basis. (d) Je drei der vier Vektoren bilden eine Basis.''',
+    'statement': r'''Seien $K$ ein Körper, $V$ ein $K$-Vektorraum mit $\dim_KV = 3$ und $v_1,\dots,v_4\in V$. Welche der folgenden Aussagen sind stets wahr? Begründen Sie Ihre Antwort.
+\begin{enumerate}[label=\alph*)]
+\item $(v_1,\dots,v_4)$ ist linear abhängig.
+\item $(v_1,v_2)$ ist kein Erzeugendensystem von $V$.
+\item Ist $(v_1,v_2,v_3)$ ein Erzeugendensystem von $V$, so ist $(v_1,v_2,v_3)$ eine Basis von $V$.
+\item Je drei der vier Vektoren bilden eine Basis von $V$.
+\end{enumerate}''',
     'hint': r'''Kor.~3.48 Teil für Teil. Für (d) ein konkretes Gegenbeispiel im $\R^3$.''',
     'solution': r'''(a) wahr, Kor.~3.48\,a). (b) wahr, Kor.~3.48\,b). (c) wahr, Kor.~3.48\,d).\\
 (d) falsch: $e_1,e_2,e_3,e_1+e_2$ in $\R^3$. Dann ist $(e_1,e_2,e_1+e_2)$ linear abhängig.'''},
    {'level': 3, 'title': r'''$\C$ über $\R$''',
-    'statement': r'''Zeige: $\dim_\R\C = 2$.''',
+    'statement': r'''Zeigen Sie, dass $\dim_\R\C = 2$ gilt.''',
     'hint': r'''Kandidat $(1,i)$. Zwei Eigenschaften prüfen oder eine plus Dimensionsargument.''',
     'solution': r'''EZS: Jedes $z\in\C$ ist $z = a\cdot1+b\cdot i$ mit $a,b\in\R$.\\
 Linear unabhängig: $a+bi = 0$ mit $a,b\in\R$ heißt Real- und Imaginärteil $0$, also $a = b = 0$. Also ist $(1,i)$ Basis, $\dim_\R\C = 2$.'''},
    {'level': 4, 'title': r'''Gleiche Dimension (Abgabe-Niveau)''',
-    'statement': r'''Sei $V$ endlich-dimensional und $U\subseteq W\subseteq V$ Unterräume mit $\dim U = \dim W$. Zeige $U = W$. Folgere: Ist $U\subsetneq V$, dann $\dim U<\dim V$.''',
+    'statement': r'''Seien $K$ ein Körper, $V$ ein endlich-dimensionaler $K$-Vektorraum und $U\subseteq W\subseteq V$ Unterräume mit $\dim_KU = \dim_KW$. Zeigen Sie, dass $U = W$ gilt. Folgern Sie: Ist $U\subsetneq V$ ein echter Unterraum, so gilt $\dim_KU<\dim_KV$.''',
     'hint': r'''Kor.~3.49 mit $W$ als „großem“ Raum. Ist $W$ endlich-dimensional?''',
     'solution': r'''$W$ ist als Unterraum von $V$ endlich-dimensional (Kor.~3.49). Wende Kor.~3.49 auf $U\subseteq W$ an: $\dim U = \dim W\Rightarrow U = W$.\\
 Folgerung: Nach Kor.~3.49 ist $\dim U\le\dim V$. Wäre $\dim U = \dim V$, dann $U = V$ (Teil 1 mit $W = V$). Widerspruch zu $U\subsetneq V$.'''},
    {'level': 4, 'title': r'''Austauschlemma''',
-    'statement': r'''Sei $(v_1,\dots,v_n)$ eine Basis von $V$ und $w = \sum_{i=1}^n\lambda_iv_i$ mit $\lambda_1\neq0$. Zeige: $(w,v_2,\dots,v_n)$ ist eine Basis.''',
+    'statement': r'''Seien $K$ ein Körper, $V$ ein $K$-Vektorraum, $(v_1,\dots,v_n)$ eine Basis von $V$ und $w = \sum_{i=1}^n\lambda_iv_i$ mit $\lambda_1\neq0$. Zeigen Sie, dass $(w,v_2,\dots,v_n)$ eine Basis von $V$ ist.''',
     'hint': r'''Lineare Unabhängigkeit zeigen: Ansatz $\mu w+\sum_{i\ge2}\mu_iv_i = 0$, $w$ einsetzen, nach $v_i$ sortieren. Dann Kor.~3.48\,c).''',
     'solution': r'''Sei $\mu w+\sum_{i=2}^n\mu_iv_i = 0$. Einsetzen: $\mu\lambda_1v_1+\sum_{i=2}^n(\mu\lambda_i+\mu_i)v_i = 0$. Da $(v_i)$ linear unabhängig: $\mu\lambda_1 = 0$, wegen $\lambda_1\neq0$ also $\mu = 0$, dann $\mu_i = 0$. Linear unabhängig mit $n = \dim V$ Vektoren, also Basis (Kor.~3.48\,c)).'''},
   ]},
