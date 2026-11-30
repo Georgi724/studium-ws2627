@@ -604,7 +604,7 @@ function buildPath(W, c) {
   steps.push(...sheetTasks('Abgabe'));
   steps.push(...lad([4]));
   // neue Vorlesungen dieser Woche dort einfügen, wo man gerade steht
-  if (fresh.length) { let k = steps.findIndex(x => !stepDone(x)); if (k < 0) k = steps.length; steps.splice(k, 0, ...fresh); }
+  if (fresh.length) { const nOld = lecSteps.length - fresh.length; let k = steps.findIndex(x => !stepDone(x)); if (k < 0) k = steps.length; steps.splice(Math.max(k, nOld), 0, ...fresh); }
   return steps;
 }
 function praesHTML(W, c) {
