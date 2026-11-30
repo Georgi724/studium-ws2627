@@ -65,11 +65,12 @@ const lecLink = l => `#/skript/${l.course}/${l.secs[0]}/lm-${l.id}`;
 const secLabel = s => (s.num ? s.num + ' ' : '') + s.title;
 
 /* ================= Router ================= */
-const routes = { hochladen: viewUpload, heute: viewHeute, woche: viewWoche, skript: viewSkript, uebersicht: viewUebersicht, ueben: viewUeben };
+const routes = { hochladen: viewUpload, heute: viewHeute, woche: viewWoche, skript: viewSkript, ueben: viewUeben };
 function route() {
   const h = location.hash.replace(/^#\/?/, '') || 'heute';
   const [name, ...args] = h.split('/');
-  const f = routes[name] || viewHeute;
+  let f = routes[name] || viewHeute;
+  if (name === 'woche' && innerWidth < 860) { f = viewHeute; args.length = 0; }
   $$('[data-tab]').forEach(a => a.classList.toggle('on', a.dataset.tab === (routes[name] ? name : 'heute')));
   hidePop(); selected = null;
   f(...args.map(decodeURIComponent));

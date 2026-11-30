@@ -473,3 +473,5 @@ body.is-dragging,body.is-dragging *{cursor:grabbing!important;user-select:none!i
 .up-row{display:flex;gap:12px;align-items:center;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--card);margin-bottom:6px;font-size:14px}
 .up-row .st{margin-left:auto;font-size:13px}
 .up-row .st a{color:var(--ok);text-decoration:none;font-weight:600}
+
+@media (max-width:860px){ .top-act a[data-tab=hochladen]{display:none} }
