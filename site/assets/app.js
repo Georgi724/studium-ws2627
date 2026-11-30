@@ -65,7 +65,7 @@ const lecLink = l => `#/skript/${l.course}/${l.secs[0]}/lm-${l.id}`;
 const secLabel = s => (s.num ? s.num + ' ' : '') + s.title;
 
 /* ================= Router ================= */
-const routes = { heute: viewHeute, woche: viewWoche, skript: viewSkript, uebersicht: viewUebersicht, ueben: viewUeben };
+const routes = { hochladen: viewUpload, heute: viewHeute, woche: viewWoche, skript: viewSkript, uebersicht: viewUebersicht, ueben: viewUeben };
 function route() {
   const h = location.hash.replace(/^#\/?/, '') || 'heute';
   const [name, ...args] = h.split('/');
@@ -101,7 +101,8 @@ function taskLinkText(t, d) {
   if (r.course && r.date) {
     const l = lecByDate(r.course, r.date);
     if (l) return `<a href="${lecLink(l)}">Zum Skript →</a>`;
-    return d <= today() ? '<span>Skript folgt, sobald die Fotos hochgeladen sind</span>' : '';
+    if (d > today()) return '';
+    return photoCount(r.course, r.date) ? `<span>📷 ${photoCount(r.course, r.date)} Fotos da · Skript folgt</span>` : '<a href="#/hochladen">Fotos hochladen →</a>';
   }
   if (r.ladder) { const L = D.ueb.ladders.find(x => x.id === r.ladder); return `<a href="${taskHref(t)}">${L ? L.title : 'Üben'} →</a>`; }
   if (r.sheet) { const has = D.ueb.sheets.some(x => x.id === r.sheet); return `<a href="${taskHref(t)}">${has ? 'Wegweiser' : 'Zur Woche'} →</a>`; }
@@ -573,6 +574,120 @@ function viewUeben(a1, focus) {
   else window.scrollTo(0, 0);
 }
 
+
+/* ================= Tafelfotos hochladen ================= */
+let PHOTOS = [];
+const photoCount = (c, dIso) => PHOTOS.filter(p => p.course === c && p.day === dIso).length;
+async function loadPhotos() {
+  const sy = window.__sync; const A = sy && await sy.auth(); if (!A) return;
+  const r = await fetch(`${sy.url}/rest/v1/photos?select=id,day,course,synced,created_at&order=day.desc&limit=1000`, {headers: {apikey: sy.key, Authorization: 'Bearer ' + A.access_token}});
+  if (r.ok) PHOTOS = await r.json();
+}
+function exifDate(buf) {
+  try {
+    const v = new DataView(buf); if (v.getUint16(0) !== 0xFFD8) return null;
+    let o = 2;
+    while (o < v.byteLength - 4) {
+      const m = v.getUint16(o), len = v.getUint16(o + 2);
+      if (m === 0xFFE1 && v.getUint32(o + 4) === 0x45786966) {
+        const t = o + 10, le = v.getUint16(t) === 0x4949;
+        const u16 = x => v.getUint16(x, le), u32 = x => v.getUint32(x, le);
+        const ifd = (start, want) => { const n = u16(start); for (let i = 0; i < n; i++) { const e = start + 2 + i * 12; if (u16(e) === want) return u32(e + 8); } return null; };
+        const ifd0 = t + u32(t + 4); const exif = ifd(ifd0, 0x8769);
+        const off = (exif != null ? ifd(t + exif, 0x9003) : null) ?? ifd(ifd0, 0x0132);
+        if (off == null) return null;
+        let str = ''; for (let i = 0; i < 19; i++) str += String.fromCharCode(v.getUint8(t + off + i));
+        const m2 = str.match(/(\d{4}):(\d\d):(\d\d) (\d\d):(\d\d):(\d\d)/); if (!m2) return null;
+        return new Date(+m2[1], m2[2] - 1, +m2[3], +m2[4], +m2[5], +m2[6]);
+      }
+      if ((m & 0xFF00) !== 0xFF00) break; o += 2 + len;
+    }
+  } catch (e) {}
+  return null;
+}
+function guessCourse(dt) {
+  const wd = WD[dt.getDay()], mins = dt.getHours() * 60 + dt.getMinutes();
+  const s = P.timetable.find(x => x.day === wd && mins >= toMin(x.start) - 20 && mins <= toMin(x.end) + 30);
+  if (s && s.course !== 'eip') return s.course;
+  if (wd === 'Mo') return 'lag'; if (wd === 'Di') return 'ana'; if (wd === 'Fr') return mins < 12 * 60 ? 'ana' : 'lag';
+  return s ? s.course : 'sonst';
+}
+async function shrink(file) {
+  const bmp = await createImageBitmap(file, {imageOrientation: 'from-image'});
+  const k = Math.min(1, 2200 / Math.max(bmp.width, bmp.height));
+  const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  return new Promise(res => c.toBlob(res, 'image/jpeg', 0.82));
+}
+let QUEUE = [];
+async function viewUpload() {
+  const sy = window.__sync; const A = sy && await sy.auth();
+  if (!A) { app.innerHTML = `<div class="page-h"><div><h1>Tafelfotos</h1></div></div><div class="card"><p>Zum Hochladen bitte anmelden.</p><button class="btn" onclick="document.getElementById('menuBtn').click()">Anmelden</button></div>`; return; }
+  await loadPhotos();
+  const pending = {}; PHOTOS.filter(p => !p.synced).forEach(p => { const k = p.day + '|' + p.course; pending[k] = (pending[k] || 0) + 1; });
+  const done = {}; PHOTOS.filter(p => p.synced).forEach(p => { const k = p.day + '|' + p.course; done[k] = (done[k] || 0) + 1; });
+  const row = (k, n, st) => { const [d, c] = k.split('|'); const l = lecByDate(c, d); return `<div class="up-row c-${c}">${chip(c === 'sonst' ? 'all' : c)}<span>${fmtShort(parse(d))}</span><span class="dim">${n} Foto${n === 1 ? '' : 's'}</span><span class="st">${l ? `<a href="${lecLink(l)}">Skript ✓</a>` : st}</span></div>`; };
+  app.innerHTML = `<div class="upload">
+    <div class="page-h"><div><h1>Tafelfotos</h1></div></div>
+    <label class="drop" id="drop"><input type="file" id="upIn" accept="image/*" multiple hidden><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><b>Fotos auswählen</b><span class="dim small">oder hierher ziehen</span></label>
+    <div id="queue"></div>
+    <h2 class="wk-sec">Hochgeladen, Skript folgt</h2>
+    ${Object.keys(pending).length ? Object.entries(pending).map(([k, n]) => row(k, n, '<span class="dim">wartet</span>')).join('') : '<div class="empty">Nichts offen.</div>'}
+    ${Object.keys(done).length ? `<h2 class="wk-sec">Archiv</h2>${Object.entries(done).slice(0, 20).map(([k, n]) => row(k, n, '<span class="dim">abgeholt</span>')).join('')}` : ''}
+  </div>`;
+  const add = async files => {
+    for (const f of files) {
+      if (!f.type.startsWith('image/') && !/\.(heic|heif)$/i.test(f.name)) continue;
+      const head = await f.slice(0, 256 * 1024).arrayBuffer();
+      const dt = exifDate(head) || new Date(f.lastModified);
+      QUEUE.push({f, dt, course: guessCourse(dt), url: URL.createObjectURL(f), state: ''});
+    }
+    QUEUE.sort((a, b) => a.dt - b.dt); drawQ();
+  };
+  $('#upIn').onchange = e => add([...e.target.files]);
+  const dz = $('#drop');
+  dz.ondragover = e => { e.preventDefault(); dz.classList.add('over'); };
+  dz.ondragleave = () => dz.classList.remove('over');
+  dz.ondrop = e => { e.preventDefault(); dz.classList.remove('over'); add([...e.dataTransfer.files]); };
+  drawQ();
+}
+function drawQ() {
+  const q = $('#queue'); if (!q) return;
+  if (!QUEUE.length) { q.innerHTML = ''; return; }
+  const opts = c => [['ana', 'Ana'], ['lag', 'LAG'], ['eip', 'EiP'], ['sonst', 'Sonstiges']].map(([v, n]) => `<option value="${v}" ${v === c ? 'selected' : ''}>${n}</option>`).join('');
+  q.innerHTML = `<div class="qgrid">${QUEUE.map((x, i) => `<div class="qi c-${x.course === 'sonst' ? 'all' : x.course} ${x.state}">
+      <img src="${x.url}" alt="" loading="lazy"><div class="qm"><span>${fmtShort(x.dt)} ${hm(x.dt.getHours() * 60 + x.dt.getMinutes())}</span>
+      <select data-i="${i}">${opts(x.course)}</select>${x.state ? `<span class="qs">${x.state === 'ok' ? '✓' : x.state === 'err' ? '✕ ' + esc(x.err || '') : '…'}</span>` : `<button class="qx" data-x="${i}">×</button>`}</div></div>`).join('')}</div>
+    <div class="btn-row" style="margin:14px 0 6px"><button class="btn" id="upGo">${QUEUE.filter(x => x.state !== 'ok').length} Fotos hochladen</button><button class="btn ghost" id="upClr">Leeren</button><span class="dim small" id="upMsg"></span></div>`;
+  $$('select[data-i]', q).forEach(s => s.onchange = () => { QUEUE[+s.dataset.i].course = s.value; drawQ(); });
+  $$('[data-x]', q).forEach(b => b.onclick = () => { QUEUE.splice(+b.dataset.x, 1); drawQ(); });
+  $('#upClr').onclick = () => { QUEUE = []; drawQ(); };
+  $('#upGo').onclick = uploadAll;
+}
+async function uploadAll() {
+  const sy = window.__sync; const A = await sy.auth(); if (!A) return toast('Bitte erneut anmelden');
+  $('#upGo').disabled = true;
+  let ok = 0;
+  for (const x of QUEUE) {
+    if (x.state === 'ok') continue;
+    x.state = 'busy'; drawQ(); $('#upGo').disabled = true;
+    try {
+      const blob = await shrink(x.f);
+      const d = x.dt, day = iso(d), stamp = `${iso(d).replace(/-/g, '')}_${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}`;
+      const path = `${A.uid}/${day}_${x.course}/${stamp}_${Math.random().toString(36).slice(2, 6)}.jpg`;
+      const h = {apikey: sy.key, Authorization: 'Bearer ' + A.access_token};
+      let r = await fetch(`${sy.url}/storage/v1/object/tafel/${path}`, {method: 'POST', headers: {...h, 'Content-Type': 'image/jpeg', 'x-upsert': 'false'}, body: blob});
+      if (!r.ok) throw new Error((await r.json().catch(() => ({}))).message || 'Upload ' + r.status);
+      r = await fetch(`${sy.url}/rest/v1/photos`, {method: 'POST', headers: {...h, 'Content-Type': 'application/json', Prefer: 'return=minimal'}, body: JSON.stringify({path, taken_at: d.toISOString(), day, course: x.course, bytes: blob.size})});
+      if (!r.ok) throw new Error('Eintrag ' + r.status);
+      x.state = 'ok'; ok++;
+    } catch (e) { x.state = 'err'; x.err = /createImageBitmap|decode|source/i.test(String(e)) ? 'Format nicht lesbar (HEIC?)' : e.message; }
+    drawQ();
+  }
+  toast(`${ok} Foto${ok === 1 ? '' : 's'} hochgeladen`);
+  if (QUEUE.every(x => x.state === 'ok')) { QUEUE = []; viewUpload(); }
+}
+
 /* ================= Suche ================= */
 const ov = $('#searchOv'), si = $('#searchInput'), sr = $('#searchRes');
 let sel = 0, hits = [];
@@ -670,7 +785,8 @@ window.addEventListener('resize', () => { clearTimeout(window._rz); window._rz =
     else { st.textContent = 'Nicht angemeldet: Fortschritt nur auf diesem Gerät.'; $('#loginForm').hidden = false; $('#logoutBtn').hidden = true; }
     $('#syncDot').classList.toggle('on', !!A);
   }
-  window.__sync = { schedule() { if (!A) return; clearTimeout(timer); timer = setTimeout(push, 1200); }, paint };
+  window.__sync = { schedule() { if (!A) return; clearTimeout(timer); timer = setTimeout(push, 1200); }, paint,
+    async auth() { return (await fresh()) ? A : null; }, url: URL_, key: KEY_ };
   document.addEventListener('submit', async e => {
     if (e.target.id !== 'loginForm') return; e.preventDefault();
     const email = $('#lgMail').value.trim(), password = $('#lgPw').value, mode = e.submitter && e.submitter.dataset.mode;
@@ -687,4 +803,5 @@ window.addEventListener('resize', () => { clearTimeout(window._rz); window._rz =
 })();
 
 route();
+loadPhotos().then(() => { if (PHOTOS.length && /^#\/(heute|woche)?/.test(location.hash || '#/heute')) route(); });
 })();
