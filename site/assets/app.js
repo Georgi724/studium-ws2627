@@ -13,7 +13,15 @@ try { S = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { S = {}; }
 S.done = S.done || {}; S.lec = S.lec || {}; S.ui = S.ui || {}; S.place = S.place || {}; S.custom = S.custom || {};
 const save = () => { S.savedAt = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} if (window.__sync) window.__sync.schedule(); };
 const isDone = id => !!S.done[id];
-const setDone = (id, v) => { if (v) S.done[id] = Date.now(); else delete S.done[id]; save(); };
+const setDone = (id, v) => { if (v) S.done[id] = Date.now(); else delete S.done[id];
+  const t = typeof TASKS !== 'undefined' && TASKS[id];
+  if (t && t.kind === 'nacharbeiten' && t.ref.course) { const l = (D.lectures[t.ref.course] || []).find(x => x.date === t.ref.date); if (l) { if (v) S.lec[l.id] = Date.now(); else delete S.lec[l.id]; } }
+  save(); };
+function markLec(lid, v) {
+  if (v) S.lec[lid] = Date.now(); else delete S.lec[lid];
+  const l = lecById(lid); if (l) Object.values(TASKS).forEach(t => { if (t.kind === 'nacharbeiten' && t.ref.course === l.course && t.ref.date === l.date) { if (v) S.done[t.id] = Date.now(); else delete S.done[t.id]; } });
+  save();
+}
 
 /* ================= Theme ================= */
 const setTheme = t => { document.documentElement.dataset.theme = t; S.ui.theme = t; save();
@@ -437,7 +445,7 @@ function viewSkript(c = 'ana', sid, anchor) {
     $('#toc').innerHTML = items.length ? `<h4>In diesem Abschnitt</h4>${items.map(t => t.head ? `<a href="#" class="h" data-goto="${t.id}">${stripTags(t.head)}</a>` : `<a href="#" data-goto="${t.id}">${esc(t.label)} ${esc(t.nr)}</a>`).join('')}` : '';
     $$('#toc a').forEach(a => a.onclick = e => { e.preventDefault(); goBlock(a.dataset.goto); });
     $$('[data-copy]').forEach(a => a.onclick = e => { e.preventDefault(); const u = location.href.split('#')[0] + `#/skript/${c}/${sec.id}/${a.dataset.copy}`; navigator.clipboard && navigator.clipboard.writeText(u); toast('Link kopiert'); });
-    $$('input[data-lec]').forEach(cb => cb.onchange = () => { if (cb.checked) S.lec[cb.dataset.lec] = Date.now(); else delete S.lec[cb.dataset.lec]; save(); $$(`input[data-lec="${cb.dataset.lec}"]`).forEach(x => x.checked = cb.checked); toast(cb.checked ? 'Als nachgearbeitet markiert' : 'Markierung entfernt'); });
+    $$('input[data-lec]').forEach(cb => cb.onchange = () => { markLec(cb.dataset.lec, cb.checked); $$(`input[data-lec="${cb.dataset.lec}"]`).forEach(x => x.checked = cb.checked); toast(cb.checked ? 'Als nachgearbeitet markiert' : 'Markierung entfernt'); });
     bindXrefs($('#content'));
     if (anchor) setTimeout(() => goBlock(anchor), 60); else window.scrollTo(0, 0);
     spy();
@@ -563,17 +571,11 @@ function viewUeben(a1, a2, a3) {
   else if (cur > 0) setTimeout(() => { const el = $$('.path > li')[cur]; el && el.scrollIntoView({block: 'center'}); }, 30);
   else window.scrollTo(0, 0);
 }
-const STEP_T = {merk: 'Wiederholen', train: 'Einstieg', praesenz: 'Präsenz', mittel: 'Training', abgabe: 'Abgabe', tief: 'Vertiefung', fehlt: 'Abgabe'};
+const STEP_T = {nach: 'Nachbereiten', train: 'Einstieg', praesenz: 'Präsenz', mittel: 'Training', abgabe: 'Abgabe', tief: 'Vertiefung', fehlt: 'Abgabe'};
 function buildPath(W, c) {
   const steps = [];
   const from = iso(addDays(parse(W.mon), -7)), to = W.sun;
-  const cards = [];
-  allLecs(c).filter(l => l.date >= from && l.date <= to).forEach(l => l.items.forEach(it => {
-    if (!['definition', 'satz', 'prop', 'lemma', 'korollar'].includes(it.kind) || !it.nr) return;
-    if ((it.title || '').includes('Wiederholung')) return;
-    cards.push({...it, lec: l.id, id: `merk-${c}-${it.nr}`});
-  }));
-  if (cards.length) steps.push({type: 'merk', id: `merk-${c}-${W.mon}`, cards, title: 'Begriffe und Sätze der letzten Vorlesungen'});
+  allLecs(c).filter(l => l.date >= from && l.date <= to).forEach(l => steps.push({type: 'nach', id: 'nach-' + l.id, lec: l}));
   const L = W.ladders.map(id => D.ueb.ladders.find(x => x.id === id)).find(x => x && x.course === c);
   const lad = lv => L ? L.tasks.filter(t => lv.includes(t.level)).map(t => ({type: lv[0] >= 4 ? 'tief' : lv[0] >= 3 ? 'mittel' : 'train', id: t.id, t, ladder: L})) : [];
   steps.push(...lad([1, 2]));
@@ -588,7 +590,7 @@ function buildPath(W, c) {
   steps.push(...lad([4]));
   return steps;
 }
-const stepDone = s => s.type === 'merk' ? s.cards.every(k => isDone(k.id)) : isDone(s.id);
+const stepDone = s => s.type === 'nach' ? !!S.lec[s.lec.id] : isDone(s.id);
 function needsFrom(html, c) {
   const refs = [...new Set([...String(html).matchAll(/data-ref="([^"]+)"/g)].map(m => m[1]))].filter(r => D.index[r]);
   return refs.map(r => `<a class="xref need" data-ref="${r}">${esc(D.index[r].label.replace('Definition', 'Def.').replace('Proposition', 'Prop.').replace('Korollar', 'Kor.'))} ${esc(r.split(':')[1])}</a>`).join('');
@@ -598,12 +600,10 @@ function stepHTML(s, i, isCur) {
   const head = (title, sub) => `<summary><span class="sn">${done ? '✓' : i + 1}</span><span class="stype t-${s.type}">${STEP_T[s.type]}${s.t && s.t.level ? ' · L' + s.t.level : ''}</span><span class="sti">${title}</span>${sub ? `<span class="ssub">${sub}</span>` : ''}</summary>`;
   const chk = `<label class="sdone"><input type="checkbox" class="chk" data-step="${s.id}" ${done ? 'checked' : ''}> erledigt</label>`;
   let body = '';
-  if (s.type === 'merk') {
-    const n = s.cards.filter(k => isDone(k.id)).length;
-    body = `${head(s.title, `${n}/${s.cards.length} sitzen`)}<div class="sb"><p class="dim small">Erst selbst formulieren, dann aufdecken.</p><div class="cards">${s.cards.map(k => `<div class="mcard k-${k.kind} ${isDone(k.id) ? 'ok' : ''}" data-lec="${k.lec}" data-bid="${k.id.replace(/^merk-\w+-/, '') && ''}${k.id}" data-block="${k.id}">
-        <div class="mc-h"><span class="lb">${esc(k.label)} ${esc(k.nr)}</span><span>${k.title || ''}</span></div>
-        <div class="mc-b" hidden></div>
-        <div class="mc-a"><button class="btn sm" data-flip="${k.lec}|${k.id}|${D.index[(k.id.match(/^merk-(\w+)-/) || [])[1] + ':' + k.nr] ? D.index[(k.id.match(/^merk-(\w+)-/) || [])[1] + ':' + k.nr].id : ''}">Aufdecken</button><label><input type="checkbox" class="chk" data-card="${k.id}" ${isDone(k.id) ? 'checked' : ''}> sitzt</label></div></div>`).join('')}</div></div>`;
+  if (s.type === 'nach') {
+    const l = s.lec;
+    body = `${head(`Vorlesung ${esc(l.dayLong)}, ${esc(l.dateLabel.slice(0, 6))}`, l.topics)}<div class="sb"><div class="content nach-body" data-lec="${l.id}"><div class="loading">Lade …</div></div>
+      <div class="reveal"><a class="btn sm ghost" href="${lecLink(l)}">Ganzes Skript mit Beweisen →</a><label class="sdone"><input type="checkbox" class="chk" data-lecdone="${l.id}" ${S.lec[l.id] ? 'checked' : ''}> nachgearbeitet</label></div></div>`;
   } else if (s.type === 'fehlt') {
     body = `${head(esc(s.title), '')}<div class="sb"><div class="nosheet">Das Blatt ist noch nicht da. Sobald es auf Moodle ist, kommen die Aufgaben hier rein.</div></div>`;
   } else if (s.ladder) {
@@ -627,6 +627,11 @@ function bindPath(W, c) {
   const re = () => { const y = scrollY; viewUeben(W.mon, c); scrollTo(0, y); };
   $$('[data-rv]').forEach(b => b.onclick = () => { const sb = b.closest('.sb'); const cls = b.dataset.rv === 'sol' ? (sb.querySelector('.rv.sol') ? 'sol' : 'warn') : b.dataset.rv; const box = sb.querySelector('.rv.' + cls); box.hidden = !box.hidden; b.classList.toggle('on', !box.hidden); });
   $$('[data-step]').forEach(cb => cb.onchange = () => { setDone(cb.dataset.step, cb.checked); re(); if (cb.checked) setTimeout(() => { const nx = $('.path > li.cur'); nx && nx.scrollIntoView({block: 'center', behavior: 'smooth'}); }, 60); });
+  $$('[data-lecdone]').forEach(cb => cb.onchange = () => { markLec(cb.dataset.lecdone, cb.checked); re(); });
+  const fillNach = det => { const box = $('.nach-body', det); if (!box || box.dataset.ok) return; const lid = box.dataset.lec; loadLec(lid).then(blocks => {
+      const keep = blocks.filter(b => ['definition', 'satz', 'prop', 'lemma', 'korollar', 'bemerkung', 'notation'].includes(b.kind) && !(b.title || '').includes('Wiederholung'));
+      box.innerHTML = keep.length ? keep.map(b => blockHTML(b, c)).join('') : '<p class="dim">Keine Definitionen oder Sätze in dieser Vorlesung.</p>'; box.dataset.ok = 1; bindXrefs(box); }); };
+  $$('.path details').forEach(det => { if (det.open) fillNach(det); det.addEventListener('toggle', () => det.open && fillNach(det)); });
   $$('[data-card]').forEach(cb => cb.onchange = () => { setDone(cb.dataset.card, cb.checked); cb.closest('.mcard').classList.toggle('ok', cb.checked); const st = cb.closest('details'); const all = $$('[data-card]', st); const n = all.filter(x => x.checked).length; $('.ssub', st).textContent = `${n}/${all.length} sitzen`; if (n === all.length) re(); });
   $$('[data-flip]').forEach(b => b.onclick = () => {
     const [lec, , bid] = b.dataset.flip.split('|'); const card = b.closest('.mcard'); const box = $('.mc-b', card);
