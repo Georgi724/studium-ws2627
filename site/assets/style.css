@@ -557,3 +557,4 @@ details.praes .pt{padding:4px 16px 10px;border-top:1px solid var(--line);font-si
 .toc a .tn{color:var(--tx2);font-variant-numeric:tabular-nums}
 .toc a.mn{opacity:.6;font-size:12px}
 .toc a.act .tn{color:var(--tx)}
+.path .content ul.enum>li{margin:.55em 0}

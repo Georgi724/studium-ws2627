@@ -70,35 +70,53 @@ Jede nach oben beschränkte nicht leere Teilmenge $A\subseteq\Q$ besitzt ein Sup
   'topic': r'''Folgen und Konvergenz (Kap.~3.1)''',
   'tasks': [
    {'nr': 'P1', 'typ': 'Präsenz', 'title': r'''Konvergenz entscheiden''',
-    'statement': r'''(a) $a_n = \sqrt{n+1}-\sqrt n$, (b) $b_n = \frac{\sqrt[3]{n^2}\,\sin(n!)}{n+1}$, (c) $c_n = \frac{(-2)^n+3^n}{(-2)^{n+1}+3^{n+1}}$.''',
+    'statement': r'''Entscheiden Sie (mit Begründung), ob die unten stehenden Folgen konvergieren und bestimmen Sie gegebenenfalls deren Grenzwert:
+\begin{enumerate}[label=(\alph*)]
+\item $a_n = \sqrt{n+1}-\sqrt n$,
+\item $b_n = \dfrac{\sqrt[3]{n^2}\,\sin(n!)}{n+1}$,
+\item $c_n = \dfrac{(-2)^n+3^n}{(-2)^{n+1}+3^{n+1}}$.
+\end{enumerate}''',
     'needs': r'''Def.~3.3, Satz~3.6/3.7, $|\sin x|\le1$, Archimedes.''',
     'approach': r'''(a) Mit $\sqrt{n+1}+\sqrt n$ erweitern, dann $\le\frac1{\sqrt n}$.\\
 (b) $|\sin(n!)|\le1$ abschätzen: $|b_n|\le\frac{n^{2/3}}{n}= n^{-1/3}$. Für $n^{-1/3}<\varepsilon$ braucht man $n>\varepsilon^{-3}$.\\
 (c) Zähler und Nenner durch $3^{n+1}$ teilen, dann kommt $(-\frac23)^n$ vor. Wogegen geht das?''',
     'pitfall': r'''Bei (b) gibt es keinen Grenzwertsatz für $\sin(n!)$: Das geht nur über die Abschätzung (Nullfolge mal beschränkt).'''},
    {'nr': 'P2', 'typ': 'Präsenz', 'title': r'''Drei Charakterisierungen des Supremums''',
-    'statement': r'''$M\subseteq\R$ nach oben beschränkt. Äquivalent: (a) $s = \sup M$; (b) $s$ obere Schranke und zu jedem $\varepsilon>0$ ein $x\in M$ mit $s-x<\varepsilon$; (c) $s$ obere Schranke und es gibt eine Folge $(x_n)$ in $M$ mit $x_n\to s$.''',
+    'statement': r'''Es sei $M\subseteq\R$ eine nach oben beschränkte Menge. Zeigen Sie die Äquivalenz der folgenden Aussagen:
+\begin{enumerate}[label=(\alph*)]
+\item $s = \sup(M)$.
+\item $s$ ist eine obere Schranke von $M$ und zu jedem $\epsilon>0$ existiert ein $x\in M$ mit $s-x<\epsilon$.
+\item $s$ ist eine obere Schranke von $M$ und es existiert eine Folge $(x_n)_{n\in\N}$ in $M$ mit $\lim_{n\to+\infty}x_n = s$.
+\end{enumerate}''',
     'needs': r'''Def.~2.16, Def.~3.3.''',
     'approach': r'''Ringschluss (a)$\Rightarrow$(b)$\Rightarrow$(c)$\Rightarrow$(a).\\
 (a)$\Rightarrow$(b): $s-\varepsilon$ ist keine obere Schranke. (b)$\Rightarrow$(c): Wähle zu $\varepsilon = \frac1n$ ein $x_n$. (c)$\Rightarrow$(a): Wäre $t<s$ eine obere Schranke, dann liegen ab einem $n_0$ alle $x_n$ in $(t,\,2s-t)$. Widerspruch.''',
     'pitfall': r'''Bei (b)$\Rightarrow$(c) die Folge wirklich angeben (Auswahl für jedes $n$), nicht nur „es gibt Elemente nah an $s$“.'''},
    {'nr': 'P3', 'typ': 'Präsenz', 'title': r'''Konvergenz über Majorante''',
-    'statement': r'''$a_n\to a$ $\iff$ es gibt eine Nullfolge $(b_n)$ in $\R_{\ge0}$ mit $|a_n-a|\le b_n$ für alle $n$.''',
+    'statement': r'''Es sei $(a_n)_{n\in\N}$ eine beliebige Folge in $\R$. Zeigen Sie, dass die Folge $(a_n)_{n\in\N}$ genau dann gegen $a\in\R$ konvergiert, wenn eine Nullfolge $(b_n)_{n\in\N}$ in $\R_{\geqslant0}$ existiert mit
+\[ |a_n-a|\leqslant b_n, \]
+für alle $n\in\N$.''',
     'needs': r'''Def.~3.3.''',
     'approach': r'''„$\Rightarrow$“: Es gibt eine ganz naheliegende Wahl für $b_n$. „$\Leftarrow$“: Zu $\varepsilon$ das $n_0$ der Nullfolge nehmen.''',
     'pitfall': r'''Dieses Kriterium ist das Werkzeug für H4/H6: Man schätzt $|a_n-a|$ gegen etwas Bekanntes ab.'''},
    {'nr': 'H4', 'typ': 'Haus', 'title': r'''Konvergenz entscheiden''',
-    'statement': r'''(a) $\frac{(-1)^n}{n}$, (b) $\frac{n^4-99n^3+1027}{(n^2+7)(n^2+42)}$, (c) $2^{-n}+(-1)^n$, (d) $\frac{4n^3+7n^2-5}{3n^3+n^2+6n+1}$.''',
+    'statement': r'''Entscheiden Sie (mit Begründung), ob die unten stehenden Folgen konvergieren und bestimmen Sie gegebenenfalls deren Grenzwert:
+\begin{enumerate}[label=(\alph*)]
+\item $a_n = \dfrac{(-1)^n}{n}$,
+\item $b_n = \dfrac{n^4-99n^3+1027}{(n^2+7)(n^2+42)}$,
+\item $c_n = 2^{-n}+(-1)^n$,
+\item $d_n = \dfrac{4n^3+7n^2-5}{3n^3+n^2+6n+1}$.
+\end{enumerate}''',
     'needs': r'''Satz~3.5–3.7, $q^n\to0$ für $|q|<1$, P3.''',
     'approach': r'''(a) Betrag $\le\frac1n$ (P3). (b), (d) Durch die höchste Potenz kürzen (bei (b) den Nenner ausmultiplizieren: Grad 4). (c) Widerspruch: Konvergierte $c_n$, dann auch $c_n-2^{-n} = (-1)^n$ (Satz~3.6).''',
     'pitfall': r'''Bei (c) reicht nicht „$(-1)^n$ divergiert, also divergiert die Summe“. Die Summe zweier divergenter Folgen kann konvergieren! Das Argument muss über $c_n-2^{-n}$ laufen.'''},
    {'nr': 'H5', 'typ': 'Haus', 'title': r'''Betrag einer konvergenten Folge''',
-    'statement': r'''$x_n\to a$ $\Rightarrow$ $|x_n|\to|a|$.''',
+    'statement': r'''Sei $(x_n)$ eine konvergente Folge mit Grenzwert $a$. Beweisen Sie, dass $\lim_{n\to+\infty}|x_n| = |a|$.''',
     'needs': r'''Umgekehrte Dreiecksungleichung (Kor.~2.11).''',
     'approach': r'''$\bigl||x_n|-|a|\bigr|\le|x_n-a|$, dann direkt Def.~3.3 (oder P3).''',
     'pitfall': r'''Die Umkehrung gilt nicht. Falls du sie erwähnst: Gegenbeispiel $(-1)^n$.'''},
    {'nr': 'H6', 'typ': 'Haus', 'title': r'''Wurzel einer konvergenten Folge''',
-    'statement': r'''$a_n\ge0$, $a_n\to a$ $\Rightarrow$ $\sqrt{a_n}\to\sqrt a$.''',
+    'statement': r'''Es sei $(a_n)_{n\in\N}$ eine Folge nichtnegativer reeller Zahlen, d.h. $a_n\in\R_{\geqslant0}$, mit $\lim_{n\to+\infty}a_n = a$. Zeigen Sie, dass dann auch die Folge $(\sqrt{a_n})_{n\in\N}$ konvergiert mit $\lim_{n\to+\infty}\sqrt{a_n} = \sqrt a$.''',
     'needs': r'''Satz~2.20 (Wurzel), Lemma~2.21 (Monotonie).''',
     'approach': r'''Zwei Fälle.\\
 $a>0$: $|\sqrt{a_n}-\sqrt a| = \frac{|a_n-a|}{\sqrt{a_n}+\sqrt a}\le\frac{|a_n-a|}{\sqrt a}$.\\
@@ -109,25 +127,50 @@ $a = 0$: $\sqrt{a_n}<\varepsilon\iff a_n<\varepsilon^2$ (Lemma~2.21). Also $n_0$
   'topic': r'''Basen, Dimension, universelle Eigenschaft''',
   'tasks': [
    {'nr': 'A.21', 'typ': 'Abgabe', 'title': r'''Zählen über $\F_p$''',
-    'statement': r'''(a) $V$ ein $\F_p$-Vektorraum mit Basis $v_1,\dots,v_n$: Wie viele Elemente hat $V$? (b) Wie viele Basen hat $(\F_p)^n$?''',
+    'statement': r'''Seien $K$ ein Körper und $V$ ein $K$-Vektorraum.
+
+Sei $p$ eine Primzahl und $n\ge0$ eine ganze Zahl.
+\begin{enumerate}[label=\alph*)]
+\item Sei $V$ ein $\F_p$-Vektorraum mit einer Basis $v_1,\dots,v_n$. Wie viele Elemente hat $V$?
+\item Wie viele Basen hat $(\F_p)^n$?
+\end{enumerate}''',
     'needs': r'''Eindeutige Darstellung bzgl.\ einer Basis, Kor.~3.48, Lemma~3.38.''',
     'approach': r'''(a) Jedes $v$ ist eindeutig $\sum\lambda_iv_i$ mit $\lambda_i\in\F_p$. Wie viele Koeffizienten-Tupel gibt es?\\
 (b) Baue eine Basis Vektor für Vektor: $v_1\neq0$; $v_k$ darf nicht in $\langle v_1,\dots,v_{k-1}\rangle$ liegen. Wie viele Elemente hat dieser Spann (nach (a))? Am Ende alle Möglichkeiten multiplizieren.''',
     'pitfall': r'''Basen sind bei uns \emph{Familien}, also geordnet. Schreib dazu, ob du geordnet zählst. Ungeordnet: durch $n!$ teilen. Und zeige, dass $n$ linear unabhängige Vektoren automatisch eine Basis sind (Kor.~3.48\,c)).'''},
    {'nr': 'A.22', 'typ': 'Abgabe', 'title': r'''Basen konkret''',
-    'statement': r'''(a) Basis von $\langle(1,0,1,0)^T,(2,0,0,1)^T,(0,0,2,-1)^T,(4,0,0,2)^T\rangle\subseteq\R^4$. (b) Basis von $\{(x,y)\in\F_7^2\mid 3x+3y = 0\}$.''',
+    'statement': r'''Seien $K$ ein Körper und $V$ ein $K$-Vektorraum.
+
+\begin{enumerate}[label=\alph*)]
+\item Geben Sie eine Basis des von den Vektoren
+\[ \begin{pmatrix}1\\0\\1\\0\end{pmatrix},\ \begin{pmatrix}2\\0\\0\\1\end{pmatrix},\ \begin{pmatrix}0\\0\\2\\-1\end{pmatrix},\ \begin{pmatrix}4\\0\\0\\2\end{pmatrix} \]
+aufgespannten Untervektorraums von $\R^4$ an.
+\item Geben Sie eine Basis des durch die Gleichung
+\[ 3x+3y = 0 \]
+beschrieben Unterraums von $(\F_7)^2$ an.
+\end{enumerate}''',
     'needs': r'''Basisauswahlsatz (Kor.~3.41), Rechnen in $\F_7$.''',
     'approach': r'''(a) Suche Beziehungen zwischen den Vektoren: Vergleiche den 4. mit dem 2., den 3. mit einer Kombination aus 1. und 2. Was bleibt übrig? Dann lineare Unabhängigkeit des Rests zeigen.\\
 (b) $3$ ist in $\F_7$ invertierbar. Was bleibt von der Gleichung? Ein Parameter, also wie viele Basisvektoren?''',
     'pitfall': r'''Bei (b) alles modulo $7$ schreiben, z.\,B.\ $-1 = 6$. Und zeigen, dass dein Vektor den Unterraum wirklich \emph{erzeugt}.'''},
    {'nr': 'A.23', 'typ': 'Abgabe', 'title': r'''Universelle Eigenschaft $\Rightarrow$ Basis''',
-    'statement': r'''Erfüllt $(v_i)_{i\in I}$ die universelle Eigenschaft (zu jeder Familie $(w_i)$ in jedem $W$ genau ein lineares $\varphi$ mit $\varphi(v_i) = w_i$), dann ist $(v_i)$ eine Basis.''',
+    'statement': r'''Seien $K$ ein Körper und $V$ ein $K$-Vektorraum.
+
+Sei $I$ eine Menge und $(v_i)_{i\in I}$ eine Familie in $V$, die folgende universelle Eigenschaft erfüllt: Für jeden $K$-Vektorraum $W$ ist die Abbildung
+\[ \Hom_K(V,W)\to W^I,\ \varphi\mapsto(\varphi(v_i))_{i\in I} \]
+eine Bijektion, d.h. ist $(w_i)_{i\in I}$ eine Familie in $W$, so gibt es genau eine $K$-lineare Abbildung $\varphi\colon V\to W$ mit $\varphi(v_i) = w_i$ für alle $i\in I$. Zeigen Sie, dass $(v_i)_{i\in I}$ eine Basis von $V$ ist.''',
     'needs': r'''Universelle Eigenschaft von $K^{(I)}$ (Prop.~3.32), Kor.~3.36/3.37.''',
     'approach': r'''Vergleiche mit $K^{(I)}$. Die Eigenschaft für $(v_i)$ liefert $\varphi\colon V\to K^{(I)}$ mit $v_i\mapsto e_i$. Die von $K^{(I)}$ liefert $\psi\colon K^{(I)}\to V$ mit $e_i\mapsto v_i$.\\
 Zeige $\psi\circ\varphi = \id_V$: Beide bilden $v_i\mapsto v_i$ ab, und hier hilft die \emph{Eindeutigkeit} (mit $W = V$). Genauso $\varphi\circ\psi = \id$. Also ist $\psi$ ein Isomorphismus, der die Standardbasis auf $(v_i)$ schickt.''',
     'pitfall': r'''Die Eindeutigkeit ist der eigentliche Kern. Ohne sie bekommt man nur die Existenz, und das reicht nicht.'''},
    {'nr': 'A.24', 'typ': 'Abgabe', 'title': r'''$K^{\N}$ ist größer als $K^{(\N)}$''',
-    'statement': r'''(a) Gib ein $v_1\in K^{\N}\setminus K^{(\N)}$ an. (b) Gib unendlich viele $v_2,v_3,\dots$ an, sodass $((e_i)_i,(v_k)_k)$ linear unabhängig ist.''',
+    'statement': r'''Seien $K$ ein Körper und $V$ ein $K$-Vektorraum.
+
+Sei $(e_i)_{i\in\N}$ die Standardbasis von $K^{(\N)}$.
+\begin{enumerate}[label=\alph*)]
+\item Geben Sie ein Element $v_1\in K^{\N}\setminus K^{(\N)}$ an.
+\item Geben Sie unendlich viele weitere Elemente $v_2,v_3,\dots\in K^{\N}\setminus K^{(\N)}$ an so, dass die Familie $((e_i)_{i\in\N},(v_i)_{i\in\N})$ linear unabhängig in $K^{\N}$ ist.
+\end{enumerate}''',
     'needs': r'''Def.\ von $K^{(\N)}$ (fast alle Einträge $0$), lineare Unabhängigkeit = jede \emph{endliche} Teilfamilie.''',
     'approach': r'''(a) Eine Folge mit unendlich vielen Einträgen $\neq0$.\\
 (b) Idee: paarweise disjunkte \emph{unendliche} Indexmengen $A_1,A_2,\dots\subseteq\N$ (z.\,B.\ über Zweierpotenzen: $A_k = \{2^{k}(2m+1)\mid m\ge0\}$). $v_k$ ist $1$ auf $A_k$ und $0$ sonst. In einer endlichen Linearkombination können die $e_i$ nur endlich viele Stellen ändern. Auf dem Rest von $A_k$ steht noch $\lambda_k$.''',
@@ -137,22 +180,38 @@ Zeige $\psi\circ\varphi = \id_V$: Beide bilden $v_i\mapsto v_i$ ab, und hier hil
   'topic': r'''EZS, lineare Unabhängigkeit, lineare Abbildungen''',
   'tasks': [
    {'nr': 'P.18', 'typ': 'Präsenz', 'title': r'''Familien im $\R^3$''',
-    'statement': r'''$v_1 = (1,1,0)^T$, $v_2 = (1,0,1)^T$, $v_3 = (0,1,1)^T$; $w_1 = (2,1,0)^T$, $w_2 = (2,2,0)^T$, $w_3 = (1,2,3)^T$, $w_4 = (3,3,3)^T$. Linear unabhängig? EZS?''',
+    'statement': r'''Sei $K$ ein Körper. Seien $V$ und $W$ zwei $K$-Vektorräume.
+
+Im $\R^3$ betrachten wir die Vektoren
+\[ v_1 = \begin{pmatrix}1\\1\\0\end{pmatrix},\ v_2 = \begin{pmatrix}1\\0\\1\end{pmatrix},\ v_3 = \begin{pmatrix}0\\1\\1\end{pmatrix},\ w_1 = \begin{pmatrix}2\\1\\0\end{pmatrix},\ w_2 = \begin{pmatrix}2\\2\\0\end{pmatrix},\ w_3 = \begin{pmatrix}1\\2\\3\end{pmatrix},\ w_4 = \begin{pmatrix}3\\3\\3\end{pmatrix}. \]
+Sind die Familien $(v_1,v_2,v_3)$ und $(w_1,w_2,w_3,w_4)$ linear unabhängig? Sind sie Erzeugendensysteme? Geben Sie jeweils möglichst einfache Argumente an.''',
     'needs': r'''Kor.~3.48 ($\dim\R^3 = 3$).''',
     'approach': r'''$(v_i)$: Lineare Unabhängigkeit direkt nachrechnen, dann Kor.~3.48\,c), also auch EZS. $(w_i)$: vier Vektoren in $\R^3$ sind sofort linear abhängig. Für EZS zeigen, dass $e_1,e_2,e_3$ im Spann liegen ($w_2-w_1$ ist ein guter Start).''',
     'pitfall': r'''„Möglichst einfache Argumente“: Dimensionsargumente statt langer Gleichungssysteme.'''},
    {'nr': 'P.19', 'typ': 'Präsenz', 'title': r'''Bilder unter $\varphi\colon\C^2\to\C$''',
-    'statement': r'''$\varphi(e_1) = 6+i$, $\varphi(e_2) = 1-i$. Bestimme $\varphi((1,3)^T)$ und $\varphi((i,-i)^T)$.''',
+    'statement': r'''Sei $K$ ein Körper. Seien $V$ und $W$ zwei $K$-Vektorräume.
+
+Seien $e_1,e_2$ die Standardbasisvektoren von $\C^2$. Wir betrachten die lineare Abbildung $\varphi\colon\C^2\to\C$ mit $\varphi(e_1) = 6+i$ und $\varphi(e_2) = 1-i$. Bestimmen Sie die Bilder von
+\[ \begin{pmatrix}1\\3\end{pmatrix},\ \begin{pmatrix}i\\-i\end{pmatrix}. \]''',
     'needs': r'''Linearität (über $\C$!).''',
     'approach': r'''$(1,3)^T = e_1+3e_2$ und $(i,-i)^T = ie_1-ie_2$. Einsetzen und mit $i^2 = -1$ ausrechnen.''',
     'pitfall': r'''Skalare sind hier komplex: $\varphi(ie_1) = i\varphi(e_1)$.'''},
    {'nr': 'P.20', 'typ': 'Präsenz', 'title': r'''Wahr oder falsch''',
-    'statement': r'''(a) $(\varphi(v_i))$ EZS $\Rightarrow$ $\varphi$ surjektiv. (b) $(\varphi(v_i))$ linear unabhängig $\Rightarrow$ $\varphi$ injektiv. (c) $(v_i)$ Basis und $(\varphi(v_i))$ linear unabhängig $\Rightarrow$ $\varphi$ injektiv.''',
+    'statement': r'''Sei $K$ ein Körper. Seien $V$ und $W$ zwei $K$-Vektorräume.
+
+Seien $I$ eine Menge, $(v_i)_{i\in I}$ eine Familie in $V$ und $\varphi\colon V\to W$ eine lineare Abbildung. Sind folgende Aussagen wahr?
+\begin{enumerate}[label=\alph*)]
+\item Ist $(\varphi(v_i))_{i\in I}$ ein Erzeugendensystem, so ist $\varphi$ surjektiv.
+\item Ist $(\varphi(v_i))_{i\in I}$ linear unabhängig, so ist $\varphi$ injektiv.
+\item Ist $(v_i)_{i\in I}$ eine Basis und $(\varphi(v_i))_{i\in I}$ linear unabhängig, so ist $\varphi$ injektiv.
+\end{enumerate}''',
     'needs': r'''$\Bild\varphi$, $\Kern\varphi$, Kor.~3.37.''',
     'approach': r'''(a) Was ist $\langle\varphi(v_i)\rangle$ im Vergleich zu $\Bild\varphi$? (b) Gegenbeispiel mit einer Familie, die $V$ nicht erzeugt (z.\,B.\ eine Projektion $K^2\to K$). (c) Ein Element im Kern als Linearkombination der Basis schreiben.''',
     'pitfall': r'''Bei (b) muss das Gegenbeispiel ganz konkret sein: $V$, $W$, $\varphi$ und $(v_i)$ angeben.'''},
    {'nr': 'P.21', 'typ': 'Präsenz', 'title': r'''Basis $\iff$ minimales EZS''',
-    'statement': r'''Jede Basis ist ein minimales EZS, und jedes minimale EZS ist eine Basis.''',
+    'statement': r'''Sei $K$ ein Körper. Seien $V$ und $W$ zwei $K$-Vektorräume.
+
+Zeigen Sie, dass jede Basis ein minimales Erzeugendensystem ist und, dass jedes minimale Erzeugendensystem eine Basis ist.''',
     'needs': r'''Lemma~3.38, Prop.~3.39.''',
     'approach': r'''„$\Rightarrow$“: Würde man ein $v_j$ weglassen und hätte noch ein EZS, dann wäre $v_j$ Linearkombination der anderen (Lemma~3.38\,b)). „$\Leftarrow$“: Wäre ein minimales EZS linear abhängig, kann man einen Vektor durch die anderen ausdrücken und weglassen.''',
     'pitfall': r'''Das ist genau Prop.~3.39 (a)$\Leftrightarrow$(c). Wenn ihr die schon habt, ist es nur eine Anwendung.'''},
