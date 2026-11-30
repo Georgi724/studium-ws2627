@@ -177,7 +177,7 @@ function gridHTML(days, opts = {}) {
       const pos = `top:${top}px;height:${h}px;left:calc(${left}% + 2px);width:calc(${w}% - 4px)`;
       const small = (e.end - e.start) <= 30 ? 'sm' : '';
       if (e.kind === 'lec') return `<div class="ev lec c-${e.s.course} ${small} ${e.moved ? 'moved' : ''}" style="${pos}" data-drag="lec" data-key="${e.key}" title="${esc(courseName(e.s.course))} ${esc(e.s.type)}"><b>${esc(courseShort(e.s.course))} ${esc(e.s.type)}</b><span>${hm(e.start)}–${hm(e.end)}${e.s.room ? ' · ' + esc(e.s.room) : ''}</span><button class="evx" data-rm="lec" data-k="${e.key}" title="Diese Woche entfernen">×</button><i class="rs"></i></div>`;
-      if (e.kind === 'custom') return `<div class="ev blk custom c-all ${small}" style="${pos}" data-drag="custom" data-key="${e.c.id}"><span class="evt">${esc(e.c.title)}</span><span class="evm">${hm(e.start)}–${hm(e.end)}</span><button class="evx" data-rm="custom" data-k="${e.c.id}" title="Löschen">×</button><i class="rs"></i></div>`;
+      if (e.kind === 'custom') return `<div class="ev blk custom c-${e.c.course || 'all'} ${e.c.course ? 'ueb' : ''} ${small}" style="${pos}" data-drag="custom" data-key="${e.c.id}"><span class="evt">${esc(e.c.title)}</span><span class="evm">${hm(e.start)}–${hm(e.end)}${e.c.course ? ' · ' + uebProg(e.c.course, e.c.date) : ''}</span>${e.c.course ? `<a class="evl" href="#/ueben/${weekMonIso(e.c.date)}/${e.c.course}" title="Zum Lernpfad">↗</a>` : ''}<button class="evx" data-rm="custom" data-k="${e.c.id}" title="Löschen">×</button><i class="rs"></i></div>`;
       const t = e.t, done = isDone(t.id), href = taskHref(t);
       return `<div class="ev blk c-${t.course} k-${t.kind} ${done ? 'done' : ''} ${e.sugg ? 'sugg' : ''} ${small}" style="${pos}" data-drag="task" data-key="${t.id}" title="${esc(t.text)}">
         <input type="checkbox" class="chk" data-task="${t.id}" ${done ? 'checked' : ''}><span class="evt">${esc(t.short)}</span><span class="evm">${hm(e.start)}–${hm(e.end)}</span>${href ? `<a class="evl" href="${href}" title="Öffnen">↗</a>` : ''}<button class="evx" data-rm="task" data-k="${t.id}" title="Zurück in die Seitenleiste">×</button><i class="rs"></i></div>`;
@@ -192,6 +192,7 @@ function gridHTML(days, opts = {}) {
 function trayHTML(tasks, lecs = []) {
   const n = tasks.length + lecs.length;
   return `<div class="tray" data-tray="1"><div class="tray-h">Ohne Uhrzeit</div>
+    <div class="palette">${['ana', 'lag'].map(c => `<div class="tchip pal c-${c}" data-drag="new" data-key="ueben-${c}" title="In den Kalender ziehen (beliebig oft)"><span class="dot"></span><span>Üben: ${courseShort(c)}</span><span class="dim small">${uebProg(c)}</span></div>`).join('')}</div>
     ${lecs.map(l => `<div class="tchip lecchip c-${l.s.course}" data-drag="lec" data-key="${l.key}"><span class="dot"></span><span>${esc(courseShort(l.s.course))} ${esc(l.s.type)}</span><span class="dim small">${fmtShort(parse(l.key.split('|')[1]))}</span><button class="tx" data-rm="lechide" data-k="${l.key}" title="Löschen">×</button></div>`).join('')}
     ${tasks.map(t => `<div class="tchip c-${t.course} ${isDone(t.id) ? 'done' : ''}" title="${esc(t.text)}" data-drag="task" data-key="${t.id}"><input type="checkbox" class="chk" data-task="${t.id}" ${isDone(t.id) ? 'checked' : ''}><span class="dot"></span><span>${esc(t.short)}</span><span class="dim small">${fmtShort(parse(effDate(t)))}</span><button class="tx" data-rm="hide" data-k="${t.id}" title="Löschen">×</button></div>`).join('')}
     <button class="btn sm ghost addblk" id="addBlk">+ eigener Block</button></div>`;
@@ -201,6 +202,7 @@ function trayHTML(tasks, lecs = []) {
 let drag = null, selected = null, rerender = null;
 const snap = m => Math.round(m / 15) * 15;
 function evInfo(kind, key) {
+  if (kind === 'new') return {date: null, start: null, dur: 60};
   if (kind === 'custom') { const c = S.custom[key]; return {date: c.date, start: c.start, dur: c.dur}; }
   if (kind === 'lec') { const p = S.place[key]; const b = lecBase(key); if (p && !p.tray) return {date: p.date, start: p.start, dur: p.dur}; return {date: (p && p.date) || b.dIso, start: toMin(b.slot.start), dur: toMin(b.slot.end) - toMin(b.slot.start)}; }
   const t = TASKS[key], p = S.place[key];
@@ -208,11 +210,12 @@ function evInfo(kind, key) {
   return {date: effDate(t), start: null, dur: t.dur};
 }
 function setEv(kind, key, v) {
+  if (kind === 'new') { const c = key.replace('ueben-', ''); const id = 'c' + Date.now().toString(36); S.custom[id] = {id, date: v.date, start: v.start, dur: v.dur, title: 'Üben: ' + courseShort(c), course: c}; save(); return; }
   if (kind === 'custom') Object.assign(S.custom[key], {date: v.date, start: v.start, dur: v.dur});
   else S.place[key] = v;
   save();
 }
-function toTray(kind, key) { if (kind === 'custom') return; const i = evInfo(kind, key); S.place[key] = {tray: true, date: i.date}; save(); }
+function toTray(kind, key) { if (kind === 'custom' || kind === 'new') return; const i = evInfo(kind, key); S.place[key] = {tray: true, date: i.date}; save(); }
 function colAt(x, y) {
   const els = document.elementsFromPoint(x, y);
   const col = els.find(n => n.classList && n.classList.contains('daycol'));
@@ -596,6 +599,10 @@ function praesHTML(W, c) {
   const tasks = sh ? sh.tasks.filter(t => t.typ === 'Präsenz') : [];
   return `<details class="praes"><summary><span class="stype t-praesenz">Präsenz</span><b>${esc(it.title)}</b><span class="dim small">${esc(it.where || '')} · ${fmtShort(parse(it.due))}</span></summary>
     ${tasks.length ? tasks.map(t => `<div class="pt"><div class="content"><b>${esc(t.nr)}: ${t.title}</b>${t.statement}</div></div>`).join('') : '<div class="nosheet">Blatt noch nicht da.</div>'}</details>`;
+}
+function uebProg(c, dIso) {
+  const W = weekOf(dIso ? parse(dIso) : today()) || P.weeks.find(x => x.mon > iso(today())); if (!W) return '';
+  const st = buildPath(W, c); return `${st.filter(stepDone).length}/${st.length}`;
 }
 const stepDone = s => s.type === 'nach' ? !!S.lec[s.lec.id] : isDone(s.id);
 function needsFrom(html, c) {

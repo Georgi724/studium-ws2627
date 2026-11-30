@@ -536,3 +536,10 @@ details.praes{margin-top:28px;border:1px dashed var(--line2);border-radius:var(-
 details.praes>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:11px 14px}
 details.praes>summary::-webkit-details-marker{display:none}
 details.praes .pt{padding:4px 16px 10px;border-top:1px solid var(--line);font-size:15px}
+
+.palette{display:flex;gap:8px;flex-wrap:wrap;width:100%}
+.woche>.tray .palette{flex-direction:column}
+.tchip.pal{border-style:solid;background:color-mix(in srgb,var(--c) 10%,var(--card));cursor:grab}
+.ev.custom.ueb.c-ana{--c:var(--ana)} .ev.custom.ueb.c-lag{--c:var(--lag)}
+.ev.custom.ueb{border-style:solid;background:color-mix(in srgb,var(--c) 10%,var(--card))}
+.ev.blk .evm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
