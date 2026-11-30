@@ -578,7 +578,8 @@ function viewUeben(a1, a2, a3) {
 const STEP_T = {nach: 'Nachbereiten', nachfehlt: 'Nachbereiten', train: 'Einstieg', praesenz: 'Präsenz', mittel: 'Training', abgabe: 'Abgabe', tief: 'Vertiefung', fehlt: 'Abgabe'};
 function buildPath(W, c) {
   const steps = [];
-  const from = iso(addDays(parse(W.mon), -7)), to = W.sun;
+  // Nachbereiten: Freitag der Vorwoche + Mo/Di dieser Woche (Fr dieser Woche gehört zur nächsten)
+  const from = iso(addDays(parse(W.mon), -3)), to = iso(addDays(parse(W.mon), 1));
   // Vorlesungstermine (laut Stundenplan) der letzten und dieser Woche, bis heute
   const lecSteps = [];
   for (let dd = parse(from); iso(dd) <= to && dd <= today(); dd = addDays(dd, 1)) {
