@@ -39,31 +39,34 @@ TOPICS = {
  ],
  'lag': [
   ('1', 'Mengentheoretische Grundbegriffe', [
-     ('', 'Mengen', []),
-     ('', 'Konstruktionen und Notationen', [('h', 'Wichtige Konstruktionen')]),
-     ('', 'Abbildungen', [('h', 'Abbildungen')]),
-     ('', 'Äquivalenzrelationen', [('h', 'Äquivalenzrelationen')])]),
+     ('1.1', 'Mengen und Notationen', []),
+     ('1.2', 'Abbildungen', [('h', 'Abbildungen'), ('n', (1, 5))]),
+     ('1.3', 'Äquivalenzrelationen', [('h', 'Äquivalenzrelationen'), ('n', (1, 18))])]),
   ('2', 'Gruppen, Ringe, Körper', [
-     ('', 'Gruppen', [('h', 'Gruppen, Ringe'), ('n', (2, 1))]),
-     ('', 'Homomorphismen', [('h', 'Homomorphismen')]),
-     ('', 'Untergruppen', [('h', 'Untergruppen')]),
-     ('', 'Kern und Bild', [('h', 'Kern und Bild')]),
-     ('', 'Isomorphismen', [('h', 'Isomorphismen')]),
-     ('', 'Ringe und Körper', [('h', 'Ringe und Körper')]),
-     ('', 'Rechenregeln in Ringen', [('h', 'Rechenregeln')]),
-     ('', 'Endliche Körper', [('h', 'endliche Körper')]),
-     ('', 'Die komplexen Zahlen', [('h', 'komplexen Zahlen')])]),
+     ('2.1', 'Gruppen und Homomorphismen', [('h', 'Gruppen, Ringe'), ('n', (2, 1))]),
+     ('2.2', 'Untergruppen, Kern und Bild', [('h', 'Untergruppen'), ('n', (2, 15))]),
+     ('2.3', 'Ringe und Körper', [('h', 'Ringe und Körper'), ('n', (2, 26))]),
+     ('2.4', 'Die komplexen Zahlen', [('h', 'komplexen Zahlen'), ('n', (2, 41))])]),
   ('3', 'Vektorräume und lineare Abbildungen', [
-     ('', 'Vektorräume', [('h', 'Vektorräume und lineare'), ('n', (3, 1))]),
-     ('', 'Unterräume', [('h', 'Unterräume')]),
-     ('', 'Lineare Abbildungen', [('h', 'Lineare Abbildungen')]),
-     ('', 'Isomorphismen', [('h', 'Isomorphismen')]),
-     ('', 'Erzeugendensysteme, lineare Unabhängigkeit, Basen', [('h', 'Erzeugendensysteme')]),
-     ('', 'Der freie Vektorraum', [('h', 'freie Vektorraum')]),
-     ('', 'Austauschsatz und Dimension', [('h', 'Austauschsatz')]),
-     ('', 'Basen in beliebigen Vektorräumen (Zorn)', [('h', 'nicht endlich erzeugten'), ('n', (3, 52))]),
-     ('', 'Dimensionsformeln', [('h', 'Dimensionsformeln'), ('n', (3, 61))])]),
+     ('3.1', 'Vektorräume und Unterräume', [('h', 'Vektorräume und lineare'), ('n', (3, 1))]),
+     ('3.2', 'Lineare Abbildungen', [('h', 'Lineare Abbildungen'), ('n', (3, 9))]),
+     ('3.3', 'Erzeugendensysteme, lineare Unabhängigkeit, Basen', [('h', 'Erzeugendensysteme'), ('n', (3, 19))]),
+     ('3.4', 'Der freie Vektorraum', [('h', 'freie Vektorraum'), ('n', (3, 32))]),
+     ('3.5', 'Austauschsatz und Dimension', [('h', 'Austauschsatz von Steinitz und'), ('n', (3, 38))]),
+     ('3.6', 'Basen in beliebigen Vektorräumen', [('h', 'nicht endlich erzeugten'), ('n', (3, 52))]),
+     ('3.7', 'Dimensionsformeln', [('h', 'Dimensionsformeln'), ('n', (3, 61))])]),
  ],
+}
+# Zwischenüberschriften für lange Abschnitte ohne eigene Tafel-Überschriften (vor Block mit dieser Nummer)
+SUBS = {
+ 'lag': {
+  '1.5': 'Grundbegriffe', '1.12': 'Komposition und Umkehrabbildung', '1.17': 'Mächtigkeit',
+  '1.18': 'Äquivalenzrelationen und Klassen', '1.21': 'Kongruenz modulo n',
+  '3.1': 'Vektorräume', '3.7': 'Familien und Durchschnitte',
+  '3.19': 'Erzeugendensysteme', '3.28': 'Lineare Unabhängigkeit und Basen',
+  '3.38': 'Charakterisierung von Basen', '3.40': 'Austauschsatz von Steinitz', '3.46': 'Dimension',
+  '3.52': 'Ordnungen und das Lemma von Zorn', '3.56': 'Existenz von Basen allgemein',
+ },
 }
 BOX = {'definition', 'satz', 'prop', 'lemma', 'korollar', 'notation', 'bemerkung', 'beispiel'}
 
@@ -125,10 +128,14 @@ def assign(course, lectures):
                 target['parts'].append(part)
             part['ids'].append(b['id'])
             block_sec[b['id']] = target['id']
+    nb = {b['id']: b for lec in lectures for b in lec['blocks']}
     out = []
     for s in secs + [G]:
         if not s['parts']:
             continue
-        out.append({'id': s['id'], 'chap': s['chap'], 'chapTitle': s['chapTitle'], 'num': s['num'], 'title': s['title'],
+        nrs = [nr_tuple(nb.get(i, {}).get('nr')) for p in s['parts'] for i in p['ids'] if nb.get(i, {}).get('kind') in BOX]
+        nrs = sorted(n for n in nrs if n)
+        rng = ('%d.%d' % nrs[0] + ('–%d.%d' % nrs[-1] if nrs[-1] != nrs[0] else '')) if nrs and s['chap'] != 'G' else ''
+        out.append({'id': s['id'], 'chap': s['chap'], 'chapTitle': s['chapTitle'], 'num': s['num'], 'title': s['title'], 'range': rng,
                     'parts': [{'lec': p['lec'], 'ids': p['ids']} for p in s['parts']]})
     return out, block_sec

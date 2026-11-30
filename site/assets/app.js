@@ -79,6 +79,8 @@ const lecByDate = (c, date) => (D.lectures[c] || []).find(l => l.date === date);
 const secById = id => { for (const c in D.topics) { const s = D.topics[c].find(x => x.id === id); if (s) return s; } };
 const PLAIN = {}; D.search.forEach(r => PLAIN[r[1]] = r[5]);
 const lecLink = l => `#/skript/${l.course}/${l.secs[0]}/lm-${l.id}`;
+const ABBR = {Definition: 'Def.', Proposition: 'Prop.', Korollar: 'Kor.', Beispiel: 'Bsp.', Bemerkung: 'Bem.', Notation: 'Not.'};
+const MINOR = new Set(['beispiel', 'bemerkung', 'notation']);
 const secLabel = s => (s.num ? s.num + ' ' : '') + s.title;
 
 /* ================= Router ================= */
@@ -431,7 +433,7 @@ function viewSkript(c = 'ana', sid, anchor) {
   app.innerHTML = `<div class="skript c-${c}">
     <aside class="side" id="side">${courseSeg(c, 'skript')}
       <button class="btn side-toggle" id="sideT"><span>${esc(secLabel(sec))}</span><span class="dim">Inhalt ▾</span></button>
-      <div class="lecs">${chaps.map(ch => `<h4>${ch.chap === 'G' ? '' : 'Kapitel ' + esc(ch.chap) + ' · '}${esc(ch.title)}</h4>${ch.secs.map(s => `<a class="lec ${s.id === sec.id ? 'on' : ''}" href="#/skript/${c}/${s.id}"><b>${esc(secLabel(s))}</b></a>`).join('')}`).join('')}</div>
+      <div class="lecs">${chaps.map(ch => `<details class="chap" ${ch.secs.includes(sec) ? 'open' : ''}><summary>${ch.chap === 'G' ? '' : '<span class="cn">' + esc(ch.chap) + '</span>'}${esc(ch.title)}</summary>${ch.secs.map(s => `<a class="lec ${s.id === sec.id ? 'on' : ''}" href="#/skript/${c}/${s.id}"><b>${esc(secLabel(s))}</b>${s.range ? `<span class="rg">${esc(s.range)}</span>` : ''}</a>`).join('')}</details>`).join('')}</div>
     </aside>
     <article class="doc">
       <div class="doc-h"><div class="k">${chip(c)}<span>${sec.chap === 'G' ? '' : 'Kapitel ' + esc(sec.chap) + ' · '}${esc(sec.chapTitle)}</span></div>
@@ -451,10 +453,10 @@ function viewSkript(c = 'ana', sid, anchor) {
       const l = lecById(p.lec); const blocks = LEC[p.lec]; const ids = new Set(p.ids);
       const mid = seen[l.id] ? '' : `id="lm-${l.id}"`; seen[l.id] = 1;
       html += `<div class="lecmark" ${mid}><span>Vorlesung ${esc(l.dayLong)}, ${esc(l.dateLabel)} · Woche ${l.week}</span><label title="Als nachgearbeitet markieren"><input type="checkbox" class="chk mini" data-lec="${l.id}" ${S.lec[l.id] ? 'checked' : ''}>nachgearbeitet</label></div>`;
-      blocks.filter(b => ids.has(b.id)).forEach(b => { html += blockHTML(b, c); if (b.label && b.nr) items.push(b); else if (b.kind === 'heading' && !b.secHead) items.push({id: b.id, head: b.html}); });
+      blocks.filter(b => ids.has(b.id)).forEach(b => { html += blockHTML(b, c); if (b.label && b.nr) items.push(b); else if (b.kind === 'heading' && !b.secHead && b.level !== 'h4') items.push({id: b.id, head: b.html}); });
     });
     $('#content').innerHTML = html;
-    $('#toc').innerHTML = items.length ? `<h4>In diesem Abschnitt</h4>${items.map(t => t.head ? `<a href="#" class="h" data-goto="${t.id}">${stripTags(t.head)}</a>` : `<a href="#" data-goto="${t.id}">${esc(t.label)} ${esc(t.nr)}</a>`).join('')}` : '';
+    $('#toc').innerHTML = items.length ? `<h4>In diesem Abschnitt</h4>${items.map(t => t.head ? `<a href="#" class="h" data-goto="${t.id}">${stripTags(t.head)}</a>` : `<a href="#" class="${MINOR.has(t.kind) ? 'mn' : ''}" data-goto="${t.id}"><span class="tn">${esc(ABBR[t.label] || t.label)} ${esc(t.nr)}</span>${t.title ? ' ' + stripTags(t.title).replace(/\s*—\s*wichtig!?/i, '') : ''}</a>`).join('')}` : '';
     $$('#toc a').forEach(a => a.onclick = e => { e.preventDefault(); goBlock(a.dataset.goto); });
     $$('[data-copy]').forEach(a => a.onclick = e => { e.preventDefault(); const u = location.href.split('#')[0] + `#/skript/${c}/${sec.id}/${a.dataset.copy}`; navigator.clipboard && navigator.clipboard.writeText(u); toast('Link kopiert'); });
     $$('input[data-lec]').forEach(cb => cb.onchange = () => { markLec(cb.dataset.lec, cb.checked); $$(`input[data-lec="${cb.dataset.lec}"]`).forEach(x => x.checked = cb.checked); toast(cb.checked ? 'Als nachgearbeitet markiert' : 'Markierung entfernt'); });

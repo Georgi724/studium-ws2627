@@ -543,3 +543,17 @@ details.praes .pt{padding:4px 16px 10px;border-top:1px solid var(--line);font-si
 .ev.custom.ueb.c-ana{--c:var(--ana)} .ev.custom.ueb.c-lag{--c:var(--lag)}
 .ev.custom.ueb{border-style:solid;background:color-mix(in srgb,var(--c) 10%,var(--card))}
 .ev.blk .evm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Skript-Navigation */
+.side details.chap{margin:2px 0 6px}
+.side details.chap>summary{list-style:none;cursor:pointer;display:flex;gap:8px;align-items:baseline;padding:8px 8px 6px;font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--tx3);border-radius:8px}
+.side details.chap>summary::-webkit-details-marker{display:none}
+.side details.chap>summary:hover{color:var(--tx2)}
+.side details.chap>summary::after{content:'▸';margin-left:auto;font-size:10px;transition:transform .15s}
+.side details.chap[open]>summary::after{transform:rotate(90deg)}
+.side details.chap .cn{color:var(--tx2)}
+.side a.lec{display:flex;align-items:baseline;gap:8px}
+.side a.lec .rg{margin-left:auto;font-size:11px;color:var(--tx3);font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:400}
+.toc a .tn{color:var(--tx2);font-variant-numeric:tabular-nums}
+.toc a.mn{opacity:.6;font-size:12px}
+.toc a.act .tn{color:var(--tx)}

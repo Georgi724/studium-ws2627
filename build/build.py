@@ -146,6 +146,9 @@ def main():
                     ob['html'] = add_xrefs(T.conv_inline(T.extract_math(b['tex'])), c)
                     lec['blocks'].append(ob); continue
                 ob['html'] = add_xrefs(tex2html(b['tex']), c)
+                sub = __import__("topics").SUBS.get(c, {}).get(ob.get('nr'))
+                if sub and b['kind'] in BOX:
+                    lec['blocks'].append({'kind': 'heading', 'level': 'h3', 'id': ob['id'] + '-sub', 'html': sub})
                 lec['blocks'].append(ob)
             # titles from first heading
             lst.append(lec)
