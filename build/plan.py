@@ -13,7 +13,7 @@ EXTRA_COURSES = {'eip': {'name': 'Einführung in die Programmierung', 'short': '
 # Tag, Beginn, Ende, Fach, Art, Raum
 TIMETABLE = [
     ('Mo', '08:15', '09:45', 'lag', 'Vorlesung', 'C01'),
-    ('Mo', '12:15', '13:45', 'lag', 'Übung', ''),
+    ('Mo', '10:15', '11:45', 'lag', 'Übung', ''),
     ('Di', '10:15', '11:45', 'ana', 'Übung', '04-512'),
     ('Di', '12:15', '13:45', 'ana', 'Vorlesung', 'C02'),
     ('Di', '14:15', '15:45', 'eip', 'Vorlesung', '00 212 S1'),
@@ -71,7 +71,7 @@ def build(lectures, ueb):
                       'items': [
                         {'course': 'lag', 'type': 'Abgabe', 'title': 'LAG Abgabeaufgaben %d' % (w - 1), 'sheet': 'lag-a%d' % (w - 1), 'due': day(2).isoformat(), 'dueTime': '13:45', 'where': 'nach dem Tutorium, Zettelkasten 4. OG Staudingerweg 9'},
                         {'course': 'ana', 'type': 'Abgabe', 'title': 'Ana Blatt %d · Abgabeaufgaben' % (w - 1), 'sheet': 'ana-b%d' % (w - 1), 'due': day(4).isoformat(), 'dueTime': ''},
-                        {'course': 'lag', 'type': 'Präsenz', 'title': 'LAG Präsenzaufgaben %d' % (w - 1), 'sheet': 'lag-p%d' % (w - 1), 'due': day(0).isoformat(), 'dueTime': '12:15', 'where': 'Übung Mo'},
+                        {'course': 'lag', 'type': 'Präsenz', 'title': 'LAG Präsenzaufgaben %d' % (w - 1), 'sheet': 'lag-p%d' % (w - 1), 'due': day(0).isoformat(), 'dueTime': '10:15', 'where': 'Übung Mo'},
                         {'course': 'ana', 'type': 'Präsenz', 'title': 'Ana Blatt %d · Präsenzaufgaben' % (w - 1), 'sheet': 'ana-b%d' % (w - 1), 'due': day(1).isoformat(), 'dueTime': '10:15', 'where': 'Übung Di'},
                       ] if w > 1 else [],
                       'ladders': [x for x in (la, lf) if x]})
