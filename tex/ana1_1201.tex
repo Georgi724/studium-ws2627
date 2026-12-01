@@ -1,0 +1,180 @@
+\input{preamble}
+\setheader{Analysis 1 · WS 26/27}{Woche 7 · Dienstag, 01.12.2026}
+\begin{document}
+\skripttitel{Analysis 1}{Woche 7, Dienstag}{01.12.2026}{Grenzwerte und Ungleichungen · uneigentliche Konvergenz · erweiterte Zahlengerade · monotone Folgen · Heron-Verfahren · 3.2 Teilfolgen}
+\quelle{8 Tafelfotos (zwei davon zeigen dieselbe Tafel „Erweiterte Zahlengerade“).}
+
+\luecke{Der Beweis von Satz~3.7 (Rest der Grenzwertsätze vom Freitag) ist auch heute nicht fotografiert. Das erste Foto beginnt mit Satz~3.8.}
+
+\begin{satz}{3.8}{}
+Es seien $(a_n)$, $(b_n)$ konvergent, $a := \lim\limits_{n\to\infty}a_n$, $b := \lim\limits_{n\to\infty}b_n$. Es gelte $a_n\ge b_n$ für \textbf{fast alle} $n\in\N$, d.\,h.\ $a_n<b_n$ kann höchstens für endlich viele $n\in\N$ gelten. Dann gilt $a\ge b$.
+\end{satz}
+\begin{beweis}
+Angenommen, es gelte $a<b$. Setze $\varepsilon := b-a>0$. Es gibt $n_1,n_2\in\N$, sodass
+\[
+|a_n-a|<\tfrac\varepsilon2\ \ \forall n\ge n_1 \quad\text{und}\quad |b_n-b|<\tfrac\varepsilon2\ \ \forall n\ge n_2 .
+\]
+Aus $|a_n-a|<\frac\varepsilon2$ folgt $a_n-a<\frac\varepsilon2$, aus $|b_n-b|<\frac\varepsilon2$ folgt $b-b_n<\frac\varepsilon2\Leftrightarrow b-\frac\varepsilon2<b_n$.
+Setze $n_0 := \max\{n_1,n_2\}$. Es gilt $\forall n\ge n_0$:
+\[
+a_n<a+\tfrac\varepsilon2 = b-(b-a)+\tfrac\varepsilon2 = b-\varepsilon+\tfrac\varepsilon2 = b-\tfrac\varepsilon2<b_n\le a_n
+\;\Leftrightarrow\; a_n<a_n,
+\]
+Widerspruch.
+\end{beweis}
+\begin{ergaenzung}
+\textbf{Kleine Präzisierung:} Im letzten Schritt wird $b_n\le a_n$ benutzt, das gilt nur für fast alle $n$. Man wählt also $n_0$ zusätzlich so groß, dass ab $n_0$ auch $a_n\ge b_n$ gilt (es gibt nur endlich viele Ausnahmen). Dann gibt es ein $n\ge n_0$, für das die ganze Kette gilt, und das reicht für den Widerspruch.
+\end{ergaenzung}
+
+\begin{korollar}{3.9}{}
+Es sei $(a_n)$ eine konvergente Folge, $c\in\R$. Gilt $a_n\le c$ für fast alle $n\in\N$, so ist $a\le c$.
+\end{korollar}
+\begin{ergaenzung}
+Das ist Satz~3.8 mit der konstanten Folge $b_n := c$ (vertauschte Rollen: $c\ge a_n$ fast immer $\Rightarrow$ $c\ge a$).
+\end{ergaenzung}
+
+\begin{bemerkung}{}{}
+Aus $a_n<c$ folgt i.\,A.\ \emph{nicht}, dass $a<c$ ist.\\
+\textbf{Bsp.} $a_n := 1-\frac1n<1$ $\forall n\in\N$, aber $a = 1$.
+\end{bemerkung}
+
+\begin{definition}{3.10}{Uneigentliche Konvergenz}
+Eine Folge $(a_n)$ in $\R$ heißt \textbf{uneigentlich konvergent} mit Grenzwert $+\infty$, falls für alle $c\in\R$ ein $n_0\in\N$ existiert, sodass $a_n>c$ $\forall n\ge n_0$. In Zeichen: $\lim\limits_{n\to\infty}a_n = +\infty$.\\
+Analog definiert man $\lim\limits_{n\to\infty}a_n = -\infty$, d.\,h.\ für alle $c\in\R$ $\exists\, n_0\in\N$ mit $a_n<c$ $\forall n\ge n_0$.
+\end{definition}
+
+\begin{beispiel}{}{}
+\begin{enumerate}[label=(\arabic*)]
+  \item $\lim\limits_{n\to\infty}n = +\infty$.
+  \item $a_n = (-1)^n\,n$ ist nicht uneigentlich konvergent.
+  \item $a_n = -n\ \Rightarrow\ \lim\limits_{n\to\infty}a_n = -\infty$.
+\end{enumerate}
+\end{beispiel}
+\begin{ergaenzung}
+\textbf{Zu (2):} Die Glieder mit geradem $n$ sind positiv und werden beliebig groß, die mit ungeradem $n$ negativ. Für $c = 0$ gibt es also kein $n_0$ mit $a_n>0$ für alle $n\ge n_0$, und ebenso keins mit $a_n<0$. Die Folge ist unbeschränkt, also auch nicht (eigentlich) konvergent (Satz~3.5).\\
+\textbf{Sprechweise:} „konvergent“ allein heißt weiterhin immer: Grenzwert in $\R$. Eine Folge mit $\lim a_n = +\infty$ ist im Sinne von Def.~3.3 \emph{divergent}.
+\end{ergaenzung}
+
+\subsection*{Erweiterte Zahlengerade}
+
+\begin{definition}{}{Erweiterte Zahlengerade}
+$\overline{\R}\ (=\R^*) := \R\cup\{+\infty,-\infty\}$.\\[0.3em]
+\textbf{Anordnung:} $-\infty<a<+\infty$ $\forall a\in\R$.\\[0.3em]
+\textbf{Verknüpfungen.} Sei $a\in\R$ beliebig.
+\begin{enumerate}[label=(\arabic*)]
+  \item $a+\infty = a-(-\infty) = \infty$, \quad $\infty+\infty = \infty$.
+  \item[(2)] $a-\infty = a+(-\infty) = -\infty$, \quad $(-\infty)+(-\infty) = -\infty$.\\
+  $(+\infty)-(+\infty) = (+\infty)+(-\infty)$ ist \textbf{nicht definiert}.
+  \item[(2)] $a\cdot\infty = \infty$, $a\cdot(-\infty) = -\infty$ für $a>0$;\\
+  $a\cdot\infty = -\infty$, $a\cdot(-\infty) = +\infty$ für $a<0$;\\
+  $0\cdot\infty$ ist \textbf{nicht definiert};\\
+  $\infty\cdot\infty = \infty$, \quad $\infty\cdot(-\infty) = -\infty$, \quad $(-\infty)\cdot(-\infty) = +\infty$.
+  \item[(3)] $\dfrac a\infty = \dfrac a{-\infty} = 0$;\quad $\dfrac a0$ ist \textbf{nicht definiert};\quad $\dfrac\infty\infty$ ist \textbf{nicht definiert}.
+\end{enumerate}
+{\small(Nummerierung wie an der Tafel, dort steht „(2)“ zweimal. Einige der „nicht definiert“-Zeilen sind teilweise weggewischt, aber lesbar.)}
+\end{definition}
+\begin{ergaenzung}
+\textbf{Merkregel:} Die Rechenregeln sind genau so gemacht, dass sie zu Grenzwerten passen: Gilt z.\,B.\ $a_n\to a\in\R$ und $b_n\to+\infty$, so gilt $a_n+b_n\to+\infty$. Die „nicht definierten“ Ausdrücke ($\infty-\infty$, $0\cdot\infty$, $\frac\infty\infty$, $\frac a0$) sind die, bei denen man ohne weitere Information \emph{nichts} über den Grenzwert sagen kann. Beispiel: $n-n\to0$, aber $(n+1)-n\to1$ und $2n-n\to\infty$.
+\end{ergaenzung}
+
+\begin{satz}{3.11}{}
+Es seien $(a_n)$, $(b_n)$ eigentlich oder uneigentlich konvergente Folgen. Falls in den folgenden Gleichungen die rechte Seite definiert ist, so ist die Folge auf der linken Seite (eigentlich oder uneigentlich) konvergent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\lim\limits_{n\to\infty}(a_n\pm b_n) = \lim\limits_{n\to\infty}a_n\pm\lim\limits_{n\to\infty}b_n$
+  \item \luecke{An der Tafel steht „(2)“ ohne Inhalt; wohl ist (1) mit $\pm$ als (1) und (2) gemeint.}
+  \item[(3)] $\lim\limits_{n\to\infty}a_n\cdot b_n = \lim\limits_{n\to\infty}a_n\cdot\lim\limits_{n\to\infty}b_n$
+  \item[(4)] $\lim\limits_{n\to\infty}\dfrac{a_n}{b_n} = \dfrac{\lim_{n\to\infty}a_n}{\lim_{n\to\infty}b_n}$, \quad $b_n\neq0$ für fast alle $n$, $\lim\limits_{n\to\infty}b_n\neq0$.
+\end{enumerate}
+\end{satz}
+\luecke{Ein Beweis von Satz~3.11 ist nicht fotografiert.}
+\begin{ergaenzung}
+\textbf{Anwendung:} $\lim\limits_{n\to\infty}\frac{n^2+1}{n} = \lim(n+\frac1n) = \infty+0 = \infty$ nach (1). Dagegen sagt der Satz nichts über $\lim(n^2-n)$, weil dort rechts $\infty-\infty$ stünde. (Hier hilft Umformen: $n^2-n = n(n-1)$, und $\infty\cdot\infty = \infty$ nach (3).)
+\end{ergaenzung}
+
+\subsection*{Monotone Folgen}
+
+\begin{definition}{3.12}{Monotonie}
+Eine Folge $(x_n)$, $x_n\in\R$, heißt \textbf{monoton wachsend} (bzw.\ \textbf{streng monoton wachsend} bzw.\ \textbf{monoton fallend} bzw.\ \textbf{streng monoton fallend}), falls für alle $n\in\N$ gilt:
+\[
+x_n\le x_{n+1}\quad(\text{bzw. } x_n<x_{n+1}\ \text{bzw. } x_n\ge x_{n+1}\ \text{bzw. } x_n>x_{n+1}).
+\]
+Die Folge $(x_n)$ heißt \textbf{monoton}, falls sie monoton wachsend oder fallend ist.
+\end{definition}
+
+\begin{satz}{3.13}{}
+Jede monotone Folge konvergiert eigentlich oder uneigentlich in $\overline{\R}$.
+\end{satz}
+\begin{beweis}
+O.\,B.\,d.\,A.\ sei $(a_n)$ monoton wachsend. Es sei $a = \sup\{a_n\mid n\in\N\}$.\\
+(1) Sei $a = \infty$. Sei $M>0$ beliebig. Definition von Supremum $\Rightarrow$ $\exists\, n\in\N$ mit $a_n>M$ $\overset{\text{Monotonie}}{\Longrightarrow}$ $a_m\ge a_n>M$ $\forall m\ge n$ $\Rightarrow$ $\lim\limits_{n\to\infty}a_n = +\infty$.\\
+(2) Sei $a\in\R$. Sei $\varepsilon>0$ beliebig. Dann ist $a-\varepsilon$ \textbf{keine} obere Schranke für $\{a_n\mid n\in\N\}$ $\Rightarrow$ $\exists\, n\in\N$, sodass $a-\varepsilon<a_n\le a$
+$\overset{\text{Monotonie}}{\Longrightarrow}$ $a-\varepsilon<a_n\le a_m\le a$ $\forall m\ge n$ $\Rightarrow$ $a_m\in U_\varepsilon(a)$ $\forall m\ge n$ $\Rightarrow$ $\lim\limits_{n\to\infty}a_n = a$.
+\end{beweis}
+\begin{ergaenzung}
+\textbf{Zu „$a = \infty$“:} Gemeint ist: $\{a_n\}$ ist nach oben unbeschränkt, man setzt dann $\sup = +\infty$ in $\overline\R$. Im Fall „monoton fallend“ nimmt man das Infimum, oder man wendet den Satz auf $(-a_n)$ an.\\
+Unter dem Beweis steht ohne Kommentar $a_n := n(-1)^n$, vermutlich als Beispiel dafür, dass man auf „monoton“ nicht verzichten kann: Diese Folge ist nicht monoton und konvergiert weder eigentlich noch uneigentlich (vgl.\ Beispiel~(2) nach Def.~3.10).
+\end{ergaenzung}
+
+\begin{korollar}{3.14}{}
+Jede beschränkte monotone Folge konvergiert in $\R$.
+\end{korollar}
+\begin{ergaenzung}
+\textbf{Warum:} Nach Satz~3.13 konvergiert die Folge in $\overline\R$, und der Grenzwert ist das Supremum (bzw.\ Infimum) der Folgenglieder. Bei einer beschränkten Folge ist das eine reelle Zahl (Fall (2) im Beweis).
+\end{ergaenzung}
+
+\begin{beispiel}{}{Heron-Verfahren}
+Sei $a\in\R$, $a>0$, beliebig. Sei $x_0\in\R$, $x_0>0$, beliebig. Dann konvergiert die Folge
+\[
+x_{n+1} = \frac12\Bigl(x_n+\frac a{x_n}\Bigr),\quad n\in\N_0,
+\]
+gegen $\sqrt a$.
+\end{beispiel}
+\begin{beweis}
+\textbf{Beh.~1:} $x_n^2\ge a$ $\forall n\in\N$, denn
+\[
+\begin{aligned}
+x_n^2-a &= \frac14\Bigl(x_{n-1}+\frac a{x_{n-1}}\Bigr)^2-a = \frac14x_{n-1}^2+\frac12a+\frac{a^2}{4x_{n-1}^2}-a\\
+&= \frac14x_{n-1}^2-\frac a2+\frac{a^2}{4x_{n-1}^2} = \frac14\Bigl(x_{n-1}-\frac a{x_{n-1}}\Bigr)^2\ge0 .
+\end{aligned}
+\]
+\textbf{Beh.~2:} $(x_n)$ ist monoton fallend, denn
+\[
+x_n-x_{n+1} = x_n-\frac12\Bigl(x_n+\frac a{x_n}\Bigr) = \frac12\Bigl(x_n-\frac a{x_n}\Bigr) = \frac12\cdot\frac{\overbrace{x_n^2-a}^{\ge0}}{\underbrace{x_n}_{>0}}
+\ \Rightarrow\ x_n-x_{n+1}\ge0 .
+\]
+\textbf{Beh.~3:} $(x_n)$ ist beschränkt, denn $x_n\le x_0$ und $x_n\ge\sqrt a$.
+
+$(x_n)$ ist konvergent. Der Grenzwert:
+\[
+0\le x = \lim_{n\to\infty}x_{n+1} = \lim_{n\to\infty}\frac12\Bigl(x_n+\frac a{x_n}\Bigr) = \frac12\Bigl(\lim_{n\to\infty}x_n+\frac a{\lim_{n\to\infty}x_n}\Bigr) = \frac12\Bigl(x+\frac ax\Bigr)
+\]
+$\Rightarrow$ $x^2 = \frac12(x^2+a)$ $\Leftrightarrow$ $x^2 = a$ $\Rightarrow$ $x = \sqrt a$.
+\end{beweis}
+\begin{ergaenzung}
+\textbf{Was im Beweis stillschweigend benutzt wird:}
+\begin{itemize}
+  \item $x_n>0$ für alle $n$ (Induktion: $x_0>0$, und aus $x_n>0$ folgt $x_{n+1} = \frac12(x_n+\frac a{x_n})>0$). Sonst dürfte man nicht durch $x_n$ teilen.
+  \item Beh.~1 gilt erst ab $n = 1$ (für $x_0$ muss $x_0^2\ge a$ nicht gelten). Deshalb ist die Folge erst \emph{ab $n = 1$} monoton fallend, und die obere Schranke ist sauber $x_n\le\max\{x_0,x_1\}$ (für $n\ge1$ sogar $x_n\le x_1$). Wenn $x_0<\sqrt a$ ist, gilt $x_1>x_0$, die Schranke „$x_n\le x_0$“ an der Tafel stimmt dann nicht.
+  \item $x_n\ge\sqrt a$ folgt aus $x_n^2\ge a$ und $x_n>0$. Damit ist auch $x\ge\sqrt a>0$ (Korollar~3.9 bzw.\ Satz~3.8), also darf man in Satz~3.7\,(3) bzw.\ (4) durch $x = \lim x_n$ teilen.
+  \item $\lim x_{n+1} = \lim x_n$: Eine um einen Index verschobene Folge hat denselben Grenzwert.
+  \item Aus $x^2 = a$ und $x>0$ folgt $x = \sqrt a$, die eindeutige positive Wurzel (Satz~2.20).
+\end{itemize}
+\textbf{Praktisch:} Das Verfahren konvergiert sehr schnell. Für $a = 2$, $x_0 = 1$: $x_1 = 1{,}5$, $x_2 = 1{,}41\overline{6}$, $x_3\approx1{,}414215686$, schon auf 5 Nachkommastellen genau ($\sqrt2\approx1{,}414213562$).
+\end{ergaenzung}
+
+\subsection*{3.2 \quad Der Satz von Bolzano-Weierstraß}
+
+\begin{definition}{3.15}{Teilfolge}
+Es sei $(a_n)$ eine Folge, $(n_k)_{k\in\N}$ sei eine streng monoton wachsende Folge mit $n_k\in\N$. Die Folge $(a_{n_k})_k$ heißt eine \textbf{Teilfolge} von $(a_n)$.
+\end{definition}
+
+\begin{beispiel}{}{}
+$\Bigl(\dfrac1{2k+1}\Bigr)_k$ ist eine Teilfolge von $\Bigl(\dfrac1n\Bigr)_n$.
+\end{beispiel}
+\begin{ergaenzung}
+Hier ist $n_k = 2k+1$, also werden nur die Glieder mit ungeradem Index ausgewählt: $\frac13,\frac15,\frac17,\dots$ Wichtig ist „streng monoton wachsend“: Die Reihenfolge bleibt erhalten, und kein Glied wird doppelt genommen. Daraus folgt $n_k\ge k$ für alle $k$ (Induktion).
+\end{ergaenzung}
+
+\luecke{Danach endet die Fotoserie. Der Satz von Bolzano-Weierstraß selbst ist nicht fotografiert.}
+
+\end{document}
