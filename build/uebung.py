@@ -317,6 +317,66 @@ Mit $a_n = \frac1n$, $b_n = (-1)^n$ ($|b_n| = 1$) folgt $\frac{(-1)^n}n\to0$.\\
 Zu $\varepsilon>0$ wähle $n_0\ge2$ mit $n_0-1>\frac2\varepsilon$. Für $n\ge n_0$: $\frac n{2^n}\le\frac2{n-1}\le\frac2{n_0-1}<\varepsilon$.'''},
   ]},
 
+ {'id': 'ana-monoton', 'course': 'ana', 'week': 8, 'title': r'''Monotone Folgen, uneigentliche Konvergenz, Teilfolgen''',
+  'intro': r'''Werkzeuge: Def.~3.10, Satz~3.11, Def.~3.12, Satz~3.13, Kor.~3.14, Def.~3.15. \emph{Faustregel:} Ist eine Folge monoton und beschränkt, ist sie konvergent (Kor.~3.14). Den Grenzwert findet man dann oft, indem man in der Rekursion auf beiden Seiten zum Limes übergeht.''',
+  'tasks': [
+   {'level': 1, 'title': r'''Monoton und beschränkt''',
+    'statement': r'''Zeigen Sie, dass die Folge $(a_n)$ mit $a_n = \frac n{n+1}$ streng monoton wachsend und beschränkt ist. Folgern Sie mit Korollar~3.14, dass $(a_n)$ konvergiert, und bestimmen Sie den Grenzwert.''',
+    'hint': r'''$a_{n+1}-a_n$ auf einen Bruch bringen. Für den Grenzwert durch $n$ kürzen (Satz~3.7).''',
+    'solution': r'''$a_{n+1}-a_n = \frac{n+1}{n+2}-\frac n{n+1} = \frac{(n+1)^2-n(n+2)}{(n+1)(n+2)} = \frac1{(n+1)(n+2)}>0$, also streng monoton wachsend.\\
+Beschränkt: $0<a_n<1$, da $0<n<n+1$. Nach Kor.~3.14 konvergiert $(a_n)$. Grenzwert: $a_n = \frac1{1+\frac1n}\to\frac1{1+0} = 1$ (Satz~3.7).'''},
+   {'level': 1, 'title': r'''Uneigentliche Konvergenz direkt''',
+    'statement': r'''Zeigen Sie mithilfe von Definition~3.10, dass $\lim\limits_{n\to\infty}\sqrt n = +\infty$ gilt.''',
+    'hint': r'''Zu $c\in\R$ ein $n_0$ mit $n_0>c^2$ wählen (Archimedes). Für $c\le0$ ist nichts zu tun. Monotonie der Wurzel: Lemma~2.21.''',
+    'solution': r'''Sei $c\in\R$. Ist $c\le0$, so gilt $\sqrt n\ge1>c$ für alle $n$, nimm $n_0 = 1$.\\
+Ist $c>0$, wähle $n_0\in\N$ mit $n_0>c^2$ (Archimedes). Für $n\ge n_0$ gilt $n>c^2$, also nach Lemma~2.21 (Kontraposition, beide Seiten $\ge0$) $\sqrt n>c$. Also $\sqrt n\to+\infty$.'''},
+   {'level': 2, 'title': r'''Zulässige Indexfolgen''',
+    'statement': r'''Es sei $(a_n)_{n\in\N}$ eine Folge. Für welche der folgenden Indexfolgen $(n_k)_{k\in\N}$ ist $(a_{n_k})_k$ im Sinne von Definition~3.15 eine Teilfolge von $(a_n)$? Begründen Sie Ihre Antwort.
+\begin{enumerate}[label=(\alph*)]
+\item $n_k = k^2$,
+\item $n_k = 2k-1$,
+\item $n_k = \lfloor k/2\rfloor+1$ (dabei ist $\lfloor x\rfloor$ die größte ganze Zahl $\le x$),
+\item $n_k = 2^k$.
+\end{enumerate}''',
+    'hint': r'''Def.~3.15 verlangt: $n_k\in\N$ und $(n_k)$ \emph{streng} monoton wachsend. Bei (c) die ersten Werte ausrechnen.''',
+    'solution': r'''(a) Ja: $(k+1)^2-k^2 = 2k+1>0$. (b) Ja: $n_{k+1}-n_k = 2>0$, und $2k-1\ge1$. (d) Ja: $2^{k+1} = 2\cdot2^k>2^k$.\\
+(c) Nein: $n_1 = 1$, $n_2 = 2$, $n_3 = 2$. Also ist $(n_k)$ nicht streng monoton wachsend; das Glied $a_2$ würde doppelt ausgewählt.'''},
+   {'level': 2, 'title': r'''Rechnen in $\overline\R$''',
+    'statement': r'''Man bestimme (mit Begründung durch Satz~3.11) die folgenden Grenzwerte in $\overline\R$:
+\begin{enumerate}[label=(\alph*)]
+\item $\displaystyle\lim_{n\to\infty}\frac{n^2+1}{n+1}$,
+\item $\displaystyle\lim_{n\to\infty}\bigl(2n-\sqrt n\bigr)$,
+\item $\displaystyle\lim_{n\to\infty}\frac1{n-n^2}$.
+\end{enumerate}''',
+    'hint': r'''Bei (b) steht zunächst „$\infty-\infty$“ da, das ist nicht definiert. Erst ausklammern, sodass ein Produkt entsteht. Für (b) braucht man $\sqrt n\to\infty$ (Stufe~1).''',
+    'solution': r'''(a) $\frac{n^2+1}{n+1} = n\cdot\frac{1+\frac1{n^2}}{1+\frac1n}$. Der zweite Faktor geht gegen $1$ (Satz~3.7), also nach Satz~3.11\,(3): $\infty\cdot1 = +\infty$.\\
+(b) $2n-\sqrt n = \sqrt n\,(2\sqrt n-1)$. Es gilt $\sqrt n\to\infty$ und $2\sqrt n-1\to2\cdot\infty-1 = \infty$ (Satz~3.11\,(1), (3)), also das Produkt $\to\infty\cdot\infty = +\infty$.\\
+(c) $n-n^2 = n(1-n)\to\infty\cdot(-\infty) = -\infty$, und $n-n^2\neq0$ für $n\ge2$, also für fast alle $n$. Nach Satz~3.11\,(4): $\frac1{n-n^2}\to\frac1{-\infty} = 0$.'''},
+   {'level': 3, 'title': r'''Kehrwert und $+\infty$''',
+    'statement': r'''Es sei $(a_n)$ eine Folge mit $a_n>0$ für alle $n\in\N$. Zeigen Sie:
+\[ \lim_{n\to\infty}a_n = +\infty\iff\lim_{n\to\infty}\frac1{a_n} = 0. \]
+Zeigen Sie außerdem an einem Beispiel, dass auf die Voraussetzung $a_n>0$ nicht verzichtet werden kann.''',
+    'hint': r'''„$\Rightarrow$“: Def.~3.10 mit $c = \frac1\varepsilon$. „$\Leftarrow$“: Für $c\le0$ ist nichts zu tun, für $c>0$ Def.~3.3 mit $\varepsilon = \frac1c$. Gegenbeispiel: Vorzeichen wechseln lassen.''',
+    'solution': r'''„$\Rightarrow$“: Sei $\varepsilon>0$. Zu $c := \frac1\varepsilon$ gibt es $n_0$ mit $a_n>\frac1\varepsilon$ für $n\ge n_0$. Dann $0<\frac1{a_n}<\varepsilon$, also $\bigl|\frac1{a_n}-0\bigr|<\varepsilon$.\\
+„$\Leftarrow$“: Sei $c\in\R$. Ist $c\le0$, gilt $a_n>0\ge c$ für alle $n$. Ist $c>0$, gibt es $n_0$ mit $\frac1{a_n}<\frac1c$ für $n\ge n_0$. Da $a_n>0$ und $c>0$, folgt $a_n>c$.\\
+Gegenbeispiel: $a_n = (-1)^n\,n$. Dann $\bigl|\frac1{a_n}\bigr| = \frac1n\to0$, aber $(a_n)$ ist nicht uneigentlich konvergent (Beispiel~(2) nach Def.~3.10).'''},
+   {'level': 3, 'title': r'''Rekursive Folge''',
+    'statement': r'''Die Folge $(x_n)$ sei rekursiv definiert durch
+\[ x_1 = 0,\qquad x_{n+1} = \frac{x_n^2+1}2\quad(n\in\N). \]
+Zeigen Sie, dass $(x_n)$ konvergiert, und bestimmen Sie den Grenzwert.''',
+    'hint': r'''Wie beim Heron-Verfahren: (1) $0\le x_n\le1$ per Induktion, (2) $x_{n+1}-x_n$ ist ein Quadrat (bis auf Faktor), (3) Kor.~3.14, (4) Grenzwertgleichung.''',
+    'solution': r'''(1) $0\le x_n\le1$ per Induktion: $x_1 = 0$. Gilt $0\le x_n\le1$, dann $0\le x_n^2\le1$, also $\frac12\le x_{n+1}\le1$.\\
+(2) $x_{n+1}-x_n = \frac{x_n^2-2x_n+1}2 = \frac{(x_n-1)^2}2\ge0$, also monoton wachsend.\\
+(3) Nach Kor.~3.14 existiert $x := \lim x_n$.\\
+(4) Da auch $x_{n+1}\to x$ (Indexverschiebung), liefert Satz~3.7: $x = \frac{x^2+1}2$, also $x^2-2x+1 = (x-1)^2 = 0$, d.\,h.\ $x = 1$.'''},
+   {'level': 4, 'title': r'''Monotone Folge mit konvergenter Teilfolge (Abgabe-Niveau)''',
+    'statement': r'''Es sei $(a_n)$ eine monoton wachsende Folge, und es gebe eine Teilfolge $(a_{n_k})_k$ mit $\lim\limits_{k\to\infty}a_{n_k} = a\in\R$. Zeigen Sie, dass dann auch $\lim\limits_{n\to\infty}a_n = a$ gilt.''',
+    'hint': r'''Benutze $n_k\ge k$ (Ergänzung zu Def.~3.15). Zeige zuerst $a_n\le a$ für alle $n$ (Kor.~3.9 bzw.\ Satz~3.8 auf die Teilfolge anwenden). Dann Kor.~3.14 und aus dem Beweis von Satz~3.13: Der Grenzwert ist $\sup\{a_n\}$.''',
+    'solution': r'''\textit{Schritt 1: $a_n\le a$ für alle $n$.} Sei $n\in\N$ fest. Für $k\ge n$ gilt $n_k\ge k\ge n$, also wegen Monotonie $a_n\le a_{n_k}$. Das gilt für fast alle $k$, also nach Satz~3.8 (mit der konstanten Folge $a_n$) $a_n\le\lim_k a_{n_k} = a$.\\
+\textit{Schritt 2:} $(a_n)$ ist nach oben durch $a$ und nach unten durch $a_1$ beschränkt und monoton, also konvergent (Kor.~3.14) mit Grenzwert $L = \sup\{a_n\mid n\in\N\}$ (Beweis von Satz~3.13). Da $a$ eine obere Schranke ist: $L\le a$.\\
+\textit{Schritt 3:} $a_{n_k}\le L$ für alle $k$, also nach Kor.~3.9 $a\le L$. Zusammen $L = a$.'''},
+  ]},
+
  {'id': 'lag-basis', 'course': 'lag', 'week': 6, 'title': r'''Basen und Dimension''',
   'intro': r'''Werkzeuge: Lemma~3.38, Prop.~3.39, Austauschsatz~3.40, Kor.~3.48. \emph{Faustregel:} Kennst du die Dimension, reicht \emph{eine} Eigenschaft (linear unabhängig \emph{oder} EZS).''',
   'tasks': [
@@ -368,6 +428,66 @@ Folgerung: Nach Kor.~3.49 ist $\dim U\le\dim V$. Wäre $\dim U = \dim V$, dann $
     'statement': r'''Seien $K$ ein Körper, $V$ ein $K$-Vektorraum, $(v_1,\dots,v_n)$ eine Basis von $V$ und $w = \sum_{i=1}^n\lambda_iv_i$ mit $\lambda_1\neq0$. Zeigen Sie, dass $(w,v_2,\dots,v_n)$ eine Basis von $V$ ist.''',
     'hint': r'''Lineare Unabhängigkeit zeigen: Ansatz $\mu w+\sum_{i\ge2}\mu_iv_i = 0$, $w$ einsetzen, nach $v_i$ sortieren. Dann Kor.~3.48\,c).''',
     'solution': r'''Sei $\mu w+\sum_{i=2}^n\mu_iv_i = 0$. Einsetzen: $\mu\lambda_1v_1+\sum_{i=2}^n(\mu\lambda_i+\mu_i)v_i = 0$. Da $(v_i)$ linear unabhängig: $\mu\lambda_1 = 0$, wegen $\lambda_1\neq0$ also $\mu = 0$, dann $\mu_i = 0$. Linear unabhängig mit $n = \dim V$ Vektoren, also Basis (Kor.~3.48\,c)).'''},
+  ]},
+
+ {'id': 'lag-zorn-rang', 'course': 'lag', 'week': 8, 'title': r'''Ordnungen, Zorn und Dimensionsformel''',
+  'intro': r'''Werkzeuge: Def.~3.52, Def.~3.54, Lemma von Zorn, Satz~3.56, Satz~3.61 (Rangsatz), Prop.~3.11 ($\varphi$ injektiv $\iff\Kern\varphi = 0$), Kor.~3.49. \emph{Faustregel:} Kennt man zwei der drei Zahlen $\dim\Kern\varphi$, $\dim\Bild\varphi$, $\dim V$, kennt man die dritte.''',
+  'tasks': [
+   {'level': 1, 'title': r'''Produktordnung''',
+    'statement': r'''Auf $\R^2$ sei die Relation
+\[ (x_1,y_1)\le(x_2,y_2)\ :\iff\ x_1\le x_2\ \text{und}\ y_1\le y_2 \]
+gegeben. Zeigen Sie, dass $\le$ eine partielle Ordnung ist. Ist sie eine totale Ordnung?''',
+    'hint': r'''Reflexiv, transitiv, antisymmetrisch jeweils komponentenweise auf die Ordnung von $\R$ zurückführen. Für „total“ zwei Punkte suchen, die sich „kreuzen“.''',
+    'solution': r'''Reflexiv: $x\le x$, $y\le y$. Transitiv: Aus $x_1\le x_2\le x_3$ und $y_1\le y_2\le y_3$ folgt $x_1\le x_3$, $y_1\le y_3$. Antisymmetrisch: Aus $x_1\le x_2$, $x_2\le x_1$ folgt $x_1 = x_2$, ebenso $y_1 = y_2$.\\
+Nicht total: $(1,0)\not\le(0,1)$ (da $1\not\le0$) und $(0,1)\not\le(1,0)$ (da $1\not\le0$).'''},
+   {'level': 1, 'title': r'''Rangsatz direkt''',
+    'statement': r'''Es sei
+\[ \varphi\colon\R^4\to\R^2,\quad\begin{pmatrix}x_1\\x_2\\x_3\\x_4\end{pmatrix}\mapsto\begin{pmatrix}x_1+x_2\\x_3+x_4\end{pmatrix}. \]
+Bestimmen Sie $\dim_\R\Bild\varphi$ und mit Satz~3.61 $\dim_\R\Kern\varphi$.''',
+    'hint': r'''Wie in Bsp.~3.62: Urbilder von $e_1$ und $e_2$ angeben.''',
+    'solution': r'''$\varphi(e_1) = \begin{pmatrix}1\\0\end{pmatrix}$, $\varphi(e_3) = \begin{pmatrix}0\\1\end{pmatrix}$. Also liegen beide Standardbasisvektoren von $\R^2$ im Bild, $\varphi$ ist surjektiv und $\dim\Bild\varphi = 2$. Nach Satz~3.61: $\dim\Kern\varphi = 4-2 = 2$.\\
+(Probe: $\Kern\varphi = \bigl\langle(1,-1,0,0)^T,(0,0,1,-1)^T\bigr\rangle$.)'''},
+   {'level': 2, 'title': r'''Maximal, aber nicht größtes''',
+    'statement': r'''Es sei $M = \{A\subseteq\{1,2,3\}\mid |A|\le2\}$, partiell geordnet durch $\subseteq$.
+\begin{enumerate}[label=\alph*)]
+\item Bestimmen Sie alle maximalen Elemente von $M$.
+\item Besitzt $M$ ein größtes Element, d.\,h.\ ein $G\in M$ mit $A\subseteq G$ für alle $A\in M$?
+\item Geben Sie eine Kette in $M$ mit drei Elementen an.
+\end{enumerate}''',
+    'hint': r'''Def.~3.54\,(c): $m$ maximal heißt, aus $m\subseteq X\in M$ folgt $m = X$. Ein größtes Element müsste alle einelementigen Mengen enthalten.''',
+    'solution': r'''a) Die zweielementigen Mengen $\{1,2\},\{1,3\},\{2,3\}$: Jede echte Obermenge hat $3$ Elemente, liegt also nicht in $M$. Mengen mit höchstens einem Element sind nicht maximal (z.\,B.\ $\{1\}\subsetneq\{1,2\}$, $\emptyset\subsetneq\{1\}$).\\
+b) Nein: Ein größtes $G$ müsste $\{1\},\{2\},\{3\}$ enthalten, also $G\supseteq\{1,2,3\}$, aber $|G|\le2$.\\
+c) $\emptyset\subseteq\{1\}\subseteq\{1,2\}$.'''},
+   {'level': 2, 'title': r'''Dimension verbietet''',
+    'statement': r'''Zeigen Sie mit Satz~3.61:
+\begin{enumerate}[label=\alph*)]
+\item Es gibt keine injektive $\R$-lineare Abbildung $\R^3\to\R^2$.
+\item Es gibt keine surjektive $\R$-lineare Abbildung $\R^2\to\R^3$.
+\end{enumerate}''',
+    'hint': r'''a) Injektiv heißt $\Kern = 0$ (Prop.~3.11). Wie groß wäre dann das Bild? b) $\dim\Bild\varphi\le\dim V$.''',
+    'solution': r'''a) Ist $\varphi\colon\R^3\to\R^2$ injektiv, so $\Kern\varphi = 0$ (Prop.~3.11), also $\dim\Bild\varphi = 3-0 = 3$. Aber $\Bild\varphi\subseteq\R^2$, also $\dim\Bild\varphi\le2$ (Kor.~3.49). Widerspruch.\\
+b) Für $\varphi\colon\R^2\to\R^3$ gilt $\dim\Bild\varphi = 2-\dim\Kern\varphi\le2<3 = \dim\R^3$, also $\Bild\varphi\neq\R^3$.'''},
+   {'level': 3, 'title': r'''Mit Parameter''',
+    'statement': r'''Für $t\in\R$ sei
+\[ \varphi_t\colon\R^3\to\R^3,\quad\begin{pmatrix}x\\y\\z\end{pmatrix}\mapsto\begin{pmatrix}x+y\\y+z\\x+tz\end{pmatrix}. \]
+Bestimmen Sie in Abhängigkeit von $t$ eine Basis von $\Kern\varphi_t$ sowie $\dim_\R\Bild\varphi_t$. Für welche $t$ ist $\varphi_t$ surjektiv?''',
+    'hint': r'''Kern: Aus den ersten beiden Gleichungen $x$ und $z$ durch $y$ ausdrücken, in die dritte einsetzen. Fallunterscheidung. Dann Satz~3.61 und Kor.~3.49.''',
+    'solution': r'''$\varphi_t(x,y,z)^T = 0$: Aus $x+y = 0$, $y+z = 0$ folgt $x = -y$, $z = -y$. Dritte Gleichung: $-y-ty = -(1+t)y = 0$.\\
+\textit{Fall $t\neq-1$:} $y = 0$, also $\Kern\varphi_t = 0$ (Basis: leere Familie), $\dim\Bild\varphi_t = 3-0 = 3$. Nach Kor.~3.49 ist $\Bild\varphi_t = \R^3$, also surjektiv.\\
+\textit{Fall $t = -1$:} $y$ beliebig, $\Kern\varphi_{-1} = \bigl\langle(-1,1,-1)^T\bigr\rangle$ mit Basis $\bigl((-1,1,-1)^T\bigr)$, $\dim\Bild\varphi_{-1} = 3-1 = 2$, nicht surjektiv.\\
+Also: $\varphi_t$ surjektiv $\iff t\neq-1$.'''},
+   {'level': 3, 'title': r'''Warum eine Kette?''',
+    'statement': r'''Im Beweis von Satz~3.56 wird gezeigt, dass die Vereinigung einer \emph{Kette} $N\subseteq M$ wieder in $M$ liegt. Zeigen Sie an einem Beispiel, dass dies für beliebige Teilmengen von $M$ falsch ist: Geben Sie einen $\R$-Vektorraum $V$, eine Familie $(w_j)_{j\in J}$ (mit $I = \emptyset$) und $A,B\in M$ an mit $A\cup B\notin M$.''',
+    'hint': r'''Mit $I = \emptyset$ ist $M = \{A\subseteq J\mid(w_j)_{j\in A}\text{ linear unabhängig}\}$. Im $\R^2$ sind drei Vektoren immer linear abhängig.''',
+    'solution': r'''$V = \R^2$, $J = \{1,2,3\}$, $w_1 = e_1$, $w_2 = e_2$, $w_3 = e_1+e_2$. Dann $A = \{1,2\}\in M$ und $B = \{3\}\in M$ (ein Vektor $\neq0$). Aber $A\cup B = J\notin M$, da $w_1+w_2-w_3 = 0$.\\
+\textit{Bemerkung:} $A$ und $B$ sind bzgl.\ $\subseteq$ nicht vergleichbar, $\{A,B\}$ ist also keine Kette. Genau das nutzt der Beweis aus.'''},
+   {'level': 4, 'title': r'''Rang einer Komposition (Abgabe-Niveau)''',
+    'statement': r'''Seien $K$ ein Körper, $U,V,W$ $K$-Vektorräume, $U$ und $V$ endlich erzeugt, und $\varphi\colon U\to V$, $\psi\colon V\to W$ $K$-linear. Zeigen Sie
+\[ \dim_K\Bild(\psi\circ\varphi)\le\min\bigl\{\dim_K\Bild\varphi,\ \dim_K\Bild\psi\bigr\}. \]''',
+    'hint': r'''$\Bild(\psi\circ\varphi) = \psi(\Bild\varphi)\subseteq\Bild\psi$. Für die erste Abschätzung Satz~3.61 auf die Einschränkung $\psi|_{\Bild\varphi}\colon\Bild\varphi\to W$ anwenden.''',
+    'solution': r'''Nach Satz~3.61 sind $\Bild\varphi$ und $\Bild\psi$ endlich erzeugt. Es gilt $\Bild(\psi\circ\varphi) = \{\psi(\varphi(u))\mid u\in U\} = \psi(\Bild\varphi)$.\\
+\textit{Erste Abschätzung:} $\chi := \psi|_{\Bild\varphi}\colon\Bild\varphi\to W$ ist linear mit $\Bild\chi = \psi(\Bild\varphi)$. Satz~3.61: $\dim\Bild\chi = \dim\Bild\varphi-\dim\Kern\chi\le\dim\Bild\varphi$.\\
+\textit{Zweite Abschätzung:} $\psi(\Bild\varphi)$ ist ein Unterraum des endlich erzeugten $\Bild\psi$, also nach Kor.~3.49 $\dim\psi(\Bild\varphi)\le\dim\Bild\psi$.'''},
   ]},
 ]
 
