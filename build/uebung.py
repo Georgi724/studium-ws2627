@@ -375,6 +375,27 @@ Zeigen Sie, dass $(x_n)$ konvergiert, und bestimmen Sie den Grenzwert.''',
     'solution': r'''\textit{Schritt 1: $a_n\le a$ für alle $n$.} Sei $n\in\N$ fest. Für $k\ge n$ gilt $n_k\ge k\ge n$, also wegen Monotonie $a_n\le a_{n_k}$. Das gilt für fast alle $k$, also nach Satz~3.8 (mit der konstanten Folge $a_n$) $a_n\le\lim_k a_{n_k} = a$.\\
 \textit{Schritt 2:} $(a_n)$ ist nach oben durch $a$ und nach unten durch $a_1$ beschränkt und monoton, also konvergent (Kor.~3.14) mit Grenzwert $L = \sup\{a_n\mid n\in\N\}$ (Beweis von Satz~3.13). Da $a$ eine obere Schranke ist: $L\le a$.\\
 \textit{Schritt 3:} $a_{n_k}\le L$ für alle $k$, also nach Kor.~3.9 $a\le L$. Zusammen $L = a$.'''},
+   {'level': 1, 'title': r'''Häufungswerte ablesen''',
+    'statement': r'''Man bestimme alle Häufungswerte der Folge $(a_n)$ mit
+\[ a_n = (-1)^n+\frac1n \]
+sowie $\limsup\limits_{n\to\infty}a_n$ und $\liminf\limits_{n\to\infty}a_n$.''',
+    'hint': r'''Gerade und ungerade Indizes getrennt betrachten (Satz~3.17).''',
+    'solution': r'''Für gerade $n$ gilt $a_n = 1+\frac1n\to1$, für ungerade $n$ gilt $a_n = -1+\frac1n\to-1$. Nach Satz~3.17 sind $1$ und $-1$ Häufungswerte. Weitere gibt es nicht: Jede Teilfolge enthält unendlich viele gerade oder unendlich viele ungerade Indizes, und ein Häufungswert $a\neq\pm1$ hätte eine Umgebung, in der nur endlich viele Glieder liegen.\\
+Nach Satz~3.19\,(4) ist $\limsup a_n = 1$ (größter Häufungswert) und $\liminf a_n = -1$ (kleinster).'''},
+   {'level': 2, 'title': r'''$\limsup$ mit der Definition''',
+    'statement': r'''Es sei $a_n = (-1)^n\bigl(1+\frac1n\bigr)$. Man bestimme $b_n = \sup\{a_k\mid k\ge n\}$ und berechne damit $\limsup\limits_{n\to\infty}a_n$ nach Def.~3.18.''',
+    'hint': r'''Das Supremum des Rests ab $n$ wird vom ersten geraden Index $k\ge n$ angenommen.''',
+    'solution': r'''Für gerade $k$ ist $a_k = 1+\frac1k>0$, für ungerade $k$ ist $a_k<0$. Die positiven Werte fallen in $k$. Also ist $b_n = 1+\frac1n$ für gerades $n$ und $b_n = 1+\frac1{n+1}$ für ungerades $n$. Damit
+\[ \limsup_{n\to\infty}a_n = \inf_n b_n = 1. \]'''},
+   {'level': 3, 'title': r'''Häufungswert aus Teilfolge''',
+    'statement': r'''Es sei $(a_n)$ eine Folge in $\R$ mit $a_{2n}\to a$ und $a_{2n+1}\to a$. Zeigen Sie, dass $(a_n)$ gegen $a$ konvergiert.''',
+    'hint': r'''Zu $\varepsilon>0$ zwei Schwellen $N_1$ (gerade Indizes) und $N_2$ (ungerade Indizes) wählen und das Maximum nehmen.''',
+    'solution': r'''Sei $\varepsilon>0$. Es gibt $N_1$ mit $|a_{2n}-a|<\varepsilon$ für $n\ge N_1$ und $N_2$ mit $|a_{2n+1}-a|<\varepsilon$ für $n\ge N_2$. Setze $n_0 := 2\max(N_1,N_2)+1$. Ist $m\ge n_0$, so ist $m = 2n$ oder $m = 2n+1$ mit $n\ge\max(N_1,N_2)$, also $|a_m-a|<\varepsilon$.'''},
+   {'level': 4, 'title': r'''Beschränkt mit einem Häufungswert (Abgabe-Niveau)''',
+    'statement': r'''Es sei $(a_n)$ eine beschränkte Folge, die genau einen Häufungswert $a$ besitzt. Zeigen Sie, dass $(a_n)$ gegen $a$ konvergiert.''',
+    'hint': r'''Satz~3.19\,(4): $\limsup$ und $\liminf$ sind Häufungswerte. Oder indirekt: Liegen unendlich viele Glieder außerhalb von $U_\varepsilon(a)$, so bilden sie eine beschränkte Teilfolge.''',
+    'solution': r'''Da $(a_n)$ beschränkt ist, sind $\limsup a_n$ und $\liminf a_n$ reelle Zahlen und nach Satz~3.19\,(4) Häufungswerte. Also $\limsup a_n = \liminf a_n = a$.\\
+Sei $\varepsilon>0$. Wegen $\limsup a_n = a$ gibt es $n_1$ mit $b_n = \sup\{a_k\mid k\ge n\}<a+\varepsilon$ für $n\ge n_1$, also $a_k<a+\varepsilon$ für $k\ge n_1$. Wegen $\liminf a_n = a$ gibt es analog $n_2$ mit $a_k>a-\varepsilon$ für $k\ge n_2$. Für $k\ge\max(n_1,n_2)$ gilt $|a_k-a|<\varepsilon$.'''},
   ]},
 
  {'id': 'lag-basis', 'course': 'lag', 'week': 6, 'title': r'''Basen und Dimension''',
@@ -488,6 +509,18 @@ Also: $\varphi_t$ surjektiv $\iff t\neq-1$.'''},
     'solution': r'''Nach Satz~3.61 sind $\Bild\varphi$ und $\Bild\psi$ endlich erzeugt. Es gilt $\Bild(\psi\circ\varphi) = \{\psi(\varphi(u))\mid u\in U\} = \psi(\Bild\varphi)$.\\
 \textit{Erste Abschätzung:} $\chi := \psi|_{\Bild\varphi}\colon\Bild\varphi\to W$ ist linear mit $\Bild\chi = \psi(\Bild\varphi)$. Satz~3.61: $\dim\Bild\chi = \dim\Bild\varphi-\dim\Kern\chi\le\dim\Bild\varphi$.\\
 \textit{Zweite Abschätzung:} $\psi(\Bild\varphi)$ ist ein Unterraum des endlich erzeugten $\Bild\psi$, also nach Kor.~3.49 $\dim\psi(\Bild\varphi)\le\dim\Bild\psi$.'''},
+   {'level': 1, 'title': r'''Summe und Schnitt''',
+    'statement': r'''Es seien $U = \langle e_1,e_2\rangle_\R$ und $W = \langle e_2,e_3\rangle_\R$ im $\R^3$. Bestimmen Sie $U+W$ und $U\cap W$ und überprüfen Sie Prop.~3.70.''',
+    'hint': r'''$U+W$ wird von $e_1,e_2,e_3$ erzeugt.''',
+    'solution': r'''$U+W = \langle e_1,e_2,e_3\rangle = \R^3$, also $\dim(U+W) = 3$. $U\cap W = \langle e_2\rangle$: Ein Vektor in $U$ hat dritte Koordinate $0$, einer in $W$ erste Koordinate $0$. Probe: $3 = 2+2-1$.'''},
+   {'level': 2, 'title': r'''Komplement angeben''',
+    'statement': r'''Es sei $U = \Bigl\langle\begin{pmatrix}1\\1\\0\end{pmatrix}\Bigr\rangle_\R\subseteq\R^3$. Geben Sie ein Komplement $W$ von $U$ an und begründen Sie, dass es eines ist.''',
+    'hint': r'''Prop.~3.73: Basis von $U$ zu einer Basis von $\R^3$ ergänzen. Welche Dimension muss $W$ haben?''',
+    'solution': r'''$W = \langle e_2,e_3\rangle$. Es gilt $\bigl((1,1,0)^T,e_2,e_3\bigr)$ ist eine Basis von $\R^3$ (aus $\lambda(1,1,0)+\mu e_2+\nu e_3 = 0$ folgt $\lambda = 0$, dann $\mu = \nu = 0$; drei linear unabhängige Vektoren in $\R^3$). Wie im Beweis von Prop.~3.73 folgt $U+W = \R^3$ und $U\cap W = 0$. Probe: $\dim W = 3-1 = 2$.'''},
+   {'level': 3, 'title': r'''Zwei Unterräume im $\R^4$''',
+    'statement': r'''Es seien $U,W\subseteq\R^4$ Unterräume mit $\dim U = 3$ und $\dim W = 2$. Zeigen Sie, dass $U\cap W\neq0$ gilt. Welche Werte kann $\dim(U\cap W)$ annehmen?''',
+    'hint': r'''Prop.~3.70 und $\dim(U+W)\le4$.''',
+    'solution': r'''Nach Prop.~3.70 gilt $\dim(U\cap W) = 3+2-\dim(U+W)\ge5-4 = 1$, also $U\cap W\neq0$. Außerdem $\dim(U\cap W)\le\dim W = 2$. Beide Werte kommen vor: $U = \langle e_1,e_2,e_3\rangle$, $W = \langle e_3,e_4\rangle$ liefert $1$; $W = \langle e_1,e_2\rangle\subseteq U$ liefert $2$.'''},
   ]},
 ]
 
