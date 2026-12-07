@@ -1,0 +1,136 @@
+\input{preamble}
+\setheader{Analysis 1 · WS 26/27}{Woche 7 · Freitag, 04.12.2026}
+\begin{document}
+\skripttitel{Analysis 1}{Woche 7, Freitag}{04.12.2026}{Häufungswerte · Teilfolgen (Satz 3.17) · $\Q$ liegt dicht · Limes superior und Limes inferior (Def.~3.18, Satz 3.19)}
+\quelle{8 Tafelfotos.}
+
+\subsection*{Häufungswerte}
+
+\begin{definition}{3.16}{Häufungswert}
+Es sei $(a_n)$ eine Folge in $\R$. Ein $a\in\R$ heißt \textbf{Häufungswert} (\textbf{Häufungspunkt}) von $(a_n)$, wenn es zu jedem $\varepsilon>0$ und jedem $n\in\N$ \underline{ein} $m\in\N$, $m>n$, gibt mit $a_m\in U_\varepsilon(a)$.
+\end{definition}
+\begin{bemerkung}{}{}
+In jeder $\varepsilon$-Umgebung von $a$ liegen \emph{unendlich viele} Folgenglieder!
+\end{bemerkung}
+\begin{beispiel}{}{}
+Sei $a_n = (-1)^n$. Dann sind $\pm1$ Häufungswerte.
+\end{beispiel}
+\begin{ergaenzung}
+\textbf{Häufungswert vs.\ Grenzwert.} Beim Grenzwert liegen in jeder $\varepsilon$-Umgebung \emph{fast alle} Folgenglieder (alle ab einem $n_0$). Beim Häufungswert reichen \emph{unendlich viele}. Die Folge darf zwischendurch immer wieder weglaufen. An der Tafel stand $a_n\in U_\varepsilon(a)$. Gemeint ist das Folgenglied mit dem neuen Index $m$, also $a_m$.
+\end{ergaenzung}
+
+\begin{satz}{3.17}{Häufungswerte und Teilfolgen}
+Die folgenden Aussagen über eine Folge $(a_n)$ und eine Zahl $a\in\R$ sind äquivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $a$ ist ein Häufungswert.
+  \item Es gibt eine Teilfolge $(a_{n_k})$ mit $\lim\limits_{k\to\infty}a_{n_k} = a$.
+\end{enumerate}
+\end{satz}
+\begin{beweis}
+(1)$\Rightarrow$(2): Zu beliebigen $(k,n)\in\N^2 := \N\times\N$ gibt es ein $N(k,n)\in\N$ mit $a_{N(k,n)}\in U_{1/k}(a)$ und $N(k,n)>n$. Definiere rekursiv:
+\[
+n_1 := N(1,1),\qquad n_{k+1} := N(k+1,n_k).
+\]
+Die Folge $(n_k)_{k\in\N}$ ist streng monoton wachsend, d.\,h.\
+\[
+\boxed{n_{k+1} = N(k+1,n_k)>n_k.}
+\]
+Es gilt $a_{n_k}\in U_{1/k}(a)$ für alle $k\in\N$ $\Rightarrow$ $\lim\limits_{k\to\infty}a_{n_k} = a$.
+
+(2)$\Rightarrow$(1): In jeder $\varepsilon$-Umgebung von $a$ liegen fast alle Folgenglieder der Teilfolge $(a_{n_k})$ $\Rightarrow$ $a$ ist ein Häufungswert der Teilfolge $(a_{n_k})$ $\Rightarrow$ $a$ ist ein Häufungswert der Folge $(a_n)$.
+\end{beweis}
+\begin{ergaenzung}
+\textbf{Idee von (1)$\Rightarrow$(2):} Man pickt nacheinander Folgenglieder, die immer näher an $a$ liegen: das erste in $U_1(a)$, das nächste \emph{weiter hinten} in $U_{1/2}(a)$, dann in $U_{1/3}(a)$ usw. „Weiter hinten“ ($N(k+1,n_k)>n_k$) sorgt dafür, dass wirklich eine Teilfolge entsteht. Das geht, weil es nach Def.~3.16 hinter jedem Index noch passende Glieder gibt.
+\end{ergaenzung}
+
+\begin{beispiel}{}{}
+\begin{enumerate}[label=(\arabic*)]
+  \item Sei $(a_n)$ konvergent mit Grenzwert $a$. Dann ist $a$ ein Häufungswert (eindeutig!).
+  \item Es sei $f\colon\N\to\Q$ eine Bijektion. Jede reelle Zahl ist ein Häufungspunkt dieser Folge.
+\end{enumerate}
+\end{beispiel}
+\begin{beweis}
+Zu (2): Sei $x\in\R$ beliebig. Ein beliebiges Intervall $(x-\varepsilon,x+\varepsilon)\subset\R$ enthält eine rationale Zahl, denn: Wähle ein $n\in\N$ mit $\frac1n<\varepsilon$. Betrachte $\bigl\{\frac kn\bigm|k\in\Z\bigr\}\subset\R$. Der Abstand zwischen $\frac kn$ und $\frac{k+1}n$ ist $\frac1n<\varepsilon$ $\Rightarrow$ $(x-\varepsilon,x+\varepsilon)$ enthält eine rationale Zahl.
+\end{beweis}
+\begin{ergaenzung}
+\textbf{Warum reicht das?} Für einen Häufungswert braucht man \emph{unendlich viele} Folgenglieder in $(x-\varepsilon,x+\varepsilon)$. Das Intervall enthält aber unendlich viele rationale Zahlen (man wendet das Argument auf immer kleinere Teilintervalle an). Da $f$ bijektiv ist, gehört jede davon zu einem anderen Index. Also liegen unendlich viele Folgenglieder im Intervall.\\
+Zu (1): „eindeutig“ heißt, eine konvergente Folge hat \emph{nur} den Grenzwert als Häufungswert. Jede Teilfolge konvergiert nämlich gegen denselben Grenzwert.
+\end{ergaenzung}
+
+\subsection*{Limes superior und Limes inferior}
+
+Es sei $(a_n)$ eine nach oben beschränkte Folge und
+\[
+b_n := \sup\{a_k\mid k\ge n\}\qquad\forall n\in\N.
+\]
+$\Rightarrow$ $b_n\ge b_{n+1}$, d.\,h.\ $(b_n)$ ist monoton fallend:
+\[
+\{k\in\N\mid k\ge n\}\supset\{k\in\N\mid k\ge n+1\}\ \Rightarrow\ \sup\{a_k\mid k\ge n\}\ge\sup\{a_k\mid k\ge n+1\},
+\]
+denn allgemein gilt $\sup\limits_{x\in A}f(x)\ge\sup\limits_{x\in B}f(x)$ für $B\subset A$.\\
+$\Rightarrow$ $(b_n)$ ist eine eigentlich oder uneigentlich konvergente Folge.
+\begin{ergaenzung}
+Monoton fallende Folgen konvergieren immer: gegen ihr Infimum, falls sie nach unten beschränkt sind, sonst gegen $-\infty$ („uneigentlich“). Genau dieser Grenzwert der $b_n$ ist der Limes superior.
+\end{ergaenzung}
+
+\begin{definition}{3.18}{Limes superior und Limes inferior}
+Unter dem \textbf{Limes superior} einer Folge $(a_n)$, $a_n\in\R$, versteht man den folgenden Punkt in $\overline\R$:
+\[
+\limsup_{n\to\infty}a_n = \varlimsup_{n\to\infty}a_n := \inf\bigl\{\sup\{a_k\mid k\ge n\}\bigm| n\in\N\bigr\},
+\]
+falls $(a_n)$ nach oben beschränkt ist, und
+\[
+\limsup_{n\to\infty}a_n = \varlimsup_{n\to\infty}a_n = \infty\quad\text{sonst.}
+\]
+Analog ist der \textbf{Limes inferior} definiert:
+\[
+\liminf_{n\to\infty}a_n = \varliminf_{n\to\infty}a_n := \sup\bigl\{\inf\{a_k\mid k\ge n\}\bigm| n\in\N\bigr\},
+\]
+falls $(a_n)$ nach unten beschränkt ist, und
+\[
+\liminf_{n\to\infty}a_n = \varliminf_{n\to\infty}a_n = -\infty\quad\text{sonst.}
+\]
+\end{definition}
+\begin{beispiel}{}{}
+$a_n = (-1)^n$, $n\in\N_0$ $\Rightarrow$ $b_n = \sup\{a_k\mid k\ge n\} = 1$ $\Rightarrow$ $\limsup\limits_{n\to\infty}a_n = 1$,\quad $c_n = \inf\{a_k\mid k\ge n\} = -1$ $\Rightarrow$ $\liminf\limits_{n\to\infty}a_n = -1$.
+\end{beispiel}
+\begin{ergaenzung}
+\textbf{Anschaulich:} $b_n$ ist die „Obergrenze des Rests ab $n$“. Je weiter man nach hinten geht, desto weniger Glieder bleiben übrig, also wird $b_n$ kleiner oder bleibt gleich. Der $\limsup$ ist der Wert, auf den sich diese Obergrenzen einpendeln. Er misst, wie weit die Folge \emph{auf Dauer} nach oben ausschlägt. Einzelne große Anfangswerte zählen nicht.
+\end{ergaenzung}
+
+\begin{satz}{3.19}{Eigenschaften von $\limsup$ und $\liminf$}
+Es sei $(a_n)$, $a_n\in\R$, eine Folge. Dann gilt:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\liminf\limits_{n\to\infty}a_n = -\limsup\limits_{n\to\infty}(-a_n)$.
+  \item $\limsup\limits_{n\to\infty}a_n = \infty$ $\iff$ $(a_n)$ ist nicht nach oben beschränkt.
+  \item $\limsup\limits_{n\to\infty}a_n = -\infty$ $\iff$ $(a_n)$ konvergiert gegen $-\infty$.
+  \item Ist $\limsup\limits_{n\to\infty}a_n = a\in\R$, so ist $a$ ein Häufungswert von $(a_n)$. Ist $a'$ ein weiterer Häufungswert von $(a_n)$, so gilt $a'<a$. Also ist $\limsup\limits_{n\to\infty}a_n$ der größte Häufungswert von $(a_n)$ und $\liminf\limits_{n\to\infty}a_n$ der kleinste Häufungswert von $(a_n)$.
+\end{enumerate}
+\end{satz}
+\begin{beweis}
+(1) folgt aus $\sup(-X) = -\inf(X)$.
+
+(2) klar.
+
+(3) „$\Leftarrow$“ klar.\\
+„$\Rightarrow$“: $\limsup\limits_{n\to\infty}a_n = -\infty$ $\Rightarrow$ $\lim\limits_{n\to\infty}b_n = -\infty$ mit $b_n = \sup\{a_k\mid k\ge n\}$ $\Rightarrow$ für jedes $M>0$ existiert ein $n\in\N$ mit $b_n<-M$ $\Rightarrow$ $a_k\le b_n<-M$ $\forall k\ge n$ $\Rightarrow$ $\lim\limits_{n\to\infty}a_n = -\infty$.
+
+(4) Es sei $\varepsilon>0$ beliebig. Es gibt ein $n_0\in\N$, sodass $b_n\in U_\varepsilon(a)$ $\forall n\ge n_0$. $(b_n)$ ist monoton fallend $\Rightarrow$
+\[
+\boxed{a\le b_n<a+\varepsilon\quad\forall n\ge n_0.}
+\]
+$b_n = \sup\{a_k\mid k\ge n\}$ $\Rightarrow$ zu jedem $n\in\N$ gibt es ein $k_n\in\N$, $k_n\ge n$, mit
+\[
+\boxed{b_n-\varepsilon<a_{k_n}\le b_n.}
+\]
+$\Rightarrow$ $a-\varepsilon\le b_n-\varepsilon<a_{k_n}\le b_n<a+\varepsilon$ $\forall n\ge n_0$\\
+$\Rightarrow$ $a_{k_n}\in U_\varepsilon(a)$ $\forall n\ge n_0$, d.\,h.\ $a$ ist ein Häufungswert von $(a_n)$.
+\end{beweis}
+\luecke{Der zweite Teil von (4) (jeder weitere Häufungswert $a'$ ist kleiner als $a$) wurde auf den Fotos nicht bewiesen.}
+\begin{ergaenzung}
+\textbf{Zum fehlenden Teil von (4), eigene Skizze:} Sei $a'$ ein Häufungswert. Dann liegen für jedes $n$ noch Folgenglieder beliebig nahe an $a'$ mit Index $\ge n$. Alle diese sind $\le b_n$, also folgt $a'\le b_n$ für jedes $n$ und damit $a'\le\inf_n b_n = a$. Für $a'\neq a$ gilt also $a'<a$.\\
+\textbf{Warum $a\le b_n$ in (4)?} Die $b_n$ fallen monoton gegen $a$, liegen also nie unter $a$.\\
+\textbf{Merke:} Eine beschränkte Folge konvergiert genau dann, wenn $\liminf = \limsup$ gilt, wenn sie also nur einen Häufungswert hat.
+\end{ergaenzung}
+
+\end{document}

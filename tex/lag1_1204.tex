@@ -1,0 +1,228 @@
+\input{preamble}
+\setheader{Lineare Algebra 1 · WS 26/27}{Woche 7 · Freitag, 04.12.2026}
+\begin{document}
+\skripttitel{Lineare Algebra 1}{Woche 7, Freitag}{04.12.2026}{Beweis des Rangsatzes · Rang · Kor.~3.64 (injektiv $\Leftrightarrow$ surjektiv) · direkte Summe · Summe von Unterräumen · Dimensionsformel für Unterräume · Komplemente}
+\quelle{10 Tafelfotos + 1 Foto einer Mitschrift (Def.~3.66).}
+
+\section*{Dimensionsformeln}
+
+\begin{satz}{3.61}{Rangsatz}
+Seien $V,W$ $K$-Vektorräume, $V$ endlich erzeugt, $\varphi\colon V\to W$ $K$-linear. Dann sind auch $\Kern(\varphi)$, $\Bild(\varphi)$ endlich erzeugt und es gilt:
+\[
+\boxed{\dim_K(\Kern\varphi)+\dim_K(\Bild\varphi) = \dim_K(V).}
+\]
+\end{satz}
+\begin{beweis}
+Nach Kor.~3.49 ist $\Kern(\varphi)$ endlich erzeugt. Wähle eine Basis $(v_1,\dots,v_k)$ von $\Kern(\varphi)$. Mit dem Basisergänzungssatz ergänzen wir diese zu einer Basis $(v_1,\dots,v_k,w_1,\dots,w_m)$ von $V$.\\
+\textit{Beh.: $(\varphi(w_1),\dots,\varphi(w_m))$ ist eine Basis von $\Bild(\varphi)$.}\\
+Also
+\[
+\dim_K(V) = k+m = \dim_K(\Kern\varphi)+\dim_K(\Bild\varphi),
+\]
+wie gewünscht.
+
+\textit{Beweis der Beh.} \textbf{EZS:} Sei $w\in\Bild(\varphi)\subseteq W$ beliebig. Dann gibt es ein $v\in V$ mit $\varphi(v) = w$. Dann gibt es $\lambda_1,\dots,\lambda_k,\mu_1,\dots,\mu_m\in K$ so, dass
+\[
+v = \lambda_1v_1+\dots+\lambda_kv_k+\mu_1w_1+\dots+\mu_mw_m .
+\]
+Da $\varphi(v_i) = 0$ für $i = 1,\dots,k$, folgt
+\[
+w = \varphi(v) = \mu_1\varphi(w_1)+\dots+\mu_m\varphi(w_m).\ \checkmark
+\]
+\textbf{Lineare Unabhängigkeit:} Seien $\mu_1,\dots,\mu_m\in K$ mit
+\[
+\mu_1\varphi(w_1)+\dots+\mu_m\varphi(w_m) = 0 .
+\]
+Dann folgt $\varphi\Bigl(\sum_{i=1}^m\mu_iw_i\Bigr) = 0$, d.\,h.\ $\sum_{i=1}^m\mu_iw_i\in\Kern(\varphi)$. Also gibt es $\lambda_1,\dots,\lambda_k\in K$ so, dass
+\[
+\sum_{i=1}^k\lambda_iv_i = \sum_{j=1}^m\mu_jw_j\iff\sum_{i=1}^k\lambda_iv_i+\sum_{j=1}^m(-\mu_j)w_j = 0 .
+\]
+Da $(v_1,\dots,v_k,w_1,\dots,w_m)$ linear unabhängig ist, sind alle $\lambda$'s und $\mu$'s Null. (Beh.) $\square$
+\end{beweis}
+\begin{ergaenzung}
+\textbf{Wo steckt „$\Bild\varphi$ endlich erzeugt“?} Das liefert der EZS-Teil der Behauptung: $\varphi(w_1),\dots,\varphi(w_m)$ erzeugen das Bild.\\
+\textbf{Der Trick:} Die Kern-Vektoren $v_i$ werden von $\varphi$ auf $0$ geschickt und fallen weg. Übrig bleiben genau die Bilder der Ergänzungsvektoren $w_j$, und die sind wieder linear unabhängig.
+\end{ergaenzung}
+
+\begin{definition}{3.63}{Rang}
+Sei $\varphi\colon V\to W$ $K$-linear, dann heißt
+\[
+\operatorname{rg}(\varphi) := \dim_K(\Bild\varphi)
+\]
+der \textbf{Rang} von $\varphi$.
+\end{definition}
+
+\begin{korollar}{3.64}{}
+Seien $V,W$ endlich erzeugte $K$-Vektorräume, $\varphi\colon V\to W$ $K$-linear. Gelte $\dim_K(V) = \dim_K(W)$. Dann sind äquivalent:
+\begin{enumerate}[label=\roman*)]
+  \item $\varphi$ ist injektiv,
+  \item $\varphi$ ist surjektiv,
+  \item $\varphi$ ist bijektiv,
+\end{enumerate}
+\begin{enumerate}[label=\roman*$'$)]
+  \item $\Kern(\varphi) = 0$,
+  \item $\operatorname{rg}(\varphi) = \dim_K(W)$.
+\end{enumerate}
+\end{korollar}
+\begin{beweis}
+(i)$\iff$(i$'$) ist Prop.~3.11.
+
+(ii)$\iff$(ii$'$): „$\Rightarrow$“ ist klar. „$\Leftarrow$“: Da $\dim_K(\Bild\varphi) \overset{\text{Def}}{=} \operatorname{rg}(\varphi) \overset{\text{Vor.}}{=} \dim_K(W)$, folgt dies aus Kor.~3.49.
+
+(i$'$)$\Rightarrow$(ii$'$):
+\[
+\operatorname{rg}(\varphi) = \dim_K(\Bild\varphi) \overset{\text{Ann.}}{=} \dim_K(\Kern\varphi)+\dim_K(\Bild\varphi) \overset{\text{Rangsatz}}{=} \dim_K(V) \overset{\text{Vor.}}{=} \dim_K(W).
+\]
+(ii)$\Rightarrow$(iii): Sei $\varphi$ surjektiv. Z.\,z.: $\varphi$ ist injektiv und damit auch bijektiv.
+\[
+\dim_K(\Kern\varphi) \overset{\text{Rangsatz}}{=} \dim_K(V)-\dim_K(\Bild\varphi) \overset{\varphi\text{ surj.}}{=} \dim_K(V)-\dim_K(W) \overset{\text{Vor.}}{=} 0 .
+\]
+Also ist $\varphi$ injektiv.
+\end{beweis}
+\begin{ergaenzung}
+\textbf{Ringschluss:} (i)$\Leftrightarrow$(i$'$)$\Rightarrow$(ii$'$)$\Leftrightarrow$(ii)$\Rightarrow$(iii)$\Rightarrow$(i). Der letzte Schritt ist trivial, weil bijektiv insbesondere injektiv heißt.\\
+\textbf{Warum ist das nützlich?} Bei gleicher Dimension muss man für „bijektiv“ nur \emph{eine} Hälfte zeigen, meistens $\Kern\varphi = 0$. Das ist oft eine kurze Rechnung, siehe Bsp.~3.65. Ohne die Voraussetzung $\dim V = \dim W$ ist das falsch: $\R^2\to\R^3$, $(x,y)\mapsto(x,y,0)$ ist injektiv, aber nicht surjektiv.
+\end{ergaenzung}
+
+\begin{beispiel}{3.65}{}
+Sei $\varphi\colon\R^2\to\R^2$, $\begin{pmatrix}x\\y\end{pmatrix}\mapsto\begin{pmatrix}x+y\\x-y\end{pmatrix}$. Dann ist $\Kern(\varphi) = 0$, denn $x-y = 0$ $\Rightarrow$ $x = y$, und $2x = 0$ $\Rightarrow$ $x = 0$.\\
+Rangsatz/Kor.~3.64 $\Rightarrow$ $\varphi$ bijektiv.
+\end{beispiel}
+
+\section*{Direkte Summen, Summen und Komplemente}
+
+\begin{definition}{3.66}{Direkte Summe}
+Seien $U,V$ $K$-Vektorräume. Die \textbf{direkte Summe} von $U$ und $V$, geschrieben $U\oplus V$, ist $U\times V$ mit komponentenweiser Addition und Skalarmultiplikation.
+\end{definition}
+\begin{beispiel}{}{}
+$K\oplus K = K^2$, \quad $K^3\oplus K^5\cong K^8$.
+\end{beispiel}
+Wir können $U$ (und analog $V$) mit dem $K$-Unterraum
+\[
+\{(u,0)\in U\oplus V\mid u\in U\}\subseteq U\oplus V
+\]
+identifizieren.
+
+\begin{prop}{3.67}{}
+Seien $U,V$ endlich erzeugte $K$-Vektorräume, dann gilt
+\[
+\dim_K(U\oplus V) = \dim_K(U)+\dim_K(V).
+\]
+\end{prop}
+\begin{beweis}
+Betrachte die $K$-lineare Abbildung (Projektion)
+\[
+\operatorname{pr}_V\colon U\oplus V\to V,\quad (u,v)\mapsto v .
+\]
+Es gilt $\Kern(\operatorname{pr}_V)\cong U$, $\Bild(\operatorname{pr}_V) = V$.\\
+Rangsatz $\Rightarrow$ $\dim_K(U\oplus V) = \dim_K(U)+\dim_K(V)$.
+\end{beweis}
+\begin{ergaenzung}
+$\Kern(\operatorname{pr}_V) = \{(u,0)\mid u\in U\}$ ist genau die oben identifizierte Kopie von $U$. Für den Rangsatz braucht man noch, dass $U\oplus V$ endlich erzeugt ist: Sind $u_1,\dots,u_k$ und $v_1,\dots,v_l$ Erzeugendensysteme, so erzeugen die $(u_i,0)$ und $(0,v_j)$ zusammen $U\oplus V$.
+\end{ergaenzung}
+
+\begin{definition}{3.68}{Summe von Unterräumen}
+Sei $V$ ein $K$-Vektorraum und seien $U,W\subseteq V$ $K$-Unterräume. Die \textbf{Summe} von $U$ und $W$ ist
+\[
+U+W := \langle U\cup W\rangle_K = \{u+w\mid u\in U,\ w\in W\},
+\]
+also ein $K$-Unterraum von $V$.
+\end{definition}
+\begin{ergaenzung}
+\textbf{Nicht verwechseln:} $U\cup W$ ist im Allgemeinen \emph{kein} Unterraum (zwei Geraden im $\R^2$: Die Summe zweier Vektoren liegt meist auf keiner der beiden). $U+W$ ist der kleinste Unterraum, der beide enthält. $U\oplus W$ (Def.~3.66) ist dagegen ein neuer Vektorraum aus Paaren, nicht unbedingt ein Unterraum von $V$.
+\end{ergaenzung}
+
+\begin{beispiel}{3.69}{}
+Sei $V = \R^3$, $U = \R\cdot e_1 = \langle e_1\rangle_\R$, $W = \R\begin{pmatrix}0\\2\\1\end{pmatrix}$.\\
+$U+W$ ist die von $e_1$ und $\begin{pmatrix}0\\2\\1\end{pmatrix}$ aufgespannte Ebene durch $0$.
+\end{beispiel}
+
+\begin{prop}{3.70}{Dimensionsformel für Untervektorräume}
+Sei $V$ ein endlich erzeugter $K$-Vektorraum, $U,W\subseteq V$ $K$-Unterräume. Dann gilt
+\[
+\boxed{\dim_K(U+W) = \dim_K(U)+\dim_K(W)-\dim_K(U\cap W).}
+\]
+\end{prop}
+\begin{beispiel}{}{}
+$V = \R^3$, $U,W\subseteq V$ zwei Ebenen, also $\dim_\R U = \dim_\R W = 2$. Es gilt $2\le\dim_\R(U+W)\le3$.
+
+
+\textbf{1.~Fall:} $\dim_\R(U+W) = 3$. Dann gilt also $\dim_\R(U\cap W) = 1$.
+
+\textbf{2.~Fall:} $\dim_\R(U+W) = 2$ $\iff$ $\dim_\R(U\cap W) = 2$ $\iff$ $U = W$.
+\end{beispiel}
+\begin{ergaenzung}
+Geometrisch: Zwei verschiedene Ebenen durch $0$ im $\R^3$ schneiden sich immer in einer Geraden ($\dim = 1$). Sie können nicht nur den Nullpunkt gemeinsam haben, denn dann wäre $\dim(U+W) = 4>3$.
+\end{ergaenzung}
+
+\begin{beweis}
+\textit{(von Prop.~3.70)} Es gibt eine kanonische $K$-lineare Abbildung
+\[
+\sigma\colon U\oplus W\to V,\quad (u,w)\mapsto u+w .
+\]
+Es gilt $\Bild(\sigma) = U+W\subseteq V$ und
+\[
+\Kern(\sigma) = \{(u,w)\in U\oplus W\mid u = -w\}
+\]
+und wir erhalten einen Isomorphismus
+\[
+U\cap W\xrightarrow{\ \cong\ }\Kern(\sigma),\quad u\mapsto(u,-u).
+\]
+Der Rangsatz liefert
+\[
+\dim_K(U+W)+\dim_K(U\cap W) = \dim_K(\Bild\sigma)+\dim_K(\Kern\sigma) = \dim_K(U\oplus W) \overset{3.67}{=} \dim_K(U)+\dim_K(W).
+\]
+\end{beweis}
+\begin{ergaenzung}
+\textbf{Warum $\Kern\sigma\cong U\cap W$?} Ist $u+w = 0$, so ist $u = -w$. Dann liegt $u$ in $U$ und (als $-w$) auch in $W$, also in $U\cap W$. Umgekehrt liefert jedes $u\in U\cap W$ das Paar $(u,-u)$ im Kern. Der Kern zählt also genau, wie viel „doppelt“ gezählt wird, wenn man $\dim U+\dim W$ rechnet.
+\end{ergaenzung}
+
+\begin{definition}{3.71}{Komplement}
+Sei $V$ ein $K$-Vektorraum, $U\subseteq V$ ein $K$-Unterraum. Ein $K$-Unterraum $W\subseteq V$ heißt \textbf{Komplement von $U$}, wenn die kanonische Abbildung
+\[
+\sigma\colon U\oplus W\to V,\quad (u,w)\mapsto u+w
+\]
+ein Isomorphismus ist.
+\end{definition}
+Konkret: $W$ ist Komplement von $U$ $\iff$
+\begin{itemize}
+  \item $U\cap W = 0$ \quad ($\iff\Kern(\sigma) = 0$),
+  \item $U+W = V$ \quad ($\iff\sigma$ surjektiv)
+\end{itemize}
+(vgl.\ obigen Beweis).
+
+\begin{beispiel}{3.72}{}
+Im $V = \R^3$ betrachte
+\[
+U = \langle e_1,e_2\rangle_\R,\qquad W = \Bigl\langle\begin{pmatrix}1\\0\\1\end{pmatrix}\Bigr\rangle_\R,\qquad W' = \Bigl\langle\begin{pmatrix}1\\1\\1\end{pmatrix},\begin{pmatrix}0\\1\\0\end{pmatrix}\Bigr\rangle_\R .
+\]
+$W$ ist ein Komplement von $U$, denn $W\cap U = \{0\}$ und
+\[
+\dim_\R(U+W) = \dim_\R(U)+\dim_\R(W) = 2+1 = 3 .
+\]
+Also $U+W = \R^3$.\\
+Da $U\cap W' = \R e_2\neq\{0\}$, ist $W'$ kein Komplement von $U$.
+\end{beispiel}
+\begin{ergaenzung}
+\textbf{Komplemente sind nicht eindeutig.} Zur Ebene $U = \langle e_1,e_2\rangle$ ist \emph{jede} Gerade durch $0$, die nicht in $U$ liegt, ein Komplement, z.\,B.\ auch $\langle e_3\rangle$. Bei $W'$ scheitert es schon an der Dimension: $2+2>3$, also kann $U\cap W'$ nicht $0$ sein.
+\end{ergaenzung}
+
+\begin{prop}{3.73}{}
+Sei $V$ ein $K$-Vektorraum, $U\subseteq V$ ein $K$-Unterraum. Dann besitzt $U$ ein Komplement. Ist $V$ endlich erzeugt, so gilt für jedes Komplement $W$ von $U$
+\[
+\dim_K(W) = \dim_K(V)-\dim_K(U).
+\]
+\end{prop}
+\begin{beweis}
+Wähle eine Basis $(u_i)_{i\in I}$ von $U$ und ergänze sie durch $(w_j)_{j\in J}$ zu einer Basis von $V$. Dann ist
+\[
+W = \langle w_j\mid j\in J\rangle_K
+\]
+ein Komplement von $U$: $U+W = V$, da $\bigl((u_i)_{i\in I},(w_j)_{j\in J}\bigr)$ eine Basis von $V$ ist, und $U\cap W = 0$ wegen der linearen Unabhängigkeit.\\
+Die Formel für die Dimension folgt aus 3.67.
+\end{beweis}
+\begin{ergaenzung}
+Die Existenz für beliebige (auch unendlich-dimensionale) $V$ benutzt den allgemeinen Basisergänzungssatz Kor.~3.58, also das Lemma von Zorn. Für die Formel: $\sigma\colon U\oplus W\to V$ ist ein Isomorphismus, also $\dim V = \dim(U\oplus W) = \dim U+\dim W$ nach 3.67.
+\end{ergaenzung}
+
+\end{document}
