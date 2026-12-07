@@ -181,7 +181,8 @@ function gridHTML(days, opts = {}) {
       ${inBreak(d) ? '<span class="dim small">vorlesungsfrei</span>' : ''}</div>`; }).join('');
   const cols = days.map(d => {
     const L = dayLayout(d);
-    const evs = lanes([...L.slots, ...L.blocks]).filter(e => e.end > GRID_S && e.start < GRID_E);
+    const fixes = L.slots.filter(e => e.kind === 'fix').map(e => `<div class="ev fixbar c-${e.s.course}" style="top:${(clampT(e.start) - GRID_S) / 60 * H - 9}px" title="${esc(e.s.note || '')}">⚑ ${esc(courseShort(e.s.course))} ${esc(e.s.type)} · ${hm(e.start)} s.t.${e.s.room ? ' · ' + esc(e.s.room) : ''}</div>`).join('');
+    const evs = lanes([...L.slots.filter(e => e.kind !== 'fix'), ...L.blocks]).filter(e => e.end > GRID_S && e.start < GRID_E);
     const body = evs.map(e => {
       const s0 = clampT(e.start), e0 = clampT(e.end);
       const top = (s0 - GRID_S) / 60 * H, h = Math.max(22, (e0 - s0) / 60 * H - 2);
@@ -196,7 +197,7 @@ function gridHTML(days, opts = {}) {
         <input type="checkbox" class="chk" data-task="${t.id}" ${done ? 'checked' : ''}><span class="evt">${esc(t.short)}</span><span class="evm">${hm(e.start)}–${hm(e.end)}</span>${href ? `<a class="evl" href="${href}" title="Öffnen">↗</a>` : ''}<button class="evx" data-rm="task" data-k="${t.id}" title="Zurück in die Seitenleiste">×</button><i class="rs"></i></div>`;
     }).join('');
     const now = iso(d) === td && nm > GRID_S && nm < GRID_E ? `<div class="nowline" style="top:${(nm - GRID_S) / 60 * H}px"></div>` : '';
-    return `<div class="daycol ${iso(d) === td ? 'today' : ''}" data-date="${iso(d)}" style="height:${(GRID_E - GRID_S) / 60 * H}px">${hours.map(h => `<div class="hl" style="top:${(h * 60 - GRID_S) / 60 * H}px;--hh:${H / 2}px"></div>`).join('')}${body}${now}</div>`;
+    return `<div class="daycol ${iso(d) === td ? 'today' : ''}" data-date="${iso(d)}" style="height:${(GRID_E - GRID_S) / 60 * H}px">${hours.map(h => `<div class="hl" style="top:${(h * 60 - GRID_S) / 60 * H}px;--hh:${H / 2}px"></div>`).join('')}${body}${fixes}${now}</div>`;
   }).join('');
   return `<div class="cal ${opts.single ? 'single' : ''}" style="--n:${days.length}">
     <div class="cal-h"><div class="gut"></div>${head}</div>
