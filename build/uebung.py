@@ -216,6 +216,116 @@ Zeigen Sie, dass jede Basis ein minimales Erzeugendensystem ist und, dass jedes 
     'approach': r'''„$\Rightarrow$“: Würde man ein $v_j$ weglassen und hätte noch ein EZS, dann wäre $v_j$ Linearkombination der anderen (Lemma~3.38\,b)). „$\Leftarrow$“: Wäre ein minimales EZS linear abhängig, kann man einen Vektor durch die anderen ausdrücken und weglassen.''',
     'pitfall': r'''Das ist genau Prop.~3.39 (a)$\Leftrightarrow$(c). Wenn ihr die schon habt, ist es nur eine Anwendung.'''},
   ]},
+ {'id': 'ana-b7', 'course': 'ana', 'title': 'Blatt 7', 'week': 8,
+  'topic': r'''Teilfolgen, Häufungswerte, rekursive Folgen, limsup/liminf''',
+  'tasks': [
+   {'nr': 'P1', 'typ': 'Präsenz', 'title': r'''Drei Teilfolgen''',
+    'statement': r'''Es sei $(x_n)_{n\in\N}$ eine Folge reeller Zahlen. Zeigen Sie, dass $(x_n)_{n\in\N}$ genau dann konvergiert, wenn die drei Teilfolgen
+\[ (x_{2n})_{n\in\N}\qquad(x_{2n-1})_{n\in\N}\qquad(x_{5n})_{n\in\N} \]
+konvergieren.
+
+Kann man in obiger Aussage die Teilfolge $(x_{5n})_{n\in\N}$ durch die Teilfolge $(x_{6n})_{n\in\N}$ ersetzen?''',
+    'needs': r'''Teilfolgen (Def.~3.15), Satz~3.17, Eindeutigkeit des Grenzwerts.''',
+    'approach': r'''Die Teilfolge $(x_{5n})$ enthält unendlich viele gerade \emph{und} unendlich viele ungerade Indizes. Damit müssen die Grenzwerte von $(x_{2n})$ und $(x_{2n-1})$ übereinstimmen. Bei $(x_{6n})$: Gibt es auch ungerade Indizes darin?''',
+    'pitfall': r'''Konvergieren gerade und ungerade Teilfolge, heißt das noch nicht, dass die Folge konvergiert. Erst gleiche Grenzwerte reichen.'''},
+   {'nr': 'P2', 'typ': 'Präsenz', 'title': r'''Häufungswerte bestimmen''',
+    'statement': r'''Bestimmen Sie die Häufungswerte der folgenden Folgen:
+\begin{enumerate}[label=(\alph*)]
+\item \[ a_n = \begin{cases}\frac1{2^k} & \text{falls } n = 2k-1\\[2pt] \frac{2^k-1}{2^k} & \text{falls } n = 2k.\end{cases} \]
+\item \[ a_n = \frac12,\frac13,\frac23,\frac14,\frac24,\frac34,\dots,\frac1k,\frac2k,\dots\frac{k-1}k,\frac1{k+1},\dots . \]
+\end{enumerate}''',
+    'needs': r'''Def.~3.16, Satz~3.17, Beweis zu Bsp.~(2) vom 04.12. ($\Q$ dicht).''',
+    'approach': r'''(a) Ungerade und gerade Indizes getrennt. (b) Welche Zahlen kommen vor? Alle rationalen Zahlen in $(0,1)$, und zwar jede unendlich oft.''',
+    'pitfall': r'''Bei (b) sind auch $0$ und $1$ Häufungswerte, obwohl sie nie angenommen werden.'''},
+   {'nr': 'P3', 'typ': 'Präsenz', 'title': r'''Heron für $k$-te Wurzeln''',
+    'statement': r'''Sei $a\in\R$, $a>0$ und $k\in\N$, $k\geqslant2$. Sei $x_0\in\R$, $x_0>0$. Die Folge $(x_n)$ sei durch
+\[ x_{n+1} = \frac1k\Bigl((k-1)x_n+\frac a{x_n^{k-1}}\Bigr),\quad n\in\N_0 \]
+gegeben. Beweisen Sie, dass die Folge $(x_n)$ konvergent ist und bestimmen Sie ihren Grenzwert.
+
+\emph{Hinweis:} Zeigen Sie, dass die Folge für $n\geqslant1$ monoton fallend ist.''',
+    'needs': r'''Monotone, beschränkte Folgen konvergieren; Bernoulli-Ungleichung; Heron-Verfahren (Di 01.12.).''',
+    'approach': r'''Erst $x_n^k\ge a$ für $n\ge1$ zeigen (Bernoulli), daraus $x_{n+1}\le x_n$. Grenzwert $x$ erfüllt $x = \frac1k((k-1)x+a/x^{k-1})$.''',
+    'pitfall': r'''Vor dem Einsetzen in die Grenzwertgleichung zeigen, dass der Grenzwert $>0$ ist.'''},
+   {'nr': 'H4', 'typ': 'Abgabe', 'title': r'''Konvergenz über Häufungspunkte''',
+    'statement': r'''Zeigen Sie, dass eine Folge reeller Zahlen genau dann konvergiert, wenn sie beschränkt ist und genau einen Häufungspunkt besitzt.
+
+Zeigen Sie durch Angabe eines Gegenbeispiel, dass auf die Beschränktheit nicht verzichtet werden kann.''',
+    'needs': r'''Def.~3.16, Satz~3.17, Def.~3.18, Satz~3.19\,(4), konvergente Folgen sind beschränkt.''',
+    'approach': r'''„$\Rightarrow$“: Beschränktheit kennst du; jede Teilfolge hat denselben Grenzwert. „$\Leftarrow$“: Bei beschränkten Folgen sind $\limsup$ und $\liminf$ reelle Häufungswerte (Satz~3.19\,(4)). Was folgt, wenn es nur einen gibt? Dann $\varepsilon$-Argument mit $b_n$ und $c_n$. Gegenbeispiel: eine Folge, die auf jeder zweiten Stelle nach $\infty$ läuft.''',
+    'pitfall': r'''Satz~3.19\,(4) gilt nur für $\limsup a_n\in\R$. Deshalb braucht man die Beschränktheit. Beim Gegenbeispiel prüfen, dass es wirklich \emph{genau einen} Häufungspunkt hat ($\infty$ zählt nicht, Häufungswerte liegen in $\R$).'''},
+   {'nr': 'H5', 'typ': 'Abgabe', 'title': r'''Mittelwert-Rekursion''',
+    'statement': r'''Es seien $a,b\in\R$ reelle Zahlen. Die Folge $(a_n)_{n\in\N_0}$ sei wie folgt definiert:
+\[ a_0 := a\qquad a_1 := b\qquad a_n := \frac12(a_{n-1}+a_{n-2}),\quad n\geqslant2. \]
+Zeigen Sie, dass die Folge $(a_n)_{n\in\N}$ konvergiert und bestimmen Sie Ihren Grenzwert.
+
+\emph{Hinweis:} Finden Sie eine geschlossene Formel für $a_n-a_{n-1}$.''',
+    'needs': r'''Vollständige Induktion, geometrische Summe, Grenzwertsätze (Sätze~3.6, 3.7).''',
+    'approach': r'''$a_n-a_{n-1} = -\frac12(a_{n-1}-a_{n-2})$. Daraus $a_n-a_{n-1} = (-\frac12)^{n-1}(b-a)$. Dann $a_n = a+\sum_{j=1}^n(a_j-a_{j-1})$ als geometrische Summe schreiben und $n\to\infty$.''',
+    'pitfall': r'''Die Formel für $a_n-a_{n-1}$ per Induktion beweisen, nicht nur an den ersten Gliedern ablesen. Zur Kontrolle: Der Grenzwert ist $\frac{a+2b}3$.'''},
+   {'nr': 'H6', 'typ': 'Abgabe', 'title': r'''$\liminf$ und $\limsup$ berechnen''',
+    'statement': r'''Bestimmen Sie $\liminf\limits_{n\to+\infty}x_n$ und $\limsup\limits_{n\to+\infty}x_n$ für die folgenden Folgen
+\begin{enumerate}[label=(\alph*)]
+\item \[ x_n := \frac n{1+n}\cos\Bigl(\frac{2\pi n}3\Bigr), \]
+\item \[ x_n := \frac{n^2(-1)^n}{1+n^2}+\sin\Bigl(\frac{\pi n}4\Bigr), \]
+\item \[ x_n := \sqrt[n]{1+2^{(-1)^nn}}. \]
+\end{enumerate}''',
+    'needs': r'''Def.~3.18, Satz~3.19\,(4) (größter/kleinster Häufungswert), Satz~3.17.''',
+    'approach': r'''Periodische Anteile: Restklassen von $n$ (mod $3$ bzw.\ mod $8$) getrennt betrachten. Auf jeder Restklasse konvergiert die Teilfolge. Die Grenzwerte sind die Häufungswerte, größter = $\limsup$, kleinster = $\liminf$. (c): gerade und ungerade $n$ trennen.''',
+    'pitfall': r'''Zeigen, dass es \emph{keine weiteren} Häufungswerte gibt: Die Restklassen überdecken alle $n$. Bei (c) für gerade $n$: $\sqrt[n]{1+2^n}$ zwischen $2$ und $\sqrt[n]2\cdot2$ einschachteln.'''},
+  ]},
+
+ {'id': 'lag-a7', 'course': 'lag', 'title': 'Abgabe 7', 'week': 8,
+  'topic': r'''Lineare Abbildungen auf Basen, Rangsatz, Ketten von Unterräumen''',
+  'tasks': [
+   {'nr': 'A.25', 'typ': 'Abgabe', 'title': r'''Lineare Fortsetzung''',
+    'statement': r'''Seien $K$ ein Körper und $V$ ein $K$-Vektorraum.
+
+Wir betrachten die Vektoren
+\[ v_1 = \begin{pmatrix}1\\2\\3\end{pmatrix},\quad v_2 = \begin{pmatrix}1\\0\\1\end{pmatrix},\quad v_3 = \begin{pmatrix}2\\2\\4\end{pmatrix} \]
+im $\R^3$. Seien $e_1,e_2,e_3,e_4$ die Standardbasisvektoren von $\R^4$.
+\begin{enumerate}[label=\alph*)]
+\item Gibt es eine lineare Abbildung $\varphi\colon\R^3\to\R^4$ mit $\varphi(v_1) = e_1$, $\varphi(v_2) = e_2$?
+\item Gibt es eine lineare Abbildung $\varphi\colon\R^3\to\R^4$ mit $\varphi(v_1) = e_1$, $\varphi(v_2) = e_2$, $\varphi(v_3) = e_3$?
+\end{enumerate}''',
+    'needs': r'''Lineare Abbildungen sind durch Werte auf einer Basis festgelegt (freier Vektorraum, Abschnitt 3.4), Basisergänzung (Kor.~3.48/3.58).''',
+    'approach': r'''Schau, wie $v_3$ mit $v_1,v_2$ zusammenhängt. (a): $v_1,v_2$ zu einer Basis ergänzen und den dritten Wert frei wählen. (b): Was muss $\varphi(v_3)$ wegen Linearität sein?''',
+    'pitfall': r'''Bei (a) erst zeigen, dass $(v_1,v_2)$ linear unabhängig ist. Sonst darf man die Werte nicht frei vorgeben.'''},
+   {'nr': 'A.26', 'typ': 'Abgabe', 'title': r'''Eindeutige Abhängigkeit''',
+    'statement': r'''Seien $K$ ein Körper und $V$ ein $K$-Vektorraum.
+
+Seien $n\in\N$ und $v_1,\dots,v_n\in V$ mit $\dim_K(\langle v_1,\dots,v_n\rangle_K) = n-1$. Es gibt also eine nicht-triviale Linearkombination
+\[ \sum_{i=1}^n\lambda_iv_i = 0. \]
+Zeigen Sie, dass es für jede weitere Linearkombination
+\[ \sum_{i=1}^n\mu_iv_i = 0 \]
+ein $c\in K$ gibt so, dass für alle $i = 1,\dots,n$ gilt $\mu_i = c\lambda_i$.''',
+    'needs': r'''Rangsatz (Satz~3.61), Kor.~3.48.''',
+    'approach': r'''Betrachte $\varphi\colon K^n\to V$, $(\alpha_i)\mapsto\sum\alpha_iv_i$. Bild und Kern bestimmen: $\dim\Bild\varphi = n-1$, also $\dim\Kern\varphi = 1$. $(\lambda_i)$ und $(\mu_i)$ liegen im Kern.''',
+    'pitfall': r'''$(\lambda_i)\neq0$ benutzen: Erst damit ist $(\lambda_i)$ eine Basis des eindimensionalen Kerns. $\mu = 0$ ist mit $c = 0$ abgedeckt.'''},
+   {'nr': 'A.27', 'typ': 'Abgabe', 'title': r'''Isomorphismen über $\F_p$''',
+    'statement': r'''Seien $K$ ein Körper und $V$ ein $K$-Vektorraum.
+
+Sei $p$ eine Primzahl, $K = \F_p$ und $\dim_{\F_p}V = n<\infty$. Wie viele Isomorphismen $V\to V$ gibt es?''',
+    'needs': r'''A.21 (Anzahl der Basen von $\F_p^n$), lineare Abbildungen durch Basisbilder festgelegt, Kor.~3.64.''',
+    'approach': r'''Fixiere eine Basis $(v_1,\dots,v_n)$. Ein Isomorphismus schickt sie auf eine Basis, und jede Basis kommt genau einmal vor. Also: Anzahl Isomorphismen = Anzahl (geordneter) Basen.''',
+    'pitfall': r'''Begründen, warum das Bild einer Basis unter einem Isomorphismus wieder eine Basis ist und umgekehrt. Das Ergebnis ist ein Produkt, keine Fakultät.'''},
+   {'nr': 'A.28', 'typ': 'Abgabe', 'title': r'''Aufsteigende Ketten''',
+    'statement': r'''Seien $K$ ein Körper und $V$ ein $K$-Vektorraum.
+
+\begin{enumerate}[label=\alph*)]
+\item Zeigen Sie, dass die beiden folgenden Aussagen äquivalent sind:
+\begin{enumerate}[label=\arabic*.]
+\item Jede aufsteigende Kette $U_1\subseteq U_2\subseteq U_3\subseteq\dots$ von $K$-Untervektorräumen von $V$ wird stationär, d.\,h.\ es existiert ein $n\in\N$ so, dass $U_j = U_n$ für alle $j\ge n$ gilt.
+\item $V$ ist ein endlich-dimensionaler $K$-Vektorraum.
+\end{enumerate}
+\item Sei $V$ endlich-dimensional. Zeigen Sie, dass
+\[ \dim_KV = \max\{n\in\N_0\mid\text{es gibt $K$-Unterräume }0\subsetneq U_1\subsetneq U_2\subsetneq\dots\subsetneq U_n\text{ in }V\}. \]
+Mit anderen Worten, die Dimension von $V$ ist gleich der maximalen Länge einer strikt aufsteigenden Kette von $K$-Unterräumen in $V$.
+\end{enumerate}''',
+    'needs': r'''Kor.~3.49 ($U\subseteq V$ und $\dim U = \dim V<\infty\Rightarrow U = V$), Basisergänzung, Def.~3.46.''',
+    'approach': r'''(a) 2.$\Rightarrow$1.: Dimensionen in der Kette sind monoton und beschränkt. 1.$\Rightarrow$2. indirekt: Ist $V$ nicht endlich erzeugt, wähle nacheinander $v_{k+1}\notin\langle v_1,\dots,v_k\rangle$. (b) „$\ge$“: $U_k = \langle v_1,\dots,v_k\rangle$ für eine Basis. „$\le$“: Bei jedem echten Schritt steigt die Dimension um mindestens $1$.''',
+    'pitfall': r'''Bei „$\le$“ in (b) brauchst du: $U\subsetneq W$ endlich-dimensional $\Rightarrow\dim U<\dim W$. Das ist Kor.~3.49, nicht automatisch.'''},
+  ]},
+
 ]
 
 LADDERS = [
@@ -387,15 +497,19 @@ Nach Satz~3.19\,(4) ist $\limsup a_n = 1$ (größter Häufungswert) und $\liminf
     'hint': r'''Das Supremum des Rests ab $n$ wird vom ersten geraden Index $k\ge n$ angenommen.''',
     'solution': r'''Für gerade $k$ ist $a_k = 1+\frac1k>0$, für ungerade $k$ ist $a_k<0$. Die positiven Werte fallen in $k$. Also ist $b_n = 1+\frac1n$ für gerades $n$ und $b_n = 1+\frac1{n+1}$ für ungerades $n$. Damit
 \[ \limsup_{n\to\infty}a_n = \inf_n b_n = 1. \]'''},
-   {'level': 3, 'title': r'''Häufungswert aus Teilfolge''',
-    'statement': r'''Es sei $(a_n)$ eine Folge in $\R$ mit $a_{2n}\to a$ und $a_{2n+1}\to a$. Zeigen Sie, dass $(a_n)$ gegen $a$ konvergiert.''',
-    'hint': r'''Zu $\varepsilon>0$ zwei Schwellen $N_1$ (gerade Indizes) und $N_2$ (ungerade Indizes) wählen und das Maximum nehmen.''',
-    'solution': r'''Sei $\varepsilon>0$. Es gibt $N_1$ mit $|a_{2n}-a|<\varepsilon$ für $n\ge N_1$ und $N_2$ mit $|a_{2n+1}-a|<\varepsilon$ für $n\ge N_2$. Setze $n_0 := 2\max(N_1,N_2)+1$. Ist $m\ge n_0$, so ist $m = 2n$ oder $m = 2n+1$ mit $n\ge\max(N_1,N_2)$, also $|a_m-a|<\varepsilon$.'''},
-   {'level': 4, 'title': r'''Beschränkt mit einem Häufungswert (Abgabe-Niveau)''',
-    'statement': r'''Es sei $(a_n)$ eine beschränkte Folge, die genau einen Häufungswert $a$ besitzt. Zeigen Sie, dass $(a_n)$ gegen $a$ konvergiert.''',
-    'hint': r'''Satz~3.19\,(4): $\limsup$ und $\liminf$ sind Häufungswerte. Oder indirekt: Liegen unendlich viele Glieder außerhalb von $U_\varepsilon(a)$, so bilden sie eine beschränkte Teilfolge.''',
-    'solution': r'''Da $(a_n)$ beschränkt ist, sind $\limsup a_n$ und $\liminf a_n$ reelle Zahlen und nach Satz~3.19\,(4) Häufungswerte. Also $\limsup a_n = \liminf a_n = a$.\\
-Sei $\varepsilon>0$. Wegen $\limsup a_n = a$ gibt es $n_1$ mit $b_n = \sup\{a_k\mid k\ge n\}<a+\varepsilon$ für $n\ge n_1$, also $a_k<a+\varepsilon$ für $k\ge n_1$. Wegen $\liminf a_n = a$ gibt es analog $n_2$ mit $a_k>a-\varepsilon$ für $k\ge n_2$. Für $k\ge\max(n_1,n_2)$ gilt $|a_k-a|<\varepsilon$.'''},
+   {'level': 3, 'title': r'''Gegen $+\infty$ mit $\liminf$''',
+    'statement': r'''Es sei $(a_n)$ eine Folge in $\R$. Zeigen Sie mithilfe von Satz~3.19:
+\[ \liminf_{n\to\infty}a_n = +\infty\iff(a_n)\text{ konvergiert gegen }+\infty. \]''',
+    'hint': r'''Satz~3.19\,(1) auf die Folge $(-a_n)$ anwenden und dann (3) benutzen.''',
+    'solution': r'''Nach Satz~3.19\,(1) ist $\liminf a_n = -\limsup(-a_n)$. Also gilt
+\[ \liminf a_n = +\infty\iff\limsup(-a_n) = -\infty\overset{3.19\,(3)}{\iff}-a_n\to-\infty\iff a_n\to+\infty. \]'''},
+   {'level': 4, 'title': r'''$\limsup$ einer Summe (Abgabe-Niveau)''',
+    'statement': r'''Es seien $(a_n)$ und $(b_n)$ beschränkte Folgen in $\R$. Zeigen Sie
+\[ \limsup_{n\to\infty}(a_n+b_n)\le\limsup_{n\to\infty}a_n+\limsup_{n\to\infty}b_n \]
+und geben Sie ein Beispiel an, in dem „$<$“ gilt.''',
+    'hint': r'''Für $k\ge n$ gilt $a_k+b_k\le\sup_{j\ge n}a_j+\sup_{j\ge n}b_j$. Dann Supremum über $k\ge n$ und $n\to\infty$. Beispiel: zwei Folgen, die sich gegenseitig ausgleichen.''',
+    'solution': r'''Setze $A_n := \sup_{k\ge n}a_k$, $B_n := \sup_{k\ge n}b_k$, $S_n := \sup_{k\ge n}(a_k+b_k)$. Für $k\ge n$ ist $a_k+b_k\le A_n+B_n$, also $S_n\le A_n+B_n$. Alle drei Folgen sind monoton fallend und beschränkt, also konvergent, mit Grenzwerten $\limsup(a_n+b_n)$, $\limsup a_n$, $\limsup b_n$ (Def.~3.18). Grenzübergang (Ungleichungen bleiben erhalten) liefert die Behauptung.\\
+Beispiel: $a_n = (-1)^n$, $b_n = (-1)^{n+1}$. Dann $a_n+b_n = 0$, also $\limsup(a_n+b_n) = 0<1+1 = 2$.'''},
   ]},
 
  {'id': 'lag-basis', 'course': 'lag', 'week': 6, 'title': r'''Basen und Dimension''',
