@@ -154,6 +154,30 @@ def main():
             lst.append(lec)
         lectures[c] = lst
 
+    # ---- Nachbereiten-Seiten (tex/nach/<lec-id>.tex)
+    NACH = {}
+    nfiles = sorted(glob.glob(SRC + '/nach/*.tex'))
+    allfiles += nfiles
+    for f in nfiles:
+        lid = os.path.basename(f)[:-4]; c = lid.split('-')[0]
+        s = open(f).read()
+        if '\\begin{document}' in s:
+            s = s[s.index('\\begin{document}') + 16: s.index('\\end{document}')]
+        bl = []
+        for bi, b in enumerate(parse_blocks(s)):
+            ob = {'kind': b['kind'], 'id': '%s-n%d' % (lid, bi)}
+            if b['kind'] in BOX:
+                ob['nr'] = b['nr']; ob['label'] = BOX[b['kind']]
+                ob['title'] = tex2html(b['title_tex']).replace('<p>', '').replace('</p>', '') if b['title_tex'].strip() else ''
+            elif b['kind'] == 'beweis':
+                ob['title'] = tex2html(b['title_tex']).replace('<p>', '').replace('</p>', '') if b['title_tex'] else 'Beweis'
+            elif b['kind'] == 'heading':
+                ob['level'] = b['level']; ob['html'] = add_xrefs(T.conv_inline(T.extract_math(b['tex'])), c)
+                bl.append(ob); continue
+            ob['html'] = add_xrefs(tex2html(b['tex']), c)
+            bl.append(ob)
+        NACH[lid] = bl
+
     # ---- techniques
     tech = {}
     for c in COURSES:
@@ -216,6 +240,7 @@ def main():
         if isinstance(x, dict):
             return {k: F(v) for k, v in x.items()}
         return x
+    NACH = F(NACH)
     raw_lectures = lectures
     import topics as TP
     topics, block_sec = {}, {}
@@ -273,10 +298,14 @@ def main():
             heads = [{'id': b['id'], 'level': b['level'], 'html': b['html']} for b in lec['blocks'] if b['kind'] == 'heading']
             m = {k: v for k, v in lec.items() if k != 'blocks'}
             m['items'] = items; m['heads'] = heads
+            m['nach'] = lec['id'] in NACH
             m['secs'] = list(dict.fromkeys(block_sec[b['id']] for b in lec['blocks']))
             meta[c].append(m)
             open('%s/data/lec/%s.js' % (SITE, lec['id']), 'w').write(
                 'window.__lec(%s,%s);' % (json.dumps(lec['id']), json.dumps(lec['blocks'], ensure_ascii=False, separators=(',', ':'))))
+    os.makedirs(SITE + '/data/nach', exist_ok=True)
+    for lid, bl in NACH.items():
+        open('%s/data/nach/%s.js' % (SITE, lid), 'w').write('window.__nach(%s,%s);' % (json.dumps(lid), json.dumps(bl, ensure_ascii=False, separators=(',', ':'))))
     data = {'built': datetime.datetime.now().strftime('%d.%m.%Y %H:%M'),
             'courses': {c: {k: v for k, v in m.items() if k != 'prefix'} for c, m in COURSES.items()},
             'lectures': meta, 'topics': topics, 'blockSec': block_sec, 'tech': tech, 'index': index, 'ueb': ueb, 'plan': sched, 'search': search}

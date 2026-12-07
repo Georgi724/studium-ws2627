@@ -1,0 +1,134 @@
+\section*{Der rote Faden}
+
+Heute ging es um eine einzige Frage: \textbf{Wie macht man aus einem Unterraum $U$ den Kern einer linearen Abbildung?} Die Antwort ist der \textbf{Quotientenraum} $V/U$. Man „klebt“ alle Vektoren zusammen, die sich nur um ein Element von $U$ unterscheiden. Am Ende steht der \textbf{Homomorphiesatz}: Jede lineare Abbildung ist im Kern (im wörtlichen Sinn) ein Quotient.
+
+Reihenfolge: Äquivalenzrelation $\sim$ $\to$ Klassen $v+U$ $\to$ Rechnen mit Klassen $\to$ Projektion $\operatorname{pr}$ $\to$ universelle Eigenschaft $\to$ Homomorphiesatz.
+
+\section*{1. Die Äquivalenzrelation: „gleich bis auf $U$“}
+
+\textbf{Die Idee.} Wir erklären zwei Vektoren für „gleich“, wenn ihr Unterschied in $U$ liegt:
+\[ v\sim w\iff v-w\in U. \]
+Man ignoriert also alles, was in Richtung $U$ passiert. Das ist genau wie bei den Restklassen modulo $n$ aus Kapitel 1: Dort war $a\sim b\iff a-b\in n\Z$. Jetzt ist $n\Z$ durch einen Unterraum $U$ ersetzt.
+
+\begin{beispiel}{}{Im $\R^2$}
+Sei $U = \R\cdot e_1$ die $x$-Achse. Dann gilt
+\[ \begin{pmatrix}3\\5\end{pmatrix}\sim\begin{pmatrix}-1\\5\end{pmatrix},\quad\text{denn die Differenz }\begin{pmatrix}4\\0\end{pmatrix}\text{ liegt auf der }x\text{-Achse.} \]
+Aber $\begin{pmatrix}3\\5\end{pmatrix}\not\sim\begin{pmatrix}3\\4\end{pmatrix}$. Zwei Vektoren sind also genau dann äquivalent, wenn sie dieselbe $y$-Koordinate haben. Die $x$-Koordinate wird „vergessen“.
+\end{beispiel}
+
+\textbf{Warum ist das eine Äquivalenzrelation?} Jede der drei Eigenschaften benutzt eine Unterraum-Eigenschaft von $U$:
+\begin{itemize}
+  \item reflexiv: $v-v = 0\in U$,
+  \item symmetrisch: $w-v = -(v-w)\in U$,
+  \item transitiv: $v-t = (v-w)+(w-t)\in U$.
+\end{itemize}
+Im Skript: Lemma~3.74.
+
+\section*{2. Die Klassen sind verschobene Kopien von $U$}
+
+Die Äquivalenzklasse von $v$ besteht aus allen Vektoren, die man von $v$ aus erreicht, wenn man ein Stück in Richtung $U$ geht:
+\[ v+U = \{v+u\mid u\in U\}. \]
+Das ist $U$, parallel verschoben um $v$. So etwas heißt \textbf{affiner Unterraum}.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\draw[->] (-2.5,0)--(3.5,0); \draw[->] (0,-1.5)--(0,2.6);
+\draw[thick] (-2.4,-1.2)--(3.2,1.6) node[right]{$U$};
+\draw[thick,densely dashed] (-2.4,-0.2)--(3.2,2.6) node[right]{$v+U$};
+\draw[thick,densely dashed] (-1.4,-1.7)--(3.4,0.7) node[right]{$v'+U$};
+\draw[->,thick] (0,0)--(0.4,1.2) node[left]{$v$};
+\end{tikzpicture}
+\end{center}
+
+Alle Klassen sind parallel, und jede Klasse enthält viele Vertreter: $v+U = w+U$ genau dann, wenn $v\sim w$. Wichtig: $v+U$ ist (außer für $v\in U$) \emph{kein} Unterraum, denn die $0$ liegt nicht drin.
+
+\begin{bemerkung}{}{Typischer Fehler}
+„$v+U$“ ist keine Addition von zwei Vektoren, sondern eine \emph{Menge}. Und man darf den Vertreter wechseln: $v+U = (v+u)+U$ für jedes $u\in U$.
+\end{bemerkung}
+
+\begin{beweis}[Kurz-Check: Ist $U = \R e_1\subseteq\R^2$ und $v = (2,3)^T$, wie sieht $v+U$ aus?]
+Die waagrechte Gerade $y = 3$. Jeder Vektor $(x,3)^T$ ist ein Vertreter, zum Beispiel $(0,3)^T$.
+\end{beweis}
+
+\section*{3. Mit Klassen rechnen: der Quotientenraum $V/U$}
+
+$V/U$ ist die Menge aller Klassen. Man rechnet mit Klassen, indem man mit Vertretern rechnet:
+\[ \overline v+\overline w := \overline{v+w},\qquad\lambda\cdot\overline v := \overline{\lambda v}. \]
+\textbf{Das Problem:} Eine Klasse hat viele Vertreter. Kommt immer dieselbe Klasse heraus, egal welche Vertreter man nimmt? Genau das heißt \textbf{wohldefiniert} (Prop.~3.75). Der Nachweis ist kurz: Unterscheiden sich die Vertreter um Elemente von $U$, dann auch die Summen, weil $U$ unter Addition abgeschlossen ist.
+
+\begin{beispiel}{}{Weiter im $\R^2$ mit $U = x$-Achse}
+Eine Klasse ist eine waagrechte Gerade, festgelegt durch ihre Höhe $y$. Addiert man die Geraden auf Höhe $3$ und Höhe $5$, so kommt die Gerade auf Höhe $8$ heraus, egal welche Punkte man auf den Geraden wählt. Also „ist“ $\R^2/U$ einfach $\R$: Jede Klasse entspricht ihrer Höhe.
+\end{beispiel}
+
+Die \textbf{Null} in $V/U$ ist die Klasse $\overline0 = 0+U = U$ selbst. Ein $\overline v$ ist genau dann null, wenn $v\in U$.
+
+\section*{4. Die Projektion und die Dimension}
+
+Die \textbf{kanonische Projektion} schickt jeden Vektor auf seine Klasse:
+\[ \operatorname{pr}\colon V\to V/U,\quad v\mapsto\overline v. \]
+Sie ist linear (so wurde das Rechnen ja definiert), surjektiv (jede Klasse hat einen Vertreter) und ihr Kern ist genau $U$. Damit ist die Frage vom Anfang beantwortet: \textbf{Jeder Unterraum ist ein Kern}, nämlich der von $\operatorname{pr}$.
+
+Mit dem Rangsatz folgt sofort (Bem.~3.76):
+\[ \dim(V/U) = \dim V-\dim U. \]
+Merkhilfe: Beim Übergang zu $V/U$ „vergisst“ man genau die $\dim U$ Richtungen von $U$.
+
+\begin{beweis}[Kurz-Check: $V = \R^3$, $U$ eine Ebene durch $0$. Was ist $\dim V/U$, und wie sehen die Elemente aus?]
+$\dim V/U = 3-2 = 1$. Die Elemente sind die zu $U$ parallelen Ebenen. Man kann sie durch eine Zahl beschreiben (zum Beispiel den „Abstand mit Vorzeichen“ von $U$).
+\end{beweis}
+
+\section*{5. Quotient und Komplement}
+
+Ein Komplement $W$ von $U$ (letzte Vorlesung) trifft \emph{jede} Klasse $v+U$ in genau einem Punkt. Bild dazu: $U$ ist eine Gerade, $W$ eine andere Gerade durch $0$, und jede Parallele zu $U$ schneidet $W$ genau einmal.
+
+Deshalb ist $\operatorname{pr}|_W\colon W\to V/U$ ein Isomorphismus (Bem.~3.77). Der Unterschied:
+\begin{itemize}
+  \item Das Komplement $W$ ist ein Unterraum \emph{in} $V$, aber es gibt viele davon, man muss eins wählen.
+  \item Der Quotient $V/U$ ist eindeutig, aber kein Unterraum von $V$, sondern ein neuer Raum aus Mengen.
+\end{itemize}
+
+\section*{6. Die universelle Eigenschaft: Abbildungen durch den Quotienten schieben}
+
+\textbf{Die Situation:} Eine lineare Abbildung $\varphi\colon V\to W$ schickt ganz $U$ auf $0$. Dann ist $\varphi$ auf jeder Klasse $v+U$ konstant, denn
+\[ \varphi(v+u) = \varphi(v)+\varphi(u) = \varphi(v). \]
+Also kann man $\varphi$ als Abbildung \emph{auf den Klassen} auffassen:
+\[ \overline\varphi(\overline v) := \varphi(v). \]
+Das ist Satz~3.78. Kurz: Was $U$ ignoriert, lässt sich über $V/U$ definieren. Und es gibt nur eine Möglichkeit, weil $\overline\varphi(\overline v) = \varphi(v)$ erzwungen ist.
+
+\begin{bemerkung}{}{Wohldefiniertheit verstehen}
+Beim Definieren auf Klassen ist immer die Frage: Was passiert, wenn ich einen anderen Vertreter nehme? Hier: $v' = v+u$ liefert $\varphi(v') = \varphi(v)$, also dasselbe Ergebnis. Wäre $\varphi|_U\neq0$, ginge das schief.
+\end{bemerkung}
+
+\section*{7. Der Homomorphiesatz}
+
+Nimmt man als $U$ den ganzen Kern von $\varphi$, dann wird $\overline\varphi$ sogar injektiv:
+\[ \overline\varphi\colon V/\Kern\varphi\xrightarrow{\ \cong\ }\Bild\varphi. \]
+In Worten: \textbf{Teilt man aus $V$ den Kern heraus, bleibt genau das Bild übrig.} Der Satz ist die „strukturelle“ Version des Rangsatzes: Wendet man auf beiden Seiten $\dim$ an, steht da $\dim V-\dim\Kern\varphi = \dim\Bild\varphi$.
+
+\begin{beispiel}{}{Aus der Vorlesung, ausführlich}
+$\varphi\colon\R^2\to\R$, $(x,y)\mapsto2x-y$. Der Kern ist die Gerade $y = 2x$, also $\R\cdot(1,2)^T$.
+\begin{itemize}
+  \item Die Klassen in $\R^2/\Kern\varphi$ sind die Parallelen zu $y = 2x$, also die Geraden $2x-y = c$.
+  \item $\overline\varphi$ schickt die Gerade $2x-y = c$ auf die Zahl $c$.
+  \item Jede Zahl $c$ kommt genau einmal vor. Also ist $\overline\varphi$ ein Isomorphismus $\R^2/\R(1,2)^T\cong\R$.
+\end{itemize}
+\end{beispiel}
+
+\begin{beweis}[Kurz-Check: Was liefert der Homomorphiesatz für $\varphi\colon\R^3\to\R^3$, $(x,y,z)\mapsto(x,y,0)$?]
+$\Kern\varphi$ ist die $z$-Achse, $\Bild\varphi$ ist die $xy$-Ebene. Also $\R^3/(z\text{-Achse})\cong xy$-Ebene: Man vergisst die Höhe, übrig bleibt der „Schatten“ auf dem Boden.
+\end{beweis}
+
+\section*{8. Homomorphismenräume}
+
+$\Hom_K(V,W)$ ist die Menge aller linearen Abbildungen $V\to W$. Man kann Abbildungen addieren und mit Skalaren multiplizieren (punktweise), also ist $\Hom_K(V,W)$ selbst ein Vektorraum. Prop.~3.80 sagt: Das Hintereinanderschalten $\circ$ verträgt sich mit dieser Addition, wie ein Distributivgesetz:
+\[ (\varphi+\varphi')\circ\psi = \varphi\circ\psi+\varphi'\circ\psi,\qquad\varphi\circ(\psi+\psi') = \varphi\circ\psi+\varphi\circ\psi'. \]
+\textbf{Der feine Unterschied:} Für die erste Formel reicht die Definition der Summe. Für die zweite braucht man, dass $\varphi$ linear ist: $\varphi(\psi(u)+\psi'(u)) = \varphi(\psi(u))+\varphi(\psi'(u))$.
+
+\section*{Das Wichtigste in fünf Sätzen}
+
+\begin{enumerate}
+  \item $v\sim w\iff v-w\in U$. Die Klassen sind die parallel verschobenen Kopien $v+U$.
+  \item $V/U$ ist der Raum dieser Klassen. Man rechnet mit Vertretern, und das ist wohldefiniert.
+  \item $\operatorname{pr}\colon V\to V/U$ ist surjektiv mit Kern $U$, also $\dim V/U = \dim V-\dim U$.
+  \item Verschwindet $\varphi$ auf $U$, so gibt es genau ein $\overline\varphi$ auf $V/U$ mit $\varphi = \overline\varphi\circ\operatorname{pr}$.
+  \item Homomorphiesatz: $V/\Kern\varphi\cong\Bild\varphi$.
+\end{enumerate}

@@ -1,0 +1,15 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{amsmath,amssymb,mathtools}\usepackage{xcolor}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,decorations.pathreplacing}
+\definecolor{defc}{HTML}{1F5FA8}\definecolor{satzc}{HTML}{B03A2E}\definecolor{bemc}{HTML}{5D6D7E}\definecolor{bspc}{HTML}{1E8449}\definecolor{ergc}{HTML}{B9770E}
+\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}\newcommand{\R}{\mathbb{R}}\newcommand{\C}{\mathbb{C}}\newcommand{\F}{\mathbb{F}}\newcommand{\K}{\mathbb{K}}
+\DeclareMathOperator{\Kern}{ker}\DeclareMathOperator{\Bild}{im}\DeclareMathOperator{\id}{id}
+\begin{document}
+\begin{tikzpicture}[scale=0.85]
+\draw[->] (-2.5,0)--(3.5,0); \draw[->] (0,-1.5)--(0,2.6);
+\draw[thick] (-2.4,-1.2)--(3.2,1.6) node[right]{$U$};
+\draw[thick,densely dashed] (-2.4,-0.2)--(3.2,2.6) node[right]{$v+U$};
+\draw[thick,densely dashed] (-1.4,-1.7)--(3.4,0.7) node[right]{$v'+U$};
+\draw[->,thick] (0,0)--(0.4,1.2) node[left]{$v$};
+\end{tikzpicture}
+\end{document}

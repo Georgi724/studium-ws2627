@@ -73,6 +73,14 @@ function loadLec(id) {
     const s = document.createElement('script'); s.src = `data/lec/${id}.js`; s.onerror = rej; document.head.appendChild(s);
   });
 }
+const NACH = {}; const npend = {};
+window.__nach = (id, blocks) => { NACH[id] = blocks; (npend[id] || []).forEach(f => f(blocks)); delete npend[id]; };
+function loadNach(id) {
+  if (NACH[id]) return Promise.resolve(NACH[id]);
+  return new Promise((res, rej) => { (npend[id] = npend[id] || []).push(res); if (npend[id].length > 1) return;
+    const s = document.createElement('script'); s.src = `data/nach/${id}.js`; s.onerror = rej; document.head.appendChild(s); });
+}
+const nachLink = l => l.nach ? `#/nach/${l.id}` : lecLink(l);
 const allLecs = c => D.lectures[c];
 const lecById = id => { for (const c in D.lectures) { const l = D.lectures[c].find(x => x.id === id); if (l) return l; } };
 const lecByDate = (c, date) => (D.lectures[c] || []).find(l => l.date === date);
@@ -84,7 +92,7 @@ const MINOR = new Set(['beispiel', 'bemerkung', 'notation']);
 const secLabel = s => (s.num ? s.num + ' ' : '') + s.title;
 
 /* ================= Router ================= */
-const routes = { hochladen: viewUpload, heute: viewHeute, woche: viewWoche, skript: viewSkript, ueben: viewUeben };
+const routes = { nach: viewNach, hochladen: viewUpload, heute: viewHeute, woche: viewWoche, skript: viewSkript, ueben: viewUeben };
 function route() {
   const h = location.hash.replace(/^#\/?/, '') || 'heute';
   const [name, ...args] = h.split('/');
@@ -412,7 +420,7 @@ function weiterHTML() {
   const W = weekOf(today()); if (!W) return '';
   const rows = ['ana', 'lag'].map(c => { const st = buildPath(W, c), k = st.findIndex(x => !stepDone(x)); if (k < 0) return ''; const s = st[k];
     const t = s.type === 'nach' ? `${s.lec.day} ${s.lec.dateLabel.slice(0, 6)}` : s.type === 'nachfehlt' ? 'Skript folgt' : s.ladder ? stripTags(s.t.title) : s.t ? `${s.t.nr}: ${stripTags(s.t.title)}` : s.title || '';
-    return `<a class="wt c-${c}" href="#/ueben/${W.mon}/${c}">${chip(c)}<span class="wt-t"><span class="dim">${STEP_T[s.type]}${s.t && s.t.level ? ' · L' + s.t.level : ''}</span> ${esc(t)}</span><span class="wt-p">${st.filter(stepDone).length}/${st.length}</span></a>`; }).join('');
+    return `<a class="wt c-${c}" href="${s.type === 'nach' ? nachLink(s.lec) : `#/ueben/${W.mon}/${c}`}">${chip(c)}<span class="wt-t"><span class="dim">${STEP_T[s.type]}${s.t && s.t.level ? ' · L' + s.t.level : ''}</span> ${esc(t)}</span><span class="wt-p">${st.filter(stepDone).length}/${st.length}</span></a>`; }).join('');
   return rows ? `<div class="nx-l">Weiter lernen</div>${rows}` : '';
 }
 function fotoHTML(d) {
@@ -680,8 +688,7 @@ function stepHTML(s, i, isCur) {
   let body = '';
   if (s.type === 'nach') {
     const l = s.lec;
-    body = `${head(`Vorlesung ${esc(l.dayLong)}, ${esc(l.dateLabel.slice(0, 6))}`, l.topics)}<div class="sb"><div class="content nach-body" data-lec="${l.id}"><div class="loading">Lade …</div></div>
-      <div class="reveal"><a class="btn sm ghost" href="${lecLink(l)}">Ganzes Skript mit Beweisen →</a><label class="sdone"><input type="checkbox" class="chk" data-lecdone="${l.id}" ${S.lec[l.id] ? 'checked' : ''}> nachgearbeitet</label></div></div>`;
+    return `<li class="${done ? 'done' : ''} ${isCur ? 'cur' : ''} st-nach"><a class="nrow" href="${nachLink(l)}"><span class="sn">${done ? '✓' : i + 1}</span><span class="sti">Vorlesung nachbereiten</span><span class="ssub">${esc(l.day)} ${esc(l.dateLabel.slice(0, 6))}</span><span class="nr-go">→</span></a></li>`;
   } else if (s.type === 'nachfehlt') {
     const d = parse(s.date), n = photoCount(s.course, s.date);
     body = `${head(`Vorlesung ${WDL[d.getDay()]}, ${pad(d.getDate())}.${pad(d.getMonth() + 1)}.`, n ? `📷 ${n} Fotos da · Skript folgt` : 'noch keine Fotos')}<div class="sb"><div class="nosheet">${n ? 'Die Fotos sind da, das Skript kommt bald.' : 'Für diese Vorlesung sind noch keine Tafelfotos hochgeladen.'} Sobald das Skript da ist, steht hier der Stoff zum Nachbereiten.</div>${n ? '' : '<div class="reveal"><a class="btn sm" href="#/hochladen">Fotos hochladen →</a></div>'}</div>`;
@@ -719,6 +726,25 @@ function bindPath(W, c) {
     if (!box.hidden) { box.hidden = true; b.textContent = 'Aufdecken'; return; }
     loadLec(lec).then(blocks => { const bl = blocks.find(x => x.id === bid); box.innerHTML = bl ? bl.html : '<span class="dim">nicht gefunden</span>'; box.hidden = false; b.textContent = 'Verdecken'; bindXrefs(box); });
   });
+}
+
+/* ================= Vorlesung nachbereiten ================= */
+function viewNach(lid) {
+  const l = lecById(lid); if (!l) { location.hash = '#/ueben'; return; }
+  const c = l.course, mon = weekMonIso(l.date);
+  const foot = () => `<div class="nach-foot"><a class="btn ghost" href="${lecLink(l)}">Im Skript nachlesen</a><label class="sdone big"><input type="checkbox" class="chk" id="nachDone" ${S.lec[l.id] ? 'checked' : ''}> nachgearbeitet</label><a class="btn" href="#/ueben/${mon}/${c}">Zurück zum Lernpfad →</a></div>`;
+  app.innerHTML = `<div class="nachpage c-${c}">
+    <a class="back" href="#/ueben/${mon}/${c}">← Lernpfad</a>
+    <div class="nach-h">${chip(c)}<span class="dim">Vorlesung ${esc(l.dayLong)}, ${esc(l.dateLabel)} · Woche ${l.week}</span></div>
+    <h1>Vorlesung nachbereiten</h1>
+    <div class="nach-topics">${l.topics}</div>
+    <div class="content nach-content" id="nachC">${l.nach ? '<div class="loading">Lade …</div>' : ''}</div>
+    ${foot()}</div>`;
+  const bindDone = () => { const cb = $('#nachDone'); if (cb) cb.onchange = () => markLec(l.id, cb.checked); };
+  bindDone();
+  if (!l.nach) { $('#nachC').innerHTML = `<div class="nosheet">Für diese Vorlesung gibt es noch keine ausführliche Nachbereitung. Im Skript steht der Stoff mit Beweisen.</div>`; return; }
+  loadNach(lid).then(bl => { const box = $('#nachC'); if (!box) return; box.innerHTML = bl.map(b => blockHTML(b, c)).join(''); bindXrefs(box); });
+  window.scrollTo(0, 0);
 }
 
 /* ================= Tafelfotos hochladen ================= */
