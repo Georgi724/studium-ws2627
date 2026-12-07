@@ -1,0 +1,131 @@
+\section*{Worum es in dieser Lektion geht}
+
+Diese Lektion beantwortet zwei Fragen: \textbf{Hat jeder Vektorraum eine Basis?} und \textbf{Haben alle Basen gleich viele Vektoren?} Beides ist „ja“, und daraus entsteht der Begriff \textbf{Dimension}. Für den Test sind vor allem die Folgerungen wichtig (Kor.~3.48 und 3.49), weil man mit ihnen sehr viele Aufgaben in einer Zeile löst. Abschnitte 3.5 und 3.6 im Skript.
+
+\begin{bemerkung}{}{Dein Ziel nach dieser Lektion}
+\begin{itemize}
+\item Austauschsatz, Basisauswahl- und Basisergänzungssatz in Worten erklären können.
+\item Die Definition der Dimension kennen und Dimensionen konkreter Räume bestimmen.
+\item Kor.~3.48 und Kor.~3.49 sicher anwenden: „zu viele“, „zu wenige“, „genau richtig viele“ Vektoren.
+\end{itemize}
+\end{bemerkung}
+
+\section*{1. Der Austauschsatz von Steinitz}
+
+\begin{satz}{3.40}{Austauschsatz von Steinitz}
+Sei $V$ endlich erzeugt, $(w_1,\dots,w_m)$ ein EZS und $(v_1,\dots,v_k)$ linear unabhängig. Dann gilt:
+\begin{enumerate}[label=\alph*)]
+\item Man kann einige der $w_j$ so auswählen, dass $(v_1,\dots,v_k,w_{j_1},\dots,w_{j_s})$ eine Basis ist.
+\item $k\le m$.
+\end{enumerate}
+\end{satz}
+
+\textbf{In Worten:} Eine linear unabhängige Familie lässt sich mit Vektoren aus einem EZS zu einer Basis auffüllen. Und: \textbf{Linear unabhängige Familien sind nie länger als Erzeugendensysteme.} Teil b) ist der eigentliche Kern, alles Weitere folgt daraus.
+
+\textbf{Die Beweisidee} (falls gefragt): Man nimmt die $w_j$ der Reihe nach dazu. Ist ein $w_j$ schon im Erzeugnis der bisherigen Vektoren, lässt man es weg (Lemma~3.38). Sonst nimmt man es auf, und die Familie bleibt linear unabhängig. Am Ende erzeugt die Familie alles, weil alle $w_j$ drin oder darstellbar sind.
+
+\textbf{Die drei direkten Folgerungen:}
+\begin{itemize}
+\item \textbf{Basisauswahlsatz} (Kor.~3.41): Aus jedem endlichen EZS kann man eine Basis auswählen.
+\item \textbf{Basisergänzungssatz} (Kor.~3.43): Jede linear unabhängige Familie (in endlich erzeugtem $V$) lässt sich zu einer Basis ergänzen.
+\item \textbf{Alle Basen gleich lang} (Kor.~3.45): Zwei Basen sind jeweils unabhängig und erzeugend. Mit Teil b) in beide Richtungen sind ihre Längen gleich.
+\end{itemize}
+
+\begin{beispiel}{}{Auswählen (Bsp.~3.42)}
+$(1,1),(-1,1),(0,1)$ erzeugen $\R^2$. Weil $\R^2$ zweidimensional ist, ist einer zu viel. Zum Beispiel ist $(1,1),(-1,1)$ schon eine Basis.
+\end{beispiel}
+
+\begin{beispiel}{}{Ergänzen (Bsp.~3.44)}
+$(1,1,0),(2,0,0)$ sind linear unabhängig im $\R^3$ und spannen die $xy$-Ebene auf. Jeder Vektor, der \emph{nicht} in dieser Ebene liegt, ergänzt sie zu einer Basis, zum Beispiel $e_3$ oder $(0,1,1)$ oder $(2,7,5)$.
+\end{beispiel}
+
+\section*{2. Dimension}
+
+\begin{definition}{3.46}{Dimension — wörtlich lernen}
+Ist $V$ endlich erzeugt, so heißt
+\[ \dim_K(V) := \text{Länge einer Basis von }V \]
+die \textbf{Dimension} von $V$. Das ist wohldefiniert, weil alle Basen gleich lang sind (Kor.~3.45). Ist $V$ nicht endlich erzeugt, schreibt man $\dim_K(V) = \infty$.
+\end{definition}
+
+\textbf{Die Dimensionen, die du auswendig wissen musst} (Bsp.~3.47):
+\begin{itemize}
+\item $\dim\{0\} = 0$, die Basis ist die leere Familie.
+\item $\dim_KK^n = n$, Basis $e_1,\dots,e_n$.
+\item $\dim_\C\C = 1$, aber $\dim_\R\C = 2$ (Basis $1,i$) und $\dim_\Q\C = \infty$. \textbf{Der Körper zählt mit!}
+\item $K^{(I)}$ mit unendlichem $I$ hat Dimension $\infty$.
+\end{itemize}
+
+\begin{bemerkung}{}{Wichtig für den Test: Dimension eines Lösungsraums bestimmen}
+\begin{enumerate}
+\item Gleichungen nach einigen Variablen auflösen, der Rest sind \textbf{freie Variablen}.
+\item Den allgemeinen Vektor als Kombination schreiben: „freie Variable mal fester Vektor“ für jede freie Variable.
+\item Diese festen Vektoren bilden eine Basis. Die Dimension ist die Anzahl der freien Variablen.
+\end{enumerate}
+\end{bemerkung}
+
+\begin{beispiel}{}{Durchgerechnet}
+$U = \{(x,y,z)\in\R^3\mid x+2y-z = 0\}$. Auflösen: $z = x+2y$, frei sind $x,y$.\\
+$(x,y,x+2y) = x(1,0,1)+y(0,1,2)$. Die beiden Vektoren sind linear unabhängig (erste bzw.\ zweite Koordinate). Also $\dim U = 2$: eine Ebene.
+\end{beispiel}
+
+\section*{3. Die Folgerungen, mit denen man im Test punktet}
+
+\begin{korollar}{3.48}{Zählen mit der Dimension — sehr wichtig!}
+Sei $\dim V = n$ und $(v_1,\dots,v_k)$ eine Familie in $V$.
+\begin{enumerate}[label=\alph*)]
+\item $k>n$ $\Rightarrow$ linear abhängig.
+\item $k<n$ $\Rightarrow$ kein EZS: $\langle v_1,\dots,v_k\rangle\subsetneq V$.
+\item $k = n$ und linear unabhängig $\Rightarrow$ Basis.
+\item $k = n$ und EZS $\Rightarrow$ Basis.
+\end{enumerate}
+\end{korollar}
+
+\textbf{Der Trick bei c) und d):} Wenn die Anzahl stimmt, muss man nur \emph{eine} der beiden Basis-Eigenschaften zeigen. Das spart im Test die Hälfte der Arbeit.
+
+\begin{korollar}{3.49}{Unterräume}
+Ist $V$ endlich-dimensional und $U\subseteq V$ ein Unterraum, so ist $U$ endlich erzeugt und $\dim U\le\dim V$. Gilt $\dim U = \dim V$, so ist $U = V$.
+\end{korollar}
+
+\begin{bemerkung}{}{Wichtig für den Test: Gleichheit von Unterräumen}
+Will man $U = W$ zeigen, reicht oft: $U\subseteq W$ und $\dim U = \dim W$ (endlich). Achtung: Im Unendlichdimensionalen ist das falsch (Bem.~3.50). $\langle e_i\mid i\ge2\rangle\subsetneq K^{(\N)}$, obwohl beide Dimension $\infty$ haben.
+\end{bemerkung}
+
+\begin{beispiel}{}{Vier typische Ein-Zeilen-Argumente}
+\begin{itemize}
+\item „Vier Vektoren im $\R^3$ sind linear abhängig.“ Kor.~3.48 a.
+\item „Zwei Vektoren erzeugen nie den $\R^3$.“ Kor.~3.48 b.
+\item „$(1,2),(3,4)$ ist eine Basis des $\R^2$.“ Sie sind linear unabhängig (kein Vielfaches voneinander), und es sind zwei. Kor.~3.48 c.
+\item „Eine Ebene $U\subseteq\R^3$, die eine andere Ebene $W$ enthält, ist gleich $W$.“ Kor.~3.49.
+\end{itemize}
+\end{beispiel}
+
+\section*{4. Unendlichdimensionale Räume: das Lemma von Zorn}
+
+Für nicht endlich erzeugte Räume funktioniert das Auffüllen Schritt für Schritt nicht mehr. Die Vorlesung benutzt dafür das \textbf{Lemma von Zorn}. Das musst du dazu wissen:
+
+\begin{itemize}
+\item \textbf{Partielle Ordnung} (Def.~3.52): reflexiv, transitiv, antisymmetrisch ($x\le y$ und $y\le x$ $\Rightarrow$ $x = y$). \textbf{Total}, wenn je zwei Elemente vergleichbar sind. Beispiel: $\subseteq$ auf $\mathcal P(X)$ ist partiell, aber nicht total (Bsp.~3.53).
+\item \textbf{Kette} (Def.~3.54): eine Teilmenge, auf der die Ordnung total ist. \textbf{Obere Schranke}: ein $m$ mit $x\le m$ für alle $x$ der Teilmenge. \textbf{Maximales Element}: ein $m$, über dem nichts Größeres liegt ($m\le x\Rightarrow m = x$). Maximal heißt nicht „größtes“!
+\item \textbf{Lemma von Zorn:} Ist $M\neq\emptyset$ partiell geordnet und hat jede Kette eine obere Schranke, so besitzt $M$ ein maximales Element.
+\end{itemize}
+
+\textbf{Die Anwendung} (Satz~3.56): Man ordnet die linear unabhängigen Familien zwischen $(v_i)$ und $(v_i)\cup(w_j)$ durch Inklusion. Die Vereinigung einer Kette ist eine obere Schranke. Zorn liefert eine maximale linear unabhängige Familie, und die ist nach Prop.~3.39 eine Basis.
+
+\textbf{Folgerungen:} \textbf{Jeder Vektorraum hat eine Basis} (Kor.~3.57), jede linear unabhängige Familie lässt sich ergänzen (Kor.~3.58), und je zwei Basen sind gleich lang (Satz~3.60). Aber: Zorn ist nicht konstruktiv. Man kann keine Basis von $K^{\N}$ konkret angeben (Bem.~3.59).
+
+\begin{beweis}[Kurz-Check: Ist in $(\N,\le)$ jede Kette nach oben beschränkt?]
+Nein: $\N$ selbst ist eine Kette ohne obere Schranke. Passend dazu hat $\N$ kein maximales Element.
+\end{beweis}
+
+\section*{Typische Fehler}
+
+\begin{itemize}
+\item $\dim_\R\C = 1$ schreiben. Über $\R$ braucht man $1$ und $i$.
+\item Bei Kor.~3.48 c/d vergessen, dass die Anzahl \emph{genau} $\dim V$ sein muss.
+\item Kor.~3.49 im Unendlichdimensionalen benutzen.
+\item „maximal“ und „größtes Element“ verwechseln.
+\end{itemize}
+
+\begin{bemerkung}{}{Das Wichtigste auf einen Blick}
+Unabhängige Familien sind höchstens so lang wie EZS. Alle Basen sind gleich lang, das ist die Dimension. Mehr als $n$ Vektoren sind abhängig, weniger als $n$ erzeugen nicht, genau $n$ unabhängige oder erzeugende sind eine Basis. $U\subseteq V$ mit gleicher endlicher Dimension heißt $U = V$. Jeder Vektorraum hat eine Basis (Zorn).
+\end{bemerkung}

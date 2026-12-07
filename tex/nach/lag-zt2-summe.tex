@@ -1,0 +1,120 @@
+\section*{Worum es in dieser Lektion geht}
+
+Wie hängen zwei Unterräume $U,W$ eines Vektorraums zusammen? Man kann sie \textbf{schneiden} ($U\cap W$) und \textbf{zusammenfassen} ($U+W$). Die Dimensionsformel sagt, wie die Dimensionen dabei zusammenpassen. Ein \textbf{Komplement} ist der Idealfall: $U$ und $W$ überlappen nicht und ergeben zusammen genau $V$. Außerdem gibt es die direkte Summe $U\oplus V$, einen neuen Raum aus Paaren. Abschnitt 3.8 im Skript.
+
+\begin{bemerkung}{}{Dein Ziel nach dieser Lektion}
+\begin{itemize}
+\item $U\oplus V$, $U+W$ und $U\cup W$ sicher unterscheiden.
+\item Die Dimensionsformel anwenden, auch als Abschätzung für $\dim(U\cap W)$.
+\item Ein Komplement angeben und nachweisen, dass es eines ist.
+\end{itemize}
+\end{bemerkung}
+
+\section*{1. Die direkte Summe $U\oplus V$}
+
+\begin{definition}{3.66}{Direkte Summe}
+Für $K$-Vektorräume $U,V$ ist die \textbf{direkte Summe} $U\oplus V$ die Menge $U\times V$ mit komponentenweiser Addition und Skalarmultiplikation:
+\[ (u,v)+(u',v') = (u+u',v+v'),\qquad\lambda(u,v) = (\lambda u,\lambda v). \]
+\end{definition}
+
+\textbf{Anschaulich:} Man legt zwei Räume „nebeneinander“. $K\oplus K = K^2$, $K^3\oplus K^5\cong K^8$. $U$ steckt darin als $\{(u,0)\}$, $V$ als $\{(0,v)\}$.
+
+\begin{prop}{3.67}{}
+Für endlich erzeugte $U,V$ gilt $\dim(U\oplus V) = \dim U+\dim V$.
+\end{prop}
+Beweis mit dem Rangsatz für die Projektion $\operatorname{pr}_V\colon(u,v)\mapsto v$: Sie ist surjektiv, ihr Kern ist $\{(u,0)\}\cong U$. Alternativ: Sind $u_1,\dots,u_k$ und $v_1,\dots,v_l$ Basen, so ist $(u_i,0),(0,v_j)$ eine Basis von $U\oplus V$.
+
+\section*{2. Die Summe zweier Unterräume}
+
+\begin{definition}{3.68}{Summe von Unterräumen — wörtlich lernen}
+Für Unterräume $U,W\subseteq V$ ist
+\[ U+W := \langle U\cup W\rangle_K = \{u+w\mid u\in U,\ w\in W\}. \]
+\end{definition}
+
+\textbf{Drei Dinge, die man nicht verwechseln darf:}
+\begin{itemize}
+\item $U\cup W$: nur die Vektoren, die in $U$ \emph{oder} $W$ liegen. Meistens \textbf{kein} Unterraum.
+\item $U+W$: alle Summen. Der \textbf{kleinste Unterraum}, der $U$ und $W$ enthält. Liegt in $V$.
+\item $U\oplus W$: Paare. Ein \textbf{neuer} Raum, liegt im Allgemeinen nicht in $V$.
+\end{itemize}
+
+\textbf{Praktisch:} Sind $U = \langle u_1,\dots,u_k\rangle$ und $W = \langle w_1,\dots,w_l\rangle$, so ist $U+W = \langle u_1,\dots,u_k,w_1,\dots,w_l\rangle$. Man wirft die Erzeuger zusammen.
+
+\begin{beispiel}{}{Bsp.~3.69}
+Im $\R^3$: $U = $ $x$-Achse, $W = \R(0,2,1)^T$. Dann ist $U+W$ die Ebene durch $0$, die beide Geraden enthält.
+\end{beispiel}
+
+\section*{3. Die Dimensionsformel}
+
+\begin{prop}{3.70}{Dimensionsformel — wörtlich lernen}
+Ist $V$ endlich erzeugt und sind $U,W\subseteq V$ Unterräume, dann gilt
+\[ \dim(U+W) = \dim U+\dim W-\dim(U\cap W). \]
+\end{prop}
+
+\textbf{Merkhilfe:} wie beim Zählen von Mengen, $|A\cup B| = |A|+|B|-|A\cap B|$. Was in beiden liegt, würde sonst doppelt gezählt.
+
+\textbf{Der Beweis in einem Satz:} Rangsatz für $\sigma\colon U\oplus W\to V$, $(u,w)\mapsto u+w$. Das Bild ist $U+W$, der Kern ist $\{(u,-u)\mid u\in U\cap W\}\cong U\cap W$, und $\dim(U\oplus W) = \dim U+\dim W$.
+
+\begin{bemerkung}{}{Wichtig für den Test: die Abschätzung}
+Wegen $U+W\subseteq V$ ist $\dim(U+W)\le\dim V$. Eingesetzt:
+\[ \dim(U\cap W)\ \ge\ \dim U+\dim W-\dim V. \]
+Damit beantwortet man „Schneiden sich $U$ und $W$ nicht-trivial?“ sofort.
+\end{bemerkung}
+
+\begin{beispiel}{}{Zwei Ebenen im $\R^3$}
+$\dim(U\cap W)\ge2+2-3 = 1$. Zwei Ebenen durch $0$ schneiden sich also immer mindestens in einer Geraden. Sind sie verschieden, dann genau in einer Geraden. Sind sie gleich, ist $U\cap W = U$.
+\end{beispiel}
+
+\begin{beispiel}{}{Durchgerechnet}
+$U = \langle(1,1,0)^T,(0,0,1)^T\rangle$, $W = \langle(1,0,0)^T,(0,1,1)^T\rangle$ im $\R^3$.\\
+$U+W$ enthält $(1,0,0)$, $(0,0,1)$ und $(0,1,1)-(0,0,1) = (0,1,0)$. Also $U+W = \R^3$ und $\dim(U\cap W) = 2+2-3 = 1$.\\
+Gemeinsamer Vektor: $a(1,1,0)+b(0,0,1) = (a,a,b)$ und $c(1,0,0)+d(0,1,1) = (c,d,d)$. Gleichsetzen: $c = a$, $d = a$, $b = a$. Zum Beispiel $(1,1,1)^T\in U\cap W$.
+\end{beispiel}
+
+\section*{4. Komplemente}
+
+\begin{definition}{3.71}{Komplement — wörtlich lernen}
+Ein Unterraum $W\subseteq V$ heißt \textbf{Komplement} von $U$, wenn die kanonische Abbildung
+\[ \sigma\colon U\oplus W\to V,\quad(u,w)\mapsto u+w \]
+ein Isomorphismus ist.
+\end{definition}
+
+\begin{bemerkung}{}{So prüft man es — das brauchst du im Test}
+$W$ ist Komplement von $U$ $\iff$ \textbf{$U\cap W = 0$} (das ist $\Kern\sigma = 0$) \textbf{und $U+W = V$} (das ist $\sigma$ surjektiv).\\
+Im Endlichdimensionalen reicht oft: $U\cap W = 0$ und $\dim U+\dim W = \dim V$. Dann folgt $U+W = V$ aus der Dimensionsformel und Kor.~3.49.
+\end{bemerkung}
+
+\textbf{Anschaulich:} Jeder Vektor $v\in V$ lässt sich \emph{eindeutig} als $v = u+w$ mit $u\in U$, $w\in W$ zerlegen. Im $\R^2$ ist zu einer Geraden $U$ jede andere Gerade durch $0$ ein Komplement.
+
+\begin{beispiel}{}{Bsp.~3.72}
+$U = \langle e_1,e_2\rangle$ (die $xy$-Ebene im $\R^3$).
+\begin{itemize}
+\item $W = \langle(1,0,1)^T\rangle$ ist ein Komplement: Die Gerade liegt nicht in der Ebene (dritte Koordinate $\neq0$), also $U\cap W = 0$, und $2+1 = 3$.
+\item $W' = \langle(1,1,1)^T,(0,1,0)^T\rangle$ ist keins: $e_2\in U\cap W'$.
+\end{itemize}
+\end{beispiel}
+
+\begin{prop}{3.73}{Existenz}
+Jeder Unterraum $U\subseteq V$ besitzt ein Komplement. Ist $V$ endlich erzeugt, so hat jedes Komplement die Dimension $\dim V-\dim U$.
+\end{prop}
+\textbf{So konstruiert man eins:} Basis von $U$ wählen, zu einer Basis von $V$ ergänzen. Die \emph{neuen} Vektoren erzeugen ein Komplement.
+
+\begin{bemerkung}{}{Typische Fehler}
+\begin{itemize}
+\item „Das Komplement“ sagen: Es gibt viele, man muss eines \emph{wählen}.
+\item Komplement mit dem mengentheoretischen Komplement $V\setminus U$ verwechseln. Das ist nicht einmal ein Unterraum (die $0$ fehlt).
+\item Nur $U\cap W = 0$ prüfen und die Dimension vergessen.
+\end{itemize}
+\end{bemerkung}
+
+\begin{beweis}[Kurz-Check: Ist $W = \langle(1,1)^T\rangle$ ein Komplement von $U = \langle(1,-1)^T\rangle$ im $\R^2$?]
+Ja. Die beiden Vektoren sind kein Vielfaches voneinander, also $U\cap W = 0$. Und $1+1 = 2 = \dim\R^2$.
+\end{beweis}
+
+\begin{beweis}[Kurz-Check: $U,W\subseteq\R^6$ mit $\dim U = 4$, $\dim W = 3$. Wie groß ist $U\cap W$ mindestens?]
+$\dim(U\cap W)\ge4+3-6 = 1$.
+\end{beweis}
+
+\begin{bemerkung}{}{Das Wichtigste auf einen Blick}
+$U\oplus V$ sind Paare, Dimensionen addieren sich. $U+W$ ist der kleinste Unterraum, der beide enthält. $\dim(U+W) = \dim U+\dim W-\dim(U\cap W)$, also $\dim(U\cap W)\ge\dim U+\dim W-\dim V$. Komplement: $U\cap W = 0$ und $U+W = V$. Existiert immer, ist nicht eindeutig, hat Dimension $\dim V-\dim U$.
+\end{bemerkung}

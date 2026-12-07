@@ -1,0 +1,146 @@
+\section*{Worum es in dieser Lektion geht}
+
+Jetzt kommen die drei wichtigsten Begriffe der linearen Algebra: \textbf{Erzeugendensystem, lineare Unabhängigkeit, Basis}. Eine Basis ist ein „Koordinatensystem“ für einen Vektorraum: Mit ihr kann man jeden Vektor eindeutig durch Zahlen beschreiben. Dazu kommt der freie Vektorraum $K^{(I)}$, mit dem die Vorlesung diese Begriffe in Sprache von linearen Abbildungen übersetzt. Abschnitte 3.3 und 3.4 im Skript.
+
+\begin{bemerkung}{}{Dein Ziel nach dieser Lektion}
+\begin{itemize}
+\item Die Definitionen erzeugter Unterraum, Erzeugendensystem, Linearkombination, linear unabhängig, Basis wörtlich können.
+\item Für konkrete Vektoren lineare (Un-)Abhängigkeit und Erzeugen nachweisen.
+\item Wissen, dass lineare Abbildungen durch ihre Werte auf einer Basis festgelegt sind, und das anwenden.
+\end{itemize}
+\end{bemerkung}
+
+\section*{1. Der erzeugte Unterraum}
+
+\textbf{Die Idee.} Zu einer Menge $E$ von Vektoren sucht man den \emph{kleinsten} Unterraum, der $E$ enthält. Im $\R^3$ erzeugt ein Vektor $\neq0$ eine Gerade, zwei nicht-parallele Vektoren eine Ebene.
+
+\begin{definition}{3.19}{Erzeugter Unterraum — wörtlich lernen}
+Für $E\subseteq V$ heißt
+\[ \langle E\rangle_K := \bigcap_{U\subseteq V\text{ Unterraum},\ E\subseteq U}U \]
+der \textbf{von $E$ erzeugte Unterraum}. Gilt $\langle v_i\mid i\in I\rangle_K = V$, so heißt $(v_i)_{i\in I}$ \textbf{Erzeugendensystem} (EZS) von $V$. $V$ heißt \textbf{endlich erzeugt}, wenn es ein endliches EZS gibt.
+\end{definition}
+
+Der Durchschnitt ist nach Prop.~3.8 ein Unterraum, und zwar der kleinste, der $E$ enthält (Bem.~3.20). Mit dieser Definition kann man schlecht rechnen. Deshalb ist der folgende Satz so wichtig:
+
+\begin{definition}{3.22}{Linearkombination}
+Eine \textbf{Linearkombination} von $(v_i)_{i\in I}$ ist eine Summe $\sum_{i\in I}\lambda_iv_i$ mit $\lambda_i\in K$, \textbf{fast alle} $\lambda_i = 0$ (also nur endlich viele $\neq0$). Die leere Summe ist $0$.
+\end{definition}
+
+\begin{prop}{3.23}{So rechnet man}
+$\langle v_i\mid i\in I\rangle_K$ besteht genau aus allen Linearkombinationen der $v_i$.
+\end{prop}
+
+\textbf{Warum „fast alle null“?} Unendliche Summen gibt es in der linearen Algebra nicht. Auch bei unendlich vielen $v_i$ benutzt jede einzelne Linearkombination nur endlich viele davon.
+
+\begin{beispiel}{}{Erzeugen nachweisen}
+Erzeugen $v_1 = (1,1)^T$ und $v_2 = (1,-1)^T$ den $\R^2$? Zu zeigen: Jedes $(a,b)$ ist eine Linearkombination. Ansatz $\lambda(1,1)+\mu(1,-1) = (a,b)$ ergibt $\lambda+\mu = a$, $\lambda-\mu = b$, also $\lambda = \frac{a+b}2$, $\mu = \frac{a-b}2$. Ja, sie erzeugen.
+\end{beispiel}
+
+Die Standardbeispiele: Die Einheitsvektoren $e_1,\dots,e_n$ erzeugen $K^n$ (Bsp.~3.24), denn $v = \sum v_ie_i$. Die Monome $1,x,x^2,\dots$ erzeugen die Polynomfunktionen (Bsp.~3.26). Ein EZS darf „zu viele“ Vektoren haben: Im $\R^2$ ist $(1,1),(-1,1),(0,-1)$ ein EZS (Bsp.~3.27), und die Darstellung ist dann nicht eindeutig.
+
+\section*{2. Lineare Unabhängigkeit}
+
+\textbf{Die Idee.} Eine Familie ist linear unabhängig, wenn keiner der Vektoren überflüssig ist: Keiner lässt sich aus den anderen kombinieren. Gleichwertig: Die \emph{einzige} Art, die Null zu kombinieren, ist mit lauter Nullen.
+
+\begin{definition}{3.28}{Linear unabhängig, Basis — wörtlich lernen}
+Eine Familie $(v_i)_{i\in I}$ in $V$ heißt
+\begin{enumerate}[label=\alph*)]
+\item \textbf{linear unabhängig}, falls gilt: Ist $\sum_{i\in I}\lambda_iv_i = 0$ mit $(\lambda_i)_{i\in I}\in K^{(I)}$, so folgt $\lambda_i = 0$ für alle $i\in I$,
+\item \textbf{linear abhängig}, wenn sie nicht linear unabhängig ist,
+\item \textbf{Basis} von $V$, wenn sie linear unabhängig und ein EZS von $V$ ist.
+\end{enumerate}
+\end{definition}
+
+\begin{bemerkung}{}{Wichtig für den Test: so zeigt man lineare Unabhängigkeit}
+\begin{enumerate}
+\item Ansatz hinschreiben: $\lambda_1v_1+\dots+\lambda_kv_k = 0$.
+\item In Koordinaten ein Gleichungssystem aufstellen.
+\item Zeigen, dass nur $\lambda_1 = \dots = \lambda_k = 0$ möglich ist.
+\end{enumerate}
+Für \textbf{linear abhängig} reicht es, \emph{eine} nicht-triviale Kombination der Null anzugeben, zum Beispiel $1\cdot v_1-2\cdot v_2+v_3 = 0$.
+\end{bemerkung}
+
+\begin{beispiel}{}{Durchgerechnet}
+Sind $(1,0,1)^T,(1,1,0)^T,(0,1,1)^T\in\R^3$ linear unabhängig?\\
+$\lambda(1,0,1)+\mu(1,1,0)+\nu(0,1,1) = 0$ heißt: $\lambda+\mu = 0$, $\mu+\nu = 0$, $\lambda+\nu = 0$. Aus den ersten beiden folgt $\lambda = -\mu = \nu$, mit der dritten $2\lambda = 0$, also $\lambda = \mu = \nu = 0$. Linear unabhängig (über $\R$!).
+\end{beispiel}
+
+\textbf{Schnelle Regeln, die du begründen können solltest:}
+\begin{itemize}
+\item Enthält die Familie den Nullvektor, ist sie abhängig: $1\cdot0 = 0$.
+\item Kommt ein Vektor doppelt vor, ist sie abhängig: $v-v = 0$.
+\item Ein einzelner Vektor $v\neq0$ ist linear unabhängig (Prop.~3.3 c).
+\item Zwei Vektoren sind genau dann abhängig, wenn einer ein Vielfaches des anderen ist.
+\item Teilfamilien unabhängiger Familien sind unabhängig. Eine Familie ist genau dann unabhängig, wenn alle endlichen Teilfamilien es sind (Bem.~3.29).
+\end{itemize}
+
+\section*{3. Basen}
+
+Eine Basis ist ein EZS ohne Überflüssiges. Die Standardbasis $e_1,\dots,e_n$ von $K^n$ ist das Grundbeispiel (Bsp.~3.30).
+
+\begin{prop}{3.31}{Eindeutige Darstellung}
+Ist $(v_i)_{i\in I}$ eine Basis, so lässt sich jedes $v\in V$ \textbf{eindeutig} als Linearkombination der $v_i$ schreiben.
+\end{prop}
+\textbf{Warum?} Gäbe es zwei Darstellungen, dann wäre ihre Differenz eine Darstellung der Null mit nicht lauter Nullen. Das widerspricht der linearen Unabhängigkeit. Die Koeffizienten sind die \textbf{Koordinaten} von $v$ bezüglich der Basis.
+
+\textbf{Die zentrale Charakterisierung} (Prop.~3.39 — wichtig!): Für eine Familie sind äquivalent:
+\begin{enumerate}[label=\alph*)]
+\item Sie ist eine Basis.
+\item Sie ist \textbf{maximal linear unabhängig}: unabhängig, und jeder weitere Vektor macht sie abhängig.
+\item Sie ist ein \textbf{minimales EZS}: erzeugend, und lässt man einen Vektor weg, erzeugt sie nicht mehr.
+\end{enumerate}
+Bild dazu: Basis ist der „Sweet Spot“. Weniger Vektoren erzeugen nicht mehr alles, mehr Vektoren sind nicht mehr unabhängig.
+
+Dahinter steckt Lemma~3.38: Ist $(v_i)$ unabhängig und $(v,(v_i))$ abhängig, so liegt $v$ im Erzeugnis der $v_i$. Umgekehrt macht jedes $v$ aus dem Erzeugnis die Familie abhängig.
+
+\section*{4. Der freie Vektorraum $K^{(I)}$ und die universelle Eigenschaft}
+
+$K^{(I)}$ ist der Raum aller Familien $(\lambda_i)_{i\in I}$ in $K$, bei denen \textbf{fast alle} $\lambda_i = 0$ sind. Er hat die Basis $(e_i)_{i\in I}$, wobei $e_i$ an der Stelle $i$ eine $1$ hat und sonst $0$. Für $I = \{1,\dots,n\}$ ist das einfach $K^n$.
+
+\begin{prop}{3.32}{Universelle Eigenschaft von $K^{(I)}$}
+Zu jeder Familie $v = (v_i)_{i\in I}$ in $V$ gibt es genau eine lineare Abbildung $\varphi_v\colon K^{(I)}\to V$ mit $\varphi_v(e_i) = v_i$, nämlich $\varphi_v((\lambda_i)) = \sum\lambda_iv_i$.
+\end{prop}
+
+\textbf{Warum das nützlich ist} (Prop.~3.34): Die Abbildung „Koeffizienten $\mapsto$ Linearkombination“ übersetzt die Begriffe:
+\begin{itemize}
+\item $(v_i)$ ist EZS $\iff$ $\varphi_v$ surjektiv,
+\item $(v_i)$ ist linear unabhängig $\iff$ $\varphi_v$ injektiv,
+\item $(v_i)$ ist Basis $\iff$ $\varphi_v$ ist ein Isomorphismus.
+\end{itemize}
+Für $I = \{1,\dots,n\}$ (Bem.~3.35): $(v_1,\dots,v_n)$ ist genau dann eine Basis, wenn $K^n\to V$, $x\mapsto\sum x_iv_i$, ein Isomorphismus ist. Jeder Vektorraum mit einer Basis aus $n$ Vektoren „ist“ also $K^n$.
+
+\textbf{Folgerungen} (Kor.~3.36): Injektive lineare Abbildungen erhalten lineare Unabhängigkeit, surjektive erhalten Erzeugendensysteme, Isomorphismen erhalten Basen.
+
+\begin{korollar}{3.37}{Lineare Abbildung auf einer Basis — sehr wichtig!}
+Ist $(v_i)_{i\in I}$ eine \textbf{Basis} von $V$ und $(w_i)_{i\in I}$ eine \emph{beliebige} Familie in $W$, dann gibt es \textbf{genau eine} lineare Abbildung $\psi\colon V\to W$ mit $\psi(v_i) = w_i$ für alle $i$.
+\end{korollar}
+
+\begin{bemerkung}{}{Wichtig für den Test: so benutzt man Kor.~3.37}
+\begin{itemize}
+\item \emph{Existenz:} Auf einer Basis darf man die Bilder \textbf{frei} vorgeben.
+\item \emph{Eindeutigkeit:} Zwei lineare Abbildungen, die auf einer Basis übereinstimmen, sind gleich.
+\item \emph{Ausrechnen:} $\psi(v) = \sum\lambda_iw_i$, wenn $v = \sum\lambda_iv_i$.
+\item \emph{Achtung:} Sind die vorgegebenen Vektoren \emph{nicht} linear unabhängig, darf man die Bilder nicht frei wählen. Die Linearität erzwingt dann Beziehungen.
+\end{itemize}
+\end{bemerkung}
+
+\begin{beispiel}{}{Ausrechnen mit Kor.~3.37}
+Es gibt genau eine lineare Abbildung $\psi\colon\R^2\to\R^2$ mit $\psi(e_1) = (2,1)$, $\psi(e_2) = (0,3)$. Dann ist $\psi(x,y) = x(2,1)+y(0,3) = (2x,\ x+3y)$.
+\end{beispiel}
+
+\begin{beweis}[Kurz-Check: Ist die Familie $(v,2v)$ für $v\neq0$ linear unabhängig?]
+Nein: $2\cdot v-1\cdot(2v) = 0$ ist eine nicht-triviale Kombination der Null.
+\end{beweis}
+
+\section*{Typische Fehler}
+
+\begin{itemize}
+\item Bei linearer Unabhängigkeit „die Vektoren sind verschieden“ als Begründung. Verschieden reicht nie.
+\item Ein EZS mit einer Basis verwechseln: Ein EZS darf überflüssige Vektoren haben.
+\item Vergessen, dass Linearkombinationen immer \emph{endlich} sind.
+\item Kor.~3.37 auf Familien anwenden, die keine Basis sind.
+\end{itemize}
+
+\begin{bemerkung}{}{Das Wichtigste auf einen Blick}
+$\langle E\rangle$ $=$ alle Linearkombinationen. Linear unabhängig $=$ Null nur trivial kombinierbar. Basis $=$ unabhängig $+$ erzeugend $=$ maximal unabhängig $=$ minimal erzeugend. Jeder Vektor hat eindeutige Koordinaten. Auf einer Basis darf man lineare Abbildungen frei festlegen.
+\end{bemerkung}

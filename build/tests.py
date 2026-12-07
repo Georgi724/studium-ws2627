@@ -155,7 +155,7 @@ Ansatz $(a,b,a+b) = (c,c,d)$ ergibt $a = b = c$, $d = 2a$. Zum Beispiel $(1,1,2)
      'statement': r'''Sei $U = \{(x,y,z)^T\in\R^3\mid x+y+z = 0\}$. Zeigen Sie, dass $W = \langle e_3\rangle$ ein Komplement von $U$ ist.''',
      'solution': r'''$e_3\notin U$ (Koordinatensumme $1$), also $U\cap W = 0$, denn $W$ ist eine Gerade. $U$ ist eine Ebene ($\dim 2$, Kern einer surjektiven Abbildung nach $\R$). Dimensionsformel: $\dim(U+W) = 2+1-0 = 3$, also $U+W = \R^3$ (Kor.~3.49).'''},
    ]},
-  {'id': 'quot', 'title': 'Quotientenräume (Zusatz)', 'secs': ['lag-3-9-quotientenvektorraeume'],
+  {'id': 'quot', 'title': 'Quotientenräume (Zusatz)', 'secs': ['lag-3-9-quotientenvektorraeume'], 'lesson': 'lag-1207',
    'must': r'''Nur falls der Stoff vom Montag mit drankommt:
 \begin{itemize}
 \item $v\sim w\iff v-w\in U$, Klassen $v+U$ (Lemma~3.74), $V/U$ (Prop.~3.75).
@@ -233,7 +233,7 @@ def build(tex2html, add_xrefs):
                      'statement': h(x['statement'], c), 'solution': h(x['solution'], c)} for k, x in enumerate(lst)]
         out.append({'id': t['id'], 'course': c, 'title': t['title'], 'date': t['date'], 'time': t['time'], 'room': t['room'],
                     'scope': h(t['scope'], c), 'days': t['days'],
-                    'topics': [{'id': x['id'], 'title': x['title'], 'secs': x['secs'], 'must': h(x['must'], c),
+                    'topics': [{'id': x['id'], 'title': x['title'], 'secs': x['secs'], 'lesson': x.get('lesson', '%s-%s' % (t['id'], x['id'])), 'must': h(x['must'], c),
                                 'tasks': tasks(x['tasks'], x['id'])} for x in t['topics']],
                     'probe': {'minutes': t['probe']['minutes'], 'tasks': tasks(t['probe']['tasks'], 'probe')},
                     'merk': h(t['merk'], c)})

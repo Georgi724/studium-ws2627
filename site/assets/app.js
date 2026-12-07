@@ -92,7 +92,7 @@ const MINOR = new Set(['beispiel', 'bemerkung', 'notation']);
 const secLabel = s => (s.num ? s.num + ' ' : '') + s.title;
 
 /* ================= Router ================= */
-const routes = { test: viewTest, nach: viewNach, hochladen: viewUpload, heute: viewHeute, woche: viewWoche, skript: viewSkript, ueben: viewUeben };
+const routes = { lektion: viewLesson, test: viewTest, nach: viewNach, hochladen: viewUpload, heute: viewHeute, woche: viewWoche, skript: viewSkript, ueben: viewUeben };
 function route() {
   const h = location.hash.replace(/^#\/?/, '') || 'heute';
   const [name, ...args] = h.split('/');
@@ -730,7 +730,7 @@ function bindPath(W, c) {
 }
 
 /* ================= Testvorbereitung ================= */
-const testIds = T => [...T.topics.flatMap(x => [`${T.id}-${x.id}-must`, ...x.tasks.map(k => k.id)]), ...T.probe.tasks.map(k => k.id)];
+const testIds = T => [...T.topics.flatMap(x => [`${T.id}-${x.id}-lesson`, `${T.id}-${x.id}-must`, ...x.tasks.map(k => k.id)]), ...T.probe.tasks.map(k => k.id)];
 const testProg = T => { const ids = testIds(T); return [ids.filter(isDone).length, ids.length]; };
 const upcomingTests = (n = 7) => (D.tests || []).filter(T => { const dd = (parse(T.date) - today()) / 864e5; return dd >= 0 && dd <= n; });
 function testBanner(T) {
@@ -753,8 +753,10 @@ function viewTest(id) {
     const secs = x.secs.map(sid => { const sec = D.topics[c].find(y => y.id === sid); return sec ? `<a class="btn sm ghost" href="#/skript/${c}/${sid}">${esc(secLabel(sec))}</a>` : ''; }).join('');
     const lecs = [...new Set(x.secs.flatMap(sid => { const sec = D.topics[c].find(y => y.id === sid); return sec ? sec.parts.map(p => p.lec) : []; }))].map(lecById).filter(l => l && l.nach);
     const nachL = lecs.map(l => `<a class="btn sm ghost" href="#/nach/${l.id}">Nachbereiten ${esc(l.day)} ${esc(l.dateLabel.slice(0, 6))}</a>`).join('');
-    const mid = `${T.id}-${x.id}-must`;
-    return step(mid, 'Das musst du können', 'Können', `<div class="content">${x.must}</div><div class="reveal">${secs}${nachL}${chk(mid)}</div>`) + x.tasks.map(taskStep).join('');
+    const mid = `${T.id}-${x.id}-must`, lid = `${T.id}-${x.id}-lesson`;
+    const ldone = isDone(lid), lcur = !ldone && !curSet; if (lcur) curSet = true; n++;
+    const lrow = `<li class="st-nach ${ldone ? 'done' : ''} ${lcur ? 'cur' : ''}"><a class="nrow" href="#/lektion/${T.id}/${x.id}"><span class="sn">${ldone ? '✓' : n}</span><span class="stype t-nach">Lektion</span><span class="sti">${esc(x.title)}</span><span class="nr-go">→</span></a></li>`;
+    return lrow + step(mid, 'Kannst du das? Selbst-Check', 'Können', `<div class="content">${x.must}</div><div class="reveal">${secs}${nachL}${chk(mid)}</div>`) + x.tasks.map(taskStep).join('');
   };
   const days = T.days.map(d => {
     const dt = parse(d.date), isT = d.date === ti, past = d.date < ti;
@@ -787,6 +789,23 @@ function viewTest(id) {
     tick(); probeTimer = setInterval(() => { if (!document.body.contains(pb)) { clearInterval(probeTimer); probeTimer = null; return; } tick(); }, 1000);
   };
   const cur = $('.testpage li.cur'); if (cur) setTimeout(() => cur.scrollIntoView({block: 'center'}), 30); else window.scrollTo(0, 0);
+}
+
+function viewLesson(tid, topId) {
+  const T = (D.tests || []).find(x => x.id === tid); if (!T) { location.hash = '#/heute'; return; }
+  const k = T.topics.findIndex(x => x.id === topId); if (k < 0) { location.hash = '#/test/' + tid; return; }
+  const x = T.topics[k], c = T.course, nx = T.topics[k + 1], lid = `${T.id}-${x.id}-lesson`;
+  app.innerHTML = `<div class="nachpage c-${c}">
+    <a class="back" href="#/test/${T.id}">← ${esc(T.title)}</a>
+    <div class="nach-h">${chip(c)}<span class="dim">${esc(T.title)} · Lektion ${k + 1} von ${T.topics.length}</span></div>
+    <h1>${esc(x.title)}</h1>
+    <div class="content nach-content" id="nachC"><div class="loading">Lade …</div></div>
+    <div class="nach-foot"><label class="sdone big"><input type="checkbox" class="chk" id="lesDone" ${isDone(lid) ? 'checked' : ''}> durchgearbeitet</label>
+      <a class="btn ghost" href="#/test/${T.id}">Zu den Aufgaben</a>${nx ? `<a class="btn" href="#/lektion/${T.id}/${nx.id}">Nächste Lektion: ${esc(nx.title)} →</a>` : ''}</div></div>`;
+  $('#lesDone').onchange = e => setDone(lid, e.target.checked);
+  loadNach(x.lesson).then(bl => { const box = $('#nachC'); if (!box) return; box.innerHTML = bl.map(b => blockHTML(b, c)).join(''); bindXrefs(box); })
+    .catch(() => { const box = $('#nachC'); if (box) box.innerHTML = '<div class="nosheet">Lektion konnte nicht geladen werden.</div>'; });
+  window.scrollTo(0, 0);
 }
 
 /* ================= Vorlesung nachbereiten ================= */

@@ -641,3 +641,5 @@ a.tbanner .small{color:var(--tx3)}
 .tday.past h2{opacity:.6}
 .probe-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between;padding:10px 14px;margin-bottom:12px;border:1px dashed var(--line2);border-radius:var(--r);font-size:14px;color:var(--tx2)}
 .merk{padding:18px 20px}
+.testpage .path a.nrow .sti{font-weight:700}
+.nach-content .k-zsf,.nach-content .zsf{margin:18px 0}

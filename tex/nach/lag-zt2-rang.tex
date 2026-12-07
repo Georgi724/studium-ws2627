@@ -1,0 +1,105 @@
+\section*{Worum es in dieser Lektion geht}
+
+Der \textbf{Rangsatz} ist das wichtigste Rechenwerkzeug für lineare Abbildungen. Er verbindet drei Zahlen: die Dimension des Startraums, des Kerns und des Bildes. Wer ihn sicher anwenden kann, beantwortet die meisten Fragen der Form „Kann es eine Abbildung mit … geben?“ in einer Zeile. Abschnitt 3.7 im Skript.
+
+\begin{bemerkung}{}{Dein Ziel nach dieser Lektion}
+\begin{itemize}
+\item Den Rangsatz exakt formulieren und die Beweisidee erklären.
+\item Rang, Kern und Bild konkreter Abbildungen bestimmen.
+\item Kor.~3.64 anwenden: bei gleicher Dimension injektiv $\iff$ surjektiv $\iff$ bijektiv.
+\end{itemize}
+\end{bemerkung}
+
+\section*{1. Der Rangsatz}
+
+\begin{satz}{3.61}{Rangsatz — wörtlich lernen}
+Seien $V,W$ $K$-Vektorräume, $V$ endlich erzeugt, $\varphi\colon V\to W$ $K$-linear. Dann sind $\Kern\varphi$ und $\Bild\varphi$ endlich erzeugt und
+\[ \dim_K(\Kern\varphi)+\dim_K(\Bild\varphi) = \dim_K(V). \]
+\end{satz}
+
+\textbf{Anschaulich:} $V$ hat $\dim V$ „Richtungen“. Die Abbildung drückt einige davon platt (das ist der Kern) und transportiert den Rest unbeschadet ins Bild. Was plattgedrückt wird und was ankommt, ergibt zusammen genau $\dim V$.
+
+\begin{beispiel}{}{Drei Bilder zum Rangsatz}
+\begin{itemize}
+\item Projektion $\R^3\to\R^3$, $(x,y,z)\mapsto(x,y,0)$: Kern $=$ $z$-Achse ($1$), Bild $=$ $xy$-Ebene ($2$). $1+2 = 3$.
+\item Nullabbildung $V\to W$: Kern $= V$, Bild $= 0$. $\dim V+0 = \dim V$.
+\item Isomorphismus $V\to W$: Kern $= 0$, Bild $= W$. Also $\dim V = \dim W$.
+\end{itemize}
+\end{beispiel}
+
+\textbf{Die Beweisidee} (kann als Kurzbeweis gefragt werden):
+\begin{enumerate}
+\item Basis $v_1,\dots,v_k$ von $\Kern\varphi$ wählen (Kern ist endlich erzeugt nach Kor.~3.49).
+\item Mit dem Basisergänzungssatz zu einer Basis $v_1,\dots,v_k,w_1,\dots,w_m$ von $V$ ergänzen.
+\item Zeigen: $\varphi(w_1),\dots,\varphi(w_m)$ ist eine Basis von $\Bild\varphi$.
+\begin{itemize}
+\item \emph{EZS:} Jedes $\varphi(v)$ ist eine Kombination der $\varphi(v_i)$ und $\varphi(w_j)$. Die $\varphi(v_i)$ sind $0$.
+\item \emph{Unabhängig:} Aus $\sum\mu_j\varphi(w_j) = 0$ folgt $\sum\mu_jw_j\in\Kern\varphi$, also $\sum\mu_jw_j = \sum\lambda_iv_i$. Wegen der Unabhängigkeit aller $v_i,w_j$ sind alle Koeffizienten $0$.
+\end{itemize}
+\item Also $\dim V = k+m = \dim\Kern\varphi+\dim\Bild\varphi$.
+\end{enumerate}
+
+\section*{2. Der Rang}
+
+\begin{definition}{3.63}{Rang}
+Für $\varphi\colon V\to W$ linear heißt $\operatorname{rg}(\varphi) := \dim_K(\Bild\varphi)$ der \textbf{Rang} von $\varphi$.
+\end{definition}
+
+Der Rangsatz heißt dann: $\dim\Kern\varphi = \dim V-\operatorname{rg}\varphi$.
+
+\begin{bemerkung}{}{Wichtig für den Test: Rang und Kern einer konkreten Abbildung}
+\begin{enumerate}
+\item \textbf{Kern ausrechnen:} $\varphi(v) = 0$ lösen, Basis über freie Variablen (Lektion „Dimension“).
+\item \textbf{Rang mit dem Rangsatz:} $\operatorname{rg}\varphi = \dim V-\dim\Kern\varphi$. Das ist meist schneller als das Bild direkt zu bestimmen.
+\item \textbf{Kontrolle:} Das Bild wird von den Bildern einer Basis erzeugt, zum Beispiel $\varphi(e_1),\dots,\varphi(e_n)$.
+\end{enumerate}
+\end{bemerkung}
+
+\begin{beispiel}{}{Durchgerechnet}
+$\varphi\colon\R^3\to\R^2$, $(x,y,z)\mapsto(x+y,\ y+z)$.\\
+Kern: $x = -y$, $z = -y$, also $\Kern\varphi = \R(-1,1,-1)^T$, $\dim = 1$.\\
+Rangsatz: $\operatorname{rg}\varphi = 3-1 = 2$. Da $\Bild\varphi\subseteq\R^2$ Dimension $2$ hat, ist $\Bild\varphi = \R^2$ (Kor.~3.49): $\varphi$ ist surjektiv.
+\end{beispiel}
+
+\section*{3. Was der Rangsatz verbietet}
+
+Aus $\dim\Kern\varphi\ge0$ und $\operatorname{rg}\varphi\le\dim W$ folgen sofort:
+\begin{itemize}
+\item \textbf{Injektiv} ($\Kern = 0$) geht nur, wenn $\dim V\le\dim W$. Also gibt es keine injektive lineare Abbildung $\R^3\to\R^2$.
+\item \textbf{Surjektiv} ($\operatorname{rg} = \dim W$) geht nur, wenn $\dim V\ge\dim W$. Also gibt es keine surjektive lineare Abbildung $\R^2\to\R^3$.
+\item \textbf{Bijektiv} geht nur bei $\dim V = \dim W$.
+\end{itemize}
+Das sind typische Wahr/Falsch-Fragen. Die Begründung ist immer der Rangsatz.
+
+\section*{4. Gleiche Dimension: eine Hälfte reicht}
+
+\begin{korollar}{3.64}{Bei gleicher Dimension — sehr wichtig}
+Seien $V,W$ endlich erzeugt mit $\dim V = \dim W$ und $\varphi\colon V\to W$ linear. Dann sind äquivalent:
+\begin{enumerate}[label=\roman*)]
+\item $\varphi$ injektiv, gleichwertig $\Kern\varphi = 0$,
+\item $\varphi$ surjektiv, gleichwertig $\operatorname{rg}\varphi = \dim W$,
+\item $\varphi$ bijektiv.
+\end{enumerate}
+\end{korollar}
+
+\textbf{Warum?} $\dim\Kern\varphi = \dim V-\operatorname{rg}\varphi = \dim W-\operatorname{rg}\varphi$. Links ist $0$ genau dann, wenn rechts $0$ ist.
+
+\begin{beispiel}{}{Bsp.~3.65}
+$\varphi\colon\R^2\to\R^2$, $(x,y)\mapsto(x+y,x-y)$. Kern: $x+y = 0$ und $x-y = 0$ ergibt $x = y = 0$. Gleiche Dimension, also bijektiv. Surjektivität muss man nicht extra zeigen.
+\end{beispiel}
+
+\begin{bemerkung}{}{Typischer Fehler}
+Kor.~3.64 ohne gleiche Dimension benutzen. $(x,y)\mapsto(x,y,0)$ von $\R^2$ nach $\R^3$ ist injektiv, aber nicht surjektiv. Erst $\dim V = \dim W$ prüfen, dann den Satz anwenden.
+\end{bemerkung}
+
+\begin{beweis}[Kurz-Check: $\varphi\colon\R^4\to\R^6$ hat Rang $4$. Ist $\varphi$ injektiv? Surjektiv?]
+$\dim\Kern\varphi = 4-4 = 0$, also injektiv. Nicht surjektiv, da $4<6$.
+\end{beweis}
+
+\begin{beweis}[Kurz-Check: Gibt es eine lineare Abbildung $\R^5\to\R^3$ mit $\dim\Kern = 1$?]
+Nein: Dann wäre $\operatorname{rg} = 5-1 = 4>3 = \dim\R^3$.
+\end{beweis}
+
+\begin{bemerkung}{}{Das Wichtigste auf einen Blick}
+$\dim\Kern\varphi+\operatorname{rg}\varphi = \dim V$. Beweis: Kernbasis zu einer Basis von $V$ ergänzen, die Bilder der neuen Vektoren sind eine Basis des Bildes. Injektiv braucht $\dim V\le\dim W$, surjektiv braucht $\dim V\ge\dim W$. Bei gleicher Dimension sind injektiv, surjektiv und bijektiv dasselbe.
+\end{bemerkung}
