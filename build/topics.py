@@ -10,6 +10,14 @@ import re
 # * Lange Abschnitte (> ca. 8 Aussagen) ohne Tafel-Zwischenüberschriften: in SUBS
 #   Zwischenüberschriften ergänzen ('Nr': 'Titel', vor dem Block mit dieser Nummer).
 
+# NACHBEREITEN-SEITE – zu JEDER neuen Vorlesung zusätzlich tex/nach/<fach>-<MMTT>.tex anlegen
+# (z. B. tex/nach/lag-1207.tex; Vorlage: die vorhandenen Dateien dort). Nur der Inhalt, ohne Präambel.
+# Aufbau: \section*{Der rote Faden} → pro Thema ein \section*{N. …} mit „Die Idee“ in einfachen Worten,
+# anschaulichen Beispielen (\begin{beispiel}{}{Titel}), ggf. tikz-Bild, „Typischer Fehler“ (\begin{bemerkung}{}{…}),
+# Verweis „Im Skript: Satz~3.17“, und Kurz-Checks als \begin{beweis}[Kurz-Check: Frage?] Antwort \end{beweis}
+# → am Ende „So gehst du bei Aufgaben vor“ (falls passend) und \section*{Das Wichtigste in fünf Sätzen}.
+# Nichts verraten, was eine Präsenz-/Abgabeaufgabe eines Blattes löst.
+
 # (Kapitel-Nr, Kapitel-Titel, [(Abschnitt-Nr, Titel, Regeln)])
 # Regeln: ('h', 'text')  -> Überschrift enthält text
 #         ('n', (a, b))  -> nummerierter Block mit Nummer >= a.b

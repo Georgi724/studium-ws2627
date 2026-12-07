@@ -1,0 +1,113 @@
+\section*{Der rote Faden}
+
+Bisher ging es um Folgen, die \emph{einen} Grenzwert haben. Viele Folgen tun das nicht, sie springen zum Beispiel zwischen zwei Werten hin und her. Heute lernst du, wie man auch solche Folgen beschreibt: mit \textbf{Häufungswerten} (Stellen, an denen sich die Folge immer wieder aufhält) und mit \textbf{$\limsup$ und $\liminf$} (dem größten und kleinsten Häufungswert). Die zentrale Brücke ist Satz~3.17: Häufungswerte sind genau die Grenzwerte von Teilfolgen.
+
+\section*{1. Häufungswerte}
+
+\textbf{Die Idee.} Ein Grenzwert ist eine Stelle, an der sich \emph{fast alle} Folgenglieder sammeln (alle ab einem $n_0$). Ein Häufungswert ist schwächer: Dort müssen nur \emph{unendlich viele} Folgenglieder liegen. Die Folge darf zwischendurch immer wieder woanders hin.
+
+Formal (Def.~3.16): $a$ ist Häufungswert, wenn in jeder $\varepsilon$-Umgebung von $a$ Folgenglieder mit beliebig großem Index liegen. „Beliebig großer Index“ ist dasselbe wie „unendlich viele“.
+
+\begin{beispiel}{}{Die Standardfolge $a_n = (-1)^n$}
+Die Folge ist $-1,1,-1,1,\dots$. Sie konvergiert nicht. Aber in jeder Umgebung von $1$ liegen unendlich viele Glieder (alle mit geradem $n$), ebenso bei $-1$. Also hat sie die zwei Häufungswerte $1$ und $-1$. Die $0$ ist keiner: In $U_{1/2}(0)$ liegt kein einziges Glied.
+\end{beispiel}
+
+\begin{beispiel}{}{Häufungswert, der nie angenommen wird}
+$a_n = (-1)^n+\frac1n$. Die geraden Glieder $1+\frac1n$ kommen der $1$ beliebig nahe, sind aber nie gleich $1$. Trotzdem ist $1$ ein Häufungswert. Ebenso ist $-1$ einer.
+\end{beispiel}
+
+\begin{bemerkung}{}{Typischer Fehler}
+Ein Häufungswert ist \emph{nicht} „ein Wert, der oft vorkommt“. Bei $a_n = (-1)^n+\frac1n$ kommt die $1$ gar nicht vor. Umgekehrt ist bei $a_1 = 7$ und $a_n = 0$ sonst die $7$ kein Häufungswert, weil sie nur einmal auftaucht.
+\end{bemerkung}
+
+\section*{2. Häufungswerte = Grenzwerte von Teilfolgen (Satz~3.17)}
+
+Satz~3.17 sagt: $a$ ist Häufungswert $\iff$ es gibt eine Teilfolge, die gegen $a$ konvergiert.
+
+\textbf{Warum ist das plausibel?} Wenn unendlich viele Glieder in jeder Umgebung von $a$ liegen, kann man sie nacheinander „einsammeln“, immer näher an $a$:
+\begin{itemize}
+  \item ein Glied in $U_1(a)$,
+  \item ein \emph{späteres} Glied in $U_{1/2}(a)$,
+  \item ein noch späteres in $U_{1/3}(a)$, und so weiter.
+\end{itemize}
+Die eingesammelten Glieder bilden eine Teilfolge (die Indizes wachsen), und sie konvergiert gegen $a$. Genau das macht der Beweis mit $n_{k+1} = N(k+1,n_k)>n_k$.
+
+Die Rückrichtung ist leicht: Konvergiert eine Teilfolge gegen $a$, liegen fast alle ihrer Glieder nahe bei $a$. Das sind unendlich viele Glieder der ursprünglichen Folge.
+
+\begin{beispiel}{}{So benutzt man den Satz praktisch}
+Um alle Häufungswerte zu finden, zerlegt man die Folge in Teilfolgen, die jeweils konvergieren, zum Beispiel gerade und ungerade Indizes. Bei $a_n = (-1)^n\frac{n}{n+1}$: Die geraden Glieder gehen gegen $1$, die ungeraden gegen $-1$. Also sind $\pm1$ Häufungswerte. Weitere gibt es nicht, weil jedes Glied in einer der beiden Teilfolgen liegt.
+\end{beispiel}
+
+\begin{beweis}[Kurz-Check: Welche Häufungswerte hat eine konvergente Folge mit Grenzwert $a$?]
+Nur $a$. Jede Teilfolge einer konvergenten Folge konvergiert gegen denselben Grenzwert. Deshalb steht in der Vorlesung „eindeutig!“.
+\end{beweis}
+
+\section*{3. Ein überraschendes Beispiel: jede reelle Zahl als Häufungswert}
+
+Man kann die rationalen Zahlen durchnummerieren, weil $\Q$ abzählbar ist (Kapitel 1). Die Folge $f(1),f(2),\dots$ läuft dann durch \emph{alle} rationalen Zahlen. Jede reelle Zahl $x$ ist ein Häufungswert dieser Folge.
+
+\textbf{Warum?} In jedem noch so kleinen Intervall $(x-\varepsilon,x+\varepsilon)$ liegen rationale Zahlen. Das zeigt man mit dem Gitter $\{\frac kn\mid k\in\Z\}$: Die Gitterpunkte haben Abstand $\frac1n$. Ist $\frac1n<\varepsilon$, kann das Intervall der Breite $2\varepsilon$ nicht zwischen zwei Gitterpunkte passen. Weil es sogar unendlich viele rationale Zahlen im Intervall gibt und jede in der Folge vorkommt, liegen unendlich viele Folgenglieder darin.
+
+\section*{4. Vorbereitung: das „Supremum des Rests“}
+
+Für eine nach oben beschränkte Folge schaut man sich an, wie weit sie \emph{ab dem $n$-ten Glied} noch nach oben reicht:
+\[ b_n = \sup\{a_k\mid k\ge n\}. \]
+Geht man weiter nach hinten, wird die Menge kleiner, also kann das Supremum nur kleiner werden oder gleich bleiben: $b_1\ge b_2\ge b_3\ge\dots$ Eine monoton fallende Folge konvergiert immer, entweder gegen eine Zahl oder gegen $-\infty$.
+
+\begin{beispiel}{}{$a_n = (-1)^n\bigl(1+\frac1n\bigr)$}
+Die Folge ist $-2,\ \frac32,\ -\frac43,\ \frac54,\ -\frac65,\dots$ Die positiven Glieder werden kleiner: $\frac32,\frac54,\frac76,\dots$\\
+$b_1 = \frac32$, $b_2 = \frac32$, $b_3 = \frac54$, $b_4 = \frac54$, $b_5 = \frac76$, \dots\ Die $b_n$ fallen gegen $1$.
+\end{beispiel}
+
+\section*{5. Limes superior und Limes inferior}
+
+\textbf{Definition in Worten} (Def.~3.18):
+\begin{itemize}
+  \item $\limsup a_n$ ist der Wert, gegen den die „Obergrenzen des Rests“ $b_n$ fallen. Ist die Folge nach oben unbeschränkt, setzt man $\limsup a_n = \infty$.
+  \item $\liminf a_n$ ist das Gegenstück von unten: Die „Untergrenzen des Rests“ $c_n = \inf\{a_k\mid k\ge n\}$ steigen gegen ihn.
+\end{itemize}
+\textbf{Bild dazu:} Zeichne die Folge als Punkte. Der $\limsup$ ist die Höhe, die die Folge auf Dauer gerade noch erreicht. Einzelne große Werte am Anfang zählen nicht, weil man sie beim Weitergehen hinter sich lässt.
+
+\begin{beispiel}{}{Aus der Vorlesung: $a_n = (-1)^n$}
+Jeder Rest enthält $1$ und $-1$. Also $b_n = 1$ und $c_n = -1$ für alle $n$. Damit $\limsup a_n = 1$, $\liminf a_n = -1$.
+\end{beispiel}
+
+\begin{beispiel}{}{Anfangswerte zählen nicht}
+$a_1 = 100$, $a_n = \frac1n$ für $n\ge2$. Das Supremum der ganzen Folge ist $100$, aber $\limsup a_n = 0$: Ab $n = 2$ ist $b_n = \frac1n\to0$.
+\end{beispiel}
+
+\section*{6. Satz~3.19: Was $\limsup$ und $\liminf$ können}
+
+\begin{itemize}
+  \item \textbf{(1)} $\liminf a_n = -\limsup(-a_n)$. Spiegelt man die Folge an der $0$, wird oben zu unten. Deshalb muss man alles nur für $\limsup$ beweisen.
+  \item \textbf{(2)} $\limsup a_n = \infty$ genau dann, wenn die Folge nach oben unbeschränkt ist.
+  \item \textbf{(3)} $\limsup a_n = -\infty$ genau dann, wenn $a_n\to-\infty$. Wenn sogar die Obergrenzen nach $-\infty$ fallen, fällt die ganze Folge mit.
+  \item \textbf{(4)} Ist $\limsup a_n = a$ eine Zahl, dann ist $a$ ein Häufungswert, und zwar der \textbf{größte}. Ebenso ist $\liminf$ der \textbf{kleinste} Häufungswert.
+\end{itemize}
+
+\textbf{Die Idee hinter (4).} Ab einem $n_0$ liegt $b_n$ zwischen $a$ und $a+\varepsilon$. Da $b_n$ ein Supremum ist, gibt es ein Glied $a_{k_n}$ mit Index $\ge n$, das knapp unter $b_n$ liegt (weniger als $\varepsilon$ darunter). Dieses Glied liegt dann zwischen $a-\varepsilon$ und $a+\varepsilon$. Das klappt für jedes $n\ge n_0$, also findet man unendlich viele Glieder nahe $a$.
+
+Wie $\liminf$, $\limsup$ und Konvergenz zusammenhängen, ist genau das Thema von Blatt~7 (Aufgabe~4). Das sollst du dort selbst beweisen.
+
+\begin{beweis}[Kurz-Check: Bestimme $\limsup$ und $\liminf$ von $a_n = \cos\bigl(\frac{\pi n}2\bigr)$.]
+Die Folge ist $0,-1,0,1,0,-1,0,1,\dots$ Die Häufungswerte sind $-1,0,1$. Also $\limsup a_n = 1$ (größter) und $\liminf a_n = -1$ (kleinster).
+\end{beweis}
+
+\section*{So gehst du bei Aufgaben vor}
+
+\begin{enumerate}
+  \item Folge in Teilfolgen zerlegen, die jeweils konvergieren (gerade/ungerade, Reste modulo $3$, \dots).
+  \item Deren Grenzwerte sind die Häufungswerte (Satz~3.17).
+  \item Prüfen, dass jedes Folgenglied in einer der Teilfolgen liegt. Dann gibt es keine weiteren.
+  \item Größter Häufungswert $= \limsup$, kleinster $= \liminf$ (Satz~3.19\,(4)). Bei unbeschränkten Folgen $\pm\infty$ beachten.
+\end{enumerate}
+
+\section*{Das Wichtigste in fünf Sätzen}
+
+\begin{enumerate}
+  \item Häufungswert: In jeder Umgebung liegen unendlich viele Folgenglieder.
+  \item Häufungswerte sind genau die Grenzwerte von Teilfolgen.
+  \item $\limsup a_n = \lim b_n$ mit $b_n = \sup\{a_k\mid k\ge n\}$, analog $\liminf$.
+  \item $\limsup$ ist der größte, $\liminf$ der kleinste Häufungswert (bei beschränkten Folgen).
+  \item $\liminf a_n = -\limsup(-a_n)$: Alles über $\liminf$ folgt aus $\limsup$.
+\end{enumerate}
