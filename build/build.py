@@ -192,6 +192,8 @@ def main():
     # ---- exercises / sheets (authored in src/uebung.py)
     import uebung
     ueb = uebung.build(tex2html, add_xrefs)
+    import tests as TS
+    tests = TS.build(tex2html, add_xrefs)
 
     # ---- figures
     figsvg = []
@@ -247,7 +249,7 @@ def main():
     for c in COURSES:
         topics[c], bs = TP.assign(c, lectures[c])
         block_sec.update(bs)
-    lectures = F(lectures); tech = F(tech); ueb = F(ueb)
+    lectures = F(lectures); tech = F(tech); ueb = F(ueb); tests = F(tests)
 
     # ---- index of numbered items (first occurrence wins, skip "Wiederholung")
     index = {}
@@ -308,7 +310,7 @@ def main():
         open('%s/data/nach/%s.js' % (SITE, lid), 'w').write('window.__nach(%s,%s);' % (json.dumps(lid), json.dumps(bl, ensure_ascii=False, separators=(',', ':'))))
     data = {'built': datetime.datetime.now().strftime('%d.%m.%Y %H:%M'),
             'courses': {c: {k: v for k, v in m.items() if k != 'prefix'} for c, m in COURSES.items()},
-            'lectures': meta, 'topics': topics, 'blockSec': block_sec, 'tech': tech, 'index': index, 'ueb': ueb, 'plan': sched, 'search': search}
+            'lectures': meta, 'topics': topics, 'blockSec': block_sec, 'tech': tech, 'index': index, 'ueb': ueb, 'tests': tests, 'plan': sched, 'search': search}
     js = 'window.DATA=' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';'
     open(SITE + '/data/core.js', 'w').write(js)
     tot = sum(os.path.getsize(f) for f in glob.glob(SITE + '/data/lec/*.js'))

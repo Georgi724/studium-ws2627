@@ -619,3 +619,25 @@ a.card.foto{display:flex;align-items:center;gap:12px;text-decoration:none;color:
 .nach-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:34px 0 20px;padding-top:18px;border-top:1px solid var(--line)}
 .nach-foot .btn:last-child{margin-left:auto}
 .sdone.big{font-size:14.5px}
+
+/* Testvorbereitung */
+a.tbanner{display:flex;align-items:center;gap:12px;padding:14px 16px;margin:0 0 16px;border-radius:var(--r);text-decoration:none;color:inherit;background:color-mix(in srgb,var(--bad,#e5484d) 9%,var(--card));border:1px solid color-mix(in srgb,var(--bad,#e5484d) 35%,var(--line))}
+a.tbanner:hover{border-color:var(--bad,#e5484d)}
+.tb-i{font-size:20px;color:var(--bad,#e5484d)}
+a.tbanner .small{color:var(--tx3)}
+.tb-p{margin-left:auto;font-size:12.5px;color:var(--tx3);font-variant-numeric:tabular-nums}
+.tb-go{font-weight:600;font-size:13.5px;color:var(--bad,#e5484d);white-space:nowrap}
+.heute-m a.tbanner,.stack a.tbanner{margin:0}
+.testpage .back{display:inline-block;color:var(--tx3);text-decoration:none;font-size:14px;margin-bottom:10px}
+.t-count{display:flex;flex-direction:column;align-items:center;line-height:1}
+.t-count b{font-size:34px;color:var(--bad,#e5484d)}
+.t-count span{font-size:12px;color:var(--tx3)}
+.t-scope{color:var(--tx3);margin:4px 0 8px;max-width:760px}
+.t-scope p{margin:0}
+.tday{margin-top:30px}
+.tday h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-size:18px;margin-bottom:12px}
+.tday .td-d{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--tx3)}
+.tday.today .td-d{color:var(--c)}
+.tday.past h2{opacity:.6}
+.probe-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between;padding:10px 14px;margin-bottom:12px;border:1px dashed var(--line2);border-radius:var(--r);font-size:14px;color:var(--tx2)}
+.merk{padding:18px 20px}

@@ -92,7 +92,7 @@ const MINOR = new Set(['beispiel', 'bemerkung', 'notation']);
 const secLabel = s => (s.num ? s.num + ' ' : '') + s.title;
 
 /* ================= Router ================= */
-const routes = { nach: viewNach, hochladen: viewUpload, heute: viewHeute, woche: viewWoche, skript: viewSkript, ueben: viewUeben };
+const routes = { test: viewTest, nach: viewNach, hochladen: viewUpload, heute: viewHeute, woche: viewWoche, skript: viewSkript, ueben: viewUeben };
 function route() {
   const h = location.hash.replace(/^#\/?/, '') || 'heute';
   const [name, ...args] = h.split('/');
@@ -388,7 +388,7 @@ function viewHeute(dateStr) {
     <div><div class="hero-date">${isToday ? 'Heute' : (di < iso(today()) ? 'Vergangener Tag' : 'Vorschau')}${w && !breakTxt ? ` · Woche ${w}` : ''}</div><h1>${fmtLong(d)}</h1>${breakTxt ? `<div class="sub">${esc(breakTxt)}</div>` : ''}</div>
     <div class="right daynav"><a class="btn" href="#/heute/${iso(addDays(d,-1))}">←</a>${isToday ? '' : '<a class="btn" href="#/heute">Heute</a>'}<a class="btn" href="#/heute/${iso(addDays(d,1))}">→</a></div>
   </div>`;
-  const abg = abgabenHTML(abgabenNext(fromTs, 2), fromTs);
+  const abg = (isToday ? upcomingTests(7).map(testBanner).join('') : '') + abgabenHTML(abgabenNext(fromTs, 2), fromTs);
   if (!mobile) {
     app.innerHTML = `${head}<div class="heute"><section class="card cal-card" data-day="${di}">${gridHTML([d], {single: true})}</section><div class="stack">${abg}</div></div>`;
     bindGrid($('.cal-card'), draw);
@@ -622,6 +622,7 @@ function viewUeben(a1, a2, a3) {
       <div class="u-prog"><div class="prog"><i style="width:${steps.length ? 100 * doneN / steps.length : 0}%"></i></div><span class="small dim">${doneN}/${steps.length}</span></div>
       ${abg.map(a => `<span class="u-due">⚑ ${esc(a.title.replace(' · Abgabeaufgaben', ''))} · ${fmtShort(parse(a.due))}${a.dueTime && a.dueTime !== '23:59' ? ' ' + a.dueTime : ''}</span>`).join('')}
     </div>
+    ${upcomingTests(7).filter(T => T.course === c).map(testBanner).join('')}
     <ol class="path">${steps.map((s, i) => stepHTML(s, i, i === cur)).join('')}</ol>
     ${cur < 0 && steps.length ? '<div class="u-done">Alles erledigt für diese Woche.</div>' : ''}
     ${praesHTML(W, c)}
@@ -726,6 +727,66 @@ function bindPath(W, c) {
     if (!box.hidden) { box.hidden = true; b.textContent = 'Aufdecken'; return; }
     loadLec(lec).then(blocks => { const bl = blocks.find(x => x.id === bid); box.innerHTML = bl ? bl.html : '<span class="dim">nicht gefunden</span>'; box.hidden = false; b.textContent = 'Verdecken'; bindXrefs(box); });
   });
+}
+
+/* ================= Testvorbereitung ================= */
+const testIds = T => [...T.topics.flatMap(x => [`${T.id}-${x.id}-must`, ...x.tasks.map(k => k.id)]), ...T.probe.tasks.map(k => k.id)];
+const testProg = T => { const ids = testIds(T); return [ids.filter(isDone).length, ids.length]; };
+const upcomingTests = (n = 7) => (D.tests || []).filter(T => { const dd = (parse(T.date) - today()) / 864e5; return dd >= 0 && dd <= n; });
+function testBanner(T) {
+  const [dn, tot] = testProg(T); const dd = Math.round((parse(T.date) - today()) / 864e5);
+  return `<a class="tbanner c-${T.course}" href="#/test/${T.id}"><span class="tb-i">⚑</span><div><b>${esc(courseShort(T.course))} ${esc(T.title)}</b><div class="small">${fmtShort(parse(T.date))} · ${T.time} s.t. · ${esc(T.room)} · ${dd === 0 ? 'heute' : dd === 1 ? 'morgen' : 'in ' + dd + ' Tagen'}</div></div><span class="tb-p">${dn}/${tot}</span><span class="tb-go">Vorbereitung →</span></a>`;
+}
+let probeTimer = null;
+function viewTest(id) {
+  const T = (D.tests || []).find(x => x.id === id); if (!T) { location.hash = '#/heute'; return; }
+  const c = T.course, top = Object.fromEntries(T.topics.map(x => [x.id, x]));
+  const [dn, tot] = testProg(T), ti = iso(today());
+  let n = 0, curSet = false;
+  const step = (sid, title, kind, inner, sub = '') => {
+    const done = isDone(sid); const cur = !done && !curSet; if (cur) curSet = true; n++;
+    return `<li class="${done ? 'done' : ''} ${cur ? 'cur' : ''}"><details id="st-${sid}" ${cur ? 'open' : ''}><summary><span class="sn">${done ? '✓' : n}</span><span class="stype t-${kind === 'Können' ? 'nach' : kind === 'Probetest' ? 'abgabe' : 'mittel'}">${esc(kind)}</span><span class="sti">${title}</span>${sub ? `<span class="ssub">${sub}</span>` : ''}</summary><div class="sb">${inner}</div></details></li>`;
+  };
+  const chk = sid => `<label class="sdone"><input type="checkbox" class="chk" data-step="${sid}" ${isDone(sid) ? 'checked' : ''}> erledigt</label>`;
+  const taskStep = (k) => step(k.id, esc(k.title), k.kind, `<div class="content">${k.statement}</div><div class="reveal"><button class="btn sm" data-rv="sol">Lösung</button>${chk(k.id)}</div><div class="rv sol content" hidden><div class="nl">Lösung</div>${k.solution}</div>`);
+  const topicSteps = x => {
+    const secs = x.secs.map(sid => { const sec = D.topics[c].find(y => y.id === sid); return sec ? `<a class="btn sm ghost" href="#/skript/${c}/${sid}">${esc(secLabel(sec))}</a>` : ''; }).join('');
+    const lecs = [...new Set(x.secs.flatMap(sid => { const sec = D.topics[c].find(y => y.id === sid); return sec ? sec.parts.map(p => p.lec) : []; }))].map(lecById).filter(l => l && l.nach);
+    const nachL = lecs.map(l => `<a class="btn sm ghost" href="#/nach/${l.id}">Nachbereiten ${esc(l.day)} ${esc(l.dateLabel.slice(0, 6))}</a>`).join('');
+    const mid = `${T.id}-${x.id}-must`;
+    return step(mid, 'Das musst du können', 'Können', `<div class="content">${x.must}</div><div class="reveal">${secs}${nachL}${chk(mid)}</div>`) + x.tasks.map(taskStep).join('');
+  };
+  const days = T.days.map(d => {
+    const dt = parse(d.date), isT = d.date === ti, past = d.date < ti;
+    const body = d.topics.map(tid => tid === 'probe'
+      ? T.probe.tasks.map(k => step(k.id, esc(k.title), 'Probetest', `<div class="content">${k.statement}</div><div class="reveal"><button class="btn sm" data-rv="sol">Lösung</button>${chk(k.id)}</div><div class="rv sol content" hidden><div class="nl">Lösung</div>${k.solution}</div>`)).join('')
+      : topicSteps(top[tid])).join('');
+    const names = d.topics.map(tid => tid === 'probe' ? 'Probetest + Merkblatt' : top[tid].title).join(' · ');
+    return `<section class="tday ${isT ? 'today' : ''} ${past ? 'past' : ''}"><h2><span class="td-d">${fmtShort(dt)}${isT ? ' · heute' : ''}</span>${esc(names)}</h2>
+      ${d.topics.includes('probe') ? `<div class="probe-bar"><span>Probetest unter Testbedingungen: ${T.probe.minutes} Minuten, ohne Skript.</span><button class="btn sm" id="probeStart">⏱ ${T.probe.minutes}:00 starten</button></div>` : ''}
+      <ol class="path">${body}</ol></section>`;
+  }).join('');
+  const dd = Math.round((parse(T.date) - today()) / 864e5);
+  app.innerHTML = `<div class="testpage ueben2 c-${c}">
+    <a class="back" href="#/ueben/${c}">← Üben</a>
+    <div class="page-h"><div><div class="hero-date">${chip(c)} ${fmtShort(parse(T.date))} · ${T.time} s.t. · ${esc(T.room)}</div><h1>${esc(T.title)}</h1></div>
+      <div class="right"><div class="t-count"><b>${dd === 0 ? 'Heute' : dd < 0 ? 'vorbei' : dd}</b>${dd > 0 ? `<span>${dd === 1 ? 'Tag' : 'Tage'}</span>` : ''}</div></div></div>
+    <div class="u-head"><div class="u-prog"><div class="prog"><i style="width:${tot ? 100 * dn / tot : 0}%"></i></div><span class="small dim">${dn}/${tot}</span></div></div>
+    <div class="t-scope small">${T.scope}</div>
+    ${days}
+    <section class="tday"><h2><span class="td-d">Zum Schluss</span>Merkblatt</h2><div class="card merk content">${T.merk}</div></section>
+  </div>`;
+  const re = () => { const y = scrollY; viewTest(id); scrollTo(0, y); };
+  $$('[data-rv]').forEach(b => b.onclick = () => { const box = b.closest('.sb').querySelector('.rv.sol'); box.hidden = !box.hidden; b.classList.toggle('on', !box.hidden); });
+  $$('[data-step]').forEach(cb => cb.onchange = () => { setDone(cb.dataset.step, cb.checked); re(); });
+  bindXrefs(app);
+  const pb = $('#probeStart');
+  if (pb) pb.onclick = () => {
+    if (probeTimer) { clearInterval(probeTimer); probeTimer = null; pb.textContent = `⏱ ${T.probe.minutes}:00 starten`; return; }
+    let left = T.probe.minutes * 60; const tick = () => { pb.textContent = `⏱ ${Math.floor(left / 60)}:${pad(left % 60)} · stoppen`; if (left-- <= 0) { clearInterval(probeTimer); probeTimer = null; pb.textContent = 'Zeit um!'; } };
+    tick(); probeTimer = setInterval(() => { if (!document.body.contains(pb)) { clearInterval(probeTimer); probeTimer = null; return; } tick(); }, 1000);
+  };
+  const cur = $('.testpage li.cur'); if (cur) setTimeout(() => cur.scrollIntoView({block: 'center'}), 30); else window.scrollTo(0, 0);
 }
 
 /* ================= Vorlesung nachbereiten ================= */
