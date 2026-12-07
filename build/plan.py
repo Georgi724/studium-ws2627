@@ -11,6 +11,10 @@ ANA_TIME = '23:59'                   # Uhrzeit der Ana-Abgabe am Freitag (unbeka
 EXTRA_COURSES = {'eip': {'name': 'Einführung in die Programmierung', 'short': 'EiP'}}
 
 # Tag, Beginn, Ende, Fach, Art, Raum
+# Einmalige Termine (Tests etc.), erscheinen fest im Stundenplan
+EVENTS = [
+    {'date': '2026-12-11', 'start': '12:00', 'end': '12:15', 'course': 'lag', 'type': 'Zwischentest 2', 'room': 'N1', 'note': '12:00 s.t., 5 Min vorher da sein; Dauer unbekannt'},
+]
 TIMETABLE = [
     ('Mo', '08:15', '09:45', 'lag', 'Vorlesung', 'C01'),
     ('Mo', '10:15', '11:45', 'lag', 'Übung', ''),
@@ -39,7 +43,7 @@ def lecture_week_index(monday):
 
 def build(lectures, ueb):
     tasks = {}
-    deadlines = []
+    deadlines = [{'date': e['date'], 'time': e['start'], 'course': e['course'], 'text': ('LAG ' if e['course']=='lag' else 'Ana ') + e['type'], 'assumed': False} for e in EVENTS]
     weeks = []
     DUR = {'nacharbeiten': 60, 'praesenz': 30, 'hausaufgabe': 120, 'abgabe-prep': 90, 'abgabe': 15, 'leiter': 60, 'upload': 15}
     def add(d, course, text, kind, ref=None, when='', short=None, dur=None, at=None):
@@ -80,4 +84,4 @@ def build(lectures, ueb):
     return {'weeks': weeks, 'timetable': [dict(zip(['day', 'start', 'end', 'course', 'type', 'room'], t)) for t in TIMETABLE],
             'semStart': SEM_START.isoformat(), 'semEnd': SEM_END.isoformat(),
             'breaks': [{'from': a.isoformat(), 'to': b.isoformat(), 'label': l} for a, b, l in BREAKS],
-            'extraCourses': EXTRA_COURSES, 'tasks': tasks, 'deadlines': deadlines}
+            'extraCourses': EXTRA_COURSES, 'events': EVENTS, 'tasks': tasks, 'deadlines': deadlines}

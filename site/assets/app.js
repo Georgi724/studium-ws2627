@@ -156,6 +156,7 @@ function dayLayout(d) {
     else if (p && p.start != null) { const du = p.dur || t.dur; blocks.push({kind: 'task', t, key: t.id, start: p.start, end: p.start + du, sugg: false}); busy.push([p.start, p.start + du]); } });
   customOn(di).forEach(c => { blocks.push({kind: 'custom', c, key: c.id, start: c.start, end: c.start + c.dur}); busy.push([c.start, c.start + c.dur]); });
   ts.filter(t => !S.place[t.id]).forEach(t => tray.push(t));
+  (P.events || []).filter(e => e.date === di).forEach(e => slots.push({kind: 'fix', key: 'E|' + di + '|' + e.start, s: e, start: toMin(e.start), end: toMin(e.end)}));
   return {slots, blocks, tray, lecTray: lecTrayOn(di)};
 }
 function lanes(evs) {
@@ -187,6 +188,7 @@ function gridHTML(days, opts = {}) {
       const w = 100 / e.lanes, left = e.lane * w;
       const pos = `top:${top}px;height:${h}px;left:calc(${left}% + 2px);width:calc(${w}% - 4px)`;
       const small = (e.end - e.start) <= 30 ? 'sm' : '';
+      if (e.kind === 'fix') return `<div class="ev lec fix c-${e.s.course} ${small}" style="${pos}" title="${esc(e.s.note || '')}"><b>${esc(courseShort(e.s.course))} ${esc(e.s.type)}</b><span>${hm(e.start)} s.t.${e.s.room ? ' · ' + esc(e.s.room) : ''}</span></div>`;
       if (e.kind === 'lec') return `<div class="ev lec c-${e.s.course} ${small} ${e.moved ? 'moved' : ''}" style="${pos}" data-drag="lec" data-key="${e.key}" title="${esc(courseName(e.s.course))} ${esc(e.s.type)}"><b>${esc(courseShort(e.s.course))} ${esc(e.s.type)}</b><span>${hm(e.start)}–${hm(e.end)}${e.s.room ? ' · ' + esc(e.s.room) : ''}</span><button class="evx" data-rm="lec" data-k="${e.key}" title="Diese Woche entfernen">×</button><i class="rs"></i></div>`;
       if (e.kind === 'custom') return `<div class="ev blk custom c-${e.c.course || 'all'} ${e.c.course ? 'ueb' : ''} ${small}" style="${pos}" data-drag="custom" data-key="${e.c.id}"><span class="evt">${esc(e.c.title)}</span><span class="evm">${hm(e.start)}–${hm(e.end)}${e.c.course ? ' · ' + uebProg(e.c.course, e.c.date) : ''}</span>${e.c.course ? `<a class="evl" href="#/ueben/${weekMonIso(e.c.date)}/${e.c.course}" title="Zum Lernpfad">↗</a>` : ''}<button class="evx" data-rm="custom" data-k="${e.c.id}" title="Löschen">×</button><i class="rs"></i></div>`;
       const t = e.t, done = isDone(t.id), href = taskHref(t);
@@ -361,7 +363,7 @@ function abgabenHTML(list, fromTs) {
 }
 function dayEvents(d) {
   const L = dayLayout(d);
-  return [...L.slots.map(e => ({start: e.start, end: e.end, course: e.s.course, title: `${courseShort(e.s.course)} ${e.s.type}`, room: e.s.room || '', lec: e.s.type === 'Vorlesung', href: ''})),
+  return [...L.slots.map(e => ({start: e.start, end: e.end, time: e.kind === 'fix' ? hm(e.start) + ' s.t.' : '', course: e.s.course, title: `${courseShort(e.s.course)} ${e.s.type}`, room: e.s.room || '', lec: e.s.type === 'Vorlesung', href: ''})),
     ...L.blocks.map(e => e.kind === 'custom' ? {start: e.start, end: e.end, course: e.c.course || 'all', title: e.c.title, room: e.c.course ? uebProg(e.c.course, e.c.date) : '', href: e.c.course ? `#/ueben/${weekMonIso(e.c.date)}/${e.c.course}` : ''}
       : {start: e.start, end: e.end, course: e.t.course, title: e.t.short, room: '', href: taskHref(e.t) || ''})].sort((x, y) => x.start - y.start);
 }
@@ -385,7 +387,7 @@ function viewHeute(dateStr) {
   }
   // ---- Handy
   const evs = dayEvents(d), nm = isToday ? nowMin() : -1;
-  const evRow = (e, cls = '') => `<${e.href ? `a href="${e.href}"` : 'div'} class="nx ${cls} c-${e.course}"><span class="bar"></span><div class="nx-b"><b>${esc(e.title)}</b><span>${hm(e.start)}–${hm(e.end)}${e.room ? ' · ' + esc(e.room) : ''}</span></div>${cls === 'now' ? `<span class="nx-r">noch ${Math.max(1, e.end - nm)} Min</span>` : cls === 'next' && isToday ? `<span class="nx-r">in ${fmtDur(e.start - nm)}</span>` : ''}</${e.href ? 'a' : 'div'}>`;
+  const evRow = (e, cls = '') => `<${e.href ? `a href="${e.href}"` : 'div'} class="nx ${cls} c-${e.course}"><span class="bar"></span><div class="nx-b"><b>${esc(e.title)}</b><span>${e.time || hm(e.start) + '–' + hm(e.end)}${e.room ? ' · ' + esc(e.room) : ''}</span></div>${cls === 'now' ? `<span class="nx-r">noch ${Math.max(1, e.end - nm)} Min</span>` : cls === 'next' && isToday ? `<span class="nx-r">in ${fmtDur(e.start - nm)}</span>` : ''}</${e.href ? 'a' : 'div'}>`;
   let jetzt;
   if (isToday) {
     const now = evs.find(e => e.start <= nm && nm < e.end), rest = evs.filter(e => e.start > nm);
