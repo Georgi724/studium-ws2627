@@ -64,7 +64,9 @@ TOPICS = {
      ('3.5', 'Austauschsatz und Dimension', [('h', 'Austauschsatz von Steinitz und'), ('n', (3, 38))]),
      ('3.6', 'Basen in beliebigen Vektorräumen', [('h', 'nicht endlich erzeugten'), ('n', (3, 52))]),
      ('3.7', 'Der Rangsatz', [('h', 'Dimensionsformeln'), ('n', (3, 61))]),
-     ('3.8', 'Direkte Summen, Summen und Komplemente', [('h', 'Direkte Summen, Summen'), ('n', (3, 66))])]),
+     ('3.8', 'Direkte Summen, Summen und Komplemente', [('h', 'Direkte Summen, Summen'), ('n', (3, 66))]),
+     ('3.9', 'Quotientenvektorräume', [('h', 'Quotientenvektorräume'), ('n', (3, 74))]),
+     ('3.10', 'Homomorphismenräume', [('h', 'Homomorphismenräume'), ('n', (3, 80))])]),
  ],
 }
 # Zwischenüberschriften für lange Abschnitte ohne eigene Tafel-Überschriften (vor Block mit dieser Nummer)
@@ -76,7 +78,7 @@ SUBS = {
   '3.19': 'Erzeugendensysteme', '3.28': 'Lineare Unabhängigkeit und Basen',
   '3.38': 'Charakterisierung von Basen', '3.40': 'Austauschsatz von Steinitz', '3.46': 'Dimension',
   '3.52': 'Ordnungen und das Lemma von Zorn', '3.56': 'Existenz von Basen allgemein',
-  '3.63': 'Rang und Folgerungen', '3.68': 'Summe von Unterräumen', '3.71': 'Komplemente',
+  '3.63': 'Rang und Folgerungen', '3.68': 'Summe von Unterräumen', '3.71': 'Komplemente', '3.76': 'Projektion und Komplement', '3.78': 'Universelle Eigenschaft und Homomorphiesatz',
  },
 }
 BOX = {'definition', 'satz', 'prop', 'lemma', 'korollar', 'notation', 'bemerkung', 'beispiel'}

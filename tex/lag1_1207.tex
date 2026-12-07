@@ -1,0 +1,187 @@
+\input{preamble}
+\setheader{Lineare Algebra 1 · WS 26/27}{Woche 8 · Montag, 07.12.2026}
+\begin{document}
+\skripttitel{Lineare Algebra 1}{Woche 8, Montag}{07.12.2026}{Quotientenvektorräume · affine Unterräume · kanonische Projektion · Quotient vs.\ Komplement · universelle Eigenschaft · Homomorphiesatz · Homomorphismenräume}
+\quelle{9 Tafelfotos.}
+
+\section*{Quotientenvektorräume}
+
+Sei $V$ ein $K$-Vektorraum, $U\subseteq V$ ein $K$-Unterraum. Gibt es einen $K$-Vektorraum $W$ mit einer $K$-linearen Abbildung $\varphi\colon V\to W$ mit $\Kern(\varphi) = U$?
+
+\begin{lemma}{3.74}{}
+Sei $V$ ein $K$-Vektorraum, $U\subseteq V$ ein $K$-Unterraum.
+\begin{enumerate}[label=\alph*)]
+  \item Durch
+  \[ v\sim w\ :\iff\ v-w\in U \]
+  für $v,w\in V$ ist eine Äquivalenzrelation auf $V$ definiert.
+  \item Die Äquivalenzklasse von $v\in V$ ist
+  \[ v+U = \{v+u\mid u\in U\}. \]
+\end{enumerate}
+\end{lemma}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw[->] (-2.2,0)--(3.2,0); \draw[->] (0,-1.4)--(0,2.4);
+\draw[thick] (-2,-1)--(3,1.5) node[right]{$U$};
+\draw[thick] (-2,0)--(2.6,2.3) node[right]{$v+U$};
+\draw[->] (0,0)--(0.4,1.2) node[left]{$v$};
+\node at (2.9,-0.35) {$K^2$};
+\end{tikzpicture}
+\end{center}
+
+\begin{beweis}
+a) Reflexivität \checkmark, Symmetrie \checkmark. Seien $v,w,t\in V$, $v\sim w$, $w\sim t$. Dann
+\[ v-t = \underbrace{(v-w)}_{\in U}+\underbrace{(w-t)}_{\in U}\in U, \]
+da $U$ ein $K$-Unterraum ist. Also ist $\sim$ eine Äquivalenzrelation.
+
+b) Sei $v+u\in v+U$ beliebig. Dann gilt $(v+u)-v = u\in U$, also $v+u\sim v$.\\
+Umgekehrt, sei $w\sim v$, also $w-v\in U$. Dann gilt $w = v+(w-v)\in v+U$.
+\end{beweis}
+\begin{ergaenzung}
+Reflexiv: $v-v = 0\in U$. Symmetrisch: Aus $v-w\in U$ folgt $w-v = -(v-w)\in U$. Beides benutzt nur, dass $U$ ein Unterraum ist.
+\end{ergaenzung}
+
+Man nennt eine Teilmenge der Form $v+U\subseteq V$ einen \textbf{affinen Unterraum}.
+
+\begin{notation}{}{}
+$V/U = V/{\sim}$, „$V$ modulo $U$“, ist die Menge der Äquivalenzklassen. Ist $v\in V$, dann bezeichnen wir die Äquivalenzklasse von $v$ mit
+\begin{itemize}
+  \item $\overline v$ oder $[v]$, wenn wir an $\overline v$ als Element von $V/U$ denken,
+  \item $v+U$, wenn wir daran als Teilmenge von $V$ denken.
+\end{itemize}
+\end{notation}
+
+\begin{prop}{3.75}{}
+Sei $V$ ein $K$-Vektorraum, $U\subseteq V$ ein $K$-Unterraum.
+\begin{enumerate}[label=\alph*)]
+  \item Die Abbildungen
+  \[ V/U\times V/U\to V/U,\quad(\overline v,\overline w)\mapsto\overline{v+w} \]
+  und
+  \[ K\times V/U\to V/U,\quad(\lambda,\overline v)\mapsto\overline{\lambda v} \]
+  sind wohldefiniert.
+  \item Mit den Abbildungen aus a) wird $V/U$ ein $K$-Vektorraum.
+\end{enumerate}
+\end{prop}
+\begin{beweis}
+a) Ähnlich wie die Beweise von 2.11 und 2.36. Z.\,B.: Sei $v'\sim v$, $w'\sim w$, also $v'-v\in U$, $w'-w\in U$. Dann gilt
+\[ (v'+w')-(v+w) = (v'-v)+(w'-w)\in U, \]
+d.\,h.\ $v'+w'\sim v+w$.
+
+b) Dass $V/U$ damit ein $K$-Vektorraum wird, folgt direkt daraus, dass $V$ ein $K$-Vektorraum ist.
+\end{beweis}
+$V/U$ heißt \textbf{Quotientenvektorraum} von $V$ nach $U$.
+\begin{ergaenzung}
+Für die Skalarmultiplikation geht es genauso: Aus $v'-v\in U$ folgt $\lambda v'-\lambda v = \lambda(v'-v)\in U$. „Wohldefiniert“ heißt: Das Ergebnis hängt nicht davon ab, welchen Vertreter der Klasse man nimmt. Das Nullelement von $V/U$ ist $\overline0 = U$.
+\end{ergaenzung}
+
+\begin{bemerkung}{3.76}{Dimension des Quotienten}
+Die $K$-lineare Abbildung
+\[ \operatorname{pr}\colon V\to V/U,\quad v\mapsto\overline v \]
+heißt \textbf{kanonische Projektion}. Sie ist surjektiv. Es gilt
+\[ \Kern(\operatorname{pr}) = U. \]
+Denn: $v\in\Kern(\operatorname{pr})\iff\operatorname{pr}(v) = 0\iff\overline v = 0\iff v\sim0\iff v\in U$.
+
+Aus der Dimensionsformel folgt
+\[ \boxed{\dim_K(V/U) = \dim_K(V)-\dim_K(U)} \]
+(wenn $V$ endlich erzeugt ist).
+\end{bemerkung}
+\begin{ergaenzung}
+Damit ist die Frage vom Anfang beantwortet: $W = V/U$ und $\varphi = \operatorname{pr}$ haben genau $U$ als Kern. Die „Dimensionsformel“ ist hier der Rangsatz~3.61 für $\operatorname{pr}$.
+\end{ergaenzung}
+
+\begin{bemerkung}{3.77}{Quotient vs.\ Komplement}
+Sei $W$ ein Komplement von $U$. Dann ist
+\[ \operatorname{pr}|_W\colon W\xrightarrow{\ \cong\ }V/U \]
+ein Isomorphismus.
+\end{bemerkung}
+\begin{beweis}
+\textbf{Injektivität:} $\Kern(\operatorname{pr}|_W) = \Kern(\operatorname{pr})\cap W = U\cap W = 0$, da $W$ ein Komplement von $U$ ist.\\
+\textbf{Surjektivität:} Sei $v\in V$ beliebig. Da $U+W = V$, gibt es $u\in U$ und $w\in W$ so, dass $v = u+w$. Also $v\sim w$, also $\operatorname{pr}(w) = \overline w = \overline v$. Also ist $\operatorname{pr}|_W$ auch surjektiv.
+\end{beweis}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw (-2.2,0)--(3.2,0); \draw (0,-1.4)--(0,2.4);
+\draw[thick] (-2,-1)--(3,1.5) node[right]{$U$};
+\draw[thick] (-2,0)--(2.6,2.3) node[right]{$v+U$};
+\draw[thick] (-0.45,-1.35)--(0.75,2.25) node[above]{$W$};
+\fill (0.33,1) circle (1.5pt);
+\node at (2.9,-0.35) {$K^2$};
+\end{tikzpicture}
+\end{center}
+$W$ „wählt“ aus jeder Äquivalenzklasse $v+U$ genau einen Repräsentanten aus.
+
+\begin{satz}{3.78}{Universelle Eigenschaft des Quotienten}
+Sei $V$ ein $K$-Vektorraum, $U\subseteq V$ ein $K$-Unterraum. Sei $W$ ein $K$-Vektorraum, $\varphi\colon V\to W$ $K$-linear und so, dass $\varphi|_U = 0$ ($\iff U\subseteq\Kern(\varphi)$). Dann gibt es genau eine $K$-lineare Abbildung $\overline\varphi\colon V/U\to W$ so, dass
+\[ \varphi = \overline\varphi\circ\operatorname{pr}. \]
+\end{satz}
+Als Diagramm:
+\[
+\begin{array}{ccc}
+V & \xrightarrow{\ \varphi\text{ mit }\varphi|_U = 0\ } & W\\
+{\scriptstyle\operatorname{pr}}\big\downarrow & \nearrow{\scriptstyle\exists!\,\overline\varphi} & \\
+V/U & &
+\end{array}
+\]
+\begin{beweis}
+\textbf{Eindeutigkeit:} Ist $\overline v\in V/U$, dann muss
+\[ (*)\qquad\overline\varphi(\overline v) = \overline\varphi(\operatorname{pr}(v)) = \varphi(v) \]
+gelten.
+
+\textbf{Existenz:} Z.\,z.: Durch $(*)$ ist eine $K$-lineare Abbildung $V/U\to W$ wohldefiniert.\\
+Seien $v,v'\in V$, $v'\sim v$, also $\overline{v'} = \overline v$. Dann gilt $v'-v\in U$. Also
+\[ \varphi(v') = \varphi\bigl(v+(v'-v)\bigr) = \varphi(v)+\underbrace{\varphi(v'-v)}_{=0,\text{ da }\varphi|_U = 0} = \varphi(v). \]
+Also ist $\overline\varphi$ wohldefiniert.\\
+\textbf{$K$-Linearität:}
+\[ \overline\varphi(\overline v+\lambda\overline{v'}) = \overline\varphi\bigl(\overline{v+\lambda v'}\bigr) = \varphi(v+\lambda v') \overset{\varphi\text{ linear}}{=} \varphi(v)+\lambda\varphi(v') = \overline\varphi(\overline v)+\lambda\overline\varphi(\overline{v'}). \]
+\end{beweis}
+
+\begin{satz}{3.79}{Homomorphiesatz}
+Sei $\varphi\colon V\to W$ $K$-linear, dann induziert $\varphi$ einen Isomorphismus
+\[ \overline\varphi\colon V/\Kern(\varphi)\xrightarrow{\ \cong\ }\Bild(\varphi). \]
+Insbesondere, ist $\varphi$ surjektiv, so induziert $\varphi$ einen Isomorphismus $\overline\varphi\colon V/\Kern(\varphi)\xrightarrow{\ \cong\ }W$.
+\end{satz}
+\begin{beweis}
+$\varphi$ induziert eine surjektive $K$-lineare Abbildung $\varphi\colon V\to\Bild(\varphi)$. Es reicht also, die „Insbesondere“-Aussage zu beweisen.\\
+Da $\varphi|_{\Kern(\varphi)} = 0$, gibt es nach Satz~3.78 ein $\overline\varphi\colon V/\Kern(\varphi)\to W$ so, dass $\overline\varphi\circ\operatorname{pr} = \varphi$.\\
+Z.\,z.: $\overline\varphi$ ist ein Isomorphismus. Da $\varphi$ surjektiv ist, ist $\overline\varphi$ surjektiv.\\
+\textbf{Injektivität:} Sei $\overline v\in\Kern(\overline\varphi)\subseteq V/\Kern(\varphi)$, d.\,h.\ $\overline\varphi(\overline v) = 0$. Also
+\[ 0 = \overline\varphi(\overline v) = \overline\varphi(\operatorname{pr}(v)) = \varphi(v), \]
+also $v\in\Kern(\varphi)$. Also $v\sim0$, also $\overline v = 0$. Also ist $\Kern(\overline\varphi) = 0$, also $\overline\varphi$ injektiv.
+\end{beweis}
+
+\begin{beispiel}{}{}
+Betrachte $\varphi\colon\R^2\to\R$, $\begin{pmatrix}x\\y\end{pmatrix}\mapsto2x-y$. Dann
+\[ \Kern(\varphi) = \Bigl\{\begin{pmatrix}x\\2x\end{pmatrix}\Bigm|x\in\R\Bigr\} = \R\cdot\begin{pmatrix}1\\2\end{pmatrix}. \]
+Also
+\[ \overline\varphi\colon\R^2\big/\R\begin{pmatrix}1\\2\end{pmatrix}\xrightarrow{\ \cong\ }\R. \]
+\end{beispiel}
+\begin{ergaenzung}
+Anschaulich: Die Elemente von $\R^2/\R(1,2)^T$ sind die zur Geraden $y = 2x$ parallelen Geraden. $\overline\varphi$ ordnet jeder solchen Geraden den Wert $2x-y$ zu, der auf der ganzen Geraden gleich ist. Verschiedene Geraden haben verschiedene Werte, und jeder Wert kommt vor.
+\end{ergaenzung}
+
+\section*{Homomorphismenräume}
+
+\begin{prop}{3.80}{}
+Seien $U,V,W$ $K$-Vektorräume.
+\begin{enumerate}[label=\alph*)]
+  \item Für alle $\varphi,\varphi'\in\Hom_K(V,W)$, $\psi\in\Hom_K(U,V)$ gilt
+  \[ (\varphi+\varphi')\circ\psi = \varphi\circ\psi+\varphi'\circ\psi. \]
+  \item Für alle $\varphi\in\Hom_K(V,W)$, $\psi,\psi'\in\Hom_K(U,V)$ gilt
+  \[ \varphi\circ(\psi+\psi') = \varphi\circ\psi+\varphi\circ\psi'. \]
+  \item Für $\varphi\in\Hom_K(V,W)$, $\psi\in\Hom_K(U,V)$ und $\lambda\in K$ gilt
+  \[ (\lambda\varphi)\circ\psi = \lambda(\varphi\circ\psi) = \varphi\circ(\lambda\psi)\quad\text{in }\Hom_K(U,W). \]
+\end{enumerate}
+\end{prop}
+\begin{beweis}
+a) Sei $u\in U$. Dann gilt
+\[ \bigl((\varphi+\varphi')\circ\psi\bigr)(u) = (\varphi+\varphi')(\psi(u)) \overset{\text{Def}}{=} \varphi(\psi(u))+\varphi'(\psi(u)) = (\varphi\circ\psi)(u)+(\varphi'\circ\psi)(u) \overset{\text{Def}}{=} (\varphi\circ\psi+\varphi'\circ\psi)(u). \]
+b) Sei $u\in U$. Dann gilt
+\[ \bigl(\varphi\circ(\psi+\psi')\bigr)(u) = \varphi\bigl(\psi(u)+\psi'(u)\bigr) \overset{\varphi\text{ linear}}{=} \varphi(\psi(u))+\varphi(\psi'(u)) = (\varphi\circ\psi)(u)+(\varphi\circ\psi')(u). \]
+c) Übung.
+\end{beweis}
+\begin{ergaenzung}
+Achtung bei b): Hier braucht man, dass $\varphi$ linear ist. Bei a) nicht, da reicht die Definition der Summe von Abbildungen. Zu c): $\bigl((\lambda\varphi)\circ\psi\bigr)(u) = \lambda\varphi(\psi(u))$ nach Definition, und $\bigl(\varphi\circ(\lambda\psi)\bigr)(u) = \varphi(\lambda\psi(u)) = \lambda\varphi(\psi(u))$, weil $\varphi$ linear ist.
+\end{ergaenzung}
+
+\end{document}
