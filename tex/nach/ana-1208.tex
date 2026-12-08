@@ -1,0 +1,101 @@
+\section*{Der rote Faden}
+
+Heute wird Kapitel~3 abgeschlossen. Zuerst wird Satz~3.19 zu Ende gebracht: $\limsup$ und $\liminf$ sind der größte und der kleinste Häufungswert. Daraus fällt sofort der \textbf{Satz von Bolzano-Weierstraß} heraus: Jede beschränkte Folge hat eine konvergente Teilfolge. Dann kommt ein neuer Begriff, die \textbf{Cauchyfolge}. Mit ihr kann man Konvergenz prüfen, ohne den Grenzwert zu kennen. Ein Körper heißt \textbf{vollständig}, wenn jede Cauchyfolge konvergiert. $\R$ ist vollständig, $\Q$ nicht. Zum Schluss sieht man, wie man $\R$ aus rationalen Cauchyfolgen bauen kann (Cantor).
+
+\section*{1. $\limsup$ ist der größte Häufungswert}
+
+\textbf{Die Idee.} Ab einem $n_0$ liegt $b_n = \sup\{a_k\mid k\ge n\}$ knapp über $a = \limsup a_n$. Dann liegen \emph{alle} Glieder ab $n_0$ unter $b_{n_0}$, also knapp über $a$ oder darunter. Ein Wert $a'$, der deutlich größer als $a$ ist, wird ab $n_0$ nie mehr erreicht. Dort können also nicht unendlich viele Glieder liegen.
+
+\begin{beispiel}{}{Zahlen einsetzen}
+$a_n = (-1)^n\bigl(1+\frac1n\bigr)$ hat $\limsup a_n = 1$. Ist $a' = 1{,}2$ ein Häufungswert? Wähle $\varepsilon = 0{,}2$. Ab $n_0 = 11$ ist $b_n\le b_{11} = \frac{13}{12}<1{,}1 = a+\frac\varepsilon2$. Also sind alle Glieder ab $n = 11$ kleiner als $1{,}1$ und keines liegt in $U_{0,1}(1{,}2)$.
+\end{beispiel}
+
+Korollar~3.20 fasst zusammen: Bei einer beschränkten Folge liegen alle Häufungswerte zwischen $\liminf$ und $\limsup$, und diese beiden sind selbst Häufungswerte. Wie man daraus Konvergenz bekommt, ist Thema von Blatt~7, Aufgabe~4. Das sollst du dort selbst zeigen.
+
+\section*{2. Bolzano-Weierstraß}
+
+\textbf{Aussage.} Jede beschränkte reelle Folge hat eine konvergente Teilfolge.
+
+\textbf{Warum ist das jetzt fast geschenkt?} Ist die Folge beschränkt, ist $\limsup a_n$ eine reelle Zahl. Nach Satz~3.19\,(4) ist das ein Häufungswert. Nach Satz~3.17 gibt es eine Teilfolge, die dagegen konvergiert. Fertig.
+
+\begin{beispiel}{}{Eine Folge ohne Grenzwert, aber mit konvergenter Teilfolge}
+$a_n = (-1)^n$ konvergiert nicht. Die Teilfolge $a_{2n} = 1$ konvergiert gegen $1$. Bolzano-Weierstraß sagt: So etwas findet man bei \emph{jeder} beschränkten Folge, auch wenn man sie nicht so leicht hinschreiben kann.
+\end{beispiel}
+
+\begin{bemerkung}{}{Typischer Fehler}
+Ohne Beschränktheit geht es nicht: $a_n = n$ hat keine konvergente Teilfolge. Und Bolzano-Weierstraß sagt nichts darüber, \emph{welche} Teilfolge konvergiert oder wogegen. Es ist eine reine Existenzaussage.
+\end{bemerkung}
+
+\section*{3. Cauchyfolgen}
+
+\textbf{Die Idee.} Bei Konvergenz misst man den Abstand zum Grenzwert: $|a_n-a|<\varepsilon$. Das Problem: Oft kennt man $a$ nicht, oder $a$ existiert im Körper gar nicht. Eine Cauchyfolge misst nur Abstände \emph{zwischen den Gliedern}: Ab einem $N$ liegen alle Glieder weniger als $\varepsilon$ auseinander (Def.~3.22).
+
+\textbf{Bild dazu:} Die Glieder drängeln sich ab einem Index immer enger zusammen. Wenn man $\varepsilon$ kleiner macht, rückt der Index $N$ nach hinten, aber ab dort ist das ganze Ende der Folge in einem Streifen der Breite $\varepsilon$.
+
+\begin{beispiel}{}{$a_n = \frac1n$}
+Für $m,n\ge N$ gilt $|a_n-a_m|\le\max\bigl(\frac1n,\frac1m\bigr)\le\frac1N$. Wähle $N>\frac1\varepsilon$, dann ist $|a_n-a_m|<\varepsilon$.
+\end{beispiel}
+
+\begin{bemerkung}{}{Typischer Fehler}
+Es reicht \emph{nicht}, dass aufeinanderfolgende Glieder immer näher zusammenrücken ($|a_{n+1}-a_n|\to0$). Gegenbeispiel: $a_n = \sqrt n$. Es gilt $\sqrt{n+1}-\sqrt n = \frac1{\sqrt{n+1}+\sqrt n}\to0$, aber $a_n\to\infty$. In Def.~3.22 müssen \emph{beliebige} $m,n\ge N$ nah beieinander liegen.
+\end{bemerkung}
+
+\textbf{Konvergent $\Rightarrow$ Cauchy} (Satz~3.23) gilt in jedem angeordneten Körper. Der Beweis ist der übliche $\frac\varepsilon2$-Trick: Liegen $a_n$ und $a_m$ beide nahe bei $a$, liegen sie auch nahe beieinander (Dreiecksungleichung).
+
+\begin{beweis}[Kurz-Check: Ist $a_n = (-1)^n$ eine Cauchyfolge?]
+Nein. Für $\varepsilon = 1$ gibt es kein passendes $N$: Benachbarte Glieder haben immer Abstand $|a_{n+1}-a_n| = 2\ge1$.
+\end{beweis}
+
+\section*{4. Vollständigkeit}
+
+Die Umkehrung „Cauchy $\Rightarrow$ konvergent“ gilt \emph{nicht} in jedem Körper. Körper, in denen sie gilt, heißen \textbf{vollständig} (Def.~3.24).
+
+\begin{itemize}
+  \item \textbf{$\R$ ist vollständig} (Satz~3.25). Beweis in drei Schritten: Cauchyfolgen sind beschränkt $\to$ Bolzano-Weierstraß liefert einen Häufungswert $a$ $\to$ eine Cauchyfolge mit Häufungswert konvergiert gegen ihn.
+  \item \textbf{$\Q$ ist nicht vollständig.} Das Heron-Verfahren $x_{n+1} = \frac12\bigl(x_n+\frac2{x_n}\bigr)$, $x_1 = 1$, liefert nur rationale Zahlen. In $\R$ konvergiert die Folge gegen $\sqrt2$, ist also eine Cauchyfolge. Aber $\sqrt2\notin\Q$, also hat sie in $\Q$ keinen Grenzwert.
+\end{itemize}
+
+\begin{beispiel}{}{Die ersten Heron-Glieder}
+$x_1 = 1$, $x_2 = \frac32$, $x_3 = \frac12\bigl(\frac32+\frac43\bigr) = \frac{17}{12}$, $x_4 = \frac{577}{408}\approx1{,}41421$. Alle rational, und sie kommen $\sqrt2\approx1{,}41421$ sehr schnell nahe.
+\end{beispiel}
+
+\textbf{Warum ist der dritte Schritt im Beweis von Satz~3.25 richtig?} Sei $a$ ein Häufungswert. Dann gibt es Glieder $a_m$ mit beliebig großem Index nahe bei $a$. Wähle so ein $m\ge N$. Wegen der Cauchy-Eigenschaft sind alle $a_n$ mit $n\ge N$ nahe bei $a_m$, also auch nahe bei $a$. Eine Cauchyfolge kann sich nicht aufspalten: Hat sie einen Häufungswert, läuft sie ganz dorthin.
+
+\begin{bemerkung}{}{Vollständig nach Dedekind und nach Cauchy}
+An der Tafel stand: Vollständigkeit $\iff$ Dedekindsches Axiom. Das heißt: Für die Vollständigkeit von $\R$ kann man entweder das Dedekindsche Axiom (Kapitel~2) oder „jede Cauchyfolge konvergiert“ benutzen. (Für diese Gleichwertigkeit braucht man zusätzlich das Archimedische Axiom.)
+\end{bemerkung}
+
+\section*{5. $\R$ aus Cauchyfolgen bauen (Cantor)}
+
+\textbf{Die Idee.} In $\Q$ gibt es Cauchyfolgen ohne Grenzwert, zum Beispiel die Heron-Folge. Cantor sagt: Dann \emph{erklären} wir die Folge selbst zu einer neuen Zahl.
+\begin{itemize}
+  \item $C$ = alle Cauchyfolgen in $\Q$.
+  \item Zwei Folgen sollen dieselbe Zahl sein, wenn ihr Abstand gegen $0$ geht: $(x_n)\sim(y_n)$ $:\iff$ $|x_n-y_n|\to0$. Zum Beispiel stellen $\bigl(\frac1n\bigr)$ und $(0,0,0,\dots)$ dieselbe Zahl $0$ dar.
+  \item $\R := C/{\sim}$, also die Menge der Äquivalenzklassen.
+  \item Rechnen gliedweise, „positiv“ heißt: ab einem Index über einer festen rationalen Zahl $r>0$.
+  \item $\Q$ steckt als konstante Folgen drin: $q\mapsto[(q,q,q,\dots)]$.
+\end{itemize}
+Die Heron-Folge ist dann ein Vertreter der Zahl $\sqrt2$.
+
+\begin{beweis}[Kurz-Check: Warum verlangt die Anordnung $x_n>r$ mit festem $r>0$ und nicht einfach $x_n>0$?]
+Sonst wäre $\bigl(\frac1n\bigr)$ „positiv“, obwohl sie dieselbe Zahl wie die Nullfolge $(0,0,\dots)$ darstellt. Mit festem $r>0$ ist $[(\frac1n)]$ nicht $>0$, wie es sein muss.
+\end{beweis}
+
+\section*{So gehst du bei Aufgaben vor}
+
+\begin{enumerate}
+  \item \textbf{Cauchy nachweisen:} $|a_n-a_m|$ für $m>n$ abschätzen, oft durch eine Teleskopsumme $|a_m-a_n|\le\sum_{k=n}^{m-1}|a_{k+1}-a_k|$ und eine geometrische Reihe. Dann $N$ passend zu $\varepsilon$ wählen.
+  \item \textbf{Nicht Cauchy nachweisen:} ein $\varepsilon>0$ angeben, sodass für jedes $N$ zwei Indizes $m,n\ge N$ mit $|a_n-a_m|\ge\varepsilon$ existieren.
+  \item \textbf{Konvergenz in $\R$ ohne Grenzwert zeigen:} Cauchy nachweisen, dann Satz~3.25.
+  \item \textbf{Konvergente Teilfolge gesucht:} Beschränktheit zeigen, dann Bolzano-Weierstraß.
+\end{enumerate}
+
+\section*{Das Wichtigste in fünf Sätzen}
+
+\begin{enumerate}
+  \item Bei beschränkten Folgen sind $\limsup$ und $\liminf$ der größte und der kleinste Häufungswert.
+  \item Bolzano-Weierstraß: Jede beschränkte Folge in $\R$ hat eine konvergente Teilfolge.
+  \item Cauchyfolge: Ab einem $N$ liegen \emph{alle} Glieder beliebig nah beieinander.
+  \item Konvergent $\Rightarrow$ Cauchy gilt immer, Cauchy $\Rightarrow$ konvergent gilt in $\R$, aber nicht in $\Q$.
+  \item Nach Cantor ist $\R$ die Menge der rationalen Cauchyfolgen, wobei Folgen mit Abstand $\to0$ gleichgesetzt werden.
+\end{enumerate}
