@@ -1,0 +1,133 @@
+\input{preamble}
+\setheader{Analysis 1 · WS 26/27}{Woche 8 · Dienstag, 08.12.2026}
+\begin{document}
+\skripttitel{Analysis 1}{Woche 8, Dienstag}{08.12.2026}{Rest von Satz 3.19 · Korollar 3.20 · Bolzano-Weierstraß (Satz 3.21) · 3.3 Vollständigkeit: Cauchyfolgen (Def.~3.22--Satz~3.25) · $\Q$ ist nicht vollständig · Konstruktion von $\R$ nach Cantor · Kapitel 4: Die komplexen Zahlen}
+\quelle{4 Tafelfotos (bis zur Konstruktion von $\R$ nach Cantor). Kapitel~4 ist nicht fotografiert.}
+
+\begin{satz}{3.19}{(4), Fortsetzung}
+Ist $\limsup\limits_{n\to\infty}a_n = a\in\R$, so ist $a$ ein Häufungswert von $(a_n)$. Ist $a'$ ein weiterer Häufungswert, so gilt $a'\le a$.
+\end{satz}
+\begin{beweis}
+Sei $a'$ ein Häufungswert von $(a_n)$ mit $a'>a$. Setze $\varepsilon := a'-a>0$. Die Folge $b_n = \sup\{a_k\mid k\ge n\}$ ist monoton fallend mit $\lim\limits_{n\to\infty}b_n = a$ $\Rightarrow$ $\exists\,n_0\in\N$ mit $a\le b_n<a+\frac\varepsilon2$ $\forall n\ge n_0$. Es gilt $a_k\le b_{n_0}$ $\forall k\ge n_0$
+\[
+\Rightarrow\ a_k\le b_{n_0}<a+\frac\varepsilon2 = a+\frac{a'-a}2 = \frac{a'+a}2 = a'-\frac{a'-a}2 = a'-\frac\varepsilon2\quad\forall k\ge n_0
+\ \Rightarrow\ a_k<a'-\frac\varepsilon2\quad\forall k\ge n_0
+\]
+$\Rightarrow$ $a'$ ist kein Häufungswert von $(a_n)$. Widerspruch.
+\end{beweis}
+\begin{ergaenzung}
+\textbf{Warum ist $a'$ dann kein Häufungswert?} Ab $n_0$ liegen alle Folgenglieder unter $a'-\frac\varepsilon2$, also außerhalb von $U_{\varepsilon/2}(a')$. In dieser Umgebung liegen höchstens die endlich vielen Glieder $a_1,\dots,a_{n_0-1}$. Für einen Häufungswert bräuchte man unendlich viele (Def.~3.16).\\
+\textbf{Hinweis:} Im Skript vom Freitag stand in (4) „$a'<a$“. Heute steht an der Tafel „$a'\le a$“. Beides passt: Für einen \emph{weiteren}, also von $a$ verschiedenen Häufungswert ist $a'\le a$ dasselbe wie $a'<a$.
+\end{ergaenzung}
+
+\begin{korollar}{3.20}{}
+Es sei $(a_n)$ eine beschränkte Folge. Dann sind $\limsup\limits_{n\to\infty}a_n$ und $\liminf\limits_{n\to\infty}a_n$ Häufungswerte. Für jeden weiteren Häufungswert $a'$ gilt
+\[
+\liminf_{n\to\infty}a_n\le a'\le\limsup_{n\to\infty}a_n .
+\]
+$(a_n)$ ist konvergent $\iff$ $\liminf\limits_{n\to\infty}a_n = \limsup\limits_{n\to\infty}a_n$.
+\end{korollar}
+\luecke{Ein Beweis von Korollar~3.20 ist nicht fotografiert.}
+
+\begin{satz}{3.21}{Bolzano-Weierstraß}
+Jede beschränkte Folge $(a_n)$, $a_n\in\R$, besitzt einen Häufungswert und daher eine in $\R$ konvergente Teilfolge. (\textbf{Folgenkompaktheit})
+\end{satz}
+\begin{ergaenzung}
+\textbf{Warum folgt das sofort?} Ist $(a_n)$ beschränkt, so ist $\limsup a_n$ eine reelle Zahl und nach Satz~3.19\,(4) ein Häufungswert. Nach Satz~3.17 gibt es dann eine Teilfolge, die gegen ihn konvergiert. Ein eigener Beweis stand auf den Fotos nicht.
+\end{ergaenzung}
+
+\subsection*{3.3 \quad Vollständigkeit der reellen Zahlen}
+
+\begin{definition}{3.22}{Cauchyfolge}
+Es sei $(K,+,\cdot,\le)$ ein angeordneter Körper. Eine Folge in $K$ heißt \textbf{Cauchyfolge}, falls zu jedem $\varepsilon>0$, $\varepsilon\in K$, ein $N\in\N$ existiert mit
+\[
+|a_n-a_m|<\varepsilon\qquad\forall m,n\ge N .
+\]
+\end{definition}
+\begin{ergaenzung}
+\textbf{Unterschied zur Konvergenz:} Bei Konvergenz vergleicht man die Glieder mit einem Grenzwert $a$. Bei einer Cauchyfolge vergleicht man die Glieder nur \emph{untereinander}: Ab einem $N$ liegen alle Glieder beliebig nah beieinander. Den Grenzwert muss man dafür nicht kennen, er muss nicht einmal existieren.
+\end{ergaenzung}
+
+\begin{satz}{3.23}{}
+Es sei $(a_n)$ eine konvergente Folge mit Grenzwert $a\in K$. Dann ist $(a_n)$ eine Cauchyfolge.
+\end{satz}
+\begin{beweis}
+$\forall\varepsilon\in K$ \unsicher{($\varepsilon>0$)} $\exists N\in\N$, sodass $|a_n-a|<\frac\varepsilon2$ $\forall n\ge N$
+\[
+\Rightarrow\ |a_n-a_m| = |(a_n-a)-(a_m-a)|\le|a_n-a|+|a_m-a|<\frac\varepsilon2+\frac\varepsilon2 = \varepsilon\qquad\forall m,n\ge N .
+\]
+\end{beweis}
+
+\begin{definition}{3.24}{Vollständigkeit}
+Es sei $(K,+,\cdot,\le)$ ein angeordneter Körper. Der Körper $K$ heißt \textbf{vollständig}, wenn jede Cauchyfolge in $K$ konvergent ist.
+\end{definition}
+\begin{bemerkung}{}{}
+Vollständigkeit $\iff$ Dedekindsches Axiom (Vollständigkeit nach Dedekind).
+\end{bemerkung}
+\begin{ergaenzung}
+Die Äquivalenz gilt in angeordneten Körpern, in denen das Archimedische Axiom gilt (Abschnitt~2.2). Ohne das Archimedische Axiom folgt aus „jede Cauchyfolge konvergiert“ nicht das Dedekindsche Axiom. Die Richtung „Dedekind $\Rightarrow$ vollständig“ ist für $\R$ genau Satz~3.25.
+\end{ergaenzung}
+
+\begin{satz}{3.25}{}
+Jede Cauchyfolge in $\R$ ist konvergent, d.\,h.\ $\R$ ist vollständig.
+\end{satz}
+\begin{beweis}
+Sei $(a_n)$ eine Cauchyfolge in $\R$ $\Rightarrow$ $\exists\,n_0\in\N$ mit $|a_n-a_{n_0}|<1$ $\forall n\ge n_0$
+\[
+\Rightarrow\ |a_n|-|a_{n_0}|\le|a_n-a_{n_0}|<1\quad\forall n\ge n_0
+\ \Rightarrow\ |a_n|\le|a_{n_0}|+1\quad\forall n\ge n_0
+\]
+$\Rightarrow$ $(a_n)$ ist beschränkt mit Schranke $\max\{|a_1|,\dots,|a_{n_0-1}|,|a_{n_0}|+1\}$ $\overset{\text{Bolzano-Weierstraß}}{\Longrightarrow}$ $(a_n)$ besitzt einen Häufungswert $a\in\R$.
+
+Sei $\varepsilon>0$ beliebig. $\exists N\in\N$ mit $|a_n-a_m|<\frac\varepsilon2$ $\forall m,n\ge N$. $\exists m\in\N$ mit $m\ge N$ und $|a-a_m|<\frac\varepsilon2$
+\[
+\Rightarrow\ |a_n-a|\le|a_n-a_m|+|a_m-a|<\frac\varepsilon2+\frac\varepsilon2 = \varepsilon\qquad\forall n\ge N .
+\]
+\end{beweis}
+\begin{ergaenzung}
+\textbf{Aufbau des Beweises in drei Schritten:}
+\begin{enumerate}[label=(\arabic*)]
+  \item Jede Cauchyfolge ist beschränkt (mit $\varepsilon = 1$).
+  \item Bolzano-Weierstraß liefert einen Häufungswert $a$. Hier steckt die Vollständigkeit von $\R$ (Dedekind) drin.
+  \item Eine Cauchyfolge mit Häufungswert $a$ konvergiert gegen $a$: Ein Glied $a_m$ mit $m\ge N$ liegt nahe bei $a$ (Häufungswert), und alle späteren Glieder liegen nahe bei $a_m$ (Cauchy).
+\end{enumerate}
+\end{ergaenzung}
+
+\subsection*{$\Q$ ist nicht vollständig}
+
+\begin{beispiel}{}{}
+$x_{n+1} = \frac12\bigl(x_n+\frac2{x_n}\bigr)$, $x_1 = 1$. Konvergiert in $\R$ gegen $\sqrt2$ $\Rightarrow$ $(x_n)$ ist eine Cauchyfolge (Satz~3.23).\\
+$x_n\in\Q$ $\Rightarrow$ $(x_n)$ ist eine Cauchyfolge in $\Q$, $\sqrt2\notin\Q$, d.\,h.\ $(x_n)$ ist nicht konvergent in $\Q$.
+
+\smallskip
+Nebenrechnung (Grenzwert $\xi$ einsetzen):
+\[
+\xi = \tfrac12\Bigl(\xi+\tfrac2\xi\Bigr)\ \Rightarrow\ \xi^2 = \tfrac12(\xi^2+2)\ \Rightarrow\ \tfrac{\xi^2}2 = 1\ \iff\ \xi^2 = 2 .
+\]
+\end{beispiel}
+\begin{ergaenzung}
+Das ist das Heron-Verfahren vom 01.12.\ mit $a = 2$. Alle $x_n$ sind rational, weil man nur addiert, multipliziert und durch $x_n\neq0$ teilt. Die Folge „will“ gegen $\sqrt2$, aber diese Zahl fehlt in $\Q$. Genau diese Lücken schließt die Vollständigkeit.
+\end{ergaenzung}
+
+\subsection*{Konstruktion von $\R$ nach Cantor}
+
+Sei $C$ die Menge aller Cauchyfolgen in $\Q$.\\
+\textbf{Äquivalenzrelation:} $(x_n)_{n\in\N}\sim(y_n)_{n\in\N}$ $:\iff$ $\lim\limits_{n\to\infty}|x_n-y_n| = 0$. Setze
+\[
+\R := C/{\sim} .
+\]
+\textbf{Rechenoperationen:}
+\[
+[(x_n)]+[(y_n)] := [(x_n+y_n)],\qquad [(x_n)]\cdot[(y_n)] := [(x_n\cdot y_n)] .
+\]
+\textbf{Anordnung:} $[(x_n)]>0$ $:\iff$ $\exists\,r\in\Q$, $r>0$, sodass $\exists\,n_0\in\N$ mit $x_n>r$ $\forall n\ge n_0$.\\
+\textbf{Einbettung von $\Q$ in $\R$:} $q\in\Q\ \longmapsto\ [(q)_{n\in\N}]$.
+\begin{ergaenzung}
+\textbf{Idee:} Eine reelle Zahl ist „das, wogegen eine rationale Cauchyfolge laufen will“. Zwei Folgen, deren Abstand gegen $0$ geht, sollen dieselbe Zahl darstellen, deshalb nimmt man Äquivalenzklassen. Das ist ein zweiter Weg zu $\R$ neben den Dedekindschen Schnitten aus Abschnitt~2.4. Man kann zeigen, dass $C/{\sim}$ ein angeordneter Körper ist, in dem das Dedekindsche Axiom gilt. Nach Satz~2.19 ist er dann „dasselbe“ $\R$. Dass $+$, $\cdot$ und $>$ wohldefiniert sind (unabhängig vom Vertreter), stand nicht auf den Fotos.
+\end{ergaenzung}
+
+\section*{Kapitel 4 \quad Die komplexen Zahlen}
+
+\luecke{Kapitel~4 wurde heute vollständig behandelt, ist aber nicht fotografiert. Der Inhalt wird aus dem Kurzskript ergänzt, sobald es vorliegt.}
+
+\end{document}
