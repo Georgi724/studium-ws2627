@@ -1,6 +1,6 @@
 \section*{Der rote Faden}
 
-Heute wird Kapitel~3 abgeschlossen. Zuerst wird Satz~3.19 zu Ende gebracht: $\limsup$ und $\liminf$ sind der größte und der kleinste Häufungswert. Daraus fällt sofort der \textbf{Satz von Bolzano-Weierstraß} heraus: Jede beschränkte Folge hat eine konvergente Teilfolge. Dann kommt ein neuer Begriff, die \textbf{Cauchyfolge}. Mit ihr kann man Konvergenz prüfen, ohne den Grenzwert zu kennen. Ein Körper heißt \textbf{vollständig}, wenn jede Cauchyfolge konvergiert. $\R$ ist vollständig, $\Q$ nicht. Zum Schluss sieht man, wie man $\R$ aus rationalen Cauchyfolgen bauen kann (Cantor).
+Heute wird Kapitel~3 abgeschlossen. Zuerst wird Satz~3.19 zu Ende gebracht: $\limsup$ und $\liminf$ sind der größte und der kleinste Häufungswert. Daraus fällt sofort der \textbf{Satz von Bolzano-Weierstraß} heraus: Jede beschränkte Folge hat eine konvergente Teilfolge. Dann kommt ein neuer Begriff, die \textbf{Cauchyfolge}. Mit ihr kann man Konvergenz prüfen, ohne den Grenzwert zu kennen. Ein Körper heißt \textbf{vollständig}, wenn jede Cauchyfolge konvergiert. $\R$ ist vollständig, $\Q$ nicht. Dann sieht man, wie man $\R$ aus rationalen Cauchyfolgen bauen kann (Cantor). Zum Schluss kommt das kurze Kapitel~4: die \textbf{komplexen Zahlen} $\C$ und komplexe Folgen. Fast alles aus Kapitel~3 überträgt sich, indem man Real- und Imaginärteil getrennt betrachtet. Nur alles, was ein „$<$“ braucht (Monotonie, $\sup$, $\limsup$), fällt weg.
 
 \section*{1. $\limsup$ ist der größte Häufungswert}
 
@@ -81,6 +81,41 @@ Die Heron-Folge ist dann ein Vertreter der Zahl $\sqrt2$.
 Sonst wäre $\bigl(\frac1n\bigr)$ „positiv“, obwohl sie dieselbe Zahl wie die Nullfolge $(0,0,\dots)$ darstellt. Mit festem $r>0$ ist $[(\frac1n)]$ nicht $>0$, wie es sein muss.
 \end{beweis}
 
+\section*{6. Die komplexen Zahlen (Kapitel~4)}
+
+\textbf{Die Idee.} Eine komplexe Zahl ist ein Paar $(a,b)$ reeller Zahlen, also ein Punkt der Ebene. Man schreibt sie als $a+ib$ mit $i^2 = -1$. Addiert wird komponentenweise, multipliziert wird „ausmultiplizieren und $i^2 = -1$ einsetzen“:
+\[ (a+ib)(a'+ib') = (aa'-bb')+i(ab'+a'b). \]
+Damit wird $\C$ ein Körper, und $\R$ steckt darin als die Zahlen $a+i\cdot0$.
+
+\begin{beispiel}{}{Rechnen in $\C$}
+$(1+2i)(3-i) = 3-i+6i-2i^2 = 3+5i+2 = 5+5i$.\\
+$\dfrac1{1+i} = \dfrac{1-i}{(1+i)(1-i)} = \dfrac{1-i}2$. Trick: mit dem Konjugierten erweitern, dann wird der Nenner reell.
+\end{beispiel}
+
+\textbf{Die wichtigsten Begriffe} für $z = a+ib$:
+\begin{itemize}
+  \item Realteil $\Real z = a$, Imaginärteil $\Imag z = b$ (beides reelle Zahlen!).
+  \item Konjugierte $\overline z = a-ib$: Spiegelung an der reellen Achse.
+  \item Betrag $|z| = \sqrt{a^2+b^2}$: Abstand zum Nullpunkt. Es gilt $z\overline z = |z|^2$.
+\end{itemize}
+
+\begin{bemerkung}{}{Typischer Fehler}
+$\Imag(3+4i)$ ist $4$, nicht $4i$. Und $|z|^2$ ist \emph{nicht} $z^2$: Für $z = i$ ist $z^2 = -1$, aber $|z|^2 = 1$.
+\end{bemerkung}
+
+\textbf{Keine Anordnung} (Satz~4.1): In einem angeordneten Körper sind Quadrate $\ge0$. In $\C$ ist aber $i^2 = -1$. Deshalb gibt es in $\C$ kein sinnvolles „$<$“. Ungleichungen in $\C$ stehen immer zwischen \emph{Beträgen}, also reellen Zahlen.
+
+\textbf{Komplexe Folgen.} Konvergenz und Cauchyfolgen definiert man wie in $\R$, nur mit dem komplexen Betrag (Def.~3.22 und Def.~4.3). Die $\varepsilon$-Umgebung ist jetzt eine Kreisscheibe. Der Schlüssel ist Satz~4.4: Eine komplexe Folge konvergiert genau dann, wenn Real- und Imaginärteil konvergieren. Das liegt an
+\[ \max\{|\Real z|,|\Imag z|\}\le|z|\le|\Real z|+|\Imag z| . \]
+
+\begin{beispiel}{}{Grenzwert komponentenweise}
+$z_n = \frac1n+i\,\frac{n}{n+1}$. Realteil $\frac1n\to0$, Imaginärteil $\frac n{n+1}\to1$. Also $z_n\to0+i\cdot1 = i$.
+\end{beispiel}
+
+\begin{beweis}[Kurz-Check: Konvergiert $z_n = i^n$?]
+Nein. Die Folge ist $i,-1,-i,1,i,\dots$ Der Realteil ist $0,-1,0,1,0,\dots$ und konvergiert nicht. Nach Satz~4.4 konvergiert dann auch $(z_n)$ nicht. Sie ist aber beschränkt ($|z_n| = 1$), und Bolzano-Weierstraß (Satz~4.5) liefert konvergente Teilfolgen, z.\,B.\ $z_{4n} = 1$.
+\end{beweis}
+
 \section*{So gehst du bei Aufgaben vor}
 
 \begin{enumerate}
@@ -88,9 +123,10 @@ Sonst wäre $\bigl(\frac1n\bigr)$ „positiv“, obwohl sie dieselbe Zahl wie di
   \item \textbf{Nicht Cauchy nachweisen:} ein $\varepsilon>0$ angeben, sodass für jedes $N$ zwei Indizes $m,n\ge N$ mit $|a_n-a_m|\ge\varepsilon$ existieren.
   \item \textbf{Konvergenz in $\R$ ohne Grenzwert zeigen:} Cauchy nachweisen, dann Satz~3.25.
   \item \textbf{Konvergente Teilfolge gesucht:} Beschränktheit zeigen, dann Bolzano-Weierstraß.
+  \item \textbf{Komplexe Folge:} in Real- und Imaginärteil zerlegen und beide wie reelle Folgen behandeln (Satz~4.4). Brüche vorher mit dem Konjugierten des Nenners erweitern.
 \end{enumerate}
 
-\section*{Das Wichtigste in fünf Sätzen}
+\section*{Das Wichtigste in sechs Sätzen}
 
 \begin{enumerate}
   \item Bei beschränkten Folgen sind $\limsup$ und $\liminf$ der größte und der kleinste Häufungswert.
@@ -98,4 +134,5 @@ Sonst wäre $\bigl(\frac1n\bigr)$ „positiv“, obwohl sie dieselbe Zahl wie di
   \item Cauchyfolge: Ab einem $N$ liegen \emph{alle} Glieder beliebig nah beieinander.
   \item Konvergent $\Rightarrow$ Cauchy gilt immer, Cauchy $\Rightarrow$ konvergent gilt in $\R$, aber nicht in $\Q$.
   \item Nach Cantor ist $\R$ die Menge der rationalen Cauchyfolgen, wobei Folgen mit Abstand $\to0$ gleichgesetzt werden.
+  \item $\C$ ist ein Körper ohne Anordnung. Komplexe Folgen konvergieren genau dann, wenn Real- und Imaginärteil konvergieren.
 \end{enumerate}

@@ -2,7 +2,7 @@
 \setheader{Analysis 1 · WS 26/27}{Woche 8 · Dienstag, 08.12.2026}
 \begin{document}
 \skripttitel{Analysis 1}{Woche 8, Dienstag}{08.12.2026}{Rest von Satz 3.19 · Korollar 3.20 · Bolzano-Weierstraß (Satz 3.21) · 3.3 Vollständigkeit: Cauchyfolgen (Def.~3.22--Satz~3.25) · $\Q$ ist nicht vollständig · Konstruktion von $\R$ nach Cantor · Kapitel 4: Die komplexen Zahlen}
-\quelle{4 Tafelfotos (bis zur Konstruktion von $\R$ nach Cantor). Kapitel~4 ist nicht fotografiert.}
+\quelle{4 Tafelfotos (bis zur Konstruktion von $\R$ nach Cantor) + Kurzskript S.~25--28 (Kapitel~4 komplett aus dem Kurzskript).}
 
 \begin{satz}{3.19}{(4), Fortsetzung}
 Ist $\limsup\limits_{n\to\infty}a_n = a\in\R$, so ist $a$ ein Häufungswert von $(a_n)$. Ist $a'$ ein weiterer Häufungswert, so gilt $a'\le a$.
@@ -27,7 +27,7 @@ Es sei $(a_n)$ eine beschränkte Folge. Dann sind $\limsup\limits_{n\to\infty}a_
 \]
 $(a_n)$ ist konvergent $\iff$ $\liminf\limits_{n\to\infty}a_n = \limsup\limits_{n\to\infty}a_n$.
 \end{korollar}
-\luecke{Ein Beweis von Korollar~3.20 ist nicht fotografiert.}
+\luecke{Ein Beweis von Korollar~3.20 ist nicht fotografiert (auch im Kurzskript steht keiner).}
 
 \begin{satz}{3.21}{Bolzano-Weierstraß}
 Jede beschränkte Folge $(a_n)$, $a_n\in\R$, besitzt einen Häufungswert und daher eine in $\R$ konvergente Teilfolge. (\textbf{Folgenkompaktheit})
@@ -128,6 +128,106 @@ Sei $C$ die Menge aller Cauchyfolgen in $\Q$.\\
 
 \section*{Kapitel 4 \quad Die komplexen Zahlen}
 
-\luecke{Kapitel~4 wurde heute vollständig behandelt, ist aber nicht fotografiert. Der Inhalt wird aus dem Kurzskript ergänzt, sobald es vorliegt.}
+\luecke{Kapitel~4 wurde heute vollständig behandelt, ist aber nicht fotografiert. Der folgende Text stammt aus dem Kurzskript (S.~27--28). Das Kurzskript enthält keine Beweise. Was davon an der Tafel bewiesen wurde, ist unbekannt.}
+
+Wir versehen die Menge
+\[
+\C := \R\times\R = \{(a,b)\mid a,b\in\R\}
+\]
+mit zwei Verknüpfungen:
+\[
+(a,b)+(a',b') := (a+a',\,b+b'),\qquad (a,b)\cdot(a',b') := (aa'-bb',\,ab'+a'b).
+\]
+Das Neutralelement der Addition ist $0_\C := (0,0)$, das additive Inverse zu $(a,b)$ ist $-(a,b) := (-a,-b)$. Das Neutralelement der Multiplikation ist $1_\C := (1,0)$, das multiplikative Inverse zu $(a,b)\neq0_\C$ lautet
+\[
+(a,b)^{-1} := \Bigl(\frac a{a^2+b^2},\,\frac{-b}{a^2+b^2}\Bigr).
+\]
+\textbf{Überprüfung:}
+\[
+\Bigl(\frac a{a^2+b^2},\frac{-b}{a^2+b^2}\Bigr)\cdot(a,b)
+= \Bigl(a\cdot\frac a{a^2+b^2}-b\cdot\frac{-b}{a^2+b^2},\ a\cdot\frac{-b}{a^2+b^2}+b\cdot\frac a{a^2+b^2}\Bigr)
+= (1,0) = 1_\C .
+\]
+Das Distributivgesetz ist ebenfalls erfüllt. Also ist $\C$ ein Körper. Durch die Zuordnung $a\mapsto(a,0)$ wird der Körper $\R$ injektiv nach $\C$ abgebildet.
+
+Das Element $i := (0,1)$ heißt \textbf{imaginäre Einheit}. Mit seiner Hilfe kann man beliebige komplexe Zahlen so schreiben:
+\[
+(a,b) = (a,0)+(0,b) = (a,0)+(b,0)\cdot(0,1) = a+ib .
+\]
+Es gilt $i^2 = (0,1)\cdot(0,1) = (-1\cdot1,\,0) = -1$.
+\begin{ergaenzung}
+\textbf{Merkregel:} Mit $a+ib$ rechnet man wie mit gewöhnlichen Termen und ersetzt am Ende $i^2$ durch $-1$. Genau so entsteht die Multiplikationsregel: $(a+ib)(a'+ib') = aa'+iab'+ia'b+i^2bb' = (aa'-bb')+i(ab'+a'b)$.\\
+\textbf{Inverses:} Man erweitert mit $a-ib$: $\frac1{a+ib} = \frac{a-ib}{(a+ib)(a-ib)} = \frac{a-ib}{a^2+b^2}$. Wegen $(a,b)\neq0$ ist $a^2+b^2>0$.\\
+Die komplexen Zahlen kennst du auch aus LAG (Abschnitt~2.4).
+\end{ergaenzung}
+
+\begin{satz}{4.1}{}
+Der Körper $\C$ lässt sich nicht anordnen.
+\end{satz}
+\begin{ergaenzung}
+\textbf{Warum? (eigene Begründung):} In jedem angeordneten Körper gilt $x^2\ge0$ für alle $x$ und $1>0$, also $-1<0$. Wäre $\C$ angeordnet, so wäre $-1 = i^2\ge0$. Widerspruch. Deshalb gibt es in $\C$ kein „$<$“, und Begriffe wie Supremum, monoton oder $\limsup$ ergeben dort keinen Sinn.
+\end{ergaenzung}
+
+Ist $z := (a,b)\in\C$, so heißt $\Real z := a$ der \textbf{Realteil} und $\Imag z := b$ der \textbf{Imaginärteil} von $z$. Ferner ist $\overline z := a-ib$ die zu $z$ \textbf{konjugierte} komplexe Zahl. Die reelle Zahl
+\[
+|z| := \sqrt{(\Real z)^2+(\Imag z)^2}\ \ge0
+\]
+ist der \textbf{Absolutbetrag} von $z$.
+
+\begin{satz}{4.2}{}
+Für alle $z,w\in\C$ gilt:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\overline{\overline z} = z$. Es gilt $\overline z = z$ genau dann, wenn $z\in\R$ ist, und $\overline z = -z$ genau dann, wenn $z\in i\R := \{ix\mid x\in\R\}$;
+  \item $\overline{z+w} = \overline z+\overline w$, $\overline{z\cdot w} = \overline z\cdot\overline w$;
+  \item $z\cdot\overline z = |z|^2$. Insbesondere gilt für $z\neq0$, dass $z^{-1} = \dfrac{\overline z}{|z|^2}$;
+  \item $\Real z = \dfrac{z+\overline z}2$, $\Imag z = \dfrac{z-\overline z}{2i}$;
+  \item $|z| = 0$ gilt genau dann, wenn $z = 0$;
+  \item $|z\cdot w| = |z|\cdot|w|$;
+  \item $|z+w|\le|z|+|w|$;
+  \item $\max\{|\Real z|,|\Imag z|\}\le|z|\le|\Real z|+|\Imag z|$.
+\end{enumerate}
+\end{satz}
+\begin{ergaenzung}
+\textbf{Anschaulich:} $z = a+ib$ ist der Punkt $(a,b)$ in der Ebene. $\overline z$ ist sein Spiegelbild an der reellen Achse, $|z|$ sein Abstand zum Nullpunkt (Pythagoras). (8) sagt: Die Hypotenuse ist mindestens so lang wie jede Kathete und höchstens so lang wie beide zusammen.\\
+\textbf{Rechenbeispiel zu (3):} $z = 3+4i$: $z\overline z = (3+4i)(3-4i) = 9+16 = 25 = |z|^2$, also $|z| = 5$ und $z^{-1} = \frac{3-4i}{25}$.
+\end{ergaenzung}
+
+\begin{definition}{4.3}{Komplexe Folgen}
+\begin{enumerate}[label=(\arabic*)]
+  \item Eine \textbf{komplexe} (oder komplexwertige) \textbf{Folge} ist eine Abbildung $f\colon\N\to\C$;
+  \item Für jedes $\varepsilon>0$ und jedes $z\in\C$ heißt die Menge
+  \[ U_\varepsilon(z) := \{w\in\C\mid|z-w|<\varepsilon\} \]
+  die \textbf{$\varepsilon$-Umgebung} von $z$;
+  \item Eine Folge $(z_n)$ komplexer Zahlen heißt \textbf{konvergent mit Grenzwert $z\in\C$}, wenn es zu jedem $\varepsilon>0$ ein $n_0\in\N$ gibt derart, dass $z_n\in U_\varepsilon(z)$ für alle $n\ge n_0$;
+  \item Eine komplexe Folge $(x_n)$ heißt \textbf{Cauchyfolge}, wenn es zu jedem $\varepsilon>0$ ein $n_0\in\N$ gibt derart, dass $|x_n-x_m|<\varepsilon$ für alle $n,m\ge n_0$ gilt.
+\end{enumerate}
+\end{definition}
+Entsprechend werden die Begriffe Teilfolge und Häufungswert verallgemeinert. Die Begriffe monoton wachsend, Limes superior etc.\ lassen sich nicht verallgemeinern.
+\begin{ergaenzung}
+$U_\varepsilon(z)$ ist in $\C$ keine Strecke mehr, sondern eine offene \emph{Kreisscheibe} um $z$ mit Radius $\varepsilon$. Die Definitionen sehen sonst genau aus wie in $\R$, nur mit dem komplexen Betrag. Die $\varepsilon$ sind weiterhin reell.
+\end{ergaenzung}
+
+\begin{satz}{4.4}{}
+\begin{enumerate}[label=(\arabic*)]
+  \item Eine komplexe Folge $(z_n)$ konvergiert genau dann, wenn die reellen Folgen $(\Real z_n)$ und $(\Imag z_n)$ konvergieren. In diesem Fall gilt
+  \[ \Real\lim_{n\to\infty}z_n = \lim_{n\to\infty}\Real z_n\quad\text{und}\quad \Imag\lim_{n\to\infty}z_n = \lim_{n\to\infty}\Imag z_n . \]
+  \item Eine komplexe Folge $(z_n)$ ist eine Cauchyfolge genau dann, wenn $(\Real z_n)$ und $(\Imag z_n)$ Cauchyfolgen sind.
+\end{enumerate}
+\end{satz}
+\begin{ergaenzung}
+\textbf{Warum? (eigene Skizze):} Alles folgt aus Satz~4.2\,(8), angewandt auf $z_n-z$ bzw.\ $z_n-z_m$:
+\[
+\max\{|\Real z_n-\Real z|,\,|\Imag z_n-\Imag z|\}\le|z_n-z|\le|\Real z_n-\Real z|+|\Imag z_n-\Imag z| .
+\]
+Ist die Mitte klein, sind beide Teile links klein. Sind beide Teile rechts kleiner als $\frac\varepsilon2$, ist die Mitte kleiner als $\varepsilon$.\\
+\textbf{Folgerung:} Aus (2) und Satz~3.25 folgt: Auch $\C$ ist vollständig, jede komplexe Cauchyfolge konvergiert.
+\end{ergaenzung}
+
+\begin{satz}{4.5}{Bolzano-Weierstraß, komplexe Fassung}
+Jede beschränkte Folge komplexer Zahlen besitzt einen Häufungswert und damit eine konvergente Teilfolge.
+\end{satz}
+\begin{ergaenzung}
+\textbf{Idee (eigene Skizze):} Ist $(z_n)$ beschränkt, sind nach Satz~4.2\,(8) auch $(\Real z_n)$ und $(\Imag z_n)$ beschränkt. Wähle mit Satz~3.21 eine Teilfolge, auf der der Realteil konvergiert. Aus \emph{dieser} Teilfolge wähle nochmals eine Teilfolge, auf der auch der Imaginärteil konvergiert. Der Realteil konvergiert dort weiter, also konvergiert die Teilfolge nach Satz~4.4\,(1). „Beschränkt“ heißt hier: Es gibt ein $M$ mit $|z_n|\le M$ für alle $n$.
+\end{ergaenzung}
 
 \end{document}
