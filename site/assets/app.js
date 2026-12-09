@@ -116,12 +116,24 @@ const customOn = dateIso => Object.values(S.custom).filter(c => c.date === dateI
 const slotsFor = d => (!inSemester(d) || inBreak(d)) ? [] : P.timetable.filter(s => s.day === WD[d.getDay()]);
 const weekOf = d => P.weeks.find(w => iso(d) >= w.mon && iso(d) <= w.sun);
 const weekMonIso = dIso => iso(monday(parse(dIso)));
+/* Lernblöcke: ein Block pro Übungsblatt, von Abgabe zu Abgabe (LAG Mi→Mi, Ana Fr→Fr) */
+const dueTs = i => new Date(`${i.due}T${i.dueTime || '23:59'}:00`).getTime();
+const _blk = {};
+function blocksOf(c) {
+  if (_blk[c]) return _blk[c];
+  const arr = P.weeks.map(W => { const it = W.items.find(i => i.course === c && i.type === 'Abgabe'); return it ? {W, it, c, end: it.due, endTs: dueTs(it)} : null; }).filter(Boolean);
+  arr.forEach((b, k) => { b.prev = arr[k - 1]; b.next = arr[k + 1]; b.start = b.prev ? b.prev.end : iso(addDays(parse(b.end), -7)); b.nr = b.it.sheet.replace(/\D/g, ''); });
+  return (_blk[c] = arr);
+}
+const blockOf = (c, ts) => { const a = blocksOf(c); return a.find(b => b.endTs >= ts) || a[a.length - 1]; };
+const blockLink = (c, dIso) => `#/ueben/${dIso}/${c}`;
+const lecBlockLink = l => blockLink(l.course, iso(addDays(parse(l.date), 1)));
 
 function taskHref(t) {
   const r = t.ref || {};
   if (r.course && r.date) { const l = lecByDate(r.course, r.date); return l ? lecLink(l) : ''; }
-  if (r.ladder) { const L = D.ueb.ladders.find(x => x.id === r.ladder); return `#/ueben/${weekMonIso(t.date)}/${L ? L.course : t.course}`; }
-  if (r.sheet) return `#/ueben/${weekMonIso(t.date)}/${r.sheet.startsWith('lag') ? 'lag' : 'ana'}`;
+  if (r.ladder) { const L = D.ueb.ladders.find(x => x.id === r.ladder); return blockLink(L ? L.course : t.course, t.date); }
+  if (r.sheet) return blockLink(r.sheet.startsWith('lag') ? 'lag' : 'ana', t.date);
   return '';
 }
 function taskLinkText(t, d) {
@@ -364,7 +376,7 @@ function abgabenHTML(list, fromTs) {
   const cd = ts => { const h = (ts - fromTs) / 36e5; if (h < 24) return [`${Math.max(1, Math.round(h))} Std`, true]; const dd = Math.round(h / 24); return [dd === 1 ? 'morgen' : `${dd} Tage`, dd <= 2]; };
   return `<section class="card abg"><h2>Abgaben</h2>${list.length ? list.map(x => {
     const [t, urg] = cd(x.ts); const dn = x.tasks ? x.tasks.filter(k => k.done).length : 0, tot = x.tasks ? x.tasks.length : 0;
-    return `<a class="ab c-${x.course} ${urg ? 'urgent' : ''} ${tot && dn === tot ? 'fertig' : ''}" href="#/ueben/${x.W.mon}/${x.course}">
+    return `<a class="ab c-${x.course} ${urg ? 'urgent' : ''} ${tot && dn === tot ? 'fertig' : ''}" href="${blockLink(x.course, x.due)}">
       <div class="ab-h"><span class="dot"></span><b>${esc(x.title.replace(' · Abgabeaufgaben', ''))}</b><span class="cd">${t}</span></div>
       <div class="ab-m">${fmtShort(parse(x.due))}${x.dueTime && x.dueTime !== '23:59' ? ' · ' + x.dueTime : ''}${x.tasks ? ` · ${dn}/${tot} erledigt` : ' · Blatt noch nicht da'}</div>
       ${x.tasks ? `<div class="ab-bar"><i style="width:${tot ? 100 * dn / tot : 0}%"></i></div><div class="ab-t">${x.tasks.map(k => `<span class="${k.done ? 'ok' : ''}">${k.done ? '✓ ' : ''}${esc(k.nr)}</span>`).join('')}</div>` : ''}</a>`;
@@ -373,7 +385,7 @@ function abgabenHTML(list, fromTs) {
 function dayEvents(d) {
   const L = dayLayout(d);
   return [...L.slots.map(e => ({start: e.start, end: e.end, time: e.kind === 'fix' ? hm(e.start) + ' s.t.' : '', course: e.s.course, title: `${courseShort(e.s.course)} ${e.s.type}`, room: e.s.room || '', lec: e.s.type === 'Vorlesung', href: ''})),
-    ...L.blocks.map(e => e.kind === 'custom' ? {start: e.start, end: e.end, course: e.c.course || 'all', title: e.c.title, room: e.c.course ? uebProg(e.c.course, e.c.date) : '', href: e.c.course ? `#/ueben/${weekMonIso(e.c.date)}/${e.c.course}` : ''}
+    ...L.blocks.map(e => e.kind === 'custom' ? {start: e.start, end: e.end, course: e.c.course || 'all', title: e.c.title, room: e.c.course ? uebProg(e.c.course, e.c.date) : '', href: e.c.course ? blockLink(e.c.course, e.c.date) : ''}
       : {start: e.start, end: e.end, course: e.t.course, title: e.t.short, room: '', href: taskHref(e.t) || ''})].sort((x, y) => x.start - y.start);
 }
 function viewHeute(dateStr) {
@@ -417,10 +429,10 @@ function viewHeute(dateStr) {
 }
 const fmtDur = m => m < 60 ? `${m} Min` : `${Math.floor(m / 60)} Std${m % 60 ? ' ' + (m % 60) + ' Min' : ''}`;
 function weiterHTML() {
-  const W = weekOf(today()); if (!W) return '';
-  const rows = ['ana', 'lag'].map(c => { const st = buildPath(W, c), k = st.findIndex(x => !stepDone(x)); if (k < 0) return ''; const s = st[k];
+  if (!P.weeks.length) return '';
+  const rows = ['ana', 'lag'].map(c => { const B = blockOf(c, Date.now()); const st = buildPath(B, c), k = st.findIndex(x => !stepDone(x)); if (k < 0) return ''; const s = st[k];
     const t = s.type === 'nach' ? `${s.lec.day} ${s.lec.dateLabel.slice(0, 6)}` : s.type === 'nachfehlt' ? 'Skript folgt' : s.ladder ? stripTags(s.t.title) : s.t ? `${s.t.nr}: ${stripTags(s.t.title)}` : s.title || '';
-    return `<a class="wt c-${c}" href="${s.type === 'nach' ? nachLink(s.lec) : `#/ueben/${W.mon}/${c}`}">${chip(c)}<span class="wt-t"><span class="dim">${STEP_T[s.type]}${s.t && s.t.level ? ' · L' + s.t.level : ''}</span> ${esc(t)}</span><span class="wt-p">${st.filter(stepDone).length}/${st.length}</span></a>`; }).join('');
+    return `<a class="wt c-${c}" href="${s.type === 'nach' ? nachLink(s.lec) : blockLink(c, B.end)}">${chip(c)}<span class="wt-t"><span class="dim">${STEP_T[s.type]}${s.t && s.t.level ? ' · L' + s.t.level : ''}</span> ${esc(t)}</span><span class="wt-p">${st.filter(stepDone).length}/${st.length}</span></a>`; }).join('');
   return rows ? `<div class="nx-l">Weiter lernen</div>${rows}` : '';
 }
 function fotoHTML(d) {
@@ -602,44 +614,45 @@ function viewTechnik(c) {
 
 /* ================= Üben (aktuelle Woche) ================= */
 function viewUeben(a1, a2, a3) {
-  // Routen: #/ueben, #/ueben/<montag>, #/ueben/<montag>/<fach|anker>, alte: #/ueben/ana
-  let d = today(), c = S.ui.uebC || 'ana', focus = null;
-  [a1, a2, a3].forEach(a => { if (!a) return; if (/^\d{4}-\d{2}-\d{2}$/.test(a)) d = parse(a); else if (a === 'ana' || a === 'lag') c = a; else focus = a; });
+  // Routen: #/ueben, #/ueben/<datum>, #/ueben/<datum>/<fach|anker> – Datum wählt den Block, der es enthält
+  let ts = Date.now(), c = S.ui.uebC || 'ana', focus = null;
+  [a1, a2, a3].forEach(a => { if (!a) return; if (/^\d{4}-\d{2}-\d{2}$/.test(a)) ts = parse(a).getTime(); else if (a === 'ana' || a === 'lag') c = a; else focus = a; });
   if (focus) { const m = focus.match(/^(ana|lag)-/); if (m) c = m[1]; }
   S.ui.uebC = c; save();
-  let W = weekOf(d);
-  if (!W) W = P.weeks.find(x => x.mon > iso(d)) || P.weeks[P.weeks.length - 1];
-  const idx = P.weeks.indexOf(W), prevW = P.weeks[idx - 1], nextW = P.weeks[idx + 1];
-  const isCur = iso(monday(today())) === W.mon;
-  const steps = buildPath(W, c);
+  const B = blockOf(c, ts); if (!B) { app.innerHTML = '<div class="empty">Noch keine Blöcke.</div>'; return; }
+  const curB = blockOf(c, Date.now()), isCur = B === curB;
+  const steps = buildPath(B, c);
   const doneN = steps.filter(stepDone).length;
   const cur = steps.findIndex(s => !stepDone(s));
-  const abg = W.items.filter(i => i.course === c && i.type === 'Abgabe');
+  const sheetName = c === 'ana' ? 'Blatt ' + B.nr : 'Abgabe ' + B.nr;
+  const wd = dIso => fmtShort(parse(dIso));
+  let rest = '';
+  if (isCur && B.prev) { const ps = buildPath(B.prev, c).filter(x => x.ladder && !stepDone(x)); if (ps.length) rest = `<a class="u-rest" href="${blockLink(c, B.prev.end)}">Aus dem letzten Block noch offen: ${ps.length} Leiter-Aufgabe${ps.length > 1 ? 'n' : ''} →</a>`; }
   app.innerHTML = `<div class="ueben2 c-${c}">
-    <div class="page-h"><div><div class="hero-date">${isCur ? 'Diese Woche' : 'Woche ' + W.w} · ${fmtShort(parse(W.mon))} – ${fmtShort(parse(W.sun))}</div><h1>Üben</h1></div>
-      <div class="right daynav">${prevW ? `<a class="btn sm ghost" href="#/ueben/${prevW.mon}/${c}">←</a>` : ''}${isCur ? '' : `<a class="btn sm" href="#/ueben/${c}">Diese Woche</a>`}${nextW ? `<a class="btn sm ghost" href="#/ueben/${nextW.mon}/${c}">→</a>` : ''}</div></div>
-    <div class="u-head">${courseSeg(c, 'ueben/' + W.mon)}
+    <div class="page-h"><div><div class="hero-date">${isCur ? 'Aktueller Block' : 'Block'} · ${wd(B.start)} – ${wd(B.end)}</div><h1>Üben · ${sheetName}</h1></div>
+      <div class="right daynav">${B.prev ? `<a class="btn sm ghost" href="${blockLink(c, B.prev.end)}">←</a>` : ''}${isCur ? '' : `<a class="btn sm" href="#/ueben/${c}">Aktuell</a>`}${B.next ? `<a class="btn sm ghost" href="${blockLink(c, B.next.end)}">→</a>` : ''}</div></div>
+    <div class="u-head">${courseSeg(c, 'ueben/' + B.end)}
       <div class="u-prog"><div class="prog"><i style="width:${steps.length ? 100 * doneN / steps.length : 0}%"></i></div><span class="small dim">${doneN}/${steps.length}</span></div>
-      ${abg.map(a => `<span class="u-due">⚑ ${esc(a.title.replace(' · Abgabeaufgaben', ''))} · ${fmtShort(parse(a.due))}${a.dueTime && a.dueTime !== '23:59' ? ' ' + a.dueTime : ''}</span>`).join('')}
+      <span class="u-due">⚑ ${sheetName} · ${wd(B.end)}${B.it.dueTime && B.it.dueTime !== '23:59' ? ' ' + B.it.dueTime : ''}</span>
     </div>
+    ${rest}
     ${upcomingTests(7).filter(T => T.course === c).map(testBanner).join('')}
     <ol class="path">${steps.map((s, i) => stepHTML(s, i, i === cur)).join('')}</ol>
-    ${cur < 0 && steps.length ? '<div class="u-done">Alles erledigt für diese Woche.</div>' : ''}
-    ${praesHTML(W, c)}
+    ${cur < 0 && steps.length ? '<div class="u-done">Alles erledigt in diesem Block.</div>' : ''}
+    ${praesHTML(B.W, c)}
   </div>`;
-  bindPath(W, c);
+  bindPath(B, c);
   bindXrefs(app);
   const target = focus ? (document.getElementById('st-' + focus) || document.getElementById(focus)) : null;
   if (target) { target.open = true; setTimeout(() => target.scrollIntoView({block: 'start', behavior: 'smooth'}), 30); }
   else if (cur > 0) setTimeout(() => { const el = $$('.path > li')[cur]; el && el.scrollIntoView({block: 'center'}); }, 30);
   else window.scrollTo(0, 0);
 }
-const STEP_T = {nach: 'Nachbereiten', nachfehlt: 'Nachbereiten', train: 'Einstieg', praesenz: 'Präsenz', mittel: 'Training', abgabe: 'Abgabe', tief: 'Vertiefung', fehlt: 'Abgabe'};
-function buildPath(W, c) {
-  const steps = [];
-  // Nachbereiten: Freitag der Vorwoche + Mo/Di dieser Woche (Fr dieser Woche gehört zur nächsten)
-  const from = iso(addDays(parse(W.mon), -3)), to = iso(addDays(parse(W.mon), 1));
-  // Vorlesungstermine (laut Stundenplan) der letzten und dieser Woche, bis heute
+const STEP_T = {leiterfehlt: 'Leiter', nach: 'Nachbereiten', nachfehlt: 'Nachbereiten', train: 'Einstieg', praesenz: 'Präsenz', mittel: 'Training', abgabe: 'Abgabe', tief: 'Vertiefung', fehlt: 'Abgabe'};
+function buildPath(B, c) {
+  const W = B.W, steps = [];
+  // Nachbereiten: alle Vorlesungen, die in den Block fallen (Start-Tag inkl., Abgabetag exkl.), bis heute
+  const from = B.start, to = iso(addDays(parse(B.end), -1));
   const lecSteps = [];
   for (let dd = parse(from); iso(dd) <= to && dd <= today(); dd = addDays(dd, 1)) {
     if (!inSemester(dd) || inBreak(dd)) continue;
@@ -649,10 +662,10 @@ function buildPath(W, c) {
   }
   allLecs(c).filter(l => l.date >= from && l.date <= to && !lecSteps.some(x => x.date === l.date)).forEach(l => lecSteps.push({type: 'nach', id: 'nach-' + l.id, lec: l, date: l.date}));
   lecSteps.sort((a, b) => a.date < b.date ? -1 : 1);
-  steps.push(...lecSteps.filter(x => x.date < W.mon));
-  const fresh = lecSteps.filter(x => x.date >= W.mon);
+  const fresh = lecSteps;
   const L = W.ladders.map(id => D.ueb.ladders.find(x => x.id === id)).find(x => x && x.course === c);
   const lad = lv => L ? L.tasks.filter(t => lv.includes(t.level)).map(t => ({type: lv[0] >= 4 ? 'tief' : lv[0] >= 3 ? 'mittel' : 'train', id: t.id, t, ladder: L})) : [];
+  if (!L) steps.push({type: 'leiterfehlt', id: `leiterfehlt-${c}-${B.end}`, title: 'Übungsleiter zu diesem Block'});
   steps.push(...lad([1, 2]));
   const sheetTasks = (type) => W.items.filter(i => i.course === c && i.type === type).flatMap(i => {
     const sh = D.ueb.sheets.find(s => s.id === i.sheet);
@@ -663,7 +676,7 @@ function buildPath(W, c) {
   steps.push(...sheetTasks('Abgabe'));
   steps.push(...lad([4]));
   // neue Vorlesungen dieser Woche dort einfügen, wo man gerade steht
-  if (fresh.length) { const nOld = lecSteps.length - fresh.length; let k = steps.findIndex(x => !stepDone(x)); if (k < 0) k = steps.length; steps.splice(Math.max(k, nOld), 0, ...fresh); }
+  if (fresh.length) { let k = steps.findIndex(x => !stepDone(x)); if (k < 0) k = steps.length; steps.splice(k, 0, ...fresh); }
   return steps;
 }
 function praesHTML(W, c) {
@@ -674,10 +687,10 @@ function praesHTML(W, c) {
     ${tasks.length ? tasks.map(t => `<div class="pt"><div class="content"><b>${esc(t.nr)}: ${t.title}</b>${t.statement}</div></div>`).join('') : '<div class="nosheet">Blatt noch nicht da.</div>'}</details>`;
 }
 function uebProg(c, dIso) {
-  const W = weekOf(dIso ? parse(dIso) : today()) || P.weeks.find(x => x.mon > iso(today())); if (!W) return '';
-  const st = buildPath(W, c); return `${st.filter(stepDone).length}/${st.length}`;
+  if (!P.weeks.length) return '';
+  const st = buildPath(blockOf(c, dIso ? parse(dIso).getTime() : Date.now()), c); return `${st.filter(stepDone).length}/${st.length}`;
 }
-const stepDone = s => s.type === 'nach' ? !!S.lec[s.lec.id] : s.type === 'nachfehlt' ? false : isDone(s.id);
+const stepDone = s => s.type === 'nach' ? !!S.lec[s.lec.id] : (s.type === 'nachfehlt' || s.type === 'leiterfehlt') ? false : isDone(s.id);
 function needsFrom(html, c) {
   const refs = [...new Set([...String(html).matchAll(/data-ref="([^"]+)"/g)].map(m => m[1]))].filter(r => D.index[r]);
   return refs.map(r => `<a class="xref need" data-ref="${r}">${esc(D.index[r].label.replace('Definition', 'Def.').replace('Proposition', 'Prop.').replace('Korollar', 'Kor.'))} ${esc(r.split(':')[1])}</a>`).join('');
@@ -693,6 +706,8 @@ function stepHTML(s, i, isCur) {
   } else if (s.type === 'nachfehlt') {
     const d = parse(s.date), n = photoCount(s.course, s.date);
     body = `${head(`Vorlesung ${WDL[d.getDay()]}, ${pad(d.getDate())}.${pad(d.getMonth() + 1)}.`, n ? `📷 ${n} Fotos da · Skript folgt` : 'noch keine Fotos')}<div class="sb"><div class="nosheet">${n ? 'Die Fotos sind da, das Skript kommt bald.' : 'Für diese Vorlesung sind noch keine Tafelfotos hochgeladen.'} Sobald das Skript da ist, steht hier der Stoff zum Nachbereiten.</div>${n ? '' : '<div class="reveal"><a class="btn sm" href="#/hochladen">Fotos hochladen →</a></div>'}</div>`;
+  } else if (s.type === 'leiterfehlt') {
+    body = `${head(esc(s.title), 'kommt mit dem Blatt')}<div class="sb"><div class="nosheet">Die Leiter zu diesem Block entsteht, sobald das neue Blatt da ist. Sie deckt dann den ganzen Stoff des Blatts ab. Bis dahin: Vorlesungen nachbereiten.</div></div>`;
   } else if (s.type === 'fehlt') {
     body = `${head(esc(s.title), '')}<div class="sb"><div class="nosheet">Das Blatt ist noch nicht da. Sobald es auf Moodle ist, kommen die Aufgaben hier rein.</div></div>`;
   } else if (s.ladder) {
@@ -712,8 +727,8 @@ function stepHTML(s, i, isCur) {
   }
   return `<li class="${done ? 'done' : ''} ${isCur ? 'cur' : ''} st-${s.type}"><details id="st-${s.id}" ${isCur ? 'open' : ''}>${body}</details></li>`;
 }
-function bindPath(W, c) {
-  const re = () => { const y = scrollY; viewUeben(W.mon, c); scrollTo(0, y); };
+function bindPath(B, c) {
+  const re = () => { const y = scrollY; viewUeben(B.end, c); scrollTo(0, y); };
   $$('[data-rv]').forEach(b => b.onclick = () => { const sb = b.closest('.sb'); const cls = b.dataset.rv === 'sol' ? (sb.querySelector('.rv.sol') ? 'sol' : 'warn') : b.dataset.rv; const box = sb.querySelector('.rv.' + cls); box.hidden = !box.hidden; b.classList.toggle('on', !box.hidden); });
   $$('[data-step]').forEach(cb => cb.onchange = () => { setDone(cb.dataset.step, cb.checked); re(); if (cb.checked) setTimeout(() => { const nx = $('.path > li.cur'); nx && nx.scrollIntoView({block: 'center', behavior: 'smooth'}); }, 60); });
   $$('[data-lecdone]').forEach(cb => cb.onchange = () => { markLec(cb.dataset.lecdone, cb.checked); re(); });
@@ -811,10 +826,10 @@ function viewLesson(tid, topId) {
 /* ================= Vorlesung nachbereiten ================= */
 function viewNach(lid) {
   const l = lecById(lid); if (!l) { location.hash = '#/ueben'; return; }
-  const c = l.course, mon = weekMonIso(l.date);
-  const foot = () => `<div class="nach-foot"><a class="btn ghost" href="${lecLink(l)}">Im Skript nachlesen</a><label class="sdone big"><input type="checkbox" class="chk" id="nachDone" ${S.lec[l.id] ? 'checked' : ''}> nachgearbeitet</label><a class="btn" href="#/ueben/${mon}/${c}">Zurück zum Lernpfad →</a></div>`;
+  const c = l.course, bl = lecBlockLink(l);
+  const foot = () => `<div class="nach-foot"><a class="btn ghost" href="${lecLink(l)}">Im Skript nachlesen</a><label class="sdone big"><input type="checkbox" class="chk" id="nachDone" ${S.lec[l.id] ? 'checked' : ''}> nachgearbeitet</label><a class="btn" href="${bl}">Zurück zum Lernpfad →</a></div>`;
   app.innerHTML = `<div class="nachpage c-${c}">
-    <a class="back" href="#/ueben/${mon}/${c}">← Lernpfad</a>
+    <a class="back" href="${bl}">← Lernpfad</a>
     <div class="nach-h">${chip(c)}<span class="dim">Vorlesung ${esc(l.dayLong)}, ${esc(l.dateLabel)} · Woche ${l.week}</span></div>
     <h1>Vorlesung nachbereiten</h1>
     <div class="nach-topics">${l.topics}</div>

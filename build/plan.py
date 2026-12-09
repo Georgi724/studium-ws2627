@@ -53,7 +53,7 @@ def build(lectures, ueb):
                                           'when': when, 'dur': dur or DUR.get(kind, 60), 'at': at})
 
     def latest_ladder(course, w):
-        cands = [L for L in ueb['ladders'] if L['course'] == course and L['week'] <= w]
+        cands = [L for L in ueb['ladders'] if L['course'] == course and L['week'] == w]
         if not cands:
             return None
         return max(cands, key=lambda L: L['week'])['id']

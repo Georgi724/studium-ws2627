@@ -6,6 +6,15 @@
 #   je eine Zeile; längere Formeln abgesetzt mit \[ ... \]. Nichts zusammenquetschen.
 # * Eigene Übungsleitern: Formulierung wie auf den Blättern der Professoren
 #   („Zeigen Sie, dass …“, „Man bestimme (mit Begründung) …“, „Es sei …“ / „Seien K ein Körper …“).
+# ZEITLICHE AUFTEILUNG (verbindlich):
+# * Üben läuft in BLÖCKEN, ein Block pro Übungsblatt, von Abgabe zu Abgabe: LAG Mi→Mi, Ana Fr→Fr
+#   (neues Blatt erscheint, wenn das alte fällig ist). 'week' bei SHEETS und LADDERS = Vorlesungswoche,
+#   in der das Blatt FÄLLIG ist (Blatt N → week N+1).
+# * Zu jedem neuen Blatt gehört eine neue Leiter (gleiche 'week'). Sie deckt den GESAMTEN Stoff ab, den
+#   das Blatt abdeckt (alle Vorlesungen seit dem vorigen Blatt), nicht nur die Themen der Blattaufgaben.
+# * Reihenfolge im Block (app.js buildPath): L1–2 vor der Präsenzübung, dann L3, Abgabe, L4.
+#   Nachbereiten der Vorlesungen, die in den Block fallen, wird an der aktuellen Stelle eingeschoben.
+# * Testvorbereitung (tests.py) läuft PARALLEL als eigener Pfad mit Coach-Lektionen.
 # Level: 1 = direkt Vorlesung, 2 = leicht weitergedacht, 3 = mittel, 4 = Abgabe-Niveau
 
 SHEETS = [
@@ -510,10 +519,6 @@ und geben Sie ein Beispiel an, in dem „$<$“ gilt.''',
     'hint': r'''Für $k\ge n$ gilt $a_k+b_k\le\sup_{j\ge n}a_j+\sup_{j\ge n}b_j$. Dann Supremum über $k\ge n$ und $n\to\infty$. Beispiel: zwei Folgen, die sich gegenseitig ausgleichen.''',
     'solution': r'''Setze $A_n := \sup_{k\ge n}a_k$, $B_n := \sup_{k\ge n}b_k$, $S_n := \sup_{k\ge n}(a_k+b_k)$. Für $k\ge n$ ist $a_k+b_k\le A_n+B_n$, also $S_n\le A_n+B_n$. Alle drei Folgen sind monoton fallend und beschränkt, also konvergent, mit Grenzwerten $\limsup(a_n+b_n)$, $\limsup a_n$, $\limsup b_n$ (Def.~3.18). Grenzübergang (Ungleichungen bleiben erhalten) liefert die Behauptung.\\
 Beispiel: $a_n = (-1)^n$, $b_n = (-1)^{n+1}$. Dann $a_n+b_n = 0$, also $\limsup(a_n+b_n) = 0<1+1 = 2$.'''},
-   {'level': 1, 'title': r'''Komplexe Folge''',
-    'statement': r'''Untersuchen Sie die komplexe Folge $z_n = \dfrac{n+i}{n}+\dfrac{i^n}{n^2}$ auf Konvergenz und bestimmen Sie gegebenenfalls den Grenzwert.''',
-    'hint': r'''Eine komplexe Folge konvergiert genau dann, wenn Real- und Imaginärteil konvergieren (Satz~4.4). Oder direkt mit $|i^n| = 1$.''',
-    'solution': r'''$z_n = 1+\frac in+\frac{i^n}{n^2}$. Es gilt $\bigl|\frac in\bigr| = \frac1n\to0$ und $\bigl|\frac{i^n}{n^2}\bigr| = \frac1{n^2}\to0$. Also $|z_n-1|\le\frac1n+\frac1{n^2}\to0$ und $z_n\to1$.'''},
    {'level': 2, 'title': r'''Unbestimmte Produkte''',
     'statement': r'''Geben Sie Folgen $(a_n)$, $(b_n)$ mit $a_n\to+\infty$ und $b_n\to0$ an, so dass
 \begin{enumerate}[label=(\alph*)]
@@ -525,6 +530,22 @@ Was sagt das über „$\infty\cdot0$“ in $\overline\R$?''',
     'hint': r'''Nimm $a_n = n$ und wähle $b_n$ passend: $\frac1{\sqrt n}$, $\frac cn$, $\frac{(-1)^n}n$.''',
     'solution': r'''(a) $a_n = n$, $b_n = \frac1{\sqrt n}$: $a_nb_n = \sqrt n\to\infty$. (b) $a_n = n$, $b_n = \frac cn$: $a_nb_n = c$. (c) $a_n = n$, $b_n = \frac{(-1)^n}n$: $a_nb_n = (-1)^n$.\\
 Also lässt sich „$\infty\cdot0$“ nicht sinnvoll definieren. Deshalb fehlt dieser Fall in den Rechenregeln von Satz~3.11.'''},
+  ]},
+ {'id': 'ana-cauchy', 'course': 'ana', 'week': 9, 'title': r'''Bolzano-Weierstraß, Cauchyfolgen, komplexe Folgen''',
+  'intro': r'''Werkzeuge: Satz~3.21 (Bolzano-Weierstraß), Def.~3.22, Satz~3.23, Satz~3.25, Satz~4.4. \emph{Faustregel:} Um Konvergenz ohne bekannten Grenzwert zu zeigen, zeige die Cauchy-Bedingung.''',
+  'tasks': [
+   {'level': 1, 'title': r'''Komplexe Folge''',
+    'statement': r'''Untersuchen Sie die komplexe Folge $z_n = \dfrac{n+i}{n}+\dfrac{i^n}{n^2}$ auf Konvergenz und bestimmen Sie gegebenenfalls den Grenzwert.''',
+    'hint': r'''Eine komplexe Folge konvergiert genau dann, wenn Real- und Imaginärteil konvergieren (Satz~4.4). Oder direkt mit $|i^n| = 1$.''',
+    'solution': r'''$z_n = 1+\frac in+\frac{i^n}{n^2}$. Es gilt $\bigl|\frac in\bigr| = \frac1n\to0$ und $\bigl|\frac{i^n}{n^2}\bigr| = \frac1{n^2}\to0$. Also $|z_n-1|\le\frac1n+\frac1{n^2}\to0$ und $z_n\to1$.'''},
+   {'level': 2, 'title': r'''Kleine Schritte reichen nicht''',
+    'statement': r'''Sei $a_n = \sqrt n$. Zeigen Sie, dass $|a_{n+1}-a_n|\to0$ gilt, $(a_n)$ aber keine Cauchyfolge ist.''',
+    'hint': r'''$\sqrt{n+1}-\sqrt n$ mit $\sqrt{n+1}+\sqrt n$ erweitern. Für die Cauchy-Bedingung $m = 4n$ betrachten.''',
+    'solution': r'''$\sqrt{n+1}-\sqrt n = \frac1{\sqrt{n+1}+\sqrt n}\le\frac1{2\sqrt n}\to0$. Aber $|a_{4n}-a_n| = 2\sqrt n-\sqrt n = \sqrt n\ge1$ für alle $n\ge1$. Zu $\varepsilon = 1$ gibt es also kein $N$ mit $|a_m-a_n|<1$ für alle $m,n\ge N$. (Ohnehin: Cauchyfolgen sind beschränkt, $\sqrt n$ nicht.)'''},
+   {'level': 2, 'title': r'''Bolzano-Weierstraß anwenden''',
+    'statement': r'''Zeigen Sie, dass die Folge $a_n = \sin(n)+\dfrac{(-1)^n}{n}$ eine konvergente Teilfolge besitzt. Können Sie den Grenzwert angeben?''',
+    'hint': r'''Beschränktheit genügt (Satz~3.21). Den Grenzwert liefert der Satz nicht.''',
+    'solution': r'''$|a_n|\le1+1 = 2$, also ist $(a_n)$ beschränkt und besitzt nach Bolzano-Weierstraß (Satz~3.21) eine konvergente Teilfolge. Der Satz ist ein reiner Existenzsatz: Welcher Grenzwert, verrät er nicht.'''},
    {'level': 3, 'title': r'''Cauchy über kleine Schritte''',
     'statement': r'''Sei $(x_n)$ eine reelle Folge mit $|x_n-x_{n+1}|\le2^{-n}$ für alle $n\in\N$. Zeigen Sie, dass $(x_n)$ eine Cauchyfolge ist (Def.~3.22), also konvergiert (Satz~3.25).''',
     'hint': r'''Für $m>n$ die Differenz $x_n-x_m$ als Summe von Einzelschritten schreiben (Teleskopsumme) und mit der geometrischen Summe abschätzen.''',
@@ -651,6 +672,10 @@ Also: $\varphi_t$ surjektiv $\iff t\neq-1$.'''},
     'solution': r'''Nach Satz~3.61 sind $\Bild\varphi$ und $\Bild\psi$ endlich erzeugt. Es gilt $\Bild(\psi\circ\varphi) = \{\psi(\varphi(u))\mid u\in U\} = \psi(\Bild\varphi)$.\\
 \textit{Erste Abschätzung:} $\chi := \psi|_{\Bild\varphi}\colon\Bild\varphi\to W$ ist linear mit $\Bild\chi = \psi(\Bild\varphi)$. Satz~3.61: $\dim\Bild\chi = \dim\Bild\varphi-\dim\Kern\chi\le\dim\Bild\varphi$.\\
 \textit{Zweite Abschätzung:} $\psi(\Bild\varphi)$ ist ein Unterraum des endlich erzeugten $\Bild\psi$, also nach Kor.~3.49 $\dim\psi(\Bild\varphi)\le\dim\Bild\psi$.'''},
+  ]},
+ {'id': 'lag-summe-quot', 'course': 'lag', 'week': 9, 'title': r'''Summen, Komplemente, Quotienten und Hom''',
+  'intro': r'''Werkzeuge: Def.~3.66–3.73 (Summe, direkte Summe, Komplement), Prop.~3.70 (Dimensionsformel), Lemma~3.74, Satz~3.79 (Homomorphiesatz), Prop.~3.80. \emph{Faustregel:} Für $V = U\oplus W$ zeige $U+W = V$ und $U\cap W = 0$.''',
+  'tasks': [
    {'level': 1, 'title': r'''Summe und Schnitt''',
     'statement': r'''Es seien $U = \langle e_1,e_2\rangle_\R$ und $W = \langle e_2,e_3\rangle_\R$ im $\R^3$. Bestimmen Sie $U+W$ und $U\cap W$ und überprüfen Sie Prop.~3.70.''',
     'hint': r'''$U+W$ wird von $e_1,e_2,e_3$ erzeugt.''',
