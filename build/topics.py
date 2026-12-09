@@ -18,6 +18,10 @@ import re
 # → am Ende „So gehst du bei Aufgaben vor“ (falls passend) und \section*{Das Wichtigste in fünf Sätzen}.
 # Nichts verraten, was eine Präsenz-/Abgabeaufgabe eines Blattes löst.
 
+# BÜCHER – bei neuen Abschnitten auch build/books.py ergänzen: READ (Buchkapitel + Seite) und 3–6 passende
+# Buchaufgaben (EX, Aufgabentext in eigenen Worten, eigene Tipps/Lösungen). Rohtexte: build/books/*.txt.
+# Bei neuen Übungsblättern prüfen, ob Aufgaben aus Bosch/Fischer/Jänich stammen → OVERLAP eintragen.
+
 # (Kapitel-Nr, Kapitel-Titel, [(Abschnitt-Nr, Titel, Regeln)])
 # Regeln: ('h', 'text')  -> Überschrift enthält text
 #         ('n', (a, b))  -> nummerierter Block mit Nummer >= a.b

@@ -1,0 +1,3237 @@
+1.3 TEST
+(1) Wenn fiir jedes a E A gilt: a E B, dann schreibt man
+
+o AcB
+
+o A=B
+
+DAuB
+
+15
+
+1.3 TEST
+
+(2) Welche der unten angegebenen Mengen ist fur jede Wahl der Menge M
+leer?
+
+o MnM
+
+o MUM
+
+(3) A x B werde wie ublich durch das Rechteck syrnbolisiert. Wie ware
+dann {a} x B einzuzeichnen?
+
+o
+
+o
+
+B
+
+B
+
+OJ
+
+o
+
+A
+
+B
+
+A
+
+A
+
+(4) Welche der folgenden Aussagen ist falsch: Die Abbildung
+
+Id M : M -----+ M
+x f-------> X ist stets
+
+o surjektiv
+
+o bijektiv
+
+o konstant
+
+(5) A, B seien Mengen, A x B das kartesische Produkt. Unter der Projektion auf den zweiten Faktor versteht man die Abbildung 1[2:
+
+o AxB--+A
+
+o AxB--+B
+
+o B--+AxB
+
+(a, b) f-+ b
+
+(a,b) >--+ b
+
+b >--+ ( a, b)
+
+(6) Sei f : X --+ Y cine Abbildung. Welche der folgenden Aussagen bedeutet, dass f surjektiv ist:
+
+
+============================================================
+1.3 TEST
+
+(2) Welche der unten angegebenen Mengen ist fur jede Wahl der Menge M
+leer?
+
+o MnM
+
+o MUM
+
+(3) A x B werde wie ublich durch das Rechteck syrnbolisiert. Wie ware
+dann {a} x B einzuzeichnen?
+
+o
+
+o
+
+B
+
+B
+
+OJ
+
+o
+
+A
+
+B
+
+A
+
+A
+
+(4) Welche der folgenden Aussagen ist falsch: Die Abbildung
+
+Id M : M -----+ M
+x f-------> X ist stets
+
+o surjektiv
+
+o bijektiv
+
+o konstant
+
+(5) A, B seien Mengen, A x B das kartesische Produkt. Unter der Projektion auf den zweiten Faktor versteht man die Abbildung 1[2:
+
+o AxB--+A
+
+o AxB--+B
+
+o B--+AxB
+
+(a, b) f-+ b
+
+(a,b) >--+ b
+
+b >--+ ( a, b)
+
+(6) Sei f : X --+ Y cine Abbildung. Welche der folgenden Aussagen bedeutet, dass f surjektiv ist:
+
+o f(X) = Y
+.
+
+f
+
+9
+
+.
+
+(7) Selen X ---> Y ---> Z Abblldungen. Dann ist die Abbildung gf : X --+ Z
+definiert durch
+
+============================================================
+1.5 UBUNGEN
+
+AUFGABE 1.1: 1st f : X -+ Y eine Abbildung, so nennt man die Menge
+{(x, f(x)) I x E X} den Graphen r f von f. Der Graph ist eine Teilmenge
+des kartesischen Produktes X x Y. In der Skizze (a) ist er durch die Linie
+angedeutet. Graph einer Abbildung kann nun nicht jede beliebige Teilmenge
+von X x Y sein, denn z.B. gibt es zu jedem x ja nur ein f(x), daher ist die
+in Skizze (b) gezeichnete Linie kein Graph. Die Aufgabe ist nun, Graphen
+von Abbildungen f mit gewissen vorgegebenen Eigenschaften zu zeichnen.
+Als Beispiel wie es gemacht werden solI, ist in (c) ein Graph einer nicht
+surjektiven Abbildung dargestellt.
+(a):
+
+(b):
+
+(c):
+
+y
+
+f(x)
+
+x
+
+x
+
+Man zeichne in der beschriebenen Weise Beispiele von Graphen von Abbildungen f mit den folgenden Eigenschaften:
+(i) f surjektiv, aber nicht injektiv
+(ii) f injektiv, aber nicht surjektiv
+(iii) f bijektiv
+(iv) f konstant
+(v) f nicht surjektiv und nicht injektiv
+(vi) X = Y und f = Idx
+(vii) f(X) besteht aus genau zwei Elementen.
+AUFGABE 1.2: Die Umkehrabbildung f- 1 einer bijektiven Abbildung f :
+X -+ Y hat offenbar die Eigenschaften f 0 f- 1 = Idy und f- 1 0 f = Id x ,
+denn im ersten FaIle wird ja jedes Element f (x) E Y durch f (x) I-t X I-t f (x)
+wieder auf f(x), im zweiten jedes x E X durch x I-t f(x) I-t x wieder auf x
+abgebildet. Umgekehrt gilt nun (und das zu beweisen ist die Aufgabe): Sind
+f : X -+ Y und g : Y -+ X Abbildungen und ist ferner fg = Idy und
+gf = Id x , so ist f bijektiv und f- 1 = g.
+
+19
+
+1.5 UBUNGEN
+
+Der Beweis fiir die Injektivitat von f solI so aussehen: "Seien x, x' E X
+und f (x) = f (x'). Dann ist ... . Also ist x = x'. Damit ist f als injektiv
+nachgewiesen. "
+Das Schema eines Surjektivitatsbeweises ist dagegen dies: "Sei Y E Y.
+Dann wahlen wir x = . . .. Dann gilt ... , also f (x) = y. Damit ist f als
+surjektiv nachgewiesen."
+AUFGABE 1.3: Sei
+X
+
+A
+
+f
+
+9
+
+Y
+
+B
+
+ein kommutatives Diagramm von Abbildungen, und a und (3 seien bijektiv.
+Man beweise: gist genau dann injektiv, wenn f injektiv ist. - (Diese Art
+von Diagrammen wird uns gelegentlich in diesem Skriptum begegnen. Die Situation ist dann meist die: fist der Gegenstand unseres Interesses, a und (3
+sind Hilfskonstruktionen, Mittel zum Zweck, und iiber 9 wissen wir bereits
+etwas. Diese Information iiber 9 ergibt dann Information iiber f. Den
+Mechanismus dieser Informationsiibertragung lernen Sie beim Losen dieser
+
+============================================================
+1.5 UBUNGEN
+
+Der Beweis fiir die Injektivitat von f solI so aussehen: "Seien x, x' E X
+und f (x) = f (x'). Dann ist ... . Also ist x = x'. Damit ist f als injektiv
+nachgewiesen. "
+Das Schema eines Surjektivitatsbeweises ist dagegen dies: "Sei Y E Y.
+Dann wahlen wir x = . . .. Dann gilt ... , also f (x) = y. Damit ist f als
+surjektiv nachgewiesen."
+AUFGABE 1.3: Sei
+X
+
+A
+
+f
+
+9
+
+Y
+
+B
+
+ein kommutatives Diagramm von Abbildungen, und a und (3 seien bijektiv.
+Man beweise: gist genau dann injektiv, wenn f injektiv ist. - (Diese Art
+von Diagrammen wird uns gelegentlich in diesem Skriptum begegnen. Die Situation ist dann meist die: fist der Gegenstand unseres Interesses, a und (3
+sind Hilfskonstruktionen, Mittel zum Zweck, und iiber 9 wissen wir bereits
+etwas. Diese Information iiber 9 ergibt dann Information iiber f. Den
+Mechanismus dieser Informationsiibertragung lernen Sie beim Losen dieser
+Aufgabe durchschauen.)
+
+2. Vektorraume
+
+2.1 REELLE VEKTORRAUME
+
+Vektorraume, nicht Vektoren, sind ein Hauptgegenstand der Linearen Algebra. Vektoren heiilen die Elemente eines Vektorraums, und urn in mathematisch einwandfreier Weise zu erklaren, was Vektoren sind, braucht man vorher
+den Begriff des Vektorraums - auch wenn Sie bisher gerade das Gegenteil
+angenommen haben sollten. Die individuellen Eigenschaften der "Vektoren"
+sind namlich vollig belanglos, wichtig ist nUT, dass Addition und Skalarmultiplikation in dem Vektorraum nach gewissen Regeln geschehen.
+Welches diese Regeln sind, will ich zunachst an einem wichtigen Beispiel,
+geradezu einem Musterbeispiel eines reellen Vektorraumes erlautern, dem Rn.
+Die Elemente dieser Menge sind die n-tupel reeller Zahlen, und mit Zahlen
+kann man auf verschiedene Arten Technen. So konnen wir etwa n- tupel reeller
+Zahlen miteinander addieren, indem wir erklaren
+K. Jänich, Lineare Algebra, DOI 10.1007/978-3-540-75502-9_2,
+© Springer-Verlag Berlin Heidelberg 2008
+
+2.1 REELLE VEKTORRAUME
+
+21
+
+Definition: Sind (Xl, . .. , xn) und (Yl, ... , Yn) n-tupel reeller Zahlen,
+so werde deren Summe durch
+
+erkHirt.
+Die Summe ist also wieder ein n-tupel reeller Zahlen. Ahnlich kann man
+definieren, wie man ein n-tupel (Xl, ... , Xn) mit einer reellen Zahl A zu
+multiplizieren hat:
+
+Definition: 1st A E R und (x!, ... , xn)
+A(Xl, ... , xn) := (AX1, ... , AX n ) E Rn.
+
+E
+
+R n , so erklaren wir
+
+Da nun diese Rechenoperationen einfach dadurch entstanden sind, dass wir
+das, was man sonst mit einer Zahl tut, nun eben mit jeder Komponente des
+n-tupels tun, so ubertragen sich auch die Rechenregeln fUr Zahlen auf unsere
+Rechenoperationen im Rn, so gilt z.B. fUr die Addition:
+(1) Fur aIle X,y,Z E R n gilt (x+y)+z=x+(y+z).
+(2) Fur aIle X,Y E R n gilt x+y=y+x.
+
+============================================================
+2.4 TEST
+(1) Sei n 2: 1. Dann besteht ]Rn aus
+D n reellen Zahlen
+D n-tupeln reeller Zahlen
+D n-tupeln von Vektoren
+(2) Welche der folgenden Aussagen ist keines der Axiome des reellen Vektorraums:
+D Fur alle x, y E V gilt x + y = y + x
+D Fur alle x, y, Z E V gilt (x + y) + Z = x + (y + z)
+D Fur alle x, y, Z E V gilt (xy)z = x(yz)
+
+2.4 TEST
+
+33
+
+(3) Fiir die Multiplikation komplexer Zahlen gilt (x + yi)(a + bi) =
+D xa + ybi
+D xy + yb + (xb - ya)i
+D xa - yb + (xb + ya)i
+
+(4) Die skalare Multiplikation ist in einem Vektorraum V iiber lK durch
+eine Abbildung
+
+D VxV->lK
+
+D lKxV->V
+
+gegeben.
+(5) Welche Formulierung kann korrekt zur Definition des Begriffes reeller
+Vektorraum ergiinzt werden:
+D Eine Menge V heiBt reeller Vektorraum, wenn es zwei Abbildungen
++ : IE. x V -> V und . : IE. x V -> V gibt, so dass die folgenden acht
+Axiome erfiillt sind ...
+D Eine Menge von reellen Vektoren heiBt reeller Vektorraum, wenn die
+folgenden acht Axiome erfiillt sind ...
+D Ein Tripel (V, +, . ), in dem V eine Menge und + und . Abbildungen V x V -> V bzw. IE. x V -> V sind, heiBt reeller Vektorraum,
+wenn die folgenden acht Axiome erfiillt sind ...
+(6) Welche der folgenden Aussagen ist richtig: 1st Vein Vektorraum iiber
+lK, so ist
+D {x + y I x E V, Y E V} = V
+D {x + y I x E V, Y E V} = V x V
+D {AV I A E lK, v E V} = lK x V.
+
+(7) Welche der folgenden Aussagen ist richtig:
+D 1st U ein Untervektorraum von V, dann ist V" U ebenfalls ein
+Untervektorraum von V
+D Es gibt einen Untervektorraum U von V, fiir den auch V" U Untervektorraum ist, aber V" U ist nicht fiir jeden Untervektorraum
+U ein Untervektorraum
+D 1st U Untervektorraum von V, dann ist V" U auf jeden Fall kein
+Untervektorraum von V.
+
+34
+
+Kapitel 2: Vektorraume
+
+(8) Welche der folgenden Teilmengen U C R n ist ein Untervektorraum
+
+D U = {x E R n I Xl = ... = xn}
+D U = {x E R n I XI =
+D U = {X E R n I Xl = I}
+
+xn
+
+(9) Ein komplexer Vektorraum (V, +, .) wird durch Einschrankung der
+Skalarmultiplikation auf den Skalarbereich R natiirlich zu einem reellen Vektorraum (V, +, . I R x V). Insbesondere kann V := C auf diese
+Weise als ein reeller Vektorraum betrachtet werden. Bilden die imaginaren Zahlen darin einen Untervektorraum U = {iy E C lYE R}?
+D Ja, denn es ist U = C
+D Ja, denn 0 E U und mit A E R und ix, iy E U ist auch i(x+y) E U
+und iAX E U
+D Nein, denn Aiy braucht nicht imaginar zu sein, da z.E. i 2 = -1.
+(10) Wieviele Untervektorraume hat R2?
+
+============================================================
+2.4 TEST
+
+33
+
+(3) Fiir die Multiplikation komplexer Zahlen gilt (x + yi)(a + bi) =
+D xa + ybi
+D xy + yb + (xb - ya)i
+D xa - yb + (xb + ya)i
+
+(4) Die skalare Multiplikation ist in einem Vektorraum V iiber lK durch
+eine Abbildung
+
+D VxV->lK
+
+D lKxV->V
+
+gegeben.
+(5) Welche Formulierung kann korrekt zur Definition des Begriffes reeller
+Vektorraum ergiinzt werden:
+D Eine Menge V heiBt reeller Vektorraum, wenn es zwei Abbildungen
++ : IE. x V -> V und . : IE. x V -> V gibt, so dass die folgenden acht
+Axiome erfiillt sind ...
+D Eine Menge von reellen Vektoren heiBt reeller Vektorraum, wenn die
+folgenden acht Axiome erfiillt sind ...
+D Ein Tripel (V, +, . ), in dem V eine Menge und + und . Abbildungen V x V -> V bzw. IE. x V -> V sind, heiBt reeller Vektorraum,
+wenn die folgenden acht Axiome erfiillt sind ...
+(6) Welche der folgenden Aussagen ist richtig: 1st Vein Vektorraum iiber
+lK, so ist
+D {x + y I x E V, Y E V} = V
+D {x + y I x E V, Y E V} = V x V
+D {AV I A E lK, v E V} = lK x V.
+
+(7) Welche der folgenden Aussagen ist richtig:
+D 1st U ein Untervektorraum von V, dann ist V" U ebenfalls ein
+Untervektorraum von V
+D Es gibt einen Untervektorraum U von V, fiir den auch V" U Untervektorraum ist, aber V" U ist nicht fiir jeden Untervektorraum
+U ein Untervektorraum
+D 1st U Untervektorraum von V, dann ist V" U auf jeden Fall kein
+Untervektorraum von V.
+
+34
+
+Kapitel 2: Vektorraume
+
+(8) Welche der folgenden Teilmengen U C R n ist ein Untervektorraum
+
+D U = {x E R n I Xl = ... = xn}
+D U = {x E R n I XI =
+D U = {X E R n I Xl = I}
+
+xn
+
+(9) Ein komplexer Vektorraum (V, +, .) wird durch Einschrankung der
+Skalarmultiplikation auf den Skalarbereich R natiirlich zu einem reellen Vektorraum (V, +, . I R x V). Insbesondere kann V := C auf diese
+Weise als ein reeller Vektorraum betrachtet werden. Bilden die imaginaren Zahlen darin einen Untervektorraum U = {iy E C lYE R}?
+D Ja, denn es ist U = C
+D Ja, denn 0 E U und mit A E R und ix, iy E U ist auch i(x+y) E U
+und iAX E U
+D Nein, denn Aiy braucht nicht imaginar zu sein, da z.E. i 2 = -1.
+(10) Wieviele Untervektorraume hat R2?
+D zwei: {O} und R2
+D vier: {O}, R x {O}, {O} x R (die "Achsen") und R2 selbst
+D unendlich viele.
+
+2.5 KemPER
+EIN ABSCHNITT FlfR MATHEMATIKER
+
+AuJ3er R und C gibt cs noch viele andere so genannte "Korper", die man
+als Skalarbereiche fUr Vektorraume verwenden kann.
+
+
+============================================================
+2.9 UBUNGEN
+
+53
+
+Finite-Dimensional Vector Spaces (Nr. [5] unseres Literaturverzeichnisses).
+Halmos ist beriihmt fiir seine vorziigliche Darstellungsweise: Verst iindlich ,
+nicht trocken und trotzdem knapp. Machen Sie doch einen Versuch! Unser
+§ 2 entspricht bei Halmos den §§ 1-4 und § 10, das sind insgesamt sieben Seiten. Versuchen Sie einmal diese sieben Seiten zu lesen, urn mit dem Buch
+vertraut zu werden. Unsere Bezeichnungen stimmen mit den Halmos'schen
+sehr gut iiberein. Kleinere Unterschiede: Halmos bezeichnet Karper mit F,
+weil der englische Ausdruck fiir Karper (im mathematischen Sinne) "field"
+ist. Statt iQl,~, IC, Z, schreibt Halmos Q, R, C, Z. Vektorraum heiBt auf
+Englisch "vector space", und Vektorunterraum heiBt bei Halmos "subspace"
+oder "linear manifold". Die meisten Fachausdriicke iibersetzen sich sowieso
+von seIber: scalar - Skalar, product - Produkt, prime number - Primzahl etc.
+Also keine Angst!
+
+2.9 UBUNGEN
+
+UBUNGEN FUR MATHEMATIKER:
+AUFGABE 2.1: Die in del' Definition des Vektorraums als Axiome festgehaltenen Rechenregeln sind natiirlich nicht alle Rechenregeln, die man sich denken kann; im Gegenteil: Bei der Aufstellung eines Axiomensystems ist man
+bestrebt, maglichst wenige und maglichst einfache Axiome so auszuwiihlen,
+dass man alle anderen Regeln, die man sich fUr den Begriff "wiinscht", aus
+den Axiomen folgern kann. So kommt z.B. die Gleichung x + (y - x) = y
+nicht als Axiom vor, liisst sich aber aus den Axiomen leicht beweisen:
+
+x + (y - x) = x + (-x + y)
+=(x-x)+y
+=O+y
+=y+O
+=y
+
+(nach Axiom 2)
+(Axiom 1)
+(Axiom 4)
+(Axiom 2)
+(Axiom 3).
+
+Das solI aber nicht heiBen, dass Sie zu jeder Seite linearer Algebra noch zehn
+Seiten "Zuriickfiihrung auf die Axiome" schreiben miissten. Nach ein wenig
+-obung kann angenommen werden, dass Sie die Reduktion Ihrer Rechnungen
+
+54
+
+Kapitel 2: Vektorraume
+
+auf die Axiome jederzeit vornehmen kannten, und sie braucht nicht extra
+erwiihnt und beschrieben zu werden. Diese Ubung sollen sie gerade durch
+die vorliegende Aufgabe erwerben.
+Man beweise: 1st Vein Vektorraum uber IK = lR oder IK = CC, so gilt fur
+alle x E V und alle A E IK:
+
+(a) O+x=x
+(b)
+(c)
+(d)
+(e)
+
+-0=0
+AO = 0
+Ox = 0
+Ax = 0 ¢=} A = 0 oder x = 0
+(f) -x = (-l)x
+
+(a) - (f) gelten ubrigens auch fur Vektorriiume uber einem beliebigen Karper.
+Die Einschriinkung IK = lR oder CC dient nur zur Verminderung der Schreibarbeit bei der Lasung der Aufgabe.
+AUFGABE 2.2: Fur a E IK definieren wir
+
+Man beweise: Un: ist genau dann ein Untervektorraum von IK 3 , wenn
+a = 0 ist.
+
+============================================================
+2.9 UBUNGEN
+
+UBUNGEN FUR MATHEMATIKER:
+AUFGABE 2.1: Die in del' Definition des Vektorraums als Axiome festgehaltenen Rechenregeln sind natiirlich nicht alle Rechenregeln, die man sich denken kann; im Gegenteil: Bei der Aufstellung eines Axiomensystems ist man
+bestrebt, maglichst wenige und maglichst einfache Axiome so auszuwiihlen,
+dass man alle anderen Regeln, die man sich fUr den Begriff "wiinscht", aus
+den Axiomen folgern kann. So kommt z.B. die Gleichung x + (y - x) = y
+nicht als Axiom vor, liisst sich aber aus den Axiomen leicht beweisen:
+
+x + (y - x) = x + (-x + y)
+=(x-x)+y
+=O+y
+=y+O
+=y
+
+(nach Axiom 2)
+(Axiom 1)
+(Axiom 4)
+(Axiom 2)
+(Axiom 3).
+
+Das solI aber nicht heiBen, dass Sie zu jeder Seite linearer Algebra noch zehn
+Seiten "Zuriickfiihrung auf die Axiome" schreiben miissten. Nach ein wenig
+-obung kann angenommen werden, dass Sie die Reduktion Ihrer Rechnungen
+
+54
+
+Kapitel 2: Vektorraume
+
+auf die Axiome jederzeit vornehmen kannten, und sie braucht nicht extra
+erwiihnt und beschrieben zu werden. Diese Ubung sollen sie gerade durch
+die vorliegende Aufgabe erwerben.
+Man beweise: 1st Vein Vektorraum uber IK = lR oder IK = CC, so gilt fur
+alle x E V und alle A E IK:
+
+(a) O+x=x
+(b)
+(c)
+(d)
+(e)
+
+-0=0
+AO = 0
+Ox = 0
+Ax = 0 ¢=} A = 0 oder x = 0
+(f) -x = (-l)x
+
+(a) - (f) gelten ubrigens auch fur Vektorriiume uber einem beliebigen Karper.
+Die Einschriinkung IK = lR oder CC dient nur zur Verminderung der Schreibarbeit bei der Lasung der Aufgabe.
+AUFGABE 2.2: Fur a E IK definieren wir
+
+Man beweise: Un: ist genau dann ein Untervektorraum von IK 3 , wenn
+a = 0 ist.
+
+I
+
+I
+
+I
+
+I
+I
+
+I
+
+/~
+AUFGABE 2.3: Sei Vein Vektorraum uber IK und U 1 , U 2 Untervektorriiume
+von V. Man zeige: 1st U1 U U2 = V, dann ist U1 = V oder U2 = V. (Dies
+ist eine besonders hubsche Aufgabe. Man kann den Beweis in drei Zeilen
+unterbring en!)
+
+============================================================
+3.3 TEST
+
+also ist
+A1Vl
+
+65
+
++ ... + ArVr + JL1 W l + ... + JLsWs = 0,
+
+und daher verschwinden auch die A'S und die JL's. Also ist (Vi' ... ' Zt) linear unabhiingig und damit eine Basis, wie wir zeigen wollten. Nun wissen wir also: dimU1 n U2 = T, dimU1 = T + S, dimU2 = T + t und
+dim(U1 + U2 ) = T + S + t, und daraus folgt die zu beweisende Formel
+dim(U1 n U2 ) + dim(U1 + U2 ) = dim U1 + dim U2 .
+
+o
+
+3.3 TEST
+
+(1) Fur welches der folgenden Objekte hat die Aussage einen Sinn, es sei
+"linear abhiingig" bzw. "linear unabhiingig":
+
+o Ein n-tupel (Vi, ... , V n ) von Elementen eines Vektorraums.
+o Ein n-tupel (Vb ... ' V n ) von reellen Vektorriiumen.
+o Eine Linearkombination Ai Vi + ... + An Vn .
+
+(2) Seien Vl, ... ,Vn E V. Wasbedeutet L(Vl, ... ,Vn )=V:
+
+o Jede Linearkombination Ai Vi + ... + AnVn ist Element von V.
+
+o Jedes Element von V ist Linearkombination Ai Vi + ... + AnVn.
+
+o Die Dimension von V ist n.
+
+(3) Falls (Vi, V2, V3) ein linear unabhiingiges Tripel von Vektoren in V ist,
+dann ist
+
+o (Vi, V2) linear abhiingig.
+o (Vl,V2) fur manche (Vl,V2,V3) linear abhiingig, fur andere linear
+unabhiingig.
+
+o (Vi, V2) stets linear unabhiingig.
+(4) Die kanonische Basis von lKn ist definiert durch
+
+o (el, ... ,en )=(l, ... ,l).
+o ei = (0, ... ,0,1,0, ... ,0),
+"" i-te Stelle
+
+i = 1, ... , n.
+
+o ei=(l, ... ,l,O,l, ... ,l), i=l, ... ,n.
+"" i-te Stelle
+
+Kapitel 3: Dimensionen
+
+66
+
+(5) Welche der folgenden Aussagen bedeutet die lineare Unabhiingigkeit
+des n- tupels (VI' ... ' V n ) von Elementen von V:
+
+o Al vI + ... + AnVn = 0 nur wenn Al = ... = An = O.
+o Wenn Al = ... = An = 0, dann AIVI + ... + AnVn = O.
+o AIVI + ... + AnVn = 0 fUr aIle (AI, ... , An) E OC n .
+
+(6) Beim Basisergiinzungssatz wird ein linear unabhiingiges r-tupel von
+Vektoren durch Vektoren aus einem s-tupel von Vektoren zu einer Basis
+ergiinzt (vorausgesetzt, dass die Vektoren aIle zusammen den Raum
+erzeugen). Wie lautet der Basisergiinzungssatz fur den Fall r = O?
+
+o 1st L(Wl, ... , w s ) = V, dann kann man (WI, ... , Ws ) zu einer Basis
+von V ergiinzen.
+
+
+============================================================
+3.3 TEST
+
+(1) Fur welches der folgenden Objekte hat die Aussage einen Sinn, es sei
+"linear abhiingig" bzw. "linear unabhiingig":
+
+o Ein n-tupel (Vi, ... , V n ) von Elementen eines Vektorraums.
+o Ein n-tupel (Vb ... ' V n ) von reellen Vektorriiumen.
+o Eine Linearkombination Ai Vi + ... + An Vn .
+
+(2) Seien Vl, ... ,Vn E V. Wasbedeutet L(Vl, ... ,Vn )=V:
+
+o Jede Linearkombination Ai Vi + ... + AnVn ist Element von V.
+
+o Jedes Element von V ist Linearkombination Ai Vi + ... + AnVn.
+
+o Die Dimension von V ist n.
+
+(3) Falls (Vi, V2, V3) ein linear unabhiingiges Tripel von Vektoren in V ist,
+dann ist
+
+o (Vi, V2) linear abhiingig.
+o (Vl,V2) fur manche (Vl,V2,V3) linear abhiingig, fur andere linear
+unabhiingig.
+
+o (Vi, V2) stets linear unabhiingig.
+(4) Die kanonische Basis von lKn ist definiert durch
+
+o (el, ... ,en )=(l, ... ,l).
+o ei = (0, ... ,0,1,0, ... ,0),
+"" i-te Stelle
+
+i = 1, ... , n.
+
+o ei=(l, ... ,l,O,l, ... ,l), i=l, ... ,n.
+"" i-te Stelle
+
+Kapitel 3: Dimensionen
+
+66
+
+(5) Welche der folgenden Aussagen bedeutet die lineare Unabhiingigkeit
+des n- tupels (VI' ... ' V n ) von Elementen von V:
+
+o Al vI + ... + AnVn = 0 nur wenn Al = ... = An = O.
+o Wenn Al = ... = An = 0, dann AIVI + ... + AnVn = O.
+o AIVI + ... + AnVn = 0 fUr aIle (AI, ... , An) E OC n .
+
+(6) Beim Basisergiinzungssatz wird ein linear unabhiingiges r-tupel von
+Vektoren durch Vektoren aus einem s-tupel von Vektoren zu einer Basis
+ergiinzt (vorausgesetzt, dass die Vektoren aIle zusammen den Raum
+erzeugen). Wie lautet der Basisergiinzungssatz fur den Fall r = O?
+
+o 1st L(Wl, ... , w s ) = V, dann kann man (WI, ... , Ws ) zu einer Basis
+von V ergiinzen.
+
+o 1st (WI, ... , W s ) linear unabhiingig, dann gibt es eine Basis, die aus
+Vektoren von (WI, ... , W s ) besteht.
+
+o 1st L(Wl, ... , Ws ) = V, dann gibt es eine Basis, die aus Vektoren
+von (WI, ... , W s ) besteht.
+
+(7) Der nur aus der Null bestehende Vektorraum V = {O}
+
+o hat die Basis (0)
+
+0 hat die Basis 0
+
+o hat gar keine Basis
+
+(8) Wurde man U1 - U2 := {x - y I x E Ul, Y E U2 } fur Untervektorriiume
+
+============================================================
+3.8 UBUNGEN
+UBUNGEN FUR MATHEMATIKER:
+AUFGABE 3.1: Sei V ein reeller Vektorraum und a, b, c, d E V. Sei
+Vl =
+V2 =
+
+V3 =
+
+a + b+ c+d
+
+2a + 2b + c - d
+
+a + b + 3c - d
+c+d
+b+ c - d
+
+Man beweise, dass (Vl,"" vs) linear abhangig ist.
+Man kann diese Aufgabe dadurch los en, dass man eines der Vi als Linearkombination der anderen vier darstellt. Es gibt aber auch einen Beweis,
+bei dem man tiberhaupt nicht zu rechnen braucht!
+AUFGABE 3.2: Sei Vein Vektorraum tiber IK und U1 , U2 Untervektorraume
+von V. Man sagt, U1 und U2 seien komplementiire Unterraume, wenn
+U 1 + U2 = V und U 1 n U2 = {O}. Skizze zu einem Beispiel im ]R3:
+
+U1 = V und U2 = {O} sind nattirlich auch komplementar zueinander. Man beweise: 1st Vein n-dimensionaler Vektorraum tiber IK und U1 ein
+p-dimensionaler Untervektorraum von V, dann gibt es einen zu U1 komplementaren Untervektorraum U2 und jeder solche Untervektorraum U2 hat
+die Dimension n - p.
+AUFGABE 3.3: In Satz 2 hatten wir gezeigt, dass in einem endlichdimensionalen Vektorraum Vein linear unabhangiges r- tupel (Vl,"" v r ) hochstens
+
+3.8 UBUNGEN
+
+79
+
+die Lange dim V haben kann. Man beweise nun: In jedem unendlichdimensionalen Raum V gibt es eine unendliche Folge VI, V2, ... von Vektoren, so
+dass fur jedes r das r-tupel (VI, ... , V r ) linear unabhangig ist.
+
+DIE *-AUFGABE:
+AUFGABE 3*: Aus einem komplexen Vektorraum V kann man stets dadurch
+einen reellen machen, dass man die Skalarmultiplikation C x V --+ V einfach
+auf JR. x V einschrankt. Da die Begriffe "lineare Rulle" und "Dimension" bei
+dieser Einschrankung einen anderen Sinn annehmen, wollen wir L e , dime
+bzw. L/Ji., dim/Ji. schreiben, je nachdem ob V als komplexer oder reeller Vektorraum aufgefasst wird. Aufgabe: Man bestimme fill jedes n 2: 0, fur welche
+Zahlenpaare (r, s) es einen komplexen Vektorraum und Vektoren vI, ... , Vn
+darin gibt, so dass r = dim/Ji. Lc( VI, ... ,Vn ) und s = dim/Ji. L/Ji. (VI, ... ,Vn ).
+
+UBUNGEN FUR PHYSIKER:
+AUFGABE 3.1P: = Aufgabe 3.1 (fUr Mathematiker)
+AUFGABE 3.2P: = Aufgabe 3.2 (fill Mathematiker)
+AUFGABE 3.3P: Wir betrachten im JR.3 die beiden Geraden gl und g2, die
+durch
+gi := {Pi + tVi I t E JR.}, i = 1,2
+beschrieben sind, wobei
+PI := (1,1,2)
+P2 := (0, ~1, 3)
+VI := (2,0,1)
+V2 := (1,1,1)
+
+Wie groB ist der Abstand a zwischen YI und Y2?
+Diese Aufgabe hat mit dem Vektorprodukt zu tun, denn sind qI E gl und
+q2 E g2 die beiden Punkte auf den Geraden mit dem geringsten Abstand,
+also I q2 ~ qI II = a, so steht ja q2 ~ qI E JR.3 senkrecht auf beiden Geraden,
+d.h. auf deren Richtungen VI und V2. (Zur Kontrolle: die dritte und vierte
+Stelle nach dem Komma heii3en 1 und 2).
+
+4. Lineare Abbildungen
+
+4.1 LINEARE ABBILDUNGEN
+
+Bisher haben wir immer einen Vektorraum V betrachtet und darin irgendwelche Objekte studiert: r-tupel linear unabhiingiger Vektoren oder Untervektorriiume oder Basen etc. Jetzt wollen wir zwei Vektorriiume V und W
+betrachten und Beziehungen zwischen Vorgiingen in V und Vorgiingen in
+W studieren. Solche Beziehungen werden durch so genannte "lineare Abbildungen" oder "Homomorphismen" hergestellt. Eine Abbildung f : V ---> W
+
+============================================================
+3.8 UBUNGEN
+
+79
+
+die Lange dim V haben kann. Man beweise nun: In jedem unendlichdimensionalen Raum V gibt es eine unendliche Folge VI, V2, ... von Vektoren, so
+dass fur jedes r das r-tupel (VI, ... , V r ) linear unabhangig ist.
+
+DIE *-AUFGABE:
+AUFGABE 3*: Aus einem komplexen Vektorraum V kann man stets dadurch
+einen reellen machen, dass man die Skalarmultiplikation C x V --+ V einfach
+auf JR. x V einschrankt. Da die Begriffe "lineare Rulle" und "Dimension" bei
+dieser Einschrankung einen anderen Sinn annehmen, wollen wir L e , dime
+bzw. L/Ji., dim/Ji. schreiben, je nachdem ob V als komplexer oder reeller Vektorraum aufgefasst wird. Aufgabe: Man bestimme fill jedes n 2: 0, fur welche
+Zahlenpaare (r, s) es einen komplexen Vektorraum und Vektoren vI, ... , Vn
+darin gibt, so dass r = dim/Ji. Lc( VI, ... ,Vn ) und s = dim/Ji. L/Ji. (VI, ... ,Vn ).
+
+UBUNGEN FUR PHYSIKER:
+AUFGABE 3.1P: = Aufgabe 3.1 (fUr Mathematiker)
+AUFGABE 3.2P: = Aufgabe 3.2 (fill Mathematiker)
+AUFGABE 3.3P: Wir betrachten im JR.3 die beiden Geraden gl und g2, die
+durch
+gi := {Pi + tVi I t E JR.}, i = 1,2
+beschrieben sind, wobei
+PI := (1,1,2)
+P2 := (0, ~1, 3)
+VI := (2,0,1)
+V2 := (1,1,1)
+
+Wie groB ist der Abstand a zwischen YI und Y2?
+Diese Aufgabe hat mit dem Vektorprodukt zu tun, denn sind qI E gl und
+q2 E g2 die beiden Punkte auf den Geraden mit dem geringsten Abstand,
+also I q2 ~ qI II = a, so steht ja q2 ~ qI E JR.3 senkrecht auf beiden Geraden,
+d.h. auf deren Richtungen VI und V2. (Zur Kontrolle: die dritte und vierte
+Stelle nach dem Komma heii3en 1 und 2).
+
+4. Lineare Abbildungen
+
+4.1 LINEARE ABBILDUNGEN
+
+Bisher haben wir immer einen Vektorraum V betrachtet und darin irgendwelche Objekte studiert: r-tupel linear unabhiingiger Vektoren oder Untervektorriiume oder Basen etc. Jetzt wollen wir zwei Vektorriiume V und W
+betrachten und Beziehungen zwischen Vorgiingen in V und Vorgiingen in
+W studieren. Solche Beziehungen werden durch so genannte "lineare Abbildungen" oder "Homomorphismen" hergestellt. Eine Abbildung f : V ---> W
+heiJ3t linear, wenn sie mit den Vektorraum-Verknupfungen + und . in V
+und W "vertriiglich" ist, d.h. wenn es gleichgultig ist, ob ich zwei Elemente
+in Verst addiere und dann die Summe abbilde oder ob ich sie erst abbilde
+und dann ihre Bilder addiere - entsprechend fur die skalare Multiplikation.
+K. Jänich, Lineare Algebra, DOI 10.1007/978-3-540-75502-9_4,
+© Springer-Verlag Berlin Heidelberg 2008
+
+4.1 LINEARE ABBILDUNGEN
+
+81
+
+Definition: Seien V und W Vektorraume liber lK. Eine Abbildung
+f : V - 7 W heiJ3t linear oder ein H omomorphismus, wenn
+
+f(x + y) = f(x) + f(y)
+
+und
+
+f(AX) = ).,J(x)
+
+fUr alle x, y E V, A E lK gilt. Die Menge der Homomorphismen von V
+nach W wird mit Hom(V, W) bezeichnet.
+
+Notiz 1: Sind V 1... W J!... Y lineare Abbildungen, dann ist auch
+gf: V -> Y eine lineare Abbildung, und die Identitat Id v : V -7 V ist
+stets linear.
+
+Notiz 2: Definiert man fUr alle f, 9 E Hom(V, W) und A E lK die
+
+============================================================
+4.3 TEST
+
+95
+
+4.3 TEST
+
+(1) Eine Abbildung f : V -+ W, zwischen Vektorriiumen V und W uber
+lK ist linear, wenn
+D f(>'x+J-lY) = Af(x) +J-lf(y) fur aIle X,Y E V, >',J-l E lK
+D f eine Matrix ist
+D BiIdf C W ein Untervektorraum von Wist.
+(2) Unter dem Kern einer linearen Abbildung f: V -+ W versteht man
+D {w E W I f(O) = w}
+D {f(v)lv=O}
+D {vEVlf(v)=O}
+
+(3) Welche der folgenden Aussagen sind richtig: 1st f : V -+ W eine lineare
+Abbildung, so gilt:
+
+D f(O) = 0
+D f( -x) = - f(x) fUr aIle x E V
+D f(>.v) = f(>.) + f(v) fur aIle>. E lK, v E V
+(4) Eine lineare Abbildung f: V -+ W heiJ3t Isomorphismus, wenn
+D es eine lineare Abbildung 9 : W -+ V gibt mit f 9 = I d w , 9 f = I d v
+D V und W isomorph sind
+D (J(Vl), ... , f(v n )) fur jedes n-tupel (VI"'" vn ) in V eine Basis von
+Wist
+(5) Unter dem Rang rgf einer linearen Abbildung f : V -+ W versteht
+man
+D dimKernf
+
+(6)
+
+C-~) C)
+D
+
+(n
+
+D dirnBiIdf
+
+D dimW
+
+D
+
+D
+
+=
+
+Kapitel 4: Lineare Abbildungen
+
+96
+(7) Die Abbildung
+
+R2 -------+ R 2
+
+(x,y) -------+ (x+y,y~x)
+ist durch die folgende Matrix gegeben ("Die Spalten sind die ... ")
+
+o
+
+C~D
+
+o
+
+o
+
+(8) Es seien V und W zwei dreidimensionale Vektorraume mit Basen
+(Vl,V2,V3) und (Wl,W2,W3), und sei f : V --> W die lineare Abbildung mit f(Vi) = Wi. Dann ist die "zugehorige" Matrix
+
+o A=
+
+============================================================
+4.3 TEST
+
+(1) Eine Abbildung f : V -+ W, zwischen Vektorriiumen V und W uber
+lK ist linear, wenn
+D f(>'x+J-lY) = Af(x) +J-lf(y) fur aIle X,Y E V, >',J-l E lK
+D f eine Matrix ist
+D BiIdf C W ein Untervektorraum von Wist.
+(2) Unter dem Kern einer linearen Abbildung f: V -+ W versteht man
+D {w E W I f(O) = w}
+D {f(v)lv=O}
+D {vEVlf(v)=O}
+
+(3) Welche der folgenden Aussagen sind richtig: 1st f : V -+ W eine lineare
+Abbildung, so gilt:
+
+D f(O) = 0
+D f( -x) = - f(x) fUr aIle x E V
+D f(>.v) = f(>.) + f(v) fur aIle>. E lK, v E V
+(4) Eine lineare Abbildung f: V -+ W heiJ3t Isomorphismus, wenn
+D es eine lineare Abbildung 9 : W -+ V gibt mit f 9 = I d w , 9 f = I d v
+D V und W isomorph sind
+D (J(Vl), ... , f(v n )) fur jedes n-tupel (VI"'" vn ) in V eine Basis von
+Wist
+(5) Unter dem Rang rgf einer linearen Abbildung f : V -+ W versteht
+man
+D dimKernf
+
+(6)
+
+C-~) C)
+D
+
+(n
+
+D dirnBiIdf
+
+D dimW
+
+D
+
+D
+
+=
+
+Kapitel 4: Lineare Abbildungen
+
+96
+(7) Die Abbildung
+
+R2 -------+ R 2
+
+(x,y) -------+ (x+y,y~x)
+ist durch die folgende Matrix gegeben ("Die Spalten sind die ... ")
+
+o
+
+C~D
+
+o
+
+o
+
+(8) Es seien V und W zwei dreidimensionale Vektorraume mit Basen
+(Vl,V2,V3) und (Wl,W2,W3), und sei f : V --> W die lineare Abbildung mit f(Vi) = Wi. Dann ist die "zugehorige" Matrix
+
+o A=
+
+(: D
+1
+1
+
+============================================================
+4.8 UBUNGEN
+
+107
+
+(b) Kowalsky: Der in unserem § 4 neu hinzugekommene Stoff ist in Kowalsky's Buch auf den Seiten 49-58 behandelt. Kowalsky schreibt L(X, Y)
+statt Rom(X, Y). Die "elementaren Umformungen", die bei K. schon im § 7
+vorkommen, erscheinen in unserem Skriptum erst in § 5.
+
+Die Rorer einer Vorlesung wollen vom Dozenten natiirlich gern ein Buch genannt haben, das leicht zu lesen ist, mit der Vorlesung gut zusammenpasst
+und wenig kostet. Diese Bedingungen erfiillte damals wohl das B.I. Rochschultaschenbuch [12] von R. Lingenberg am besten.
+Einige Abweichungen: Vektoren werden in [12] mit deutschen Buchstaben bezeichnet, lineare Riille durch < ... > oder, wenn es sich urn die lineare Riille eines linear unabhangigen n-tupels von Vektoren handelt, mit
+« ... ». N atiirlich ist das Skriptum [12] mit insgesamt 156 Seiten viel
+knapper geschrieben als das vorliegende.
+Reute ware hier natiirlich vor allem der eigentliche Renner unter den seither erschienenen deutschsprachigen Biichern iiber lineare Algebra zu nennen,
+namlich die Lineare Algebra [3] von Gerd Fischer.
+
+4.8 UBUNGEN
+
+UBUNGEN FUR MATHEMATIKER:
+AUFGABE 4.1: Seien V und W Vektorraume iiber lK, sei (VI, ... , V n ) eine
+Basis von V und f : V --+ W eine lineare Abbildung. Man beweise: fist
+injektiv ¢=} (J (VI), ... , f (V n )) ist linear unabhangig.
+AUFGABE 4.2: Sei lK ein Korper und
+
+der Vektorraum der Polynome in einer Unbestimmten t von einem Grade
+::; n mit Koeffizienten in lK. 1st f(t) E P n und g(t) E Pm, dann ist das
+Produkt f(t)g(t) E P n + m in der naheliegenden Weise erklart. Wenn es Sie
+
+Kapitel4: Lineare Abbildungen
+
+108
+
+start, dass Sie nicht so recht wissen was eine "Unbestimmte" ist und die
+ganze Definition von P n fUr Sie deshalb etwas in der Luft hiingt (und ich
+hoffe eigentlich, dass sie das start!), dann konnen Sie P n auch einfach als
+]]{n+1 definieren, ein Polynom also als (Ao, .. . ,An), Ai ElK, und konnen das
+Produkt durch
+
+, ... , 2::
+
+i+j=n+m
+
+AiJ1j)
+
+definieren. Aber nachdem Sie nun wissen, wie man durch eine einfache
+Formalisierung der "Unbestimmtheit des Begriffes Unbestimmte" entgehen
+kann, konnen Sie auch die obige, sehr bequeme Sprech- und Schreibweise
+annehmen.
+Wir Hennen (1, t, ... , tn) die kanonische Basis von P n . Man bestimme
+die Matrix der linearen Abbildung P3 -7 P 4 , f(t) 1-+ (2 - t)f(t) bezuglich
+der kanonischen Basen.
+AUFGABE 4.3: Unter einem endlichen Kettenkomplex C versteht man eine
+Folge von Homomorphismen
+
+O fn+1
+
+~
+
+fn
+h
+V
+h
+Vi
+fo
+0
+v n -------+
+. . . -------+ 1 ------+ 0-------+
+
+IT
+
+
+============================================================
+4.8 UBUNGEN
+
+UBUNGEN FUR MATHEMATIKER:
+AUFGABE 4.1: Seien V und W Vektorraume iiber lK, sei (VI, ... , V n ) eine
+Basis von V und f : V --+ W eine lineare Abbildung. Man beweise: fist
+injektiv ¢=} (J (VI), ... , f (V n )) ist linear unabhangig.
+AUFGABE 4.2: Sei lK ein Korper und
+
+der Vektorraum der Polynome in einer Unbestimmten t von einem Grade
+::; n mit Koeffizienten in lK. 1st f(t) E P n und g(t) E Pm, dann ist das
+Produkt f(t)g(t) E P n + m in der naheliegenden Weise erklart. Wenn es Sie
+
+Kapitel4: Lineare Abbildungen
+
+108
+
+start, dass Sie nicht so recht wissen was eine "Unbestimmte" ist und die
+ganze Definition von P n fUr Sie deshalb etwas in der Luft hiingt (und ich
+hoffe eigentlich, dass sie das start!), dann konnen Sie P n auch einfach als
+]]{n+1 definieren, ein Polynom also als (Ao, .. . ,An), Ai ElK, und konnen das
+Produkt durch
+
+, ... , 2::
+
+i+j=n+m
+
+AiJ1j)
+
+definieren. Aber nachdem Sie nun wissen, wie man durch eine einfache
+Formalisierung der "Unbestimmtheit des Begriffes Unbestimmte" entgehen
+kann, konnen Sie auch die obige, sehr bequeme Sprech- und Schreibweise
+annehmen.
+Wir Hennen (1, t, ... , tn) die kanonische Basis von P n . Man bestimme
+die Matrix der linearen Abbildung P3 -7 P 4 , f(t) 1-+ (2 - t)f(t) bezuglich
+der kanonischen Basen.
+AUFGABE 4.3: Unter einem endlichen Kettenkomplex C versteht man eine
+Folge von Homomorphismen
+
+O fn+1
+
+~
+
+fn
+h
+V
+h
+Vi
+fo
+0
+v n -------+
+. . . -------+ 1 ------+ 0-------+
+
+IT
+
+mit der Eigenschaft J; 0 fi+l = 0, d.h. Bild fi+1 C Kern fi. Der Quotientenvektorraum
+Hi(C) := KernfdBildJ;+1
+hei£t die i-te Homologie des Komplexes. Man beweise: Sind alle Yi endlichdimensional, so gilt
+
+2:: (-1 )i dim Yi = 2:: (- 1r dim Hi (C)
+n
+
+n
+
+i=O
+
+i=O
+
+DIE *-AUFGABE:
+AUFGABE 4*: In dem kommutativen Diagramm
+
+
+============================================================
+4.8 UBUNGEN
+
+109
+
+von Vektorriiumen und Homomorphismen seien die beiden Zeilen "exakt",
+d.h. Kern!; = Bildfi+l und Kerngi = Bildgi+l fur i = 1,2,3. Die "senkrechten" Homomorphismen mogen die im Diagramm angegebenen Eigenschaften haben, also 'P4 surjektiv, 'P3 und 'Pl 1somorphismen, 'Po injektiv.
+Man zeige: Unter dies en Umstiinden muss 'P2 ein 1somorphismus sein.
+
+UBUNGEN FUR PHYSIKER:
+AUFGABE 4.1P: = Aufgabe 4.1 (fur Mathematiker)
+AUFGABE 4.2P: Sei (V, (-, .)) ein euklidischer Vektorraum und f: V --> V
+eine lineare Abbildung. Man beweise: Genau dann gilt U(x), f(y)) = (x, y)
+fUr alle X,Y E V, wenn Ilf(x)11 = Ilxll fUr alle x E V.
+AUFGABE 4.3P: Sei (V, (-, .)) ein zweidimensionaler euklidischer Vektorraum, f : V --> V eine orthogonalc linearc Abbildung, d.h. (f(x), f(y)
+= (x, y) fur alle x, y E V. Es gebe ferner ein Va E V, Va -I- 0 mit f(vo) = Va,
+es sei jedoch f -I- 1d v . Man beweise: 1st (el' e2) eine orthonormale Basis
+von V, dann ist die Matrix des Endomorphismus f bezuglich dieser Basis
+ein Element von 0(2) " 80(2).
+
+5. Matrizenrechnung
+
+l~ j
+
+lb ~?j
+
+§ x@ II W
+~ © ;{ 12
+lLf X~ 1
+
++
+
+5.1 MULTIPLIKATION
+
+Wir werden uns gleich ausftihrlich mit der Multiplikation von Matrizen
+beschiiJtigen. Zuvor aber ein Wort tiber die Addition und Skalarmultipliall ... a' n
+
+)
+
+kation in M(m x n, lK). Statt A = ( a~, ... a~n kann man auch kurz
+A = (aij)i=l, .. ,m;j=l, .. ,n schreiben oder, wenn auf andere Weise gesagt
+wurde, wieviele Zeilen und Spalten A hat, auch einfach A = (aij). Addition
+und Skalarmultiplikation geschehen nun elementweise, wie bei r-tupeln:
+
+Definition: Sind (aij) , (b ij ) E M (m x n, lK) und A ElK, so ist
+(aij) + (b ij ):= (aij + bij ) E M(m x n,lK)
+A(aij):= (Aaij) E M(m x n,lK).
+
+K. Jänich, Lineare Algebra, DOI 10.1007/978-3-540-75502-9_5,
+© Springer-Verlag Berlin Heidelberg 2008
+
+und
+
+5.1 MULTIPLIKATION
+
+111
+
+Notiz 1: M(m x n, OC) wird dadurch zu einem Vektorraum tiber oc.
+Da sich dieser Vektorraum offenbar nur durch die Schreibweise der Elemente (im Rechteck statt in einer langen Zeile) von oc mn unterscheidet,
+hat er die Dimension mn.
+N otiz 2: Die Abbildung M (m x n, OC) --+ Hom(OC n , OC m ), die dadurch
+definiert ist, dass manjeder Matrix A die lineare Abbildung OCn --+ OC m ,
+X f-+ Ax zuordnet, ist ein Isomorphismus der Vektorraume.
+
+Nun zur Multiplikation. Alles, was hier tiber Matrizen gesagt wird, hat zwei
+Seiten: eine begriffiiche und eine mechanisch-rechnerische, je nachdem ob
+wir die Matrizen als lineare Abbildungen OCn --+ OC m oder als Zahlenschemata
+auffassen. Dieser doppelten Bedeutung wollen wir auch in der Notation durch
+eine "Doppelbedeutung" Rechnung tragen:
+Vereinbarung: Ftir Matrizen A E M (m x n, OC) bezeichnen wir die
+zugehorige lineare Abbildung OC n --+ OC m mit demselben Symbol, also
+
+============================================================
+5.4 TEST
+
+(1) Sei A E M(2 x 3,lK), BE M(2 x 3,lK). Dann ist
+D A+BEM(2x3,lK)
+D A + B E M (4 x 6, lK)
+D A+B E M(4 x 9,lK)
+(2) Fill welche der folgenden 3 x 3-Matrizen A gilt AB = BA = B fUr aIle
+BE M(3 x 3,lK):
+
+121
+
+5.4 TEST
+
+(3) Fur A E M(m x n, lK) gilt:
+D A hat m Zeilen und n Spalten
+D A hat n Zeilen und m Spalten
+D Die Zeilen von A haben die Lange m und die Spalten von A haben
+die Lange n
+(4) Welches der folgenden Produkte von Matrizen ist Null:
+D
+D
+D
+
+C1 -1)
+-1 (2-2-33)
+
+e
+
+(-1-1 11) 2 33)
+C1 -1)(22)
+-1 3 3
+
+(5) Welche der folgenden Eigenschaften hat die Matrizenmultiplikation
+nicht:
+D Assoziativitat
+
+D Kommutativitat
+
+D Distributivitat
+
+(6) Fur A E M(n x n, lK) gilt:
+D rg A = n ===? A ist invertierbar, aber es gibt invertierbare A mit
+rgA oF n
+
+D A ist invertierbar ===? rg A = n, aber es gibt A mit rg A = n, die
+nicht invertierbar sind
+D rg A = n ~ A invertierbar
+
+(7) Welcher der folgenden Ubergange kann nicht durch eine element are
+U mformung geschehen sein:
+
+D
+D
+D
+
+Cn-- un
+C~) -- c n
+(~
+
+n-- n
+( -1~
+
+Kapitel 5: Matrizenrechnung
+
+122
+
+(8) Sei A E M(m x n, lK), B E M(n x m, lK) also lKn -1lKm !!., lKn. Sei
+BA = En (= IdKn als lineare Abbildung). Dann gilt:
+Om;:; n, A injektiv, B surjektiv
+o m ~ n, A surjektiv, B injektiv
+
+============================================================
+5.4 TEST
+
+(3) Fur A E M(m x n, lK) gilt:
+D A hat m Zeilen und n Spalten
+D A hat n Zeilen und m Spalten
+D Die Zeilen von A haben die Lange m und die Spalten von A haben
+die Lange n
+(4) Welches der folgenden Produkte von Matrizen ist Null:
+D
+D
+D
+
+C1 -1)
+-1 (2-2-33)
+
+e
+
+(-1-1 11) 2 33)
+C1 -1)(22)
+-1 3 3
+
+(5) Welche der folgenden Eigenschaften hat die Matrizenmultiplikation
+nicht:
+D Assoziativitat
+
+D Kommutativitat
+
+D Distributivitat
+
+(6) Fur A E M(n x n, lK) gilt:
+D rg A = n ===? A ist invertierbar, aber es gibt invertierbare A mit
+rgA oF n
+
+D A ist invertierbar ===? rg A = n, aber es gibt A mit rg A = n, die
+nicht invertierbar sind
+D rg A = n ~ A invertierbar
+
+(7) Welcher der folgenden Ubergange kann nicht durch eine element are
+U mformung geschehen sein:
+
+D
+D
+D
+
+Cn-- un
+C~) -- c n
+(~
+
+n-- n
+( -1~
+
+Kapitel 5: Matrizenrechnung
+
+122
+
+(8) Sei A E M(m x n, lK), B E M(n x m, lK) also lKn -1lKm !!., lKn. Sei
+BA = En (= IdKn als lineare Abbildung). Dann gilt:
+Om;:; n, A injektiv, B surjektiv
+o m ~ n, A surjektiv, B injektiv
+o m = n, A und B invertierbar (bijektiv)
+(9) Der Rang der reellen Matrix
+
+ist
+
+o1
+
+o 3
+
+o 5
+
+
+============================================================
+5.9 UBUNGEN
+
+UBUNGEN FUR MATHEMATIKER:
+AUFGABE 5.1: Es ist nicht so einfach, zu diesem Paragraphen "begriffiiche"
+Aufgaben zu stellen. Begriffiich ist dieser Paragraph ja ganz arm gewesen:
+Zusammensetzung und Rang linearer Abbildungen, inverse Abbildung zu
+einem Isomorphismus sind uns aus § 4 ja schon bekannt gcwcscn, im § 5 ging
+
+5.9 UBUNGEN
+
+133
+
+es mehr urn das konkrete Rechnen. Sie mussen eben auch einmal wirklich
+eine Rangbestimmung durchgefuhrt und eine Matrix invertiert haben. - Die
+einzige begrifRiche Aufgabe, die ich doch stellen will, hat auch nur scheinbar
+mit Matrizen zu tun. Niimlich: Man beweise: Fur A, B E M(n x n, lK) gilt
+rg A + rg B - n ~ rg AB ~ min(rg A, rg B). - Die Dimensionsformel fur
+lineare Abbildungen ist hierbei sehr nutzlich.
+AUFGABE 5.2: Sei (VI, V2, V3, V4) linear unabhiingig in dem reellen Vektorraum V. Man zeige: 1st
+
+WI
+W2
+W3
+
+V2 - V3 + 2V4
++ 2V2 - v3 - V4
+-VI + V2 + V3 + V4,
+
+VI
+
+so ist (WI, W2, W3) linear unabhiingig. - Hierbei hilft nun kein theoretisches
+Argument wie in Aufgabe 3.1, hier kommt es auf die Koeffizienten wirklich
+an, man muss rechnen. Vorschlag: Zuerst beweisen, dass die lineare Unabhiingigkeit von (WI,W2,W3) gleichbedeutend damit ist, dass eine gewisse
+reelle Matrix den Rang 3 hat, und dann mit Hilfe des Rangbestimmungsverfahrens den Rang dieser Matrix berechnen.
+AUFGABE 5.3: Man bestimme, fUr welche )., E IR die reelle Matrix
+).,
+
+1
+).,
+
+o
+
+o
+1
+
+o ).,
+
+invertierbar ist und berechne fur diese )., die inverse Matrix A.\I.
+
+DIE *-AUFGABE:
+AUFGABE 5*: Sei Vein endlichdimensionaler Vektorraum uber lK und
+Man beweise: Hat f bezuglich jeder
+Basis von V dieselbe Matrix A, d.h. A = <I> -1 f <I> fur alle Isomorphismen
+<I> : lK n -=, V, so gibt es ein )., E lK mit f = ).,Id v .
+
+f : V -+ Vein Endomorphismus.
+
+Kapitel 5: Matrizenrechnung
+
+134
+
+UBUNGEN FUR PHYSIKER:
+AUFGABE 5.1P: Man gebe zwei Matrizen A, B E M(6 x 6, lR) explizit an,
+die folgende Eigenschaften haben: rg A = rg B = 3, AB = O. (Mit der
+"Angabe" solcher Matrizen muss naturlich der Beweis (soweit nicht selbstverstandlich) verbunden sein, dass A und B die genannten Eigenschaften
+wirklich haben!)
+AUFGABE 5.2P: = Aufgabe 5.2 (fur Mathematiker)
+AUFGABE 5.3P: Es sei
+H t := (sin 27ft
+cos 27ft
+
+============================================================
+5.9 UBUNGEN
+
+133
+
+es mehr urn das konkrete Rechnen. Sie mussen eben auch einmal wirklich
+eine Rangbestimmung durchgefuhrt und eine Matrix invertiert haben. - Die
+einzige begrifRiche Aufgabe, die ich doch stellen will, hat auch nur scheinbar
+mit Matrizen zu tun. Niimlich: Man beweise: Fur A, B E M(n x n, lK) gilt
+rg A + rg B - n ~ rg AB ~ min(rg A, rg B). - Die Dimensionsformel fur
+lineare Abbildungen ist hierbei sehr nutzlich.
+AUFGABE 5.2: Sei (VI, V2, V3, V4) linear unabhiingig in dem reellen Vektorraum V. Man zeige: 1st
+
+WI
+W2
+W3
+
+V2 - V3 + 2V4
++ 2V2 - v3 - V4
+-VI + V2 + V3 + V4,
+
+VI
+
+so ist (WI, W2, W3) linear unabhiingig. - Hierbei hilft nun kein theoretisches
+Argument wie in Aufgabe 3.1, hier kommt es auf die Koeffizienten wirklich
+an, man muss rechnen. Vorschlag: Zuerst beweisen, dass die lineare Unabhiingigkeit von (WI,W2,W3) gleichbedeutend damit ist, dass eine gewisse
+reelle Matrix den Rang 3 hat, und dann mit Hilfe des Rangbestimmungsverfahrens den Rang dieser Matrix berechnen.
+AUFGABE 5.3: Man bestimme, fUr welche )., E IR die reelle Matrix
+).,
+
+1
+).,
+
+o
+
+o
+1
+
+o ).,
+
+invertierbar ist und berechne fur diese )., die inverse Matrix A.\I.
+
+DIE *-AUFGABE:
+AUFGABE 5*: Sei Vein endlichdimensionaler Vektorraum uber lK und
+Man beweise: Hat f bezuglich jeder
+Basis von V dieselbe Matrix A, d.h. A = <I> -1 f <I> fur alle Isomorphismen
+<I> : lK n -=, V, so gibt es ein )., E lK mit f = ).,Id v .
+
+f : V -+ Vein Endomorphismus.
+
+Kapitel 5: Matrizenrechnung
+
+134
+
+UBUNGEN FUR PHYSIKER:
+AUFGABE 5.1P: Man gebe zwei Matrizen A, B E M(6 x 6, lR) explizit an,
+die folgende Eigenschaften haben: rg A = rg B = 3, AB = O. (Mit der
+"Angabe" solcher Matrizen muss naturlich der Beweis (soweit nicht selbstverstandlich) verbunden sein, dass A und B die genannten Eigenschaften
+wirklich haben!)
+AUFGABE 5.2P: = Aufgabe 5.2 (fur Mathematiker)
+AUFGABE 5.3P: Es sei
+H t := (sin 27ft
+cos 27ft
+
+%t) fur t lR.
+
+sin
+cos %t
+
+E
+
+
+============================================================
+6.6 TEST
+
+149
+
+6.6 TEST
+
+(1) Die Determinante ist eine Abbildung
+D M(n x n, lK) ---+ M(n - 1 x n - 1, lK), die durch Weglassen der i-ten
+Zeile und j-ten Spalte definiert ist
+D M(n x n,lK) ---+ lK, die linear in den Zeilen ist , fUr Matrizen mit
+nichtmaximalem Rang verschwindet und fUr E den Wert 1 annimmt
+D M(n x n, lK) ---+ lKn , die durch eine Linearkombination der Zeilen
+gegeben ist, fur A mit rg A < n verschwindet und fur E den Wert
+1 annimmt.
+
+(2) Seien A, A' E M(n x n, lK) und A' gehe aus A durch element are Zeilenumformungen hervor. Welche der folgenden Aussagen ist (oder sind)
+falsch:
+
+D detA = 0 <¢=} detA' = 0
+D detA = detA'
+D det A = A det A' fur ein A ElK, A # o.
+
+(3) Welche der folgenden A ussagen ist richtig. Fur A E M (n x n, lK) gilt
+D det A = 0 ==? rg A = 0
+D det A = 0 <¢=} rg A ~ n - 1
+D det A = 0 ==? rg A = n
+
+(4) Welche der folgenden Aussagen ist fur alle A, B, C E M(n x n, lK) und
+A E lK richtig:
+D det(A+B) = detA+detB
+D det AA = A det A
+D det((AB)C) = detAdetBdetC
+
+(5) Die Formcl fur die "Entwicklung der Determinante von A = (aij) nach
+der i-ten Zeile" heif3t:
+D det A =
+
+n
+
+2: (-l)i+j aij det Aij
+i=l
+
+n
+
+D detA= 2: (-l)i+jaijdetAji
+j=l
+
+D detA =
+
+n
+
+2: (-l)i+jaij detAij
+j=l
+
+Kapitel 6: Die Determinante
+
+150
+
+(6) det
+
+(i
+
+D 2
+
+D 4
+
+D 6
+
+(7) Sci E E M (n x n, OC) die Einheitsmatrix. Dann ist die transponierte
+Matrix Et =
+
+============================================================
+6.6 TEST
+
+(1) Die Determinante ist eine Abbildung
+D M(n x n, lK) ---+ M(n - 1 x n - 1, lK), die durch Weglassen der i-ten
+Zeile und j-ten Spalte definiert ist
+D M(n x n,lK) ---+ lK, die linear in den Zeilen ist , fUr Matrizen mit
+nichtmaximalem Rang verschwindet und fUr E den Wert 1 annimmt
+D M(n x n, lK) ---+ lKn , die durch eine Linearkombination der Zeilen
+gegeben ist, fur A mit rg A < n verschwindet und fur E den Wert
+1 annimmt.
+
+(2) Seien A, A' E M(n x n, lK) und A' gehe aus A durch element are Zeilenumformungen hervor. Welche der folgenden Aussagen ist (oder sind)
+falsch:
+
+D detA = 0 <¢=} detA' = 0
+D detA = detA'
+D det A = A det A' fur ein A ElK, A # o.
+
+(3) Welche der folgenden A ussagen ist richtig. Fur A E M (n x n, lK) gilt
+D det A = 0 ==? rg A = 0
+D det A = 0 <¢=} rg A ~ n - 1
+D det A = 0 ==? rg A = n
+
+(4) Welche der folgenden Aussagen ist fur alle A, B, C E M(n x n, lK) und
+A E lK richtig:
+D det(A+B) = detA+detB
+D det AA = A det A
+D det((AB)C) = detAdetBdetC
+
+(5) Die Formcl fur die "Entwicklung der Determinante von A = (aij) nach
+der i-ten Zeile" heif3t:
+D det A =
+
+n
+
+2: (-l)i+j aij det Aij
+i=l
+
+n
+
+D detA= 2: (-l)i+jaijdetAji
+j=l
+
+D detA =
+
+n
+
+2: (-l)i+jaij detAij
+j=l
+
+Kapitel 6: Die Determinante
+
+150
+
+(6) det
+
+(i
+
+D 2
+
+D 4
+
+D 6
+
+(7) Sci E E M (n x n, OC) die Einheitsmatrix. Dann ist die transponierte
+Matrix Et =
+
+GD
+),
+
+
+============================================================
+6.11 UBUNGEN
+
+UBUNGEN FUR MATHEMATIKER:
+AUFGABE 6.1: 1st A E M(n x n, K), so nennt man jede Matrix, die durch
+(eventuelles) Weglassen von Zeilen und Spalten entsteht, eine Teilmatrix
+von A. Man beweise: Die grosste Zeilenzahl, die bei denjenigen quadratischen Teilmatrizen von A auftritt, deren Determinante nicht verschwindet,
+ist gleich dem Rang von A.
+Wenn Sie sich den Beweis des Satzes: "Zeilenrang = Spaltenrang" in
+Abschnitt 5.2 noch einmal ansehen und an die Beziehung zwischen Rang
+und Determinante denken (Lemma in 6.5) werden Sie sicher schnell auf die
+Beweisidee kommen.
+AUFGABE 6.2: Man berechne die Determinante der reellen n x n-Matrix
+
+Die Entwicklungsformel fUr die Determinante, etwa nach der erst en
+Spalte, liefert den Induktionsschritt.
+AUFGABE 6.3: Es bezeichne M(n x n, Z) die Menge der n x n-Matrizen mit
+ganzzahligen Koeffizienten. Sci A E M(n x n, Z). Man zeige: Es gibt genau
+dann ein B E M(n x n, Z) mit AB = E, wenn det A = ±1 ist.
+
+6.11 tiBUNGEN
+
+157
+
+DIE *-AUFGABE:
+AUFGABE 6*: Zwei Basen (VI, ... , V n ) und (v~, ... , v~) eines reellen Vektorraumes V heiBen gleichorientieTi, wenn der durch f(Vi) := v;, i = 1, ... , n
+festgelegte Automorphismus f : V -+ V positive Determinante hat. Die
+Menge aller zu einer fest en Basis (VI,"" V n ) gleichorientierten Basen nennt
+man eine Orientierung von V. Jeder n-dimensionale reelle Vektorraum V
+mit 1 ::; n < 00 hat genau zwei Orientierungen.
+Es hat sich iibrigens als praktisch erwiesen, auch dem nulldimensionalen
+Vektorraum V = {O} zwei "Orientierungen" zu geben, indem man die beiden
+Zahlen ±1 die beiden "Orientierungen" von {O} nennt. Mit der vorliegenden
+Aufgabe hat das aber nichts zu tun.
+Einen endlichdimensionalen Vektorraum zu orientieren bedeutet, eine der
+beiden Orientierungen auszuwahlen, formaler: ein orientierter Vektorraum
+ist ein Paar (V, or), bestehend aus einem n-dimensionalen reellen Vektorraum V und einer seiner beiden Orientierungen. Die Basen der gewahlten
+Orientierung or heiBen dann positiv orientiert.
+In der gegenwartigen Aufgabe geht es urn die Unmoglichkeit, alle k-dimensionalen Untervektorraume von V so zu orientieren, dass kein plotzliches
+"Umschlagen" der Orientierung vorkommt. Man beweise namlich:
+Sei 1 ::; k < n und Vein n-dimensionaler reeller Vektorraum, oBdA
+V = Rn. Dann ist es unmoglich, alle k-dimensionalen Untervektorraume
+U c V gleichzeitig so zu orientieren, dass jede stetige Abbildung
+
+(VI, ... ,Vk): [0,1]-+ V x ... x V,
+welche jedem t E [0,1] ein linear unabhangiges k-tupel (VI(t), ... ,Vk(t))
+zuordnet und positiv orientiert startet, auch positiv orientiert bleibt, d.h.
+dass (VI (t), ... , Vk (t)) fiir jedes t eine positiv orientierte Basis seiner linearen
+Hiille ist, sofern das nur fiir t = 0 gilt.
+
+UBUNGEN FUR PHYSIKER:
+AUFGABE 6.1P: = Aufgabe 6.1 (flir Mathematiker)
+AUFGABE 6.2P: = Aufgabe 6.2 (flir Mathematiker)
+AUFGABE 6.3P: Diese Aufgabe nimmt Bezug auf den Abschnitt 3.5. Sie sollen namlich, nachdem Sie durch den § 6 nun Determinantenkenner geworden
+sind, die Eigenschaft (5/1) in 3.5 aus der Definition (5) ableiten und (7) aus
+(5/1) folgern.
+
+7. Lineare G leichungssysteme
+
+7.1 LINEARE G LEICHUNGSSYSTEME
+
+1st A = (aij) E M(m x n, lK) und b = (bt, ... , bm ) E lK m , so heiBt
+
+ein lineares Gleichungssystem fiir (Xl"'" Xn) mit Koeffizienten in lK.
+Die Xl, ... , xn sind die Unbekannten des Systems. Sind die bi alle Null,
+so nennt man das System homogen.
+
+K. Jänich, Lineare Algebra, DOI 10.1007/978-3-540-75502-9_7,
+© Springer-Verlag Berlin Heidelberg 2008
+
+7.1 LINEARE GLEICHUNGSSYSTEME
+
+============================================================
+7.4 TEST
+(1) Unter einem linearen Gleichungssystem mit Koeffizienten in lK versteht
+man ein Gleichungssystem der folgenden Art:
+allXl + ... + alnXl = b1
+D
+mit aij E lK, bi E lK.
+
+D
+
+D
+
+mit aij ElK, bi ElK.
+
+mit aij E lK, bi E lK.
+
+(2) Schreibt man ein lineares Gleichungssystem kurz als Ax
+dabei gemeint
+
+b, so ist
+
+D A E M(m x n, lK), b E lK n
+D A E M(m x n, lK), b E lK m
+D A E M(m x n,lK), bE lKn oder b E lK m (nicht festgelegt).
+
+(3) Ein lineares Gleichungssystem Ax = b heii3t losbar, wenn
+D Ax = b fUr alle x E lK n
+D Ax = b fur genau ein x E lKn
+D Ax = b fur mindestens ein x E lKn.
+(4) 1st b eine der Spalten von A, so ist Ax = b
+D Auf jeden Falllosbar
+D Auf jeden Fall unlosbar
+D Manchmallosbar, manchmal unlosbar, hangt von A und b abo
+
+7.4 TEST
+
+167
+
+(5) Sei Ax = b ein Gleichungssystem mit quadratischer Matrix A (n Gleichungen fUr n Unbekannte). Dann ist Ax = b
+D Eindeutig losbar
+D Losbar oder unlosbar, hi:ingt von A, b ab
+D Losbar, aber vielleicht nicht eindeutig losbar, hi:ingt von A, b abo
+
+(6) Sei wieder A
+
+E M(n x n,lK), also quadratisch. Welche der folgenden Bedingungen ist (oder sind) gleichbedeutend mit der eindeutigen
+Losbarkeit von Ax = b:
+
+D dim Kern A = 0
+
+D dim Kern A = n
+
+D rgA = n
+
+(7) Sei A E M(n x n,lK) und detA = O. Dann ist Ax = b
+D Nur losbar fiir b = 0
+D Losbar fUr alle b, aber nicht unbedingt eindeutig losbar
+D Losbar nur fUr manche b, aber fUr keines der b eindeutig losbar.
+
+(8) Bier ist einmal eine etwas kniffiige Frage: Sie erinnern sich doch noch,
+dass fUr n x n- Matrizen gilt: dim Kern A + rg A = n? Gut. Sei nun A
+eine n x n-Matrix und Ax = b habe zwei linear unabhiingige Losungen.
+Dann ist:
+D rg A ~ n, der Fall rg A = n kann vorkommen
+D rg A ~ n - 1, der Fall rg A = n - 1 kann vorkommen
+D rg A ~ n - 2, der Fall rg A = n - 2 kann vorkommen.
+
+(9) Es sei A eine quadratische Matrix, iiber det A werde jedoch nichts vorausgesetzt. Wenn beim GauB-Verfahren zur Losung eines Gleichungssystems Ax = b schon der erste Schritt nicht ausfiihrbar ist, so bedeutet
+das
+D A=O
+D Die erste Zeile von A ist Null
+
+============================================================
+7.4 TEST
+
+167
+
+(5) Sei Ax = b ein Gleichungssystem mit quadratischer Matrix A (n Gleichungen fUr n Unbekannte). Dann ist Ax = b
+D Eindeutig losbar
+D Losbar oder unlosbar, hi:ingt von A, b ab
+D Losbar, aber vielleicht nicht eindeutig losbar, hi:ingt von A, b abo
+
+(6) Sei wieder A
+
+E M(n x n,lK), also quadratisch. Welche der folgenden Bedingungen ist (oder sind) gleichbedeutend mit der eindeutigen
+Losbarkeit von Ax = b:
+
+D dim Kern A = 0
+
+D dim Kern A = n
+
+D rgA = n
+
+(7) Sei A E M(n x n,lK) und detA = O. Dann ist Ax = b
+D Nur losbar fiir b = 0
+D Losbar fUr alle b, aber nicht unbedingt eindeutig losbar
+D Losbar nur fUr manche b, aber fUr keines der b eindeutig losbar.
+
+(8) Bier ist einmal eine etwas kniffiige Frage: Sie erinnern sich doch noch,
+dass fUr n x n- Matrizen gilt: dim Kern A + rg A = n? Gut. Sei nun A
+eine n x n-Matrix und Ax = b habe zwei linear unabhiingige Losungen.
+Dann ist:
+D rg A ~ n, der Fall rg A = n kann vorkommen
+D rg A ~ n - 1, der Fall rg A = n - 1 kann vorkommen
+D rg A ~ n - 2, der Fall rg A = n - 2 kann vorkommen.
+
+(9) Es sei A eine quadratische Matrix, iiber det A werde jedoch nichts vorausgesetzt. Wenn beim GauB-Verfahren zur Losung eines Gleichungssystems Ax = b schon der erste Schritt nicht ausfiihrbar ist, so bedeutet
+das
+D A=O
+D Die erste Zeile von A ist Null
+D Die erste Spalte von A ist Null
+
+(10) Was bedeutet es fiir eine n x n-Matrix A mit det A f 0, dass sich das
+GauBsche Verfahren ohne eine einzige Zeilenvertauschung durchfiihren
+li:isst?
+D A ist obere Dreiecksmatrix (Nullen unterhalb der Hauptdiagonale)
+D aii f 0 fiir i = 1, ... , n
+D Die Hauptabschnittsdeterminanten det( (aij )i,j=l, ... ,T) sind fiir r =
+1, ... ,n von Null verschieden.
+
+168
+
+Kapitel 7: Lineare Gleichungssysteme
+
+7.5 MEHR VBER LINEARE G LEICHUNGSSYSTEME
+
+Jetzt wollen wir einmal den Fall eines Gleichungssystems Ax = b betrachten, fiir das det A i- 0 nicht vorausgesetzt ist, ja bei dem A nicht einmal unbedingt quadratisch sein muss . Sei also A E M(m x n, lK) und
+b E lKm. Urn Los(A, b) explizit zu bestimmen, kann man folgenden Weg
+(A) ---> (B) ---> (c) ---> (D) einschlagen:
+
+(A): Man legt sich ein Schema wie fiir den GauBschen Algorithmus an und
+beginnt auch tatsachlich mit dem GauBschen Algorithmus, gerade so als ware
+A quadratisch und det A i- O. Man fiihrt das Verfahren solange durch wie
+moglich.
+Dann hat man die erweiterte Matrix (A, b) nach t Schritten in eine Matrix
+der Form
+
+b'1
+
+a~l
+
+0
+
+
+============================================================
+7.9 UBUNGEN
+UBUNGEN FUR MATHEMATIKER:
+AUFGABE 7.1: Man ermittle durch Rangbestimmungen, ob das folgende reelle Gleichungssystem losbar ist und berechne gegebenenfalls die Losungsmenge:
+Xl + 2X2 + 3X3 = 1
+4Xl + 5X2 + 6X3 = 2
+7Xl + 8X2 + 9X3 = 3
+5Xl + 7X2 + 9X3 = 4
+
+AUFGABE 7.2: Man fuhre fUr das folgende reelle Gleichungssystem den
+GauJ3schen Algorithmus durch, entscheide dabei ob das Gleichungssystem
+losbar ist und bestimme gegebenenfalls die Losungsmenge:
+Xl
+4Xl
+2Xl
+3Xl
+
+X2
+5X2
+X2
+
++
++
++
+
+2X3
+3X3
+X3
+X3
+
++
++
+
+3X4
+X4
+2X4
+
+7
+9
+-2
+-2
+
+AUFGABE 7.3: Man beweise:
+SATZ: 1st U c lKn ein Untervektorraum und X E lK n , so gibt es ein Gleichungssystem mit Koeffizienten in lK mit n Gleichungen fur n Unbekannte,
+dessen Losungsmenge genau X + U ist.
+
+7.9 UBUNGEN
+
+177
+
+DIE *-AUFGABE:
+AUFGABE 7*: Zwei Korper lK, lK' nennt man isomorph (geschrieben lK ~ lK'),
+wenn es einen "Korperisomorphismus" f: lK --+ lK' gibt, d.h. eine bijektive
+Abbildung mit f(x + y) = f(x) + f(y) und f(xy) = f(x)f(y) fiir alle
+x, y E lK. Man beweise: Hat ein lineares Gleichungssystem mit Koeffizienten
+in dem Korper lK genau drei Losungen, so ist lK ~ IF 3 .
+
+UmJNGEN FUR PHYSIKER:
+AUFGABE 7.1P: Es sei
+
+ein lineares Gleichungssystem mit reellen Koeffizienten. Es sei
+
+( . , . ) : lR n x lR n --+ lR
+ein Skalarprodukt, und beziiglich dieses Skalarproduktes mogen die Spaltcnvektoren
+ai :=
+
+(
+
+ali )
+:.
+
+
+============================================================
+7.9 UBUNGEN
+
+177
+
+DIE *-AUFGABE:
+AUFGABE 7*: Zwei Korper lK, lK' nennt man isomorph (geschrieben lK ~ lK'),
+wenn es einen "Korperisomorphismus" f: lK --+ lK' gibt, d.h. eine bijektive
+Abbildung mit f(x + y) = f(x) + f(y) und f(xy) = f(x)f(y) fiir alle
+x, y E lK. Man beweise: Hat ein lineares Gleichungssystem mit Koeffizienten
+in dem Korper lK genau drei Losungen, so ist lK ~ IF 3 .
+
+UmJNGEN FUR PHYSIKER:
+AUFGABE 7.1P: Es sei
+
+ein lineares Gleichungssystem mit reellen Koeffizienten. Es sei
+
+( . , . ) : lR n x lR n --+ lR
+ein Skalarprodukt, und beziiglich dieses Skalarproduktes mogen die Spaltcnvektoren
+ai :=
+
+(
+
+ali )
+:.
+
+E lR n ,
+
+am
+
+der Koeffizientenmatrix senkrecht auf b stehen. Auf3erdem sei b #- O. Man
+beweise: Das Gleichungssystem ist unlosbar.
+AUFGABE 7.2P: = Aufgabe 7.2 (fiir Mathematiker)
+AUFGABE 7.3P: Man gebe die (mathematischen) Griinde an, aus denen
+eine Massenbestimmung nach dem im Absc:hnitt 7.6 gesc:hilderten Verfahren unmoglic:h ist, wenn keine einzige der Massen (auc:h Mo nicht) vorher
+bekannt ist.
+
+8. Euklidische Vektorraume
+
+8.1 SKALARPRODUKTE
+
+Wenn man geometrische Probleme studieren will, bei denen auch Langen
+oder Winkel eine Rolle spielen, dann reichen die Vektorraumdaten nicht mehr
+aus, man muss den Vektorraum mit einer "Zusatzstruktur" versehen. Die
+Zusatzstruktur, die man fiir die metrische (oder "euklidische") Geometrie im
+reellen Vektorraum braucht, ist das Skalarprodukt, womit nicht die skalare
+Multiplikation lR x V ---> V gemeint ist, sondern eine neu zu definierende Art
+von Verkniipfung V x V ---> lR, namlich:
+
+Definition: Sei Vein reeller Vektorraum. Ein Skalarprodukt in V ist
+eine Abbildung
+
+V x V ----+ lR
+(x, y) ----+ (x, y)
+mit den folgenden Eigenschaften:
+
+K. Jänich, Lineare Algebra, DOI 10.1007/978-3-540-75502-9_8,
+© Springer-Verlag Berlin Heidelberg 2008
+
+179
+
+8.1 SKALARPRODUKTE
+
+(i) Bilineariti:it: Fur jedes x E V sind die Abbildungen
+(·,x):V---d~
+
+v f---------7 (v, x)
+
+und
+
+(x,·): V------+lR
+
+============================================================
+8.5 TEST
+
+(1) Ein Skalarprodukt auf einem reeilen Vektorraum ist eine Abbildung
+
+D
+D
+D
+
+,
+,
+,
+
+:VxV---+lR
+:V---+VxV
+:lRxV---+V
+
+(2) Die Eigenschaft des Skalarprodukts, positiv definit zu sein, bedeutet
+D (x, y) > 0 ===} x = Y
+D (x, x) > 0 ===} x 7'c 0
+D (x, x) > 0 fiir aile x E V, x 7'c 0
+
+(3) Welche der folgenden drei Aussagen ist (oder sind) ric:htig
+D 1st (. , .) : lR n x lR n ---+ lR ein Skalarprodukt auf dem reeilen Vektorraum lRn, so ist (x, y) = X1Yl + ... + XnYn fUr aile x, Y E lRn.
+D Dafiir, dass eine Abbildung ( . , . ) : lR n x lR n ---+ lR ein Skalarprodukt
+auf dem lR n definiert, ist (ei, ej) = (5ij eine zwar notwendige, aber
+nic:ht hinreichende Bedingung.
+D Definiert man (x, y) := X1Yl + ... + XnYn fiir aile x, Y E lRn, so ist
+dadurch ein Skalarprodukt auf lR n erkliirt.
+(4) Unter dem orthogonalen Komplement U~ eines Untervektorraums U
+eines euklidischen Vektorraums V versteht man
+D U~:= {u E U
+D U~:= {x E V
+D U~:= {x E V
+
+u..l U}
+x..l U}
+x..l U und Ilxll = I}
+
+(5) Sei V = lR 2 mit dem "iiblichen" Skalarprodukt. Welches der folgenden
+tupel von Elementen von V ist eine orthonormale Basis
+
+D ((1,-1),(-1,-1)) D ((-1,0),(0,-1))
+
+D ((1,0),(0,1),(1,1))
+
+(6) Welche der folgenden Bedingungen an eine lineare Abbildung f : V ---+ W
+von einem euklidischen Raum in einen anderen ist gleichbedeutend damit, dass f eine orthogonale Abbildung ist
+D U(x), f(y)) > 0 fiir aile x, Y E V
+D (x, y) = 0 ~ U(x), f(y)) = 0
+D Ilf(x)11 = Ilxll fUr aIle x E V.
+
+193
+
+8.6 LITERATURHINWEIS
+
+(7) Fur welche Untervektorriiume U c V ist die Orthogonalprojektion
+Pu : V --+ U eine orthogonale Abbildung
+D Fur jedes U
+
+D Nur fur U = V
+
+D Nur fur U = {O}
+
+(8) Welche der folgenden Matrizen ist (oder sind) orthogonal
+D
+
+D
+
+( 1 -1)
+-1
+
+============================================================
+8.7 UBUNGEN
+
+UBUNGEN FUR MATHEMATIKER:
+
+AUFGABE 8.1:
+Man beweise den
+Satz von Pythagoras: Bilden die drei
+Punkte a, b, c in dem euklidischen
+Vektorraum ein rechtwinkliges Dreieck, d.h. a - c ~ b - c, dann gilt
+
+Iia - cl1 2 + lib - cl1 2 = Iia - b11 2 .
+
+AUFGABE 8.2: In R3 werde durch (x, y) := 2:::,j=1 aijXiYj ein Skalarprodukt
+eingefiihrt, wobei
+
+(Dass hierdurch tatsachlich ein Skalarprodukt gegeben ist, ist nicht Gegenstand der Aufgabe, sondern werde angenommen). Man berechne die Cosinus
+der Offnungswinkel zwischen den kanonischen Einheitsvektoren des R3.
+
+195
+
+8.7 UBUNGEN
+
+AUFGABE 8.3: Man weise nach, dass diejenigen 2 x 2-Matrizen A E 0(2),
+unter deren Koeffizienten nur die Zahlen 0 und ±1 vorkommen, eine nichtabelsche Gruppe bilden.
+
+DREI *-AUFGABEN:
+AUFGABE 8.1*: Fiir x =
+
+(Xl,""X n )
+
+E
+
+!R. n , n ~ 2, werde Ixi := maxlxil
+,
+
+definiert. Man beweise: Es gibt kein Skalarprodukt (. , . I auf !R. n , fiir das
+(x, XI = IxI 2 fiir alle x E !R. n gilt.
+AUFGABE 8.2*: Sei V der Vektorraum aller beschriinkten reellen Zahlenfolgen, d.h.
+V:= {(Xi)i=1,2, .. I Xi E !R. und es gibt ein C E !R. mit IXil < C fUr alle i},
+Addition und Skalarmultiplikation sind in der naheliegenden Weise erkliirt.
+Dann ist durch
+
+(X,Y I := D~ -XnYn
+-2n=l
+
+n
+
+fiir alle x, Y E V
+
+ein Skalarprodukt auf V definiert. (Nachweis fiir (*)-Aufgaben-Loser trivial,
+daher nicht Gegenstand der Aufgabe). Man finde einen echten Untervektorraum U C V, also U i= V, mit U-L = {o}.
+AUFGABE 8.3*: Sei Meine Menge. Man zeige: 1st (Bij(M),o) abelsch, so
+hat M weniger als drei Elemente.
+
+UBUNGEN FUR PHYSIKER:
+AUFGABE 8.1P: = Aufgabe 8.1 (fiir Mathematiker)
+AUFGABE 8.2P: Man bestimme nach dem Erhard Schmidtschen Orthonormalisierungsverfahren eine orthonorrnale Basis des Untervektorraums
+
+U := L(( -3, -3,3,3),
+
+(-5, -5, 7, 7),
+
+(4, -2,0,6))
+
+von !R.4 , wobei !R.4 mit dem iiblichen Skalarprodukt versehen sei.
+
+196
+
+Kapitel 8: Euklidische Vektorraume
+
+
+============================================================
+8.7 UBUNGEN
+
+AUFGABE 8.3: Man weise nach, dass diejenigen 2 x 2-Matrizen A E 0(2),
+unter deren Koeffizienten nur die Zahlen 0 und ±1 vorkommen, eine nichtabelsche Gruppe bilden.
+
+DREI *-AUFGABEN:
+AUFGABE 8.1*: Fiir x =
+
+(Xl,""X n )
+
+E
+
+!R. n , n ~ 2, werde Ixi := maxlxil
+,
+
+definiert. Man beweise: Es gibt kein Skalarprodukt (. , . I auf !R. n , fiir das
+(x, XI = IxI 2 fiir alle x E !R. n gilt.
+AUFGABE 8.2*: Sei V der Vektorraum aller beschriinkten reellen Zahlenfolgen, d.h.
+V:= {(Xi)i=1,2, .. I Xi E !R. und es gibt ein C E !R. mit IXil < C fUr alle i},
+Addition und Skalarmultiplikation sind in der naheliegenden Weise erkliirt.
+Dann ist durch
+
+(X,Y I := D~ -XnYn
+-2n=l
+
+n
+
+fiir alle x, Y E V
+
+ein Skalarprodukt auf V definiert. (Nachweis fiir (*)-Aufgaben-Loser trivial,
+daher nicht Gegenstand der Aufgabe). Man finde einen echten Untervektorraum U C V, also U i= V, mit U-L = {o}.
+AUFGABE 8.3*: Sei Meine Menge. Man zeige: 1st (Bij(M),o) abelsch, so
+hat M weniger als drei Elemente.
+
+UBUNGEN FUR PHYSIKER:
+AUFGABE 8.1P: = Aufgabe 8.1 (fiir Mathematiker)
+AUFGABE 8.2P: Man bestimme nach dem Erhard Schmidtschen Orthonormalisierungsverfahren eine orthonorrnale Basis des Untervektorraums
+
+U := L(( -3, -3,3,3),
+
+(-5, -5, 7, 7),
+
+(4, -2,0,6))
+
+von !R.4 , wobei !R.4 mit dem iiblichen Skalarprodukt versehen sei.
+
+196
+
+Kapitel 8: Euklidische Vektorraume
+
+AUFGABE 8.3P: Sei Vein euklidischer Vektorraum. Man beweise:
+(a) Sind r.p : JR. --> V und 1/J : JR. --> V differenzierbare Abbildungen, so ist
+auch (r.p,1/J): JR. --> JR., t f-+ (r.p(t),1/J(t)) differenzierbar und es gilt
+d
+
+.
+
+dt (r.p(t) , 1/J(t)) = (cp(t), 1/)(t)) + (r.p(t) , 1/)(t))
+(b) 1st r.p : JR. --> V differenzierbar und gibt es ein emit 1Ir.p(t) II
+t E JR., so ist r.p(t) -1 cp(t) fUr alle t E JR..
+
+=
+
+c fiir alle
+
+Hinweis: Die Differenzierbarkeit einer Abbildung ("Kurve") von JR. in einen
+euklidischen Vektorraum ist genau so definiert wie fiir reellwertige Funktionen, r.p: JR. --> V hei:Bt niimlich bei to differenzierbar, wenn der Limes
+lim r.p(t) - r.p(to) =: cp(to)
+t - to
+
+
+============================================================
+9.3 TEST
+(1) Damit von den "Eigenwerten" einer linearen Abbildung f
+uberhaupt gesprochen werden kann, muss f ein
+
+V --+ W
+
+o Epimorphismus (surjektiv)
+
+o 1somorphismus (bijektiv)
+o Endomorphismus (V = W)
+sein.
+
+(2) v f 0 heiJ3t Eigenvektor zum Eigenwert A, wenn f(v) = AV. Wenn
+nun stattdessen f( -v) = AV gilt, dann ist
+
+o -v Eigenvektor zum Eigenwert A
+o v Eigenvektor zum Eigenwert - A
+
+o -v Eigenvektor zum Eigenwert - A
+
+(3) 1st f : V --+ Vein Endomorphismus und A ein Eigenwert von f, so
+versteht man unter dem Eigenraum E).. von f zum Eigenwert A
+
+o Die Menge aller Eigenvektoren zum Eigenwert A
+
+o Die Menge, die aus allen Eigenvektoren zum Eigenwert A und dem
+N ullvektor besteht
+
+o Kern(A1d)
+
+9.3 TEST
+
+205
+
+(4) Welcher der folgenden drei Vektoren ist Eigenvektor von
+
+1 = (~ ~) :]R2 -> ]R2
+o
+
+o
+
+o
+
+(5) Sei 1 : V -> V Endomorphismus eines n-dimensionalen Vektorraums,
+A1, ... , Ar die verschiedenen Eigenwerte von 1. Dann gilt:
+
+o dimE).., + ... +dimE)..r = A1 + ... +Ar
+o dimE).., + ... + dimE)..r ;:::; n
+o dimE).., + ... + dimE)"r > n
+(6) Sei 1: V ~ Vein Automorphismus von V und A ein Eigenwert von 1.
+Dann ist
+
+o A auch Eigenwert von 1- 1
+o -A Eigenwert von 1- 1
+o ± Eigenwert von 1- 1
+(7) Ein Endomorphismus 1 eines n-dimensionalen Vektorraums ist genau
+dann diagonalisierbar, wenn
+
+o 1 n verschiedene Eigenwerte hat
+o 1 nur einen Eigenwert A hat und dessen geometrische Vielfachheit
+n ist
+o n gleich der Summe der geometrischen Vielfachheiten der Eigenwerte ist
+(8) Die Begriffe Eigenwert, Eigenvektor, Eigenraum, geometrische Vielfachheit, Diagonalisierbarkeit haben wir fiir Endomorphismen von (gegebenenfalls endlichdimensionalen) Vektorriiumen V erkliirt. Welche weitere "Generalvoraussetzung" machen wir dabei:
+
+o V stets reeller Vektorraum
+o V stets euklidischer Vektorraum
+o keine besondere weitere Voraussetzung, V Vektorraum iiber lK
+
+Kapitel 9: Eigenwerte
+
+
+============================================================
+9.3 TEST
+
+205
+
+(4) Welcher der folgenden drei Vektoren ist Eigenvektor von
+
+1 = (~ ~) :]R2 -> ]R2
+o
+
+o
+
+o
+
+(5) Sei 1 : V -> V Endomorphismus eines n-dimensionalen Vektorraums,
+A1, ... , Ar die verschiedenen Eigenwerte von 1. Dann gilt:
+
+o dimE).., + ... +dimE)..r = A1 + ... +Ar
+o dimE).., + ... + dimE)..r ;:::; n
+o dimE).., + ... + dimE)"r > n
+(6) Sei 1: V ~ Vein Automorphismus von V und A ein Eigenwert von 1.
+Dann ist
+
+o A auch Eigenwert von 1- 1
+o -A Eigenwert von 1- 1
+o ± Eigenwert von 1- 1
+(7) Ein Endomorphismus 1 eines n-dimensionalen Vektorraums ist genau
+dann diagonalisierbar, wenn
+
+o 1 n verschiedene Eigenwerte hat
+o 1 nur einen Eigenwert A hat und dessen geometrische Vielfachheit
+n ist
+o n gleich der Summe der geometrischen Vielfachheiten der Eigenwerte ist
+(8) Die Begriffe Eigenwert, Eigenvektor, Eigenraum, geometrische Vielfachheit, Diagonalisierbarkeit haben wir fiir Endomorphismen von (gegebenenfalls endlichdimensionalen) Vektorriiumen V erkliirt. Welche weitere "Generalvoraussetzung" machen wir dabei:
+
+o V stets reeller Vektorraum
+o V stets euklidischer Vektorraum
+o keine besondere weitere Voraussetzung, V Vektorraum iiber lK
+
+Kapitel 9: Eigenwerte
+
+206
+
+(9) Das charakteristische Poly nom von j = (_~ ~) : C 2 -7 C2 ist gegeben
+durch
+
+o PfC>"') = A2 + A + 6
+o Pf(A) = A2 - A + 6
+o Pf(A) = -A+7
+
+(10) Sind j, 9 : V - 7 V Endomorphismen und gibt es ein 'P E G L(V) mit
+j = rpgrp-I , so haben j und 9
+ODie gleichen Eigenwerte
+ODie gleichen Eigenvektoren
+ODie gleichen Eigenriiume
+
+9.4 POLYNOME
+EIN ABSCHNITT FUR MATHEMATIKER
+
+1st :oc ein beliebiger Karper und betrachtet man Polynome in einer "Unbestimmten" A als Ausdrucke der Form P(A) := CnAn + ... + CIA + Co, wobei
+n 2" 0 und die Ci E :oc sind, so muss man zwischen einem Polynom P(A) und
+der dadurch definierten polynomialen Abbildung P : :oc -7 :oc unterscheiden,
+und zwar nicht nur aus Pedanterie, sondern weil es wirklich vorkommen kann,
+dass Polynome mit unterschiedlichen Koeffizienten Co, ... , Cn und co, ... , cm
+dieselbe polynomiale Abbildung ergeben. Hier ein Beispiel: 1st :oc := lF2 =
+{O, I} der (schon im Abschnitt 2.5 erwiihnte) Karper aus zwei Elementen, so
+definieren die beiden Polynome P(A) := A und P(A) := A2 dieselbe polynomiale Abbildung IF 2 -7 IF 2, weil eben 0·0 = 0 und 1·1 = 1 gilt. Daraus kann
+man viele weitere Beispiele herstellen, analog fur andere endliche Karper. Fur
+Karper mit unendlich vielen Elementen gilt aber das
+
+9.4 POLYNOME
+
+============================================================
+9.6 UBUNGEN
+
+UBUNGEN FUR MATHEMATIKER:
+AUFGABE 9.1: Man berechne die Eigenwerte und zugehorigen Eigenraume
+fUr die folgenden 2 x 2-Matrizen, und zwar jeweils getrennt fur die FaIle
+lK = ]Ft und lK = C:
+0 0) (0
+( o
+0 ' 1
+
+1) (0
+0 ' 0
+
+1) (0
+0 ' 4
+
+1) (0 -1) ( 0
+3 '
+1 0 ' -5
+
+1)
+4 .
+
+AUFGABE 9.2: Ein Untervektorraum U von V heiJ3t invariant gegenuber
+einem Endomorphismus f, wenn f(U) cU. Man zeige: Die Eigenraume
+von fn := f 0 . . . 0 f sind invariant gegenuber f.
+AUFGABE 9.3: Es bezeichne ]FtN den Vektorraum der reellen Folgen (a n )n>l.
+Man bestimme Eigenwerte und Eigenraume des durch
+
+definierten Endomorphismus f : ]FtN -+ ]FtN.
+
+9.6 UBUNGEN
+
+211
+
+ZWEI *-AUFGABEN:
+AUFGABE 9.1*: Da man Endomorphismen von V addieren und zusammenset zen kann, hat es einen Sinn, ein durch
+
+P(t) =aO+alt+···+antn ,
+
+ai ElK
+
+definiertes Polynom P auf einen Endomorphismus anzuwenden:
+
+P(f) = ao + ad + ... + anr : V --+ V.
+Man zeige: 1st>.. ein Eigenwert von f, dann ist P(>..) ein Eigenwert von
+
+P(f).
+
+AUFGABE 9.2*: Sei 7r: {l, ... ,n} --+ {l, ... ,n} eine bijektive Abbildung
+("Permutation"). Sei f 7r : JRn --+ JRn durch
+
+f7r(Xl, ... , xn) := (X7r(l)' ... ' X7r (n»)
+definiert. Man bestimme samtliche Eigenwerte von f7r.
+
+UBUNGEN FUR PHYSIKER:
+AUFGABE 9.1P: = Aufgabe 9.1 (fUr Mathematiker)
+AUFGABE 9.2P: Der Endomorphismus A : V --+ V des zweidimensionalen
+Vektorraums V habe nur einen Eigenwert >.., und E).. sei der zugeh6rige
+Eigenraum. Man zeige Aw - >..w E E).. fur aIle w E V.
+AUFGABE 9.3P: Es sei V der reeIle Vektorraum der unendlich oft differenzierbaren Funktionen f: JR --+ JR. Man bestimme aIle Eigenwerte der zweiten
+Ableitung
+
+10. Die Hauptachsen-Transformation
+
+10.1 SELBSTADJUNGIERTE ENDOMORPHISMEN
+
+Der Name Hauptachsentransformationstammt eigentlich aus der Theorie der
+Kegelschnitte. Eine Hauptachsentransformation fur das in der obigen Titelvignette dargestellte Hyperbelpaar im ]R2 zum Beispiel ware eine orthogonale
+Abbildung oder Transformation P: ]R2 --+ ]R2, welche die Koordinatenachsen
+
+============================================================
+9.6 UBUNGEN
+
+211
+
+ZWEI *-AUFGABEN:
+AUFGABE 9.1*: Da man Endomorphismen von V addieren und zusammenset zen kann, hat es einen Sinn, ein durch
+
+P(t) =aO+alt+···+antn ,
+
+ai ElK
+
+definiertes Polynom P auf einen Endomorphismus anzuwenden:
+
+P(f) = ao + ad + ... + anr : V --+ V.
+Man zeige: 1st>.. ein Eigenwert von f, dann ist P(>..) ein Eigenwert von
+
+P(f).
+
+AUFGABE 9.2*: Sei 7r: {l, ... ,n} --+ {l, ... ,n} eine bijektive Abbildung
+("Permutation"). Sei f 7r : JRn --+ JRn durch
+
+f7r(Xl, ... , xn) := (X7r(l)' ... ' X7r (n»)
+definiert. Man bestimme samtliche Eigenwerte von f7r.
+
+UBUNGEN FUR PHYSIKER:
+AUFGABE 9.1P: = Aufgabe 9.1 (fUr Mathematiker)
+AUFGABE 9.2P: Der Endomorphismus A : V --+ V des zweidimensionalen
+Vektorraums V habe nur einen Eigenwert >.., und E).. sei der zugeh6rige
+Eigenraum. Man zeige Aw - >..w E E).. fur aIle w E V.
+AUFGABE 9.3P: Es sei V der reeIle Vektorraum der unendlich oft differenzierbaren Funktionen f: JR --+ JR. Man bestimme aIle Eigenwerte der zweiten
+Ableitung
+
+10. Die Hauptachsen-Transformation
+
+10.1 SELBSTADJUNGIERTE ENDOMORPHISMEN
+
+Der Name Hauptachsentransformationstammt eigentlich aus der Theorie der
+Kegelschnitte. Eine Hauptachsentransformation fur das in der obigen Titelvignette dargestellte Hyperbelpaar im ]R2 zum Beispiel ware eine orthogonale
+Abbildung oder Transformation P: ]R2 --+ ]R2, welche die Koordinatenachsen
+in die punktiert gezeichneten Richtungen der beiden "Hauptachsen" des Hyperbelpaares bringt. Aber nicht mit dieser geometrischen Aufgabe wollen wir
+uns hier beschaftigen, sondern mit einem dem mathematischen Inhalte nach
+gleichbedeutenden, in den Anwendungen aber wichtigeren Problem, namlich
+zu einem selbstadjungierten Operator in einem endlichdimensionalen euklidischen Vektorraum eine Orthonormalbasis aus Eigenvektoren zu £lnden.
+
+K. Jänich, Lineare Algebra, DOI 10.1007/978-3-540-75502-9_10,
+© Springer-Verlag Berlin Heidelberg 2008
+
+10.1 SELBSTADJUNGIERTE ENDOMORPIIISMEN
+
+213
+
+Definition: Es sei (V, ( . , . )) ein euklidischer Vektorraum. Ein Operator oder Endomorphismus j : V -> V heiBt selbstadjungiert, wenn
+
+(f(v),w) = (v,j(w))
+fUr alle v, w E V gilt.
+
+Zwei unmittelbare Folgerungen aus der Selbstadjungiertheitsbedingung lassen die Chancen fur eine orthonormale Basis aus Eigenvektoren zuniichst
+sehr gut erscheinen, es gilt niimlich:
+Bemerkung 1: Eigenvektoren v und w eines selbstadjungierten Operators j zu Eigenwerten A '" It stehen senkrecht aufeinander.
+
+(f(v),w) = (v,j(w)) ergibt sich (AV,W) = (v,p,w) , also
+(A - p,)(v, w) = 0 und daher (v, w) = 0 wegen A - p, '" O.
+0
+
+BEWEIS: Aus
+
+Bemerkung 2: 1st v Eigenvektor des selbstadjungierten Operators
+j: V -> V, so ist der Untervektorraum
+
+v1. := {w E V I w.l v}
+
+============================================================
+10.4 TEST
+
+p.-
+
+VI V2
+
+.••
+
+221
+
+Vn
+
+10.4 TEST
+(1) Ein Endomorphismus f eines euklidischen Vektorraums heiBt selbstadjungiert, wenn
+
+o (f(v), f(w)) = (v, w)
+o (v, f(w)) = (f(v), w)
+o (f(v), w) = (w, f(v))
+fur aIle v, w E V gilt.
+(2) Sind A1, ... , Ar Eigenwerte eines selbstadjungierten Endomorphismus,
+Ai i- Aj fUr i i- j, und Vi Eigenvektor zu Ai, i = 1, ... , r, dann gilt
+fUr i i- j
+
+o vi..l Vj
+(3) Sei Vein endlichdimensionaler euklidischer Vektorraum. Die Aussage,
+dass fur jeden invariant en Untervektorraum U c V auch Ul- invariant
+unter fist, gilt fur
+
+o jeden selbstadjungierten
+o jeden orthogonalen
+o jeden
+Endomorphismus von V.
+
+Kapitel 10: Die Hauptachsen-Transformation
+
+222
+
+(4) Welche der folgenden Matrizen ist symmetrisch
+
+D
+
+(! D G D (~
+0
+0
+2
+4
+
+1
+3
+0
+0
+
+D
+
+0
+0
+3
+4
+
+1
+3
+0
+0
+
+D
+
+2
+4
+0
+0
+
+============================================================
+10.4 TEST
+(1) Ein Endomorphismus f eines euklidischen Vektorraums heiBt selbstadjungiert, wenn
+
+o (f(v), f(w)) = (v, w)
+o (v, f(w)) = (f(v), w)
+o (f(v), w) = (w, f(v))
+fur aIle v, w E V gilt.
+(2) Sind A1, ... , Ar Eigenwerte eines selbstadjungierten Endomorphismus,
+Ai i- Aj fUr i i- j, und Vi Eigenvektor zu Ai, i = 1, ... , r, dann gilt
+fUr i i- j
+
+o vi..l Vj
+(3) Sei Vein endlichdimensionaler euklidischer Vektorraum. Die Aussage,
+dass fur jeden invariant en Untervektorraum U c V auch Ul- invariant
+unter fist, gilt fur
+
+o jeden selbstadjungierten
+o jeden orthogonalen
+o jeden
+Endomorphismus von V.
+
+Kapitel 10: Die Hauptachsen-Transformation
+
+222
+
+(4) Welche der folgenden Matrizen ist symmetrisch
+
+D
+
+(! D G D (~
+0
+0
+2
+4
+
+1
+3
+0
+0
+
+D
+
+0
+0
+3
+4
+
+1
+3
+0
+0
+
+D
+
+2
+4
+0
+0
+
+0
+0
+4
+3
+
+n
+
+en
+
+ein komplexer Eigenvektor,
+(5) Sei A eine reelle n x n-Matrix und Z E
+
+============================================================
+10.4 TEST
+
+223
+
+(9) Sei f : V --> Vein selbstadjungierter Operator und (VI,"" V n ) eine
+Basis aus Eigenvektoren mit II Vi II = 1 fur i = 1, ... , n. 1st dann
+(VI,"" V n ) bereits eine ON-Basis?
+D Ja, nach Definition des Begriffes Orthonormalbasis.
+D Ja, da Eigenvektoren selbstadjungierter Operatoren senkrecht aufeinander stehen
+D N ein, da die Eigemiiume nicht eindimensional zu sein brauchen
+
+(10) Hat eine symmetrische reelle n x n- Matrix nUT einen Eigenwert )." dann
+ist
+
+D A bereits in Diagonalgestalt
+D aij = )., fur alle i, j = 1, ... ,n.
+D n= 1
+
+10.5 LITERATURHINWEIS
+
+Welche Bandbreite del' akademische Unterricht in linearer Algebra derzeit in
+Deutschland hat, wei£ ich nicht, und ich glaube auch nicht, dass es jemand
+anders wei£, denn weI' hiitte gleichzeitig einen Anlass und die Mittel, das
+festzustellen? AuBerdem fiihlen sich in jedem Semester Dozenten wieder von
+neuem herausgefordert, die Aufgabe in origineller Weise zu losen, und das
+ist auch gut so.
+Die neueren odeI' giingigen iilteren deutschsprachigen Lehrbucher ergeben
+zusammen mit dem, was man gelegentlich so erfiihrt, abel' doch ein gewisses
+Bild, und ich mochte vermuten, dass die folgenden Ihnen hiermit empfohlenen
+Beispiele einen guten Teil des Spektrums uberdecken.
+Etwa denselben Stoff wie im vorliegenden Skriptum, niimlich lineare Algebra ohne analytische Geometrie, behandeln die beiden Biinde [14] von F.
+Lorenz. Zwar ist das Niveau etwas hoher angesetzt und der Inhalt, da er fill
+zwei Semester gedacht ist, natiirlich etwas urnfangreicher, aber die beiden
+Bucher sind sehr schon lesbar.
+Die analytische Geometrie finden Sie zum Beispiel in dem Fortsetzungsband [4] des schon erwiihnten bekannten Buches [3] von G. Fischer.
+
+224
+
+Kapitel 10: Die Hauptachsen-Transformation
+
+Aueh von R. Walter liegt je ein Band fiir das erste und das zweite Semester vor, [21] und [22]. Hier enthiilt der zweite Band auJ3er analytiseher
+Geometrie aueh die z.B. fiir die Vektoranalysis so wiehtige multilineare Algebra.
+Das Bueh [15] von Niemeyer und Wermuth, ersehienen in einer Reihe
+mit dem Titel Rechnerorientierte Ingenieurmathematik, behandelt, wie die
+Autoren im Vorwort formulieren, die grundlegenden Teile der Theorie, sowie
+die wichtigsten numerisehen Verfahren der linearen Algebra in einheitliehem
+Zusammenhang.
+Lineare Algebra und die affine, die euklidisehe, die projektive und die
+nichteuklidisehe Geometrie bietet das inhaltsreiehe, niveauvolle Bueh [7] von
+W. Klingenberg dar.
+Und sehlieJ3lich sei Ihnen das bunte und reichhaltige Bueh [9] von M.
+Koeeher empfohlen, mit seinen vielen historisehen Hinweisen und Berichten
+und vielen sonst nieht zu findenden interessanten Einzelheiten.
+
+10.6 UBUNGEN
+
+UBUNGEN FUR MATHEMATIKER:
+AUFGABE 10.1: Man fiihre die Hauptaehsentransformation fiir die symmetrisehe Matrix
+
+A=
+
+(2 1 1)
+1 2-1
+1 -1 2
+
+dureh, d.h. man bestimme eine orthogonale Matrix P E 0(3), so dass pt AP
+Diagonalgestalt hat.
+AUFGABE 10.2: Es sei Vein endliehdimensionaler reeller Vektorraum. Man
+zeige, dass ein Endomorphismus f : V ---+ V genau dann diagonalisierbar ist,
+wenn ein Skalarprodukt ( . , . ) auf V existiert, fiir welches f selbstadjungiert
+
+============================================================
+10.6 UBUNGEN
+
+UBUNGEN FUR MATHEMATIKER:
+AUFGABE 10.1: Man fiihre die Hauptaehsentransformation fiir die symmetrisehe Matrix
+
+A=
+
+(2 1 1)
+1 2-1
+1 -1 2
+
+dureh, d.h. man bestimme eine orthogonale Matrix P E 0(3), so dass pt AP
+Diagonalgestalt hat.
+AUFGABE 10.2: Es sei Vein endliehdimensionaler reeller Vektorraum. Man
+zeige, dass ein Endomorphismus f : V ---+ V genau dann diagonalisierbar ist,
+wenn ein Skalarprodukt ( . , . ) auf V existiert, fiir welches f selbstadjungiert
+ist.
+
+10.6 UBUNGEN
+
+225
+
+AUFGABE 10.3: Sei Vein euklidiseher Vektorraum und U c Vein endliehdimensionaler Untervektorraum. Man zeige, dass die Orthogonalprojektion
+Pu : V --+ U selbstadjungiert ist und bestimme ihre Eigenwerte und Eigenriiume.
+
+DIE *-AUFGABE:
+AUFGABE 10*: Sei Vein endlichdimensionaler euklidiseher Vektorraum.
+Man beweise, dass zwei selbstadjungierte Endomorphismen j, 9 : V --+ V
+genau dann dureh dieselbe orthogonale Transformation P : lE. n ~ V in
+Diagonalgestalt gebraeht werden konnen, wenn sie kommutieren, d.h. wenn
+jog = 9 0 j gilt.
+
+UBUNGEN FUR PHYSIKER:
+AUFGABE 10.lP: = Aufgabe 10.1 (fill Mathematiker)
+AUFGABE 10.2P: Man fUhre die Hauptaehsentransformation fiir die symmetrisehe Matrix
+sin
+A = (e~srp
+smrp - eosrp
+
+rp)
+
+dureh.
+AUFGABE 10.3P: Man bestimme die Dimension des Untervektorraums
+Sym(n, lE.) von M(n x n, lE.).
+
+11. Klassifikation von Matrizen
+
+11.1 WAS HEISST "KLASSIFIZIEREN"?
+
+Urn eine Ubersicht iiber eine groDe und vielleicht komplizierte Gesamtheit
+mathematischer Objekte zu erhalten, ist es oft notwendig, gewisse in dem
+betreffenden Zusammenhang unwesentliche Eigenschaften dieser Objekte zu
+ignorieren und sich dann urn eine Ubersicht dariiber zu bemiihen, wieviele
+und welche wesentlich verschiedene Objekte vorkommen. Welche Eigenschaften man als "wesentlich" und welche man als "unwesentlich" betrachtet,
+ist natiirlich weitgehend Willkiir und hangt eben davon ab, welche Art von
+Ubersicht man gewinnen mochte. Was solI aber heiDen, einige Eigenschaften
+"zu ignorieren"? Und wie formalisiert man die Begriffe "wesentlich gleich"
+und "wesentlich verschieden" soweit, dass sie mathematisch praktikabel werden? Gerade diese Formalisierung ist Gegenstand der ersten Definition. Wir
+gehen dabei davon aus, dass die zu klassifizierenden Objekte eine Menge M
+bilden, eine Menge von Matrizen zum Beispiel oder eine Menge von Teilmengen des ]Rn oder dergleichen.
+K. Jänich, Lineare Algebra, DOI 10.1007/978-3-540-75502-9_11,
+© Springer-Verlag Berlin Heidelberg 2008
+
+11.1 WAS HEISST "KLASSIFIZIEREN"?
+
+227
+
+Definition: Sei Meine Menge. Unter einer Aquivalenzrelation auf M
+versteht man eine Relation (also formal eine Teilmenge ReM x M,
+aber statt (x, y) E R schreibt man x ~ y und spricht von der
+
+============================================================
+10.6 UBUNGEN
+
+225
+
+AUFGABE 10.3: Sei Vein euklidiseher Vektorraum und U c Vein endliehdimensionaler Untervektorraum. Man zeige, dass die Orthogonalprojektion
+Pu : V --+ U selbstadjungiert ist und bestimme ihre Eigenwerte und Eigenriiume.
+
+DIE *-AUFGABE:
+AUFGABE 10*: Sei Vein endlichdimensionaler euklidiseher Vektorraum.
+Man beweise, dass zwei selbstadjungierte Endomorphismen j, 9 : V --+ V
+genau dann dureh dieselbe orthogonale Transformation P : lE. n ~ V in
+Diagonalgestalt gebraeht werden konnen, wenn sie kommutieren, d.h. wenn
+jog = 9 0 j gilt.
+
+UBUNGEN FUR PHYSIKER:
+AUFGABE 10.lP: = Aufgabe 10.1 (fill Mathematiker)
+AUFGABE 10.2P: Man fUhre die Hauptaehsentransformation fiir die symmetrisehe Matrix
+sin
+A = (e~srp
+smrp - eosrp
+
+rp)
+
+dureh.
+AUFGABE 10.3P: Man bestimme die Dimension des Untervektorraums
+Sym(n, lE.) von M(n x n, lE.).
+
+11. Klassifikation von Matrizen
+
+11.1 WAS HEISST "KLASSIFIZIEREN"?
+
+Urn eine Ubersicht iiber eine groDe und vielleicht komplizierte Gesamtheit
+mathematischer Objekte zu erhalten, ist es oft notwendig, gewisse in dem
+betreffenden Zusammenhang unwesentliche Eigenschaften dieser Objekte zu
+ignorieren und sich dann urn eine Ubersicht dariiber zu bemiihen, wieviele
+und welche wesentlich verschiedene Objekte vorkommen. Welche Eigenschaften man als "wesentlich" und welche man als "unwesentlich" betrachtet,
+ist natiirlich weitgehend Willkiir und hangt eben davon ab, welche Art von
+Ubersicht man gewinnen mochte. Was solI aber heiDen, einige Eigenschaften
+"zu ignorieren"? Und wie formalisiert man die Begriffe "wesentlich gleich"
+und "wesentlich verschieden" soweit, dass sie mathematisch praktikabel werden? Gerade diese Formalisierung ist Gegenstand der ersten Definition. Wir
+gehen dabei davon aus, dass die zu klassifizierenden Objekte eine Menge M
+bilden, eine Menge von Matrizen zum Beispiel oder eine Menge von Teilmengen des ]Rn oder dergleichen.
+K. Jänich, Lineare Algebra, DOI 10.1007/978-3-540-75502-9_11,
+© Springer-Verlag Berlin Heidelberg 2008
+
+11.1 WAS HEISST "KLASSIFIZIEREN"?
+
+227
+
+Definition: Sei Meine Menge. Unter einer Aquivalenzrelation auf M
+versteht man eine Relation (also formal eine Teilmenge ReM x M,
+aber statt (x, y) E R schreibt man x ~ y und spricht von der
+"Aquivalenzrelation ~"), welche die folgenden drei Axiome erfuBt:
+(1) Refiexivitiit: x ~ x fur aBe x E M
+(2) Symmetrie: x ~ y <¢=? y ~ x
+(3) Transitivitiit: x ~ y und y ~ z ===? x ~ z.
+
+Beispiel: Sei Vein Vektorraum uber lK, U c Vein Untervektorraum.
+Wir definieren ~u auf V durch
+
+x ~u Y :<¢=? x - y E U.
+Dann ist ~u eine Aquivalenzrelation.
+BEWEIS:
+
+(1) Refiexivitiit: x ~u x, denn x - x = 0 E U.
+(2) Symmetrie: x ~u Y <¢=? x - Y E U <¢=? Y <¢=? Y ~u x.
+
+X
+
+E
+
+============================================================
+11.6 TEST
+
+243
+
+11.6 TEST
+
+(1) Welche Eigenschaft(en) einer .Aquivalenzrelation ist (sind) fUr die durch
+x ::::; y fiir x, y E lR definierte Relation nicht erfiillt:
+D Reflexivitiit
+
+D Symmetrie
+
+D Transitivitiit
+
+(2) Durch "n ~ m :<¢=? n-m ist gerade" ist auf z:: eine .Aquivalenzrelation
+erkliirt. Wieviele Elemente hat Z::/~:
+D 1
+
+D unendlich viele
+
+D 2
+
+(3) Haben zwei m x n-Matrizen A und B denselben Rang, so gibt es
+invertierbare Matrizen X und Y so dass
+D AX =BY
+
+D XA=YB
+
+D AX=YB
+
+(4) Sind die 2 x 2-Matrizen A =
+
+(~
+
+n
+
+und B =
+
+0 ~)
+
+iihnlich?
+
+D Ja, wegen B = 2 . A
+D Ja, da sie denselben Rang haben
+D Nein, da sie verschiedene Eigenwerte haben
+
+(' n
+(' ;) (' ;)
+
+(5) Wie sieht die Jordansche Normalform von A =
+
+D
+
+(' 2)
+2
+
+D
+
+0
+2
+
+D
+
+3
+2
+
+aus?
+
+1
+2
+
+============================================================
+11.6 TEST
+
+(1) Welche Eigenschaft(en) einer .Aquivalenzrelation ist (sind) fUr die durch
+x ::::; y fiir x, y E lR definierte Relation nicht erfiillt:
+D Reflexivitiit
+
+D Symmetrie
+
+D Transitivitiit
+
+(2) Durch "n ~ m :<¢=? n-m ist gerade" ist auf z:: eine .Aquivalenzrelation
+erkliirt. Wieviele Elemente hat Z::/~:
+D 1
+
+D unendlich viele
+
+D 2
+
+(3) Haben zwei m x n-Matrizen A und B denselben Rang, so gibt es
+invertierbare Matrizen X und Y so dass
+D AX =BY
+
+D XA=YB
+
+D AX=YB
+
+(4) Sind die 2 x 2-Matrizen A =
+
+(~
+
+n
+
+und B =
+
+0 ~)
+
+iihnlich?
+
+D Ja, wegen B = 2 . A
+D Ja, da sie denselben Rang haben
+D Nein, da sie verschiedene Eigenwerte haben
+
+(' n
+(' ;) (' ;)
+
+(5) Wie sieht die Jordansche Normalform von A =
+
+D
+
+(' 2)
+2
+
+D
+
+0
+2
+
+D
+
+3
+2
+
+aus?
+
+1
+2
+
+Kapitel 11: Klassfikation yon Matrizen
+
+244
+
+============================================================
+11.8 UBUNGEN
+
+245
+
+(10) Es sei A eine symmetrische reelle 2 x 2-Matrix mit detA < O. Wie
+sieht die Sylvestersche Normalform von A aus?
+
+D Das ist aufgrund von det A < 0 alleine noch nicht zu entscheiden,
+man braucht mindestens eine weitere Information, da zwei Daten r
+und s gesucht sind.
+
+11.7 LITERATURHINWEIS
+
+In diesem letzten Literaturhinweis mochte ich Sie auf ein ganz auJ3ergewohnliches und schones Buch aufmerksam machen, namlich auf die zweibandige
+Lineare Algebra und analytische Geometrie [2] von E. Brieskorn.
+Die beiden Bande behandeln eine Fiille von weiterfiihrenden Themen (mit
+Schwerpunkt bei den klassischen Gruppen) und historischen Entwicklungen,
+wodurch der Leser auf eine Hohe der Einsicht in die Mathematik gefiihrt wird,
+die ihm als Anfanger eigentlich noch gar nicht "zusteht". Dabei vergisst der
+Autor keineswegs, dass sein Leser ein Anfanger ist, dem es noch an Kenntnissen und Erfahrung mangelt, aber er traut ihm zu, alles was verniinftig
+erklart wird, auch verstehen zu konnen.
+Wenn Sie, als eine erste Stufe der Bekanntschaft mit diesen Banden,
+nur die iiblichen linear-algebraischen Grundbegriffe daraus lernen wollen,
+so diirfen Sie die Biicher zwar nicht gleich von Anfang bis Ende systematisch durchzulesen versuchen, denn das Werk ist sehr umfangreich, aber Sie
+brauchen nur mittels des Inhaltsverzeichnisses zu wahlen, was Sie wiinschen,
+und bekommen auch ganz genau und leichtverstandlich erklart, was Vektorraume und lineare Abbildungen sind, wie man mit Matrizen rechnet und
+line are Gleichungssysteme lost, was Hauptachsentransformation und Jordansche Normalform bedeuten, usw. Sie bereiten sich damit auch den Zugang
+zu dem tieferen Gehalt des Ihnen dann schon vertrauten Werkes vor.
+
+246
+
+Kapitel 11: Klassfikation von Matrizen
+
+11.8 UBUNGEN
+
+UBUNGEN FUR MATHEMATIKER:
+AUFGABE 11.1: Der Beweis des Rangsatzes in Abschnitt 11.2 handelt eigentlich vom Spaltenrang und macht keinen Gebrauch von der Ubereinstimmung von Spaltenrang und Zeilenrang. Man zeige, dass der Rangsatz
+diese Ubereinstimmung aber als KoroIlar enthiilt. Hinweis: Die Eigenschaft
+(Xy)t = yt X t der Transposition von Matrizen (vergl. die Bemerkung in 6.3)
+folgt ohne Bezugnahme auf den Rang direkt aus der Definition der transponierten Matrix und darf deshalb auch herangezogen werden.
+AUFGABE 11.2: In dem Satz in Abschnitt 11.3 liber die Jordansche Normalform ist eine Jordan-Matrix mit Eigenwerten >'1, ... , Ar und Jordank ) ::::: ... ::::: m~~ zum Eigenwert Ak explizit angegeKiistchen der GraBen
+ben. Man bestimme die geometrischen und die algebraischen Vielfachheiten
+der Eigenwerte dieser Matrix.
+
+mi
+
+AUFGABE 11.3: Flir die Matrix
+
+bestimme man durch symmetrische Umformungen eine invertierbare 3 x 3Matrix P, so dass pt AP in Sylvesterscher Normalform ist.
+
+DIE *-AUFGABE:
+
+AUFGABE 11*: Eine Eigenschaft reeller n x n-Matrizen heiBe "offen",
+wenn aIle Matrizen A mit dieser Eigenschaft eine offene Teilmenge von
+M(n x n, R) = Rn 2 bilden. Man entscheide liber Offenheit oder Nichtoffen-
+
+11.8 UBUNGEN
+
+247
+
+heit der folgenden Eigenschaften:
+(a)
+
+Invertierbarkeit
+
+(b)
+
+Symmetrie
+
+(c)
+
+============================================================
+11.8 UBUNGEN
+
+UBUNGEN FUR MATHEMATIKER:
+AUFGABE 11.1: Der Beweis des Rangsatzes in Abschnitt 11.2 handelt eigentlich vom Spaltenrang und macht keinen Gebrauch von der Ubereinstimmung von Spaltenrang und Zeilenrang. Man zeige, dass der Rangsatz
+diese Ubereinstimmung aber als KoroIlar enthiilt. Hinweis: Die Eigenschaft
+(Xy)t = yt X t der Transposition von Matrizen (vergl. die Bemerkung in 6.3)
+folgt ohne Bezugnahme auf den Rang direkt aus der Definition der transponierten Matrix und darf deshalb auch herangezogen werden.
+AUFGABE 11.2: In dem Satz in Abschnitt 11.3 liber die Jordansche Normalform ist eine Jordan-Matrix mit Eigenwerten >'1, ... , Ar und Jordank ) ::::: ... ::::: m~~ zum Eigenwert Ak explizit angegeKiistchen der GraBen
+ben. Man bestimme die geometrischen und die algebraischen Vielfachheiten
+der Eigenwerte dieser Matrix.
+
+mi
+
+AUFGABE 11.3: Flir die Matrix
+
+bestimme man durch symmetrische Umformungen eine invertierbare 3 x 3Matrix P, so dass pt AP in Sylvesterscher Normalform ist.
+
+DIE *-AUFGABE:
+
+AUFGABE 11*: Eine Eigenschaft reeller n x n-Matrizen heiBe "offen",
+wenn aIle Matrizen A mit dieser Eigenschaft eine offene Teilmenge von
+M(n x n, R) = Rn 2 bilden. Man entscheide liber Offenheit oder Nichtoffen-
+
+11.8 UBUNGEN
+
+247
+
+heit der folgenden Eigenschaften:
+(a)
+
+Invertierbarkeit
+
+(b)
+
+Symmetrie
+
+(c)
+
+Diagonalisierbarkeit
+
+(d)
+
+Rang A ::::: k
+
+(e)
+
+Rang A 2: k
+
+UBUNGEN FUR PHYSIKER:
+AUFGABE l1.IP: Fur die symmetrische reelle 5 x 5-Matrix
+111
+111
+111
+111
+111
+bestimme man die Diagonalgestalt nach Hauptachsentransformation und die
+Sylvestersche Normalform, aber ~ der besonders einfachen Gestalt der Matrix angemessen ~ nicht durch Rechnen, sondern durch bloBes Denken (was
+ist BildA, was macht A mit den Vektoren in BildA usw.)
+AUFGABE 11.2P: Man bestimme Rang und Signatur der durch
+Q(x, y, z) := x 2 + 8xy + 2y2 + 10yz + 3z 2 + I2xz
+
+definierten quadratischen Form auf dem IR3.
+AUFGABE 11.3P: = Aufgabe 11.3 (fur Mathematiker)
+
+12. Antworten zu den Tests
+
+Die jeweils nachfolgenden Anmerkungen sollen helfen, die Wissensliicken
+zu schlief3en, die eine falsche Beantwortung der betreffenden Frage vermuten
+liisst.
+
+
+============================================================
+11.8 UBUNGEN
+
+247
+
+heit der folgenden Eigenschaften:
+(a)
+
+Invertierbarkeit
+
+(b)
+
+Symmetrie
+
+(c)
+
+Diagonalisierbarkeit
+
+(d)
+
+Rang A ::::: k
+
+(e)
+
+Rang A 2: k
+
+UBUNGEN FUR PHYSIKER:
+AUFGABE l1.IP: Fur die symmetrische reelle 5 x 5-Matrix
+111
+111
+111
+111
+111
+bestimme man die Diagonalgestalt nach Hauptachsentransformation und die
+Sylvestersche Normalform, aber ~ der besonders einfachen Gestalt der Matrix angemessen ~ nicht durch Rechnen, sondern durch bloBes Denken (was
+ist BildA, was macht A mit den Vektoren in BildA usw.)
+AUFGABE 11.2P: Man bestimme Rang und Signatur der durch
+Q(x, y, z) := x 2 + 8xy + 2y2 + 10yz + 3z 2 + I2xz
+
+definierten quadratischen Form auf dem IR3.
+AUFGABE 11.3P: = Aufgabe 11.3 (fur Mathematiker)
+
+12. Antworten zu den Tests
+
+Die jeweils nachfolgenden Anmerkungen sollen helfen, die Wissensliicken
+zu schlief3en, die eine falsche Beantwortung der betreffenden Frage vermuten
+liisst.
+
+TEST 1
+1
+
+2
+
+3
+
+4
+
+5
+
+6
+
+7
+
+8
+
+x
+
+x
+x
+x

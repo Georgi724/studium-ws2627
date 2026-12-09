@@ -1,0 +1,3694 @@
+Aufgaben
+1. Es seien A, B, C Teilmengen einer Menge X. Man zeige (AT 287):
+(i) A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)
+(ii) A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C)
+(iii) A − (B ∪ C) = (A − B) ∩ (A − C)
+(iv) A − (B ∩ C) = (A − B) ∪ (A − C)
+2. Es sei f : X - Y eine Abbildung zwischen Mengen. Man zeige für Teilmengen
+M1 , M2 ⊂ X und N1 , N2 ⊂ Y :
+(i) f (M1 ∪ M2 ) = f (M1 ) ∪ f (M2 )
+(ii) f (M1 ∩ M2 ) ⊂ f (M1 ) ∩ f (M2 )
+(iii) f −1 (N1 ∪ N2 ) = f −1 (N1 ) ∪ f −1 (N2 )
+(iv) f −1 (N1 ∩ N2 ) = f −1 (N1 ) ∩ f −1 (N2 )
+Gilt in (ii) sogar Gleichheit?
+f
+
+g
+
+- Y
+- X Abbildungen von Mengen mit g ◦ f = id. Man zeige,
+3. Es seien X
+dass f injektiv und g surjektiv ist.
+
+4.
+
+(i) Gibt es eine bijektive Abbildung N
+
+- Z?
+
+(ii) Gibt es für n ∈ N eine bijektive Abbildung N
+(iii) Gibt es eine bijektive Abbildung N
+
+- N × N?
+
+(iv) Gibt es eine bijektive Abbildung N
+
+- Q?
+
+- N × {1, . . . , n}?
+
+5. Es sei X eine Menge und f : X - P(X) eine Abbildung von X in die zugehörige
+Potenzmenge. Man zeige, dass f nicht surjektiv sein kann. (AT 288)
+
+1.2 Gruppen
+
+13
+
+1.2 Gruppen
+Unter einer inneren Verknüpfung auf einer Menge M versteht man eine Ab- M . Sie ordnet jedem Paar (a, b) von Elementen aus
+bildung f : M × M
+M ein Element f (a, b) ∈ M zu. Um den Charakter einer Verknüpfung auch
+in der Notation zum Ausdruck kommen zu lassen, werden wir anstelle von
+f (a, b) meist a · b schreiben. Bei kommutativen Verknüpfungen, also solchen,
+die f (a, b) = f (b, a) für alle a, b ∈ M erfüllen, verwenden wir auch die additive
+Schreibweise a + b.
+- G,
+Deﬁnition 1. Eine Menge G mit einer inneren Verknüpfung G × G
+- a · b, heißt eine Gruppe, wenn die folgenden Eigenschaften erfüllt
+(a, b)
+sind :
+(i) Die Verknüpfung ist assoziativ, d. h. es gilt (a · b) · c = a · (b · c) für alle
+a, b, c ∈ G.
+(ii) Es existiert ein neutrales Element e in G, d. h. ein Element e ∈ G mit
+e · a = a · e = a für alle a ∈ G.1
+(iii) Zu jedem a ∈ G gibt es ein inverses Element, d. h. ein Element b ∈ G
+mit a · b = b · a = e. Dabei ist e das nach (ii) existierende (eindeutig bestimmte)
+neutrale Element von G.
+Die Gruppe heißt kommutativ oder abelsch, falls die Verknüpfung kommutativ ist, d. h. falls zusätzlich gilt:
+(iv) a · b = b · a für alle a, b ∈ G.
+
+In der obigen Situation sagt man gewöhnlich einfach, G sei eine Gruppe,
+ohne die Verknüpfung “·” explizit zu erwähnen. Beispiele für Gruppen sind:
+(1) Z mit der Addition “+”
+(2) Q mit der Addition “+” und Q∗ := Q − {0} mit der Multiplikation “·”
+(3) R mit der Addition “+” und R∗ := R − {0} mit der Multiplikation “·”
+(4) Für eine Menge X ist die Menge Bij(X, X) der bijektiven Selbstabbil- X eine Gruppe unter der Komposition von Abbildungen als
+dungen X
+Verknüpfung. Man prüft leicht nach, dass diese Gruppe nicht kommutativ ist,
+sofern X mindestens 3 verschiedene Elemente enthält.
+Wie bereits behauptet, ist in einer Gruppe G das neutrale Element e eindeutig bestimmt. Ist nämlich e ∈ G ein weiteres neutrales Element, so folgt
+e = e · e = e . Auf ähnliche Weise zeigt man, dass das zu einem Element a ∈ G
+gehörige inverse Element b ∈ G eindeutig bestimmt ist. Hat man nämlich ein
+weiteres inverses Element b ∈ G zu a, so folgt
+b = e · b = (b · a) · b = b · (a · b) = b · e = b .
+1
+Das neutrale Element e ist, wie wir sogleich sehen werden, durch seine deﬁnierende
+Eigenschaft eindeutig bestimmt.
+
+14
+
+1. Vektorräume
+
+Die gerade durchgeführten Schlüsse benötigen (neben den Eigenschaften von
+e und b) lediglich, dass e links-neutral ist, d. h. die Eigenschaft e · a = a
+für alle a ∈ G besitzt, sowie dass b links-invers zu a ist, d. h. die Gleichung
+b · a = e erfüllt. Entsprechend kann man für rechts-neutrale bzw. rechts-inverse
+Elemente schließen. In einer Gruppe stimmt daher jedes links- (bzw. rechts-)
+neutrale Element mit dem eindeutigen neutralen Element e ∈ G überein, ist
+also insbesondere auch rechts- (bzw. links-) neutral. In ähnlicher Weise sieht
+man, dass links-inverse Elemente auch rechts-invers bzw. rechts-inverse Elemente auch links-invers sind. Wir können sogar noch einen Schritt weitergehen
+und die deﬁnierenden Bedingungen einer Gruppe in diesem Sinne abschwächen:
+Bemerkung 2. Es genügt, in Deﬁnition 1 anstelle von (ii) und (iii) lediglich
+die Existenz eines Elementes e ∈ G mit folgenden Eigenschaften zu fordern:
+(ii ) e ist links-neutral in G, d. h. es gilt e · a = a für alle a ∈ G.
+(iii ) Zu jedem a ∈ G existiert ein bezüglich e links-inverses Element in G,
+d. h. ein Element b ∈ G mit b · a = e.
+Beweis. Es sei G eine Menge mit einer multiplikativ geschriebenen Verknüpfung
+und einem Element e ∈ G, so dass die Bedingungen (i), (ii ) und (iii ) erfüllt sind.
+Um zu sehen, dass G eine Gruppe ist, haben wir zu zeigen, dass die Bedingungen
+(ii) und (iii) von Deﬁnition 1 gelten. Wir zeigen zunächst für Elemente a ∈ G,
+dass jedes Element b ∈ G, welches links-invers zu a bezüglich e ist, auch rechtsinvers zu a bezüglich e ist. Gelte also b · a = e, und sei c ein links-inverses
+
+============================================================
+Aufgaben
+1. Für eine Menge X betrachte man die Menge Bij(X, X) der bijektiven Selbstabbildungen. Man prüfe nach, dass Bij(X, X) unter der Komposition von Abbildungen
+eine Gruppe bildet und zeige, dass diese nicht kommutativ ist, sofern X mindestens 3 verschiedene Elemente besitzt.
+2. Es sei G eine Gruppe und H ⊂ G eine Teilmenge. Man zeige, dass H genau
+dann eine Untergruppe von G ist, wenn die Gruppenverknüpfung von G eine
+Verknüpfung auf H induziert (d. h. wenn für a, b ∈ H stets ab ∈ H gilt) und
+wenn H mit dieser Verknüpfung selbst wieder eine Gruppe ist.
+3. Es sei G eine Gruppe und H ⊂ G eine Teilmenge. Man zeige, dass H genau dann
+eine Untergruppe von G ist, wenn gilt:
+(i) H = ∅
+(ii) a, b ∈ H =⇒ ab−1 ∈ H
+4. Es sei G eine Gruppe mit Untergruppen H1 , H2 ⊂ G. Man zeige, dass H1 ∪ H2
+genau dann eine Untergruppe von G ist, wenn H1 ⊂ H2 oder H2 ⊂ H1 gilt.
+(AT 289)
+5. Für eine Gruppe G betrachte man die Abbildung i : G
+zeige:
+
+- G, g
+
+- g −1 . Man
+
+(i) i ist bijektiv.
+(ii) Ist A ⊂ G eine Teilmenge mit i(A) ⊂ A, so gilt bereits i(A) = A; man nennt
+A dann symmetrisch.
+(iii) Für jede Teilmenge A ⊂ G sind A ∪ i(A) und A ∩ i(A) symmetrisch.
+
+1.3 Körper
+
+17
+
+6. Es sei G eine Gruppe mit a2 = 1 für alle a ∈ G. Man zeige, dass G abelsch ist.
+7. Es sei G eine endliche abelsche Gruppe. Dann gilt
+
+g∈G g
+
+2 = 1. (AT 290)
+
+8. Für ein n ∈ N − {0} betrachte man die Teilmenge Rn = {0, 1, . . . , n − 1} ⊂ N.
+Es sei π : Z - Rn die Abbildung, welche einer ganzen Zahl aus Z jeweils deren
+nicht-negativen Rest bei Division durch n zuordnet. Man zeige:
+(i) Es existiert eine eindeutig bestimmte Verknüpfung (a, b)
+so dass für x, y ∈ Z stets π(x + y) = π(x) + π(y) gilt.
+
+- a + b auf Rn ,
+
+(ii) Rn ist mit dieser Verknüpfung eine abelsche Gruppe.
+9. Es sei G eine Gruppe. Auf der Potenzmenge P(G) betrachte man die durch
+(A, B)
+
+- A · B = {a · b ∈ G ; a ∈ A, b ∈ B}
+
+gegebene Verknüpfung. Man zeige, dass diese Verknüpfung assoziativ ist und ein
+neutrales Element besitzt. Ist P(G) mit dieser Verknüpfung sogar eine Gruppe?
+Falls nein, zu welchen Elementen A ∈ P(G) gibt es inverse Elemente?
+
+1.3 Körper
+Ein Körper ist eine additiv geschriebene abelsche Gruppe, auf der zusätzlich
+eine Multiplikation mit gewissen Eigenschaften deﬁniert ist, nach dem Vorbild
+der rationalen oder der reellen Zahlen. Genauer:
+Deﬁnition 1. Ein Körper ist eine Menge K mit zwei inneren Verknüpfungen,
+geschrieben als Addition “+” und Multiplikation “·”, so dass folgende Bedingungen erfüllt sind :
+(i) Assoziativgesetz der Addition: (a + b) + c = a + (b + c) für a, b, c ∈ K.
+(ii) Neutrales Element der Addition: Es existiert ein Element 0 ∈ K mit
+0 + a = a für alle a ∈ K.
+(iii) Inverses Element der Addition: Zu a ∈ K existiert ein Element b ∈ K
+mit b + a = 0, wobei 0 wie in (ii) gewählt ist.
+(iv) Kommutativgesetz der Addition: a + b = b + a für a, b ∈ K.
+(v) Assoziativgesetz der Multiplikation: (a · b) · c = a · (b · c) für a, b, c ∈ K.
+(vi) Neutrales Element der Multiplikation: Es existiert ein Element 1 ∈ K
+mit 1 · a = a für alle a ∈ K.
+(vii) Inverses Element der Multiplikation: Zu a ∈ K − {0} existiert ein Element b ∈ K mit b · a = 1, wobei 1 wie in (vi) gewählt ist.
+(viii) Kommutativgesetz der Multiplikation: a · b = b · a für a, b ∈ K.
+(ix) Distributivgesetze: a · (b + c) = a · b + a · c und (a + b) · c = a · c + b · c
+für a, b, c ∈ K.
+(x) 1 = 0.
+Bei den Distributivgesetzen (ix) hätten wir eigentlich auf der rechten Seite
+die Terme a · b, a · c, b · c jeweils in Klammern setzen müssen. Man vereinbart
+jedoch, dass die Multiplikation “·” Vorrang vor der Addition “+” hat, so dass
+
+18
+
+1. Vektorräume
+
+Klammerungen dann entbehrlich sind. Auch sei darauf hingewiesen, dass das
+Multiplikationszeichen “·”, ähnlich wie im Falle von Gruppen, vielfach nicht
+ausgeschrieben wird. Die Elemente 0, 1 ∈ K sind eindeutig bestimmt, man
+nennt 0 das Nullelement und 1 das Einselement von K.
+Als Nächstes wollen wir einige simple Rechenregeln für das Rechnen in
+Körpern K behandeln.
+(1) 0a = a0 = 0 für a ∈ K, denn es gilt
+0 = 0a − 0a = (0 + 0)a − 0a = 0a + 0a − 0a = 0a.
+(2) (−1)a = −a für a ∈ K, denn
+a + (−1)a = 1a + (−1)a = (1 − 1)a = 0a = 0.
+(3) (−a)b = a(−b) = −ab , (−a)(−b) = ab für a, b ∈ K; dies ergibt sich
+unter Benutzung von (2).
+(4) Für a, b ∈ K folgt aus ab = 0 bereits a = 0 oder b = 0. Denn aus ab = 0
+mit a = 0 = b würde sich sonst als Widerspruch
+1 = abb−1 a−1 = 0b−1 a−1 = 0
+ergeben.
+Man kann also in Körpern in etwa so rechnen, wie man dies von den rationalen oder reellen Zahlen her gewohnt ist. Doch sei schon an dieser Stelle
+auf Unterschiede zum Vorbild vertrauter Zahlbereiche hingewiesen. Für eine
+natürliche Zahl n ∈ N und ein Element a ∈ K ist es üblich, die n-fache Summe
+von a mit sich selbst als n · a zu bezeichnen, wobei dann insbesondere n · a = 0
+für n = 0 oder a = 0 gilt. Weiter setzt man n · a = (−n) · (−a) für negative
+ganze Zahlen n. Es folgt jedoch aus n · a = 0 nicht notwendig n = 0 oder a = 0,
+wie wir an konkreten Beispielen noch feststellen werden.
+Unter Verwendung des Gruppenbegriﬀs lassen sich Körper in übersichtlicher
+Weise wie folgt charakterisieren:
+Bemerkung 2. Die Bedingungen (i) - (x) in Deﬁnition 1 sind äquivalent zu
+den folgenden Bedingungen:
+
+============================================================
+Aufgaben
+1. Es sei K eine endliche Menge mit zwei Verknüpfungen “+” und “·”, welche den
+Bedingungen (i) – (x) von Deﬁnition 1 genügen, wobei jedoch die Bedingung (vii)
+ersetzt sei durch
+(vii ) Für a, b ∈ K − {0} gilt ab ∈ K − {0}.
+Man zeige, dass K ein Körper ist.
+2. Es sei K ein endlicher Körper. Für n ∈ N und a ∈ K bezeichne n · a = a + . . . + a
+die n-fache Summe von a mit sich selber. Man zeige (AT 290):
+(i) Es existiert ein n ∈ N − {0}, so dass na = 0 für alle a ∈ K gilt.
+(ii) Wählt man n wie vorstehend minimal, so ist n eine Primzahl, die so genannte Charakteristik von K.
+3. Man betrachte für n ∈ N − {0} die Menge Rn aus Abschnitt 1.2, Aufgabe 8 mit
+der dort erklärten Addition, welche auf Rn die Struktur einer additiven abelschen
+Gruppe deﬁniert. Man zeige:
+(i) Auf Rn lässt sich in eindeutiger Weise eine Multiplikation erklären, so dass
+alle Bedingungen von Deﬁnition 1, mit eventueller Ausnahme von (vii)
+erfüllt sind.
+(ii) Ist p eine Primzahl, so ist Rp sogar ein Körper; dieser wird auch mit Fp
+bezeichnet.
+4. Man konstruiere einen Körper mit 4 Elementen.
+√
+√
+5. Man weise nach, dass 3 nicht zu Q 2 gehört. (AT 291)
+6. Man bestimme den kleinsten Teilkörper von C, welcher die komplexe Zahl i
+enthält.
+7. Für eine Aussage A(n), die für n ∈ N deﬁniert ist, betrachte man folgende Bedingungen:
+(i) A(0) ist wahr.
+(ii) Für alle n ∈ N gilt: Ist A(n) wahr, so auch A(n + 1).
+(iii) Für alle n ∈ N gilt: Ist A(i) für alle i ∈ N mit i ≤ n wahr, so auch A(n + 1).
+Man zeige mittels eines formalen Schlusses, dass das Induktionsprinzip, welches
+die Bedingungen (i) und (ii) umfasst, äquivalent zu demjenigen ist, das die Bedingungen (i) und (iii) umfasst.
+
+26
+
+1. Vektorräume
+
+8. Es sei A(m, n) eine Aussage, die für m, n ∈ N erklärt sei. Die folgenden Aussagen
+seien wahr:
+(i) A(0, 0)
+(ii) A(i, j) =⇒ A(i + 1, j) für i, j ∈ N.
+(iii) A(i, j) =⇒ A(i, j + 1) für i, j ∈ N.
+Man zeige, dass dann A(i, j) für alle i, j ∈ N wahr ist (Prinzip der Doppelinduktion). Lassen sich die Bedingungen (ii) bzw. (iii) noch abschwächen?
+9. Für n ∈ N und Elemente q = 1 eines Körpers K leite man die Formel für die
+geometrische Reihe her:
+n
+
+1 − q n+1
+qi =
+1−q
+i=0
+
+10. Man beweise für k, n ∈ N mit n ≥ k ≥ 1 :
+n−1
+
+i=k−1
+
+
+
+
+
+i
+k−1
+
+=
+
+ 
+n
+k
+
+11. Man zeige, dass die Menge {(a1 , . . . , an ) ∈ Nn ; a1 + . . . + an = k} für n, k ∈ N,
+n ≥ 1, genau
+
+
+k+n−1
+n−1
+Elemente besitzt. (AT 292)
+
+1.4 Vektorräume
+Wir wollen nun die eingangs angedeutete Vektorrechnung auf eine axiomatische
+Grundlage stellen, indem wir Vektorräume über Körpern betrachten. Vektoren
+werden wir im Folgenden stets mit lateinischen Buchstaben a, b, c, . . . bezeichnen, Skalare aus dem zugehörigen Körper dagegen mit griechischen Buchstaben
+α, β, γ,. . .
+Deﬁnition 1. Es sei K ein Körper. Ein K-Vektorraum ist eine Menge V mit
+- V , (a, b)
+- a + b, genannt Addition,
+einer inneren Verknüpfung V × V
+- V , genannt skalare Multiplikation,
+und einer äußeren Verknüpfung K × V
+so dass gilt:
+(i) V ist eine abelsche Gruppe bezüglich der Addition “+”.
+(ii) (α + β) · a = α · a + β · a, α · (a + b) = α · a + α · b für alle α, β ∈ K,
+a, b ∈ V , d. h. Addition und Multiplikation verhalten sich distributiv.
+(iii) (α · β) · a = α · (β · a) für alle α, β ∈ K, a ∈ V , d. h. die skalare
+Multiplikation ist assoziativ.
+(iv) 1 · a = a für das Einselement 1 ∈ K und alle a ∈ V .
+Elemente eines Vektorraums werden auch als Vektoren bezeichnet. Wie jede Gruppe enthält ein K-Vektorraum mindestens ein Element, nämlich den
+
+1.4 Vektorräume
+
+27
+
+Nullvektor 0 als neutrales Element. Andererseits kann man eine einelementige
+Menge V = {0} stets zu einem K-Vektorraum machen, indem man 0 + 0 = 0
+und α · 0 = 0 für α ∈ K deﬁniert. Man nennt V dann den Nullraum und
+schreibt in suggestiver Weise V = 0, wobei man streng genommen zwischen
+0 als Nullelement und 0 als Nullraum zu unterscheiden hat. Ist L ein Körper
+und K ein Teilkörper, so kann man L stets als K-Vektorraum auffassen. Als
+Vektorraumaddition auf L nehme man die gegebene Körperaddition und als
+skalare Multiplikation K × L - L die Einschränkung der Körpermultiplika- L. Insbesondere ist C auf diese Weise ein Vektorraum über
+tion L√× L
+Q, Q( 2) oder R. Im Übrigen ist jeder Körper K ein Vektorraum über sich
+
+============================================================
+Aufgaben
+K sei stets ein Körper.
+1. Es sei V ein K-Vektorraum und U ⊂ V ein linearer Unterraum. Für welche
+Elemente a ∈ V ist a + U := {a + u ; u ∈ U } wiederum ein linearer Unterraum
+von V ? (AT 294)
+2. Es sei V ein K-Vektorraum und A = (Ai )i∈I eine Familie von Teilmengen von
+V . Die Familie A möge folgende Bedingung erfüllen: Zu je zwei Indizes i, j ∈ I
+existiert stets ein Index k ∈ I mit Ai ∪ Aj ⊂ Ak . Man zeige
+  
+Ai = Ai .
+i∈I
+
+i∈I
+
+Gilt diese Beziehung auch ohne die Voraussetzung an die Familie A?
+3. Es sei V ein endlich erzeugter K-Vektorraum. Dann lässt sich jedes beliebige
+Erzeugendensystem von V zu einem endlichen Erzeugendensystem verkleinern.
+4. Es sei K Teilkörper eines Körpers L und V ein L-Vektorraum. Ist dann x1 , . . . , xn
+ein Erzeugendensystem von V als L-Vektorraum und α1 , . . . , αm ein Erzeugendensystem von L, aufgefasst als K-Vektorraum, so bilden die Produkte αi xj mit
+i = 1, . . . , m und j = 1, . . . , n ein Erzeugendensystem von V als K-Vektorraum.
+5. Es seien x, y ∈ R2 Punkte, die nicht gemeinsam auf einer Geraden durch den
+Nullpunkt 0 ∈ R2 liegen, d. h. es gelte x = 0 = y sowie αx = βy für alle
+α, β ∈ R∗ . Man zeige, dass x, y bereits ein Erzeugendensystem von R2 bilden.
+Gilt eine entsprechende Aussage auch, wenn man R durch einen beliebigen Körper
+K ersetzt? (AT 295)
+6. Man betrachte das kartesische Produkt QN = i∈N Q als Q-Vektorraum. Kann
+dieser Vektorraum ein abzählbares Erzeugendensystem besitzen, d. h. ein Erzeugendensystem des Typs (xi )i∈N ?
+
+1.5 Linear unabhängige Systeme und Basen von Vektorräumen
+Sind a1 , . . . , an Vektoren eines K-Vektorraums V , so sagt man, wie bereits in den
+Vorbemerkungen erwähnt, an hänge
+von a1 , . . . , an−1 ab, wenn es Koeﬃzilinear
+n−1
+αi ai gibt, wenn also an ∈ a1 , . . . , an−1 
+enten α1 , . . . , αn−1 ∈ K mit an = i=1
+gilt. Man sagt in diesem Falle auch, an lasse sich aus den Vektoren a1 , . . . , an−1
+linear kombinieren oder an sei eine Linearkombination von a1 , . . . , an−1 . Wenn
+man für ein System von Vektoren a1 , . . . , an weiß, dass irgendeiner dieser Vektoren von den übrigen linear abhängt, so bezeichnet man das System gemeinhin
+als linear abhängig. (System ist hier im Sinne von Familie gemeint; das System der a1 , . . . , an wäre präziser als Familie (ai )i=1...n zu notieren.) Andererseits
+heißt das System der a1 , . . . , an linear unabhängig, wenn keiner dieser Vektoren
+von den übrigen linear abhängt. Der Begriﬀ der linearen Abhängigkeit bzw.
+Unabhängigkeit von Vektoren ist in der Linearen Algebra von fundamentaler
+
+1.5 Linear unabhängige Systeme und Basen von Vektorräumen
+
+33
+
+Wichtigkeit. Für eine formelmäßige Handhabung dieses Begriﬀes ist folgende
+(äquivalente) Deﬁnition besonders geeignet, auf die wir uns im Weiteren stets
+stützen werden.
+Deﬁnition 1. Ein System von Vektoren a1 , . . . , an
+eines K-Vektorraums V
+heißt linear unabhängig, wenn aus einer Gleichung ni=1 αi ai = 0 mit Koeﬃzienten α1 , . . . , αn ∈ K notwendig α1 = . . . = αn = 0 folgt, wenn sich also der
+Nullvektor 0 ∈ V nur in trivialer Weise als Linearkombination der Vektoren
+a1 , . . . , an darstellen lässt. Ist diese Bedingung nicht gegeben, so bezeichnet man
+das System a1 , . . . , an als linear abhängig.
+also genau dann linear abhängig,
+Ein System von Vektoren a1 , . . . , an ist 
+wenn es Koeﬃzienten α1 , . . . , αn ∈ K mit ni=1 αi ai = 0 gibt, wobei die αi
+nicht sämtlich verschwinden. Dies ist äquivalent zu der bereits oben erwähnten Bedingung, dass einer der Vektoren
+a1 , . . . , an eine Linearkombination der
+
+restlichenist, denn die Gleichung ni=1 αi ai = 0 ist für αi0 = 0 äquivalent zu
+ai0 = − i=i0 αi−1
+αi ai . Beispielsweise bildet der Nullvektor 0 ∈ V ein linear
+0
+abhängiges System, aber auch jedes System von Vektoren, in dem einer der Vektoren mehrfach vorkommt, ist linear abhängig. Dagegen ist ein System, welches
+aus genau einem Vektor a = 0 besteht, stets linear unabhängig. Ähnlich wie
+bei der Konvention der leeren Summe betrachtet man Systeme von Vektoren
+a1 , . . . , an auch im Falle n = 0 und meint damit dann das leere System. Auch
+das leere System erkennt man in nahe liegender Weise als linear unabhängig.
+Um die Sprache zu vereinfachen, erwähnt man in der Situation von Deﬁnition 1 meist nur die zu betrachtenden Vektoren a1 , . . . , an , ohne besonders darauf hinzuweisen, dass das System dieser Vektoren gemeint ist. So sagt man etwa
+in unpräziser Ausdrucksweise, die Vektoren a1 , . . . , an seien linear unabhängig,
+womit man natürlich nicht meint, dass jeder der Vektoren ai für sich genommen
+ein linear unabhängiges System bildet (was lediglich ai = 0 bedeuten würde),
+sondern dass das System (ai )i=1...n linear unabhängig ist. √
+√
+Mit 1.3/5 sehen wir beispielsweise, dass die Elemente 1, 2 ∈ Q 2 ein li√
+near unabhängiges System bilden, wenn wir Q 2 als Q-Vektorraum auffassen.
+Entsprechendes gilt für die Elemente 1, i in C als R-Vektorraum. Wichtig ist
+auch, dass für n ∈ N die “Einheitsvektoren” e1 , . . . , en ∈ K n ein linear unabhängiges System bilden. Denn für α1 , . . . , αn ∈ K gilt
+r
+
+
+αi ei = (α1 , . . . , αn ),
+
+i=1
+
+also verschwindet diese Summe genau dann, wenn das Element (α1 , . . . , αn )
+verschwindet, d. h. wenn αi = 0 für i = 1, . . . , n gilt.
+Wir haben die lineare Abhängigkeit bzw. Unabhängigkeit in Deﬁnition 1
+der Einfachheit halber nur für endliche Systeme von Vektoren formuliert. Die
+Begriﬀe übertragen sich aber in nahe liegender Weise auf beliebige Systeme
+(ai )i∈I , wenn
+ man vereinbart, dass eine Linearkombination der ai ein Ausdruck
+der Form
+i∈I αi ai mit Koeﬃzienten αi ∈ K ist, wobei die αi für fast alle
+
+34
+
+1. Vektorräume
+
+i ∈ I verschwinden, d. h. für alle i ∈ I bis auf endlich viele Ausnahmen. Eine
+solche Linearkombination ist daher in Wahrheit eine endliche Linearkombination, stellt also ein Element in V dar. Man bezeichnet ein System (ai )i∈I von
+Vektoren aus V als linear unabhängig, wenn 
+aus dem Verschwinden einer Linearkombination der ai , also einer Gleichung i∈I αi ai = 0, notwendig αi = 0
+für alle i ∈ I folgt. Das System (ai )i∈I ist daher genau dann linear unabhängig,
+wenn jedes endliche Teilsystem von (ai )i∈I linear unabhängig im Sinne von Deﬁnition 1 ist. Entsprechend ist (ai )i∈I genau dann linear abhängig, wenn es ein
+endliches Teilsystem gibt, welches linear abhängig im Sinne von Deﬁnition 1 ist.
+Satz 2. Es seien a1 , . . . , an Vektoren eines K-Vektorraums V . Dann ist äquivalent:
+
+============================================================
+Aufgaben
+1. Man betrachte R3 als R-Vektorraum und überprüfe folgende Systeme von Vektoren auf lineare Abhängigkeit bzw. lineare Unabhängigkeit:
+(i) (1, 0, −1), (1, 2, 1), (0, −3, 2)
+(ii) (1, 1, 1), (1, 1, 0), (1, 0, 0)
+(iii) (9, 1, 5), (17, 11, 14), (9, 1, 5)
+(iv) (1, 2, 3), (4, 5, 6), (6, 9, 12)
+(v) (1, 9, 7), (2, 3, 4), (9, 7, 6), (6, 6, 6)
+(vi) (1, α, 0), (α, 1, 0), (0, α, 1), wobei α eine reelle Zahl sei.
+2. Es seien U, U  lineare Unterräume eines K-Vektorraums V mit U ∩ U  = 0. Bilden
+x1 , . . . , xr ∈ U und y1 , . . . , ys ∈ U  linear unabhängige Systeme, so auch die
+Vektoren x1 , . . . , xr , y1 , . . . , ys in V . (AT 296)
+5
+Dass je zwei Basen eines K-Vektorraums gleichmächtig sind, beweist man wie in “Bosch,
+Algebra (Springer)”, Abschnitt 7.1. Die dortige Argumentation im Sinne von Transzendenzbasen und algebraischer Unabhängigkeit überträgt sich in direkter Weise auf den Fall von
+Vektorraumbasen und linearer Unabhängigkeit.
+
+44
+
+1. Vektorräume
+
+3. Für welche natürlichen Zahlen n ∈ N gibt es in Rn eine unendliche Folge von
+Vektoren a1 , a2 , . . . mit der Eigenschaft, dass je zwei Vektoren dieser Folge linear
+unabhängig über R sind, also ein linear unabhängiges System im R-Vektorraum
+Rn bilden? (AT 297)
+- R, die durch po4. Man betrachte den R-Vektorraum aller 
+Funktionen p : R
+lynomiale Ausdrücke der Form p(x) = ri=1 αi xi mit Koeﬃzienten αi ∈ R und
+variablem r ∈ N gegeben sind. Man gebe eine Basis dieses Vektorraums an. (Hinweis: Man darf benutzen, dass nicht-triviale reelle Polynome höchstens endlich
+viele Nullstellen haben.)
+
+5. Es sei x1 , . . . , xn eine Basis eines K-Vektorraums
+ V . Für gegebene Koeﬃzienten
+αij ∈ K, 1 ≤ i < j ≤ n setze man yj = xj + i<j αij xi , j = 1, . . . , n, und zeige,
+dass dann auch y1 , . . . , yn eine Basis von V bilden.
+6. Es sei F ein endlicher Körper mit q Elementen und V ein F-Vektorraum der
+Dimension n.
+(i) Man bestimme die Anzahl der Elemente von V .
+(ii) Man bestimme die Anzahl der Teilmengen in V , deren Elemente jeweils eine
+Basis von V bilden.
+7. Es sei X = X1  . . .  Xn eine Menge mit einer endlichen Zerlegung in nichtleere paarweise disjunkte Teilmengen. Für einen Körper K betrachte man den
+- K, sowie den linearen
+K-Vektorraum V aller K-wertigen Funktionen X
+Unterraum U derjenigen Funktionen, die auf jedem der Xi konstant sind. Man
+berechne dimK U .
+Welche Dimension erhält
+ man, wenn die Xi nicht notwendig paarweise disjunkt
+sind und lediglich X = ni=1 Xi gilt?
+8. Es sei K ein Körper. Für gegebene Elemente γ1 , . . . , γn ∈ K betrachte man die
+Teilmenge
+
+
+n
+
+αi γi = 0 .
+U = (α1 , . . . , αn ) ∈ K n ;
+i=1
+
+Man zeige, dass U ein linearer Unterraum von K n ist und berechne dimK U .
+(AT 298)
+
+1.6 Direkte Summen
+Zu Vektoren a1 , . . . , ar eines K-Vektorraums V kann man die linearen Unterräume Kai = ai , i = 1, . . . , r, betrachten. Bilden die ai ein Erzeugen
+densystem von V , so lässt sich jedes Element b ∈ V in der Form b = ri=1 bi
+schreiben mit Vektoren bi ∈ Kai ; wir werden sagen, dass V die Summe der linearen Unterräume Kai ist. Bilden a1 , . . . , ar sogar eine Basis von V , so überlegt
+man leicht mit 1.5/4, dass in einer solchen Darstellung die Vektoren bi ∈ Kai
+eindeutig durch b bestimmt sind. Wir werden sagen, dass V die direkte Summe der Kai ist. Im Folgenden sollen Summe und direkte Summe für den Fall
+beliebiger linearer Unterräume von V erklärt werden.
+
+1.6 Direkte Summen
+
+45
+
+Deﬁnition 1. Es seien U1 , . . . , Ur lineare Unterräume eines K-Vektorraums
+V . Dann wird die Summe dieser Unterräume erklärt durch
+
+
+r
+r
+
+Ui =
+bi ; bi ∈ Ui für i = 1, . . . , r .
+i=1
+
+i=1
+
+
+Es ist unmittelbar klar, dass ri=1 Ui wieder ein linearer Unterraum von V
+ist, nämlich der von U1 , . . . , Ur erzeugte lineare Unterraum U1 ∪ . . . ∪ Ur  ⊂ V .
+Insbesondere sieht man, dass die Summe von linearen Unterräumen in V assoziativ ist.
+
+Satz 2. Für eine Summe U = ri=1 Ui von linearen Unterräumen U1 , . . . , Ur
+eines K-Vektorraums V sind folgende Aussagen
+ äquivalent:
+(i) Jedes b ∈ U hat eine Darstellung b = ri=1 bi mit eindeutig bestimmten
+Vektoren bi ∈ Ui , i = 1, . . . , r.
+(ii) Aus einer Gleichung ri=1 bi = 0 mit Vektoren bi ∈ Ui folgt bi = 0 für
+i = 1, . . . , r.
+
+(iii) Für p = 1, . . . , r gilt Up ∩ i=p Ui = 0.
+Beweis. Bedingung (i) impliziert trivialerweise (ii). Um (iii) aus (ii) herzuleiten,
+
+betrachte 
+man einen Index p ∈ {1, . . . , r} und einen Vektorb ∈ Up ∩ i=p Ui ,
+etwa b = i=p bi mit Summanden bi ∈ Ui . Dann gilt −b
+ + i=p bi = 0, und es
+folgt aus (ii) insbesondere b = 0. Somit hat man Up ∩ i=p Ui = 0.
+Sei nun Bedingung (iii) gegeben, und sei b ∈ V auf zwei Weisen als Summe
+von Vektoren bi , bi ∈ Ui dargestellt, also
+b=
+
+
+============================================================
+Aufgaben
+1. Man bestimme Komplemente zu folgenden linearen Unterräumen des R3 bzw.
+R4 :
+
+
+(i) U = (1, 2, 3), (−2, 3, 1), (4, 1, 5)
+
+
+(ii) U = (x1 , x2 , x3 , x4 ) ∈ R4 ; 3x1 − 2x2 + x3 + 2x4 = 0
+
+2. Man betrachte eine Zerlegung V = ni=1 Ui eines endlich-dimensionalen K-Vektorraums V in Untervektorräume 
+Ui ⊂ V und zeige, dass die Summe der Ui genau
+dann direkt ist, wenn dimK V = ni=1 dimK Ui gilt.
+
+3. Man betrachte eine direkte Summenzerlegung V = ni=1 Ui eines K-Vektorraums
+V in lineare Unterräume Ui ⊂ V , sowie für jedes i = 1, . . . , n eine Familie (xij )j∈Ji
+von Elementen xij ∈ Ui . Man zeige:
+(i) Die Elemente xij , i = 1, . . . , n, j ∈ Ji , bilden genau dann ein Erzeugendensystem von V , wenn für jedes i = 1, . . . , n die Elemente xij , j ∈ Ji , ein
+Erzeugendensystem von Ui bilden.
+(ii) Die Elemente xij , i = 1, . . . , n, j ∈ Ji , sind genau dann linear unabhängig
+in V , wenn für jedes i = 1, . . . , n die Elemente xij , j ∈ Ji , linear unabhängig
+in Ui sind.
+
+1.6 Direkte Summen
+
+49
+
+(iii) Die Elemente xij , i = 1, . . . , n, j ∈ Ji , bilden genau dann eine Basis von
+V , wenn für jedes i = 1, . . . , n die Elemente xij , j ∈ Ji , eine Basis von Ui
+bilden.
+4. Es seien U1 , U2 , U3 lineare Unterräume eines K-Vektorraums V . Man zeige
+(AT 300):
+dimK U1 + dimK U2 + dimK U3
+= dimK (U1 + U2 + U3 ) + dimK (U1 + U2 ) ∩ U3 + dimK (U1 ∩ U2 )
+5. Es sei U1 ⊂ U2 ⊂ . . . ⊂ Un eine Folge linearer Unterräume eines K-Vektorraums
+V mit dimK V < ∞. Man zeige, dass es jeweils ein Komplement Ui zu Ui gibt,
+i = 1, . . . , n, mit U1 ⊃ U2 ⊃ . . . ⊃ Un .
+6. Es sei U ein linearer Unterraum eines endlich-dimensionalen K-Vektorraums V .
+Unter welcher Dimensionsbedingung gibt es lineare Unterräume U1 , U2 in V mit
+U  Ui  V , i = 1, 2, und U = U1 ∩ U2 ?
+7. Es seien U, U  zwei lineare Unterräume eines endlich-dimensionalen K-Vektorraums V . Unter welcher Dimensionsbedingung besitzen U und U  ein gemeinsames Komplement in V ?
+8. Es sei U ein linearer Unterraum eines endlich-dimensionalen K-Vektorraums V .
+Unter welcher Dimensionsbedingung
+ kann man Komplemente U1 , . . . , Ur zu U in
+
+V ﬁnden, derart dass ri=1 Ui = ri=1 Ui gilt? (AT 301)
+
+2. Lineare Abbildungen
+
+Vorbemerkungen
+In Kapitel 1 haben wir Vektorräume über einem Körper K als Mengen eingeführt, die mit einer gewissen Struktur ausgestattet sind, nämlich einer Addition und einer skalaren Multiplikation mit Elementen aus K, wobei die Gültigkeit gewisser Axiome (Rechenregeln) gefordert wird. Unberührt blieb dabei
+zunächst die Frage, wann zwei K-Vektorräume V und V  als “gleich” oder
+“im Wesentlichen gleich” anzusehen sind. Es gibt eine natürliche Methode, um
+dies festzustellen: Man versuche, die Elemente von V mittels einer bijektiven
+- V  mit denjenigen von V  zu identiﬁzieren, und zwar in
+Abbildung f : V
+der Weise, dass dabei die Addition und die skalare Multiplikation von V und V 
+in Übereinstimmung gebracht werden. Für die Abbildung f erfordert dies die
+Gleichungen
+f (a + b) = f (a) + f (b),
+f (αa) = αf (a),
+für alle a, b ∈ V und alle α ∈ K. Lässt sich eine solche bijektive Abbildung f
+ﬁnden, so kann man die Vektorräume V und V  als “im Wesentlichen gleich”
+ansehen, und man nennt f in diesem Falle einen Isomorphismus zwischen V
+und V  . Allgemeiner betrachtet man auch nicht notwendig bijektive Abbildun- V  mit den oben genannten Verträglichkeitseigenschaften und
+gen f : V
+bezeichnet diese als Homomorphismen oder lineare Abbildungen von V nach
+V  . Die Untersuchung von Abbildungen dieses Typs ist das zentrale Thema des
+vorliegenden Kapitels.
+In den Vorbemerkungen zu Kapitel 1 hatten wir erläutert, wie man R2 ,
+die Menge aller Paare reeller Zahlen, als Modell einer gegebenen anschaulichen
+Ebene E auffassen kann, und zwar indem man in E ein Koordinatensystem auszeichnet. Wir wollen hier noch etwas genauer untersuchen, in welcher Weise dieses Modell von der Wahl des Koordinatensystems abhängt, wobei wir R2 unter
+der komponentenweisen Addition und skalaren Multiplikation als R-Vektorraum
+auffassen. Wir wählen also einen Nullpunkt 0 ∈ E und ein Koordinatensystem
+in 0 mit den Achsen x und y; in den nachfolgenden Skizzen ist dieses System
+der besseren Übersicht halber als rechtwinkliges Koordinatensystem gezeichnet,
+was aber keinesfalls erforderlich ist. Indem wir einem Punkt P ∈ E das Paar
+(x1 , y1 ) ∈ R2 bestehend aus den Koordinaten von P bezüglich x und y zuord- R2 , welche wir in den
+nen, erhalten wir eine bijektive Abbildung ϕ : E
+Vorbemerkungen zu Kapitel 1 jeweils als Identiﬁzierung angesehen hatten. Für
+
+S. Bosch, Lineare Algebra, DOI 10.1007/978-3-642-55260-1_2,
+© Springer-Verlag Berlin Heidelberg 2014
+
+52
+
+2. Lineare Abbildungen
+
+ein zweites Koordinatensystem in 0 mit den Koordinatenachsen u und v ergibt
+sich entsprechend eine bijektive Abbildung ψ : E - R2 , was mittels folgender
+Skizze verdeutlicht werden möge:
+y
+6
+ϕ
+- (x1 , y1 )
+b
+P
+ψ
+y1
+- (u1 , v1 )
+v
+u
+u
+1
+v1
+-
+
+x1
+
+-
+
+============================================================
+Aufgaben
+1. Für einen Körper K und ein n ∈ N betrachte man K n als K-Vektorraum. Es
+- K für i = 1, . . . , n jeweils die Projektion auf die i-te
+bezeichne pi : K n
+Komponente. Man zeige:
+(i) Die Abbildungen pi sind K-linear.
+- K n von einem K-Vektorraum V nach K n ist
+(ii) Eine Abbildung f : V
+genau dann K-linear, wenn alle Kompositionen pi ◦ f K-linear sind.
+- R3 die die folgenden Vektoren ai ∈ R4
+2. Gibt es R-lineare Abbildungen R4
+jeweils auf die angegebenen Vektoren bi ∈ R3 abbilden? (AT 303)
+
+(i) a1 = (1, 1, 0, 0),
+b1 = (1, 2, 3),
+
+a2 = (1, 1, 1, 0),
+b2 = (2, 3, 1),
+
+a3 = (0, 1, 1, 1),
+b3 = (3, 1, 2),
+
+(ii) a1 = (0, 1, 1, 1), a2 = (1, 0, 1, 1),
+b1 , b2 , b3 wie in (i)
+
+a3 = (1, 1, 0, 1)
+
+(iii) a1 = (0, 1, 1, 1), a2 = (1, 0, 1, 1),
+b1 , b2 , b3 , b4 wie in (i)
+
+a3 = (1, 1, 0, 1),
+
+a4 = (−1, 1, 0, 0)
+
+(iv) a1 = (0, 1, 1, 1), a2 = (1, 0, 1, 1),
+b1 , b2 , b3 , b4 wie in (i)
+
+a3 = (1, 1, 0, 1),
+
+a4 = (0, 2, 0, 1)
+
+3. Man bestimme alle R-linearen Abbildungen R
+
+a4 = (0, 0, 1, 1)
+b4 = (2, 0, 4)
+
+- R.
+
+√
+√
+- Q 2 , d. h. alle
+4. Man bestimme alle Körperhomomorphismen f : Q 2
+Q-linearen Abbildungen, die zusätzlich f (αβ) = f (α)f (β) erfüllen.
+5. Es sei V ein K-Vektorraum und f : V
+Man zeige V = ker f ⊕ im f . (AT 306)
+
+- V ein Endomorphismus mit f 2 = f .
+
+6. Für lineare Unterräume U, U  eines K-Vektorraums V betrachte man die Abbildung
+ϕ: U × U
+
+- V,
+
+(a, b)
+
+- a − b.
+
+(i) Man zeige, dass ϕ K-linear ist, wenn man U × U  mit komponentenweiser
+Addition und skalarer Multiplikation als K-Vektorraum auffasst.
+(ii) Man berechne dimK (U × U  ).
+(iii) Man wende die Dimensionsformel für lineare Abbildungen auf ϕ an und
+folgere die Dimensionsformel für lineare Unterräume von V
+dimK U + dimK U  = dimK (U + U  ) + dimK (U ∩ U  ).
+7. Für K-Vektorräume V, V  bestimme man dimK HomK (V, V  ), also die Dimension
+des Vektorraums aller K-linearen Abbildungen von V nach V  .
+f
+
+g
+
+- V2
+- V3 K-lineare Abbildungen zwischen endlich-dimensio8. Es seien V1
+nalen K-Vektorräumen. Man zeige (AT 307):
+
+rg f + rg g ≤ rg(g ◦ f ) + dim V2
+
+2.2 Quotientenvektorräume
+
+65
+
+2.2 Quotientenvektorräume
+Neben den linearen Unterräumen von Vektorräumen V , also den Untervektorräumen im Sinne von 1.4/2, wollen wir in diesem Abschnitt auch so genannte aﬃne Unterräume von V betrachten. Diese entstehen im Wesentlichen aus
+den linearen Unterräumen durch Translation (oder Parallelverschiebung) um
+Vektoren a ∈ V .
+Deﬁnition 1. Es sei V ein K-Vektorraum und A ⊂ V eine Teilmenge. Man
+bezeichnet A als aﬃnen Unterraum von V , wenn A leer ist, oder wenn es ein
+Element a ∈ V und einen linearen Unterraum U ⊂ V gibt mit
+A = a + U := {a + u ; u ∈ U }.
+In der Situation der Deﬁnition ergibt sich für a ∈ U insbesondere 0 ∈ a + U ,
+und man sieht, dass A = a+U in diesem Fall kein linearer Unterraum von V sein
+kann. Ziel dieses Abschnittes ist es zu zeigen, dass die Menge aller aﬃnen Unterräume des Typs a + U , a ∈ V , in nahe liegender Weise einen K-Vektorraum
+bildet. Wir werden diesen Vektorraum mit V /U (man lese V modulo U ) bezeichnen und zeigen, dass die Zuordnung a - a + U eine surjektive K-lineare
+- V /U deﬁniert, welche U als Kern besitzt.
+Abbildung V
+Um das Problem etwas weiter zu verdeutlichen, wollen wir zunächst einmal
+- V  mit ker f = U
+die Existenz einer surjektiven K-linearen Abbildung f : V
+
+
+−1 
+als gegeben annehmen. Für a ∈ V nennt man f (a ) die Faser von f über a .
+
+============================================================
+Aufgaben
+1. Man betrachte folgende Mengen M mit der jeweils angegebenen Relation ∼ und
+entscheide, ob es sich um eine Äquivalenzrelation handelt. Falls möglich gebe man
+die Äquivalenzklassen an.
+(i) M = R, a ∼ b :⇐⇒ |a| = |b|
+(ii) M = R, a ∼ b :⇐⇒ |a − b| < 1
+(iii) M = Z, a ∼ b :⇐⇒ a − b wird von p geteilt (d. h. es existiert eine Zerlegung
+a − b = c · p mit einem c ∈ Z), wobei p eine fest vorgegebene ganze Zahl ist.
+2. Es seien V, V  Vektorräume über einem Körper K und A ⊂ V sowie A ⊂ V 
+aﬃne Unterräume. Man zeige:
+- V  ist f (A) ein aﬃner Unterraum
+(i) Für eine lineare Abbildung f : V
+
+−1
+
+von V und f (A ) ein aﬃner Unterraum von V .
+
+(ii) Für V = V  sind A + A = {a + a ; a ∈ A, a ∈ A } und A ∩ A aﬃne
+Unterräume von V .
+(iii) Es ist A × A ein aﬃner Unterraum von V × V  , wobei man V × V  mit
+komponentenweiser Addition und skalarer Multiplikation als K-Vektorraum
+auffasse.
+3. Es seien A, A aﬃne Unterräume eines K-Vektorraums V . Man zeige, A ∪ A ist
+genau dann ein aﬃner Unterraum von V , wenn A ⊂ A oder A ⊂ A gilt.
+4. Es sei V ein K-Vektorraum und A ⊂ V eine Teilmenge. Man zeige, dass es eine
+kleinste Teilmenge A ⊂ V mit A ⊂ A gibt, so dass die durch
+a ∼ b :⇐⇒ a − b ∈ A
+deﬁnierte Relation eine Äquivalenzrelation auf V deﬁniert. Man bestimme A
+unter der Voraussetzung, dass A abgeschlossen unter der skalaren Multiplikation
+ist, dass also aus α ∈ K, a ∈ A stets αa ∈ A folgt. (AT 308)
+5. Für eine Matrix (λij )i=1,...,m mit Koeﬃzienten aus einem Körper K und für Elej=1,...,n
+
+mente δ1 , . . . , δm ∈ K zeige man, dass durch
+
+
+n
+
+n
+λij αj = δi , i = 1, . . . , m
+A = (α1 , . . . , αn ) ∈ K ;
+j=1
+
+ein aﬃner Unterraum im K n erklärt wird. Ist jeder aﬃne Unterraum des K n
+von dieser Bauart? (Hinweis: Man vermeide “unnötiges Rechnen”, indem man
+geeignete lineare Abbildungen betrachtet. Man beginne mit dem Fall m = 1.)
+6. Für Vektoren a0 , . . . , ar eines K-Vektorraums V betrachte man den von den ai
+erzeugten aﬃnen Unterraum A ⊂ V sowie den von den ai erzeugten linearen
+Unterraum U ⊂ V . Man zeige A ⊂ U und weiter:
+
+falls 0 ∈ A
+dimK U
+dimK A =
+dimK U − 1 falls 0 ∈ A
+
+74
+
+2. Lineare Abbildungen
+
+- V  zwischen K-Vektorräumen heiße aﬃn, wenn es ein
+7. Eine Abbildung f : V
+Element x0 ∈ V  gibt, so dass die Abbildung
+
+V
+
+- V ,
+
+- f (a) − x0 ,
+
+a
+
+- V  ist genau dann aﬃn, wenn
+K-linear ist. Man zeige: Eine Abbildung f : V
+für jeweils
+endlich viele Vektoren a0 , . . . , ar ∈ V und Elemente α0 , . . . , αr ∈ K
+
+mit ri=0 αi = 1 stets
+ 
+
+r
+r
+αi ai =
+αi f (ai )
+f
+i=0
+
+i=0
+
+gilt.
+8. (1. Isomorphiesatz ) Es seien U, U  lineare Unterräume eines K-Vektorraums V .
+- (U + U  )/U  besitzt
+Man zeige: Die kanonische Abbildung U ⊂ - U + U 
+U ∩ U  als Kern und induziert einen Isomorphismus
+U/(U ∩ U  )
+
+∼- (U + U  )/U  .
+
+(AT 310)
+9. (2. Isomorphiesatz ) Es seien V ein K-Vektorraum und U ⊂ U  ⊂ V lineare
+Unterräume. Man zeige:
+- V /U besitzt U als Kern und
+(i) Die kanonische Abbildung U  ⊂ - V
+induziert einen Monomorphismus U  /U ⊂ - V /U . Folglich lässt sich U  /U
+mit seinem Bild in V /U identiﬁzieren und somit als linearer Unterraum von
+V /U auffassen.
+- V /U  faktorisiert über V /U , d. h. lässt sich als Kom(ii) Die Projektion V
+π
+
+f
+
+- V /U
+
+============================================================
+Aufgaben
+1. Man prüfe, ob die folgenden Linearformen ϕi : R5
+System in (R5 )∗ bilden:
+
+- R ein linear unabhängiges
+
+(i) ϕ1 : (α1 , . . . , α5 )
+ϕ2 : (α1 , . . . , α5 )
+ϕ3 : (α1 , . . . , α5 )
+
+-
+
+(ii) ϕ1 : (α1 , . . . , α5 )
+ϕ2 : (α1 , . . . , α5 )
+ϕ3 : (α1 , . . . , α5 )
+ϕ4 : (α1 , . . . , α5 )
+
+α1 + 7α2 + 7α3 + 7α4 + α5
+α1 + 2α2 + 3α3 + 4α4 + 5α5
+- 12α1 + 7α2 + 13α3 + 8α4 + 9α5
+- 10α1 − 2α2 + 3α3 − 3α4 + 3α5
+
+α1 + α2 + α3 + α4 + α5
+α1 + 2α2 + 3α3 + 4α4 + 5α5
+α1 − α2
+
+2. Für einen Körper K und ein n ∈ N betrachte man K n als K-Vektorraum. Es sei
+pi : K n - K, i = 1, . . . , n, jeweils die Projektion auf die i-te Koordinate. Man
+zeige, dass p1 , . . . , pn eine Basis des Dualraums (K n )∗ bilden, und zwar die duale
+Basis zur kanonischen Basis e1 , . . . , en ∈ K n , bestehend aus den Einheitsvektoren
+ei = (δ1i , . . . , δni ).
+Im Falle K = R und n = 4 ﬁxiere man
+(1, 0, 0, 0),
+
+(1, 1, 0, 0),
+
+(1, 1, 1, 0),
+
+(1, 1, 1, 1)
+
+als Basis von R4 und bestimme die hierzu duale Basis von (R4 )∗ , indem man
+deren Elemente als Linearkombinationen der pi angibt. (AT 312)
+3. Es seien V, W K-Vektorräume. Man zeige, dass die Abbildung
+HomK (V, W )
+
+- HomK (W ∗ , V ∗ ),
+
+f
+
+- f ∗,
+
+K-linear ist, was bedeutet, dass für Elemente α ∈ K und K-lineare Abbildungen
+- W stets (f + g)∗ = f ∗ + g ∗ sowie (αf )∗ = α · f ∗ gilt.
+f, g : V
+
+82
+
+2. Lineare Abbildungen
+
+4. Man betrachte einen K-Vektorraum V und zu einem Element a ∈ V das induzierte Element a∗ ∈ V ∗∗ , welches deﬁniert ist durch
+a∗ : V ∗ - K,
+ϕ - ϕ(a).
+Man zeige (AT 313):
+- HomK (K, V ), welche einem Element a ∈ V die
+(i) Die Abbildung ι : V
+Abbildung α - α · a zuordnet, ist ein Isomorphismus von K-Vektorräumen.
+(ii) Man identiﬁziere V unter ι mit HomK (K, V ) und entsprechend K als
+K-Vektorraum mit seinem Dualraum HomK (K, K). Dann ist für a ∈ V das
+Element a∗ ∈ V ∗∗ zu interpretieren als die duale Abbildung zu a = ι(a).
+5. Es sei V ein endlich-dimensionaler K-Vektorraum und V ∗ sein Dualraum. Für
+lineare Unterräume U1 ⊂ V und U2 ⊂ V ∗ setze man
+
+
+U1⊥ = ϕ ∈ V ∗ ; ϕ(U1 ) = 0 ,
+
+
+U2⊥ = a ∈ V ; ϕ(a) = 0 für alle ϕ ∈ U2 .
+Man zeige für lineare Unterräume U, U  ⊂ V bzw. U, U  ⊂ V ∗ :
+
+(i) (U + U  )⊥ = U ⊥ ∩ U ⊥
+(ii) (U ⊥ )⊥ = U
+(iii) (U ∩ U  )⊥ = U ⊥ + U ⊥
+(iv) dimK U + dimK U ⊥ = dimK V
+- V  eine K-lineare Abbildung zwischen K-Vektorräumen und
+6. Es sei f : V
+
+∗
+∗
+∗
+V die zugehörige duale Abbildung. Man konstruiere auf kanonische
+f :V
+Weise einen Isomorphismus
+coker f ∗ ∼- (ker f )∗ ,
+
+wobei man mit coker f ∗ den Cokern von f ∗ , d. h. den Quotienten V ∗ / im f ∗
+bezeichnet. (AT 314)
+f
+
+g
+
+- V
+- V
+- V 
+- 0 eine kurze exakte Sequenz von
+7. Es sei 0
+K-Vektorräumen. Man zeige, dass eine solche Sequenz stets spaltet, d. h. dass
+es eine K-lineare Abbildung g̃ : V  - V mit g ◦ g̃ = idV  gibt. Die Wahl einer
+solchen Abbildung g̃ hat folgende Konsequenzen:
+
+(i) g̃ ist injektiv, und es gilt V = ker g ⊕ im g̃ bzw. V = V  ⊕ V  , wenn wir
+
+============================================================
+Aufgaben
+1. Man berechne die Produkte AB und BA für die Matrizen
+
+
+
+
+2 0
+1 2
+∈ R2×2 .
+, B=
+A=
+1 1
+3 −1
+2. Man wähle in den angegebenen K-Vektorräumen V eine kanonische Basis X und
+- V jeweils die zugehörige
+bestimme zu den linearen Abbildungen f : V
+Matrix Af,X,X .
+(i) V = R2 , K = R, f Drehung um 90◦ im mathematisch positiven Sinne.
+(ii) V = R2 , K = R, f Spiegelung an der Geraden y = x.
+√
+√
+(iii) V = Q 2 , K = Q, f Multiplikation mit α + β 2, wobei α, β ∈ Q.
+3. Es sei K ein Körper. Man zeige, dass die Abbildung
+
+
+1 x
+- K 2×2 ,
+f: K
+x 0 1
+injektiv ist und für x, y ∈ K die Beziehung f (x + y) = f (x) · f (y) erfüllt.
+- W eine K-lineare Abbildung zwischen endlich-dimensionalen
+4. Es sei f : V
+K-Vektorräumen mit rg f = r. Man zeige: Es existieren Basen X von V und Y
+von W , so dass die zu f gehörige Matrix Af,X,Y die folgende Gestalt besitzt:
+
+
+Er 0
+Af,X,Y =
+0 0
+
+Dabei bezeichnet Er die (r × r)-Einheitsmatrix, sowie 0 jeweils geeignete Nullmatrizen. (AT 314)
+5. Für m1 , m2 , n1 , n2 ∈ N − {0} betrachte man Matrizen
+A ∈ K m1 ×n1 ,
+und zeige
+
+
+
+B ∈ K m1 ×n2 ,
+
+C ∈ K m2 ×n1 ,
+
+E ∈ K n1 ×r ,
+
+F ∈ K n2 ×r
+
+A B
+C D
+
+D ∈ K m2 ×n2 ,
+
+
+  
+AE + BF
+E
+,
+=
+CE + DF
+F
+
+wobei man diese Gleichung in nahe liegender Weise als Gleichung zwischen Matrizen in K (m1 +m2 )×r auffasse.
+
+3.2 Das Gauß’sche Eliminationsverfahren und der Rang einer Matrix
+6. Es sei V ein endlich-dimensionaler K-Vektorraum und f : V
+morphismus. Man zeige:
+
+97
+
+- V ein Endo-
+
+(i) Es existiert genau dann ein nicht-trivialer linearer Unterraum
+U⊂ V mit
+
+ ∗
+f (U ) ⊂ U , wenn es in V eine Basis X gibt mit Af,X,X =
+.
+0 
+(ii) Es existieren genau dann nicht-triviale lineare Unterräume U1 , U2 ⊂ V mit
+V = U1 ⊕ U2 und
+ f (Ui ) ⊂ Ui für i = 1, 2, wenn es in V eine Basis X gibt
+ 0
+.
+mit Af,X,X =
+0 
+Dabei bezeichnen die Symbole 0 jeweils eine Nullmatrix geeigneten Typs,  nichtleere quadratische Matrizen, sowie ∗ eine geeignete rechteckige Matrix, jeweils mit
+(unspeziﬁzierten) Koeﬃzienten aus K.
+7. Es sei V ein nicht-trivialer K-Vektorraum mit Basis X und f : V
+Endomorphismus, so dass gilt:
+⎞
+⎛
+0 1 1 1 ... 1
+⎜0 0 1 1 . . . 1⎟
+⎜
+⎟
+⎜0 0 0 1 . . . 1⎟
+⎟
+Af,X,X = ⎜
+⎜. . . . . . . .⎟
+⎜
+⎟
+⎝0 0 0 0 . . . 1⎠
+
+============================================================
+Aufgaben
+1. Man bringe die Matrix
+⎛
+
+1
+⎜2
+⎜
+A=⎝
+1
+2
+
+2
+5
+4
+5
+
+1
+4
+6
+6
+
+2
+5
+6
+9
+
+⎞
+1 2
+4 5⎟
+⎟ ∈ R4×6
+6 6⎠
+7 11
+
+auf Zeilenstufenform.
+2. Man berechne den Zeilenrang der Matrix
+⎞
+⎛
+1 1 3 2
+A = ⎝1 1 2 3⎠ ∈ K 3×4 ,
+1 1 0 0
+jeweils für die Körper K = Q und K = F5 ; dabei ist F5 der Körper mit 5
+Elementen aus Abschnitt 1.3, Aufgabe 3. (AT 318)
+3. Man prüfe, ob das System der folgenden Vektoren ∈ R5 linear unabhängig ist:
+(5, 4, 3, 2, 1),
+
+(1, 2, 3, 4, 5),
+
+(2, 2, 2, 2, 1),
+
+(1, 0, 0, 1, 1),
+
+(1, 0, 1, 0, 1)
+
+4. Es sei U ⊂ R4 der lineare Unterraum, der von den Vektoren
+(1, 2, 1, 2),
+
+(2, 5, 4, 5),
+
+(1, 4, 6, 6),
+
+(2, 5, 6, 9),
+
+(2, 6, 7, 8),
+
+(1, 1, 0, 3)
+
+erzeugt wird. Man berechne dimR U und gebe eine Basis von U an.
+5. Es seien in R5 die folgenden linearen Unterräume gegeben:
+
+
+U = (1, 0, 1, 0, 1), (2, 3, 4, 1, 2), (0, 3, 2, 1, 0)
+
+
+U  = (1, −1, 1, 0, 2), (1, 3, 3, 1, 1), (1, 2, 3, 1, 2)
+Man berechne dimR U und dimR U  und zeige U ⊂ U  . (AT 319)
+6. Man betrachte in R6 die linearen Unterräume
+
+
+U = (1, 1, 1, 0, 1, 1), (2, 3, 4, 0, 2, 1), (0, 3, 2, 1, 1, 1) ,
+
+
+U  = (2, 6, 6, 2, 2, 1), (0, 9, 4, 3, 0, 1), (1, 2, 3, 1, 2, 1)
+und berechne dimR (U ∩ U  ).
+
+3.3 Matrizenringe und invertierbare Matrizen
+
+107
+
+7. Man betrachte die Linearformen
+f1 : R5
+
+- R,
+
+(α1 , . . . , α5 )
+
+- (α2 + α3 + α4 + α5 )
+
+5
+
+f2 : R
+
+- R,
+
+(α1 , . . . , α5 )
+
+- (α1 + 2α2 − α3 − α4 )
+
+5
+
+f3 : R
+
+============================================================
+Aufgaben
+1. Es sei X eine Menge und R ein Ring mit 1. Man zeige, dass die Menge Abb(X, R)
+- R unter der gewöhnlichen Addition bzw. Multiplikaaller Abbildungen X
+tion R-wertiger Funktionen einen Ring bildet. Man beschreibe die Einheitengruppe dieses Ringes.
+2. Man gebe einen K-Vektorraum V an, zu dem es Nichteinheiten f, g ∈ EndK (V )
+mit f ◦ g = idV gibt.
+- U ein Endomorphismus eines endlich-dimensionalen K-Vektor3. Es sei f : U
+raums. Dann ist äquivalent: (AT 321)
+
+(i) rg f < dimK U .
+(ii) f ist ein Links-Nullteiler in EndK (V ), d. h. es existiert g ∈ EndK (V ), g = 0,
+mit f ◦ g = 0.
+(iii) f ist ein Rechts-Nullteiler in EndK (V ), d. h. es existiert g ∈ EndK (V ),
+g = 0, mit g ◦ f = 0.
+Insbesondere ist ein Links-Nullteiler in EndK (V ) auch Rechts-Nullteiler und umgekehrt. Entsprechendes gilt im Matrizenring K n×n .
+4. Man prüfe folgende Matrizen auf Invertierbarkeit und gebe gegebenenfalls die
+inverse Matrix an:
+⎛
+⎞
+⎛
+⎞
+1 2 3 2 4
+1 1 1 2 0
+⎜1 0 2 1 0 ⎟
+⎜1 1 2 2 4⎟
+⎜
+⎟
+⎜
+⎟
+⎜1 3 4 3 7⎟ , ⎜1 1 1 2 1⎟ ∈ R5×5
+⎜
+⎟
+⎜
+⎟
+⎝2 3 5 3 8⎠
+⎝0 1 2 1 0 ⎠
+0 0 1 0 1
+1 1 1 2 0
+5. Falls möglich schreibe man die folgenden Matrizen als Produkt von Elementarmatrizen:
+⎛
+⎛
+⎞
+⎞
+1 1 1 1
+1 0 0 1
+⎜1 1 0 3⎟
+⎜0 1 1 1⎟
+4×4
+⎜
+⎜
+⎟
+⎟
+⎝1 1 1 4⎠ , ⎝0 0 1 1⎠ ∈ R
+0 0 0 1
+1 0 1 2
+6. Für A ∈ Gl(n, K) zeige man (A−1 )t = (At )−1 .
+7. Für m, r, s ∈ N − {0} betrachte man Matrizen
+A ∈ K m×m ,
+mit
+
+B ∈ K m×s ,
+
+rg
+
+A B
+C D
+
+C ∈ K r×m ,
+
+D ∈ K r×s
+
+
+= m,
+
+wobei A invertierbar sei. Man zeige D = C · A−1 · B. (AT 323)
+
+114
+
+3. Matrizen
+
+3.4 Basiswechsel
+Wir haben gesehen, dass man K-lineare Abbildungen zwischen Vektorräumen
+bei Fixierung von Basen durch Matrizen beschreiben kann. In diesem Abschnitt
+soll insbesondere untersucht werden, wie sich die beschreibende Matrix ändert,
+wenn man zu anderen Basen übergeht. Wir beginnen mit einer Charakterisierung von Basen.
+Bemerkung 1. Es sei
+V ein K-Vektorraum mit einer Basis X = (x1 , . . . , xn ).
+Zu n Elementen yj = ni=1 αij xi ∈ V , j = 1, . . . , n, mit Koeﬃzienten αij ∈ K
+betrachte man die Matrix A = (αij )i,j ∈ K n×n , also die Matrix Af,X,X der durch
+- yj erklärten K-linearen Abbildung f : V
+- V . Dann ist äquivalent:
+xj
+(i) Y = (y1 , . . . , yn ) ist eine Basis von V .
+(ii) rg A = n.
+(iii) A ∈ Gl(n, K), d. h. A ist invertierbar.
+Beweis. Ist Y eine Basis von V , so ist f ein Isomorphismus, und es folgt mit
+3.2/2 rg A = rg f = dimK V = n. Gilt weiter rg A = n, so hat man A ∈ Gl(n, K)
+nach 3.3/7. Aus letzter Bedingung wiederum ergibt sich mit 3.3/6, dass f ein
+Isomorphismus ist, und folglich, dass Y eine Basis ist.
+
+Ist Y in der Situation von Bemerkung 1 eine Basis von V , so bezeichnen wir
+A = (αij )i,j als Matrix eines Basiswechsels. Man kann dann, und dies werden
+wir zur Präzisierung der Art des Basiswechsels stets so handhaben, A auch als
+- V bezüglich der Basen Y und
+Matrix zur identischen Abbildung id : V
+X interpretieren, also A = Aid,Y,X . Insbesondere ergibt sich aus Bemerkung 1,
+dass sich bei ﬁxierter Basis X von V jede Matrix A ∈ Gl(n, K) als Basiswechselmatrix der Form Aid,Y,X mit einer geeigneten Basis Y von V interpretieren
+lässt. Aus der Gleichung
+Aid,Y,X · Aid,X,Y = Aid,X,X = 1,
+vgl. 3.1/9, lesen wir ab:
+
+============================================================
+Aufgaben
+1. Man zeige, dass die folgenden Systeme von Vektoren
+X = (1, 1, 1, 2, 0), (1, 0, 2, 1, 0), (1, 1, 1, 2, 1), (1, 1, 2, 1, 0), (0, 1, 1, 2, 0) ,
+Y = (1, 2, 3, 4, 4), (1, 1, 2, 3, 4), (1, 3, 4, 6, 7), (2, 3, 5, 6, 8), (0, 0, 1, 1, 1)
+jeweils eine Basis von R5 bilden. Wie lauten die Basiswechselmatrizen Aid,X,Y
+und Aid,Y,X ? (AT 324)
+2. Es sei V ein K-Vektorraum endlicher Dimension n > 0. Man beschreibe alle
+Basiswechselmatrizen A ∈ K n×n , welche eine gegebene Basis X von V , abgesehen
+von der Reihenfolge der Basisvektoren, wieder in sich selbst überführen.
+3. Es sei V ein K-Vektorraum endlicher Dimension n > 0. Für gegebene Matrizen
+A, B ∈ K n×n beweise man die Äquivalenz folgender Bedingungen:
+(i) Es existiert eine Matrix S ∈ Gl(n, K) mit B = S −1 AS.
+(ii) Es existieren f ∈ EndK (V ) und Basen X, Y von V mit Af,X,X = A und
+Af,Y,Y = B.
+4. Für Matrizen A, B ∈ K m×n schreibe man A ∼ B, falls es S ∈ Gl(m, K) und
+T ∈ Gl(n, K) gibt mit B = SAT . Man zeige, dass die Relation “ ∼ ” eine
+Äquivalenzrelation ist, beschreibe die zugehörigen Äquivalenzklassen und gebe
+insbesondere deren Anzahl an. (AT 328)
+5. Es sei V = 0 ein endlich-dimensionaler K-Vektorraum mit den Basen X, Y und
+V ∗ sein Dualraum mit den dualen Basen X ∗ , Y ∗ . Für die Basiswechselmatrizen
+A = Aid,X,Y und Aid,X ∗ ,Y ∗ gilt dann Aid,X ∗ ,Y ∗ = (A−1 )t .
+
+3.5 Lineare Gleichungssysteme
+Für eine Matrix A = (αij )i,j ∈ K m×n und einen Vektor b = (b1 , . . . , bm )t ∈ K m ,
+den wir als Spaltenvektor auffassen wollen, nennt man
+α11 x1 + . . . + α1n xn = b1
+α21 x1 + . . . + α2n xn = b2
+...
+αm1 x1 + . . . + αmn xn = bm
+oder in Matrizenschreibweise
+
+118
+
+3. Matrizen
+
+A·x=b
+ein lineares Gleichungssystem mit Koeﬃzienten αij ∈ K und den “Unbekannten” x1 , . . . , xn , bzw. x = (x1 , . . . , xn )t . Genauer versteht man hierunter das
+Problem, alle x ∈ K n zu bestimmen, die die Gleichung A · x = b erfüllen. Im
+Falle b = 0 heißt das Gleichungssystem homogen, ansonsten inhomogen. Wir
+wollen eine spezielle Bezeichnung für den Raum der Lösungen eines linearen
+Gleichungssystems einführen.
+Deﬁnition 1. Für eine Matrix A ∈ K m×n und einen Spaltenvektor b ∈ K m
+bezeichnen wir die Menge
+
+
+MA,b = x ∈ K n ; A · x = b
+als den Lösungsraum des linearen Gleichungssystems A · x = b.
+Wir können sofort eine triviale, aber sehr wichtige Feststellung treﬀen, die
+Informationen über die Struktur solcher Lösungsräume liefert:
+Bemerkung 2. Zu einem linearen Gleichungssystem A · x = b mit A ∈ K m×n ,
+- K m, a
+- A · a.
+b ∈ K m betrachte man die K-lineare Abbildung f : K n
+Dann gilt
+MA,b = f −1 (b).
+Der Lösungsraum des Gleichungssystems ist daher ein aﬃner Unterraum von
+K n ; vgl. 2.2/11.
+Für b = 0 folgt insbesondere MA,0 = ker f . In diesem Falle ist der Lösungsraum sogar ein linearer Unterraum von K n .
+Wir wollen zunächst homogene lineare Gleichungssysteme, also lineare Gleichungssysteme des Typs A · x = 0 genauer studieren. Der Lösungsraum MA,0 ist
+dann ein linearer Unterraum von K n , enthält stets die triviale Lösung 0 ∈ K n
+und ist folglich nicht leer.
+Satz 3. Für A ∈ K m×n ist der Lösungsraum MA,0 des homogenen linearen
+Gleichungssystems A · x = 0 ein linearer Unterraum von K n mit Dimension
+dimK (MA,0 ) = n − rg A.
+- K m, a
+- A · a, besitzt MA,0 als
+Beweis. Die lineare Abbildung f : K n
+Kern, und die Dimensionsformel 2.1/10 liefert n = dimK (ker f ) + rg f , also
+
+dimK (MA,0 ) = n − rg A.
+
+Lemma 4. Für A ∈ K m×n und S ∈ Gl(m, K) haben die linearen Gleichungssysteme A · x = 0 und (S · A) · x = 0 dieselben Lösungen, d. h. MA,0 = MSA,0 .
+
+3.5 Lineare Gleichungssysteme
+
+119
+
+Beweis. Gilt x ∈ MA,0 , also A · x = 0, so folgt mittels Multiplikation mit S
+von links S · A · x = 0, also x ∈ MSA,0 . Umgekehrt, hat man x ∈ MSA,0 , also
+S · A · x = 0, so ergibt sich durch Multiplikation mit S −1 von links A · x = 0,
+
+also x ∈ MA,0 .
+Die Aussage des Lemmas ist von besonderem Nutzen, wenn man ein konkret gegebenes homogenes lineares Gleichungssystem der Form A · x = 0 explizit lösen möchte. Man kann nämlich das Gauß’sche Eliminationsverfahren
+anwenden und A gemäß 3.2/4 mittels elementarer Zeilenumformungen auf Zeilenstufenform bringen. Da solche Umformungen auch als Multiplikation von
+links mit Elementarmatrizen, also invertierbaren Matrizen, interpretiert werden können, ändert sich der Lösungsraum des betrachteten homogenen linearen
+Gleichungssystems dabei nicht. Man darf daher ohne Beschränkung der Allgemeinheit annehmen, dass A Zeilenstufenform besitzt. Um unsere Bezeichnungen
+übersichtlich zu gestalten, wollen wir von A zu einer weiteren Matrix A in Zeilenstufenform übergehen, bei der die einzelnen Stufen auf der Hauptdiagonalen
+liegen, d. h. zu einer Matrix
+⎞
+⎛
+α11 . . . . . . . . . . . . . . . . . . . . . . α1n
+⎜
+α22 . . . . . . . . . . . . . . . . . α2n ⎟
+⎟
+⎜
+⎟
+⎜
+...
+⎟
+⎜
+⎟
+⎜
+...
+⎟
+A = ⎜
+⎟
+⎜
+0
+α
+.
+
+============================================================
+Aufgaben
+1. Für eine Matrix und Vektoren
+⎛
+⎞
+1 1 1 1 1
+⎜1 0 1 0 1⎟
+4×5
+⎟
+A=⎜
+⎝2 3 4 5 6⎠ ∈ R ,
+0 2 2 4 4
+
+⎛ ⎞
+1
+⎜1⎟
+⎜
+b=⎝ ⎟
+∈ R4 ,
+1⎠
+1
+
+⎞
+1
+⎜1⎟
+4
+⎟
+b = ⎜
+⎝ 1 ⎠∈R
+−1
+
+bestimme man alle Lösungen
+(i) des homogenen linearen Gleichungssystems A · x = 0,
+(ii) des inhomogenen linearen Gleichungssystems A · x = b,
+(iii) des inhomogenen linearen Gleichungssystems A · x = b .
+
+⎛
+
+3.5 Lineare Gleichungssysteme
+2. Für reelle Matrizen
+⎛
+⎞
+1 1 1
+⎜1 2 3 ⎟
+⎟
+A=⎜
+⎝1 4 9 ⎠ ,
+1 8 27
+
+⎛
+
+1
+⎜1
+B=⎜
+⎝1
+1
+
+⎞
+1 1 1
+2 3 4⎟
+⎟,
+4 9 16⎠
+8 27 64
+
+⎛
+1
+⎜1
+C=⎜
+⎝1
+1
+
+127
+
+⎞
+1 1 1
+1
+2 3 4
+5 ⎟
+⎟
+4 9 16 25 ⎠
+8 27 64 125
+
+und Vektoren b ∈ R4 untersuche man die linearen Gleichungssysteme A · x = b,
+B · x = b und C · x = b auf universelle bzw. höchstens eindeutige Lösbarkeit in
+x ∈ R3 , bzw. x ∈ R4 , bzw. x ∈ R5 . Sind diese Systeme speziell für b = (1, 0, 0, 0)t
+lösbar?
+3. Man zeige, dass jeder aﬃne Unterraum in K n Lösungsraum eines geeigneten
+linearen Gleichungssystems mit Koeﬃzienten aus K ist.
+- W eine R-lineare Abbildung, die bezüglich geeigneter Basen X
+4. Es sei f : V
+von V und Y von W durch die Matrix
+⎛
+⎞
+1 1 2 4 8
+⎜1 2 1 2 1⎟
+4×5
+⎟
+Af,X,Y = ⎜
+⎝2 2 2 2 1⎠ ∈ R
+1 2 2 2 2
+
+gegeben sei. Man bestimme eine Basis von ker f . (AT 329)
+5. Man betrachte in R6 die linearen Unterräume
+
+
+U = (1, 1, 1, 0, 1, 1), (2, 3, 4, 0, 2, 1), (0, 3, 2, 1, 1, 1) ,
+
+
+U  = (2, 6, 6, 2, 2, 1), (0, 9, 4, 3, 0, 1), (1, 2, 3, 1, 2, 1)
+und bestimme U ∩ U  durch Angabe einer Basis.
+6. Sei A = (a1 , . . . , an ) ∈ K m×n eine Matrix mit den Spalten a1 , . . . , an ∈ K m , seien
+
+============================================================
+Aufgaben
+1. Man bestimme das Signum der folgenden Permutationen:
+
+
+
+
+1 2 3 4 5 6 7 8
+1 2 3 4 5
+∈ S8
+∈ S5 ,
+2 3 1 5 6 8 4 7
+5 4 3 2 1
+2. Eine Permutation π ∈ Sn heißt ein r-Zyklus, wenn es paarweise verschiedene
+Elemente a1 , . . . , ar ∈ {1, . . . , n} gibt mit
+π(ai ) = ai+1 für i = 1, . . . , r − 1,
+π(ar ) = a1 ,
+
+4.2 Determinantenfunktionen
+
+137
+
+und π alle übrigen Elemente von {1, . . . , n} fest lässt. Man bestimme sgn π für
+einen r-Zyklus π ∈ Sn . (AT 331)
+3. Man zeige, dass jedes Element π ∈ Sn endliche Ordnung besitzt, d. h. dass es
+ein r ∈ N − {0} gibt mit π r = 1.
+4. Man zeige: Ist N ⊂ Sn ein Normalteiler, der eine Transposition enthält, so gilt
+bereits N = Sn . (AT 332)
+5. Man bestimme die Anzahl der Elemente der alternierenden Gruppe An .
+6. Man zeige für eine Gruppe G und eine Untergruppe N ⊂ G, dass N bereits dann
+ein Normalteiler in G ist, wenn gN ⊂ N g für alle g ∈ G gilt.
+7. Für eine Gruppe G bezeichne S(G) die Menge aller bijektiven Abbildungen von
+G nach G. Man zeige:
+(i) S(G) ist eine Gruppe unter der Komposition von Abbildungen.
+(ii) Es existiert ein injektiver Gruppenhomomorphismus G
+
+- S(G).
+
+4.2 Determinantenfunktionen
+In diesem Abschnitt ﬁxieren wir einen K-Vektorraum V endlicher Dimension
+- K, sozusagen K-wertige Funktion und betrachten Abbildungen Δ : V n
+nen von n Argumenten aus V , wobei V n im Falle n = 0 nur aus dem leeren
+Tupel besteht. Eine solche Abbildung heißt multilinear, wenn sie linear in jedem Argument ist. Dabei nennt man Δ linear im i-ten Argument, wenn für
+a1 , . . . , an , ai ∈ V und α, α ∈ K stets
+Δ(a1 , . . . , ai−1 , αai + α ai , ai+1 , . . . an )
+= α · Δ(a1 , . . . , ai−1 , ai , ai+1 , . . . an )
++ α · Δ(a1 , . . . , ai−1 , ai , ai+1 , . . . an )
+gilt. Weiter heißt Δ alternierend, wenn Δ(a1 , . . . , an ) verschwindet, sobald zwei
+der Vektoren a1 , . . . , an übereinstimmen.
+Deﬁnition 1. Es sei V ein K-Vektorraum endlicher Dimension n. Eine
+Determinantenfunktion auf V ist eine alternierende multilineare Abbildung
+- K. Man bezeichnet Δ als nicht-trivial, wenn Δ nicht die NullΔ: V n
+abbildung ist.
+Ähnlich wie K-lineare Abbildungen kann man Determinantenfunktionen
+addieren oder mit Skalaren aus K multiplizieren, um neue solche Funktionen zu erhalten. Die Determinantenfunktionen auf V bilden folglich einen
+K-Vektorraum, und wir werden im Folgenden sehen, dass dessen Dimension
+1 ist, unabhängig von der Dimension von V . Doch zunächst wollen wir einige
+elementare Eigenschaften von Determinantenfunktionen angeben.
+
+138
+
+4. Determinanten
+
+Bemerkung 2. Zu einem K-Vektorraum V der Dimension n betrachte man
+- K. Dann ist äquivalent:
+eine multilineare Abbildung Δ : V n
+(i) Δ ist alternierend und damit eine Determinantenfunktion.
+(ii) Für jedes linear abhängige System von Vektoren a1 , . . . , an ∈ V gilt
+Δ(a1 , . . . , an ) = 0.
+Beweis. Es ist nur die Implikation (i)=⇒ (ii) zu zeigen. Seien also a1 , . . . , an
+linear abhängig. Dann lässt sich einer dieser
+Vektoren, etwa a1 , als Linearkombination der restlichen darstellen, also a1 = ni=2 βi ai , und es folgt aus (i) unter
+Benutzung der Multilinearität von Δ
+Δ(a1 , . . . , an ) =
+
+n
+
+
+βi Δ(ai , a2 , . . . , an ) = 0.
+
+i=2
+
+
+Bemerkung 3. Sei Δ eine Determinantenfunktion auf V . Für a1 , . . . , an ∈ V
+gilt dann:
+(i) Δ( . . . ai . . . aj . . . ) = −Δ( . . . aj . . . ai . . . ), d. h. Δ ändert bei
+Vertauschung zweier verschiedener Argumente das Vorzeichen.
+(ii) Δ(aπ(1) , . . . , aπ(n) ) = sgn π · Δ(a1 , . . . , an ) für π ∈ Sn .
+(iii) Δ( . . . ai + αaj . . . aj . . . ) = Δ( . . . ai . . . aj . . . ) für α ∈ K, d. h.
+Δ bleibt invariant, wenn man zum i-ten Argument ein skalares Vielfaches eines
+weiteren Arguments addiert.
+Beweis. Unter Ausnutzung der Eigenschaften einer Determinantenfunktion
+können wir wie folgt rechnen:
+0 = Δ( . . . ai + aj . . . ai + aj . . . )
+= Δ( . . . ai . . . ai + aj . . . ) + Δ( . . . aj . . . ai + aj . . . )
+= Δ( . . . ai . . . ai . . . ) + Δ( . . . ai . . . aj . . . )
++ Δ( . . . aj . . . ai . . . ) + Δ( . . . aj . . . aj . . . )
+= Δ( . . . ai . . . aj . . . ) + Δ( . . . aj . . . ai . . . )
+Dabei mögen die explizit aufgeschriebenen Argumente immer an den Stellen i
+und j stehen, wobei an den übrigen Stellen stets a1 , . . . , ai−1 bzw. ai+1 , . . . , aj−1
+bzw. aj+1 , . . . , an als Argumente einzusetzen sind. Aus der Rechnung folgt dann
+Aussage (i). Weiter ist (ii) eine Folgerung von (i), da jede Permutation nach
+4.1/3 ein Produkt von Transpositionen ist und da man nach 4.1/8 sgn π = (−1)s
+hat, wenn π ein Produkt von s Transpositionen ist. Aussage (iii) schließlich
+ergibt sich aus folgender Rechnung:
+Δ( . . . ai + αaj . . . aj . . . )
+= Δ( . . . ai . . . aj . . . ) + αΔ( . . . aj . . . aj . . . )
+= Δ( . . . ai . . . aj . . . )
+
+
+4.2 Determinantenfunktionen
+
+============================================================
+Aufgaben
+1. Es seien V ein n-dimensionaler K-Vektorraum, U ⊂ V ein r-dimensionaler linearer Unterraum und xr+1 , . . . , xn ein fest gegebenes System von Vektoren in V .
+Für eine Determinantenfunktion Δ : V n - K zeige man, dass sich durch
+ΔU (a1 , . . . , ar ) := Δ(a1 , . . . , ar , xr+1 , . . . , xn )
+eine Determinantenfunktion Δ : U r
+trivial?
+
+- K deﬁnieren lässt. Wann ist ΔU nicht-
+
+- K eine nicht-triviale Determinantenfunktion auf einem n-di2. Es sei Δ : V n
+mensionalen K-Vektorraum V und x1 , . . . , xn−1 ein linear unabhängiges System
+von Vektoren in V . Man zeige: Es existiert ein xn ∈ V mit Δ(x1 , . . . , xn ) = 1,
+wobei die Restklasse von xn in V /x1 , . . . , xn−1  eindeutig bestimmt ist. (AT 333)
+
+3. Für einen n-dimensionalen K-Vektorraum V mit einer Basis X = (x1 , . . . , xn ) betrachte man den K-Vektorraum W aller multilinearen Abbildungen V n - K.
+Man bestimme dimK W und gebe eine Basis von W an.
+
+4.3 Determinanten von Matrizen und Endomorphismen
+Für eine Matrix A = (αij )i,j ∈ K n×n haben wir bereits in 4.2/4 die Determinante durch die Formel
+
+sgn π · απ(1),1 · . . . · απ(n),n
+det(A) =
+π∈Sn
+
+erklärt. Diese Formel ergibt für n = 0 als Determinante der leeren Matrix
+den Wert 1. Im Folgenden wollen wir nun allgemeiner die Determinante von
+Endomorphismen endlich-dimensionaler K-Vektorräume einführen.
+
+142
+
+4. Determinanten
+
+- V ein Endomorphismus eines K-Vektorraums
+Bemerkung 1. Es sei f : V
+V endlicher Dimension n. Weiter sei Δ eine nicht-triviale Determinantenfunktion auf V ; eine solche existiert stets nach 4.2/8. Dann gilt:
+(i) Auf V wird durch
+
+Δf (a1 , . . . , an ) = Δ f (a1 ), . . . , f (an ) ,
+
+a1 , . . . , an ∈ V,
+
+eine Determinantenfunktion Δf deﬁniert.
+(ii) Es existiert ein eindeutig bestimmtes Element αf ∈ K mit Δf = αf · Δ.
+(iii) Ist X = (x1 , . . . , xn ) eine Basis von V , so folgt
+αf = det f (x1 )X , . . . , f (xn )X = det(Af,X,X ),
+wobei f (xi )X der Koordinatenspaltenvektor von f (xi ) bezüglich der Basis X und
+Af,X,X die Matrix von f bezüglich der Basis X sei. Insbesondere erkennt man,
+dass αf unabhängig von der Wahl der Determinantenfunktion Δ ist.
+Beweis. Die Funktion Δf ist oﬀenbar multilinear, da Δ diese Eigenschaft hat
+und f linear ist. Sind weiter a1 , . . . , an linear abhängig, so gilt Gleiches für
+f (a1 ), . . . , f (an ), und es folgt Δf (a1 , . . . , an ) = 0. Folglich ist Δf eine Determinantenfunktion. Nach 4.2/9 gibt es dann eine eindeutig bestimmte Konstante
+αf ∈ K mit Δf = αf Δ. Betrachten wir schließlich eine Basis X = (x1 , . . . , xn )
+von V , so ergibt sich mit 4.2/5
+αf · Δ(x1 , . . . , xn ) = Δf (x1 , . . . , xn ) = Δ f (x1 ), . . . , f (xn )
+= det f (x1 )X , . . . , f (xn )X · Δ(x1 , . . . , xn ),
+wobei Δ(x1 , . . . , xn ) = 0 wegen 4.2/7 und folglich
+αf = det f (x1 )X , . . . , f (xn )X
+
+
+gilt.
+
+- V ein Endomorphismus eines endlich-dimenDeﬁnition 2. Es sei f : V
+sionalen K-Vektorraums V . Dann nennt man det(f ) := αf , wobei αf wie in
+Bemerkung 1 bestimmt ist, die Determinante des Endomorphismus f . Es gilt
+
+det(f ) = det(Af,X,X )
+für jede Matrix Af,X,X , die f bezüglich einer Basis X von V beschreibt. Insbesondere erhält man det(f ) = 1 im Falle V = 0.
+Wir wollen zunächst einige grundlegende Eigenschaften von Determinanten
+herleiten.
+Satz 3. Es sei V ein K-Vektorraum endlicher Dimension n und EndK (V ) der
+Endomorphismenring von V . Dann gilt für f, g ∈ EndK (V ) und α ∈ K:
+
+4.3 Determinanten von Matrizen und Endomorphismen
+
+(i) det(id) = 1 für die Identität id ∈ EndK (V ).
+(ii) det(αf ) = αn · det(f ).
+(iii) det(f ◦ g) = det(f ) · det(g).
+(iv) det(f ) = 0 ⇐⇒ f invertierbar.
+(v) det(f −1 ) = det(f )−1 , falls f invertierbar ist.
+(vi) det(f ∗ ) = det(f ) für die duale Abbildung f ∗ : V ∗
+
+143
+
+- V ∗ zu f .
+
+Bevor wir zum Beweis kommen, formulieren wir die entsprechenden Aussagen auch noch für Determinanten von Matrizen.
+Satz 4. Für A, B ∈ K n×n und α ∈ K gilt:
+(i) det(E) = 1 für die Einheitsmatrix E ∈ K n×n .
+(ii) det(αA) = αn · det(A).
+(iii) det(A · B) = det(A) · det(B).
+(iv) det(A) = 0 ⇐⇒ A invertierbar.
+(v) det(A−1 ) = det(A)−1 , falls A invertierbar ist.
+(vi) det(At ) = det(A) für die transponierte Matrix At zu A.
+Beweis zu den Sätzen 3 und 4. Indem wir zwischen Endomorphismen und zugehörigen Matrizen wechseln, vgl. Abschnitt 3.1 sowie Satz 3.2/9, genügt es,
+alternativ entweder die Aussagen aus Satz 3 oder Satz 4 zu beweisen. Zudem
+ist nur der Fall n = dim V > 0 von Interesse.
+(i) det(E) = 1 haben wir bereits in 4.2/4 gezeigt.
+(ii) Man benutze die Multilinearität von Determinantenfunktionen: Sind
+a1 , . . . , an die Spalten einer Matrix A ∈ K n×n , so folgt
+det(αA) = det(αa1 , . . . , αan ) = αn det(a1 , . . . , an ) = αn det(A).
+(iii) Für diese Aussage ist es günstiger, im Sinne von Determinanten von
+Endomorphismen zu argumentieren. Man wähle eine nicht-triviale Determinantenfunktion Δ auf V sowie eine Basis X = (x1 , . . . , xn ) von V . Dann gilt
+det(f ◦ g) · Δ(x1 , . . . , xn ) = Δ f ◦ g(x1 ), . . . , f ◦ g(xn )
+= det(f ) · Δ g(x1 ), . . . , g(xn )
+= det(f ) · det(g) · Δ(x1 , . . . , xn )
+und damit det(f ◦ g) = det(f ) · det(g) wegen Δ(x1 , . . . , xn ) = 0.
+(iv) Eine Matrix A ∈ K n×n ist genau dann invertierbar, wenn ihr Rang n ist,
+vgl. 3.3/7, d. h. genau dann, wenn die Spalten von A linear unabhängig sind.
+Damit ergibt sich die Aussage als Konsequenz von 4.2/4 und 4.2/7.
+(v) Für A ∈ Gl(n, K) gilt nach (i) und (iii)
+
+============================================================
+Aufgaben
+1. Für A ∈ K n×n mit At = −A und ungeradem n zeige man: Es gilt det(A) = 0
+oder 1 + 1 = 0 in K.
+2. Für Matrizen A ∈ K n×n lasse man folgende Zeilenoperationen zu:
+(i) Vertauschen zweier verschiedener Zeilen und gleichzeitiges Multiplizieren
+einer Zeile mit −1.
+(ii) Multiplizieren einer Zeile mit einer Konstanten α ∈ K ∗ und gleichzeitiges
+Multiplizieren einer weiteren Zeile mit α−1 .
+
+(iii) Addieren eines Vielfachen einer Zeile zu einer anderen.
+Man zeige, dass sich invertierbare Matrizen A ∈ K n×n mittels solcher Zeilenumformungen in Diagonalmatrizen des Typs
+
+4.4 Die Cramer’sche Regel
+⎛
+
+1
+⎜..
+⎜
+⎝0
+0
+
+...
+...
+...
+...
+
+0
+..
+1
+0
+
+149
+
+⎞
+0
+..⎟
+⎟
+0⎠
+d
+
+überführen lassen, wobei d = det(A) gilt.
+3. Sei A = (αij ) ∈ K n×n mit
+
+⎧
+⎪
+⎨1
+αij = 0
+⎪
+⎩
+−1
+
+für i < j
+für i = j
+für i > j
+
+und n gerade. Man zeige det(A) = 1. (AT 333)
+4. Man berechne die Determinante der Matrix
+⎛
+⎞
+2 1 1 ... 1
+⎜1 2 1 . . . 1⎟
+⎜
+⎟
+⎜ 1 1 2 . . . 1⎟ ∈ Rn×n .
+⎜
+⎟
+⎝.. .. .. . . . ..⎠
+1 1 1 ... 2
+- V ein Endomorphis5. Es sei V ein n-dimensionaler K-Vektorraum und f : V
+n−1
+(x) sowie
+mus. Für ein x ∈ V gelte V = x, f (x), . . . , f
+
+f n (x) = αn−1 f n−1 (x) + . . . + α1 f (x) + α0 x
+mit Koeﬃzienten α0 , . . . , αn−1 ∈ K. Man zeige det(f ) = (−1)n+1 α0 . (AT 335)
+6. Es seien α1 , . . . , αn , β1 , . . . , βn ∈ K Konstanten mit αi + βj = 0 für alle i, j. Man
+zeige (Cauchy’sche Determinante):
+⎞
+⎛
+(α1 + β1 )−1 . . . (α1 + βn )−1
+(α − αi )(βj − βi )
+⎠ = i<j j
+det ⎝
+...
+...
+−1
+−1
+i,j (αi + βj )
+(αn + β1 )
+. . . (αn + βn )
+
+4.4 Die Cramer’sche Regel
+Wir wollen zunächst zu einer Matrix A = (αij )i,j ∈ K n×n die so genannte
+adjungierte Matrix Aad erklären. Hierzu konstruieren wir für beliebige Indizes i, j ∈ {1, . . . , n} eine (n × n)-Matrix Aij aus A, indem wir alle Elemente
+αi1 , . . . , αin der i-ten Zeile und alle Elemente α1j , . . . , αnj der j-ten Spalte von
+A durch 0 ersetzen, bis auf das Element αij im Schnittpunkt von i-ter Zeile und
+j-ter Spalte, welches wir zu 1 abändern, also:
+⎞
+⎛
+α11 . . . α1,j−1 0 α1,j+1 . . . α1n
+⎜ ..
+...
+..
+..
+..
+...
+.. ⎟
+⎟
+⎜
+⎜αi−1,1 . . . αi−1,j−1 0 αi−1,j+1 . . . αi−1,n ⎟
+
+============================================================
+Aufgaben
+1. Man löse das folgende lineare Gleichungssystem mittels Cramer’scher Regel:
+2x1 + 2x2 + 4x3 = 1
+2x1 − 3x2 + 2x3 = 0
+5x1 + 4x2 + 3x3 = 1
+2. Es sei A = (αij ) ∈ Gl(n, R) eine invertierbare Matrix mit Koeﬃzienten αij ∈ Z.
+Man zeige (AT 336):
+(i) A−1 hat Koeﬃzienten in Q.
+(ii) A−1 hat genau dann Koeﬃzienten in Z, wenn det(A) = ±1 gilt.
+
+4.5 Äußere Produkte*
+
+153
+
+3. Man zeige für invertierbare Matrizen A, B ∈ Gl(n, K) und α ∈ K:
+(i) (αA)ad = αn−1 Aad
+(ii) (At )ad = (Aad )t
+(iii) (AB)ad = B ad Aad
+(iv) det(Aad ) = det(A)n−1
+(v) (Aad )ad = det(A)n−2 A
+(vi) (Aad )−1 = (A−1 )ad
+Bemerkung: Alle vorstehenden Beziehungen, mit Ausnahme der letzten, bleiben
+auch für beliebige Matrizen aus K n×n gültig. Um dies aus dem Fall invertierbarer
+Matrizen zu folgern, sind allerdings Konstruktionen erforderlich, die im Moment
+noch nicht zur Verfügung stehen.
+n
+4. Für
+n Spaltenvektoren a1 , . . . , an , b ∈ K und Koeﬃzienten α1 , . . . , αn ∈ K gelte
+α
+a
+=
+b.
+Man
+zeige
+i=1 i i
+
+det(a1 , . . . , ai−1 , b, ai+1 , . . . , an ) = αi · det(a1 , . . . , an ),
+
+i = 1, . . . , n,
+
+und folgere hieraus die Aussage von Korollar 6. (AT 336)
+
+4.5 Äußere Produkte*
+In Abschnitt 4.2 haben wir für einen K-Vektorraum V endlicher Dimension n
+alternierende Multilinearformen in n Variablen studiert. Wir wollen nun allgemeiner für beliebige K-Vektorräume V alternierende multilineare Abbildungen
+in einer gewissen Anzahl r von Variablen betrachten. Dabei heißt eine Abbil- W, (a1 , . . . , ar )
+- Φ(a1 , . . . , ar ), in einen K-Vektorraum
+dung Φ : V r
+W multilinear, wenn Φ linear in jedem Argument ist, sowie alternierend, wenn
+Φ(a1 , . . . , ar ) = 0 gilt, sofern zwei der Vektoren a1 , . . . , ar ∈ V übereinstimmen.
+Entsprechend wie in 4.2/2 bzw. 4.2/3 zeigt man:
+Bemerkung 1. Für K-Vektorräume V, W und r ∈ N betrachte man eine
+- W . Dann gilt für Vektoren
+alternierende multilineare Abbildung Φ : V r
+a1 , . . . , ar ∈ V :
+(i) Φ(a1 , . . . , ar ) = 0, sofern a1 , . . . , ar linear abhängig sind.
+(ii) Φ(aπ(1) , . . . , aπ(r) ) = sgn π · Φ(a1 , . . . , ar ) für jede Permutation π ∈ Sr .
+Insbesondere folgt aus (i), dass es im Falle r > dimK V nur triviale multilineare alternierende Abbildungen V r - W gibt. Wir wollen im Folgenden zu V
+und r ∈ N einen K-Vektorraum r V konstruieren, derart dass die alternieren- W in einen beliebigen K-Vektorraum
+den multilinearen Abbildungen V r
+- W entW hinein in bijektiver Weise den K-linearen Abbildungen r V
+sprechen.
+Satz 2. Zu einem K-Vektorraum V und einer natürlichen Zahl r ∈ N gibt es
+stets einen K-Vektorraum D mit einer multilinearen alternierenden Abbildung
+- D, welche folgende universelle Eigenschaft besitzt:
+σ: V r
+
+154
+
+4. Determinanten
+
+Ist Φ : V r - W eine alternierende multilineare Abbildung in einen K-Vek- W mit
+torraum W , so existiert eindeutig eine K-lineare Abbildung ϕ : D
+Φ = ϕ ◦ σ, so dass also das Diagramm
+σ
+
+Vr
+@
+
+Φ@
+
+-
+
+D
+
+ϕ
+
+R
+@
+
+W
+kommutiert.
+Das Paar (D, σ) ist durch diese Abbildungseigenschaft bis auf kanonische
+Isomorphie eindeutig bestimmt.
+Dass in der Situation des Satzes zwei Paare (D, σ) und (D , σ  ), welche
+die genannte universelle Abbildungseigenschaft besitzen, in kanonischer Weise
+isomorph sind, kann man leicht einsehen. Es gibt dann nämlich eine eindeutig
+bestimmte K-lineare Abbildung ι : D - D mit σ  = ι◦σ, sowie eine eindeutig
+- D mit σ = ι ◦ σ  . Also hat man
+bestimmte K-lineare Abbildung ι : D
+
+und damit
+
+σ = ι ◦ σ  = ι ◦ ι ◦ σ,
+
+σ  = ι ◦ σ = ι ◦ ι ◦ σ  ,
+
+idD ◦σ = (ι ◦ ι) ◦ σ,
+
+idD ◦σ  = (ι ◦ ι ) ◦ σ  .
+
+============================================================
+Aufgaben
+1. Es sei V ein K-Vektorraum und U ⊂ V ein linearer Unterraum. Man formuliere
+eine universelle Eigenschaft, die den Quotientenvektorraum V /U charakterisiert.
+, . . . , ar ∈ V sind
+2. Es sei V ein K-Vektorraum. Man zeige, gegebene Vektoren a1genau dann linear unabhängig, wenn das Element a1 ∧. . .∧ar ∈ r V nicht trivial
+ist. (AT 337)
+- W eine lineare Abbildung zwischen K-Vektorräumen. Man zeige
+3. Es sei f : V
+für r ∈ N, dass die Abbildung
+-r
+-r
+f: rV
+W
+
+injektiv bzw. surjektiv ist, sofern f diese Eigenschaft besitzt.
+4. Es sei V ein K-Vektorraum der Dimension n < ∞. Man bestimme
+
+dim r∈N r V .
+5. Es sei K ein Körper der Charakteristik 0, d. h. für n ∈ N verschwindet die
+n-fache Summe n · 1K des Einselementes 1K ∈ K genau dann, wenn n = 0
+gilt. Weiter betrachte man einen K-Vektorraum V und dessen äußeres Produkt
+2
+V , bestehend aus
+- allen endlichen Summen über Produkte der Form x ∧ y mit
+x, y ∈V . Für z ∈ 2 V sei rg z das Minimum aller r ∈ N, so dass es eine Zerlegung
+z = ri=1 xi ∧ yi mit
+- xi , yi ∈ V gibt; rg z wird als der Rang von z bezeichnet.
+Man zeige für z ∈ 2 V und r ∈ N, dass die folgenden Aussagen äquivalent sind
+(AT 338):
+(i) rg z = r
+(ii) z r = 0 und z r+1 = 0, wobei die Potenzen in der äußeren Algebra
+zu bilden sind.
+
+-
+
+V zu V
+
+Hinweis: Man darf Aufgabe 2 benutzen.
+6. Symmetrische Produkte: Es sei V ein K-Vektorraum, und r ∈ N. Eine Ab- W in einen K-Vektorraum W heißt symmetrisch, wenn
+bildung Φ : V r
+Φ(aπ(1) , . . . , aπ(r) ) = Φ(a1 , . . . , ar ) für alle r-Tupel (a1 , . . . , ar ) ∈ V r und alle
+Permutationen π ∈ Sr gilt. Man zeige: Es existiert ein K-Vektorraum P mit
+- P , welche folgende
+einer symmetrischen multilinearen Abbildung σ : V r
+universelle Eigenschaft erfüllt:
+Zu jeder symmetrischen multilinearen Abbildung Φ : V r - W in einen K-Vek- W mit der
+torraum W existiert eindeutig eine K-lineare Abbildung ϕ : P
+Eigenschaft Φ = ϕ ◦ σ.
+Man nennt P die r-te symmetrische Potenz von V .
+
+5. Polynome
+
+Vorbemerkungen
+Für einen K-Vektorraum V der Dimension n < ∞ bilden die Endomorphismen
+- V einen Ring EndK (V ), der gemäß 3.3/2 als K-Vektorraum von der
+τ: V
+Dimension n2 ist. Betrachtet man daher zu einem Endomorphismus τ von V
+2
+dessen Potenzen τ n , . . . , τ 0 = id, so sind diese linear abhängig. Folglich existiert
+in EndK (V ) eine Gleichung der Form
+(∗)
+
+τ r + c1 τ r−1 + . . . + cr = 0
+
+mit Konstanten ci ∈ K und einer natürlichen Zahl r ≤ n2 , wobei man stets
+r ≤ n wählen kann, wie genauere Überlegungen später zeigen werden. Es handelt sich also um eine Gleichung r-ten Grades mit Koeﬃzienten aus K, eine so
+genannte algebraische Gleichung von τ über K. Diese kann genau dann linear
+gewählt werden (d. h. mit r = 1), wenn τ ein skalares Vielfaches der Identität
+ist, so dass im Allgemeinen r > 1 gelten wird. Nun ist die Theorie algebraischer
+Gleichungen allerdings nicht mehr der Linearen Algebra zuzurechnen, sie gehört
+thematisch eher zu dem Bereich, den man heute meist als “Algebra” bezeichnet.
+Dennoch sind Gleichungen des Typs (∗) für unsere Zwecke sehr wichtig, da
+man aus ihnen bereits wertvolle Informationen über die Struktur des zugehörigen Endomorphismus τ ablesen kann. All dies werden wir im Kapitel 6 über die
+Normalformentheorie von Endomorphismen genauestens studieren. Dabei sind
+jedoch gewisse Grundkenntnisse über solche Gleichungen und insbesondere über
+die zugehörigen Polynome
+(∗∗)
+
+tr + c1 tr−1 + . . . + cr
+
+erforderlich, wobei das zu (∗) gehörige Polynom (∗∗) einen Ausdruck darstellt,
+in dem man τ durch eine so genannte Variable t ersetzt hat, die bei Bedarf
+unterschiedliche Werte annehmen kann.
+Wir werden in diesem Kapitel insbesondere den Ring aller Polynome mit
+Koeﬃzienten aus einem gegebenen Körper K betrachten und zeigen, dass dieser
+in Bezug auf Teilbarkeitseigenschaften sehr große Ähnlichkeiten mit dem Ring
+Z der ganzen Zahlen aufweist. Beispielsweise werden wir für Polynomringe den
+Satz von der eindeutigen Primfaktorzerlegung herleiten.
+
+S. Bosch, Lineare Algebra, DOI 10.1007/978-3-642-55260-1_5,
+© Springer-Verlag Berlin Heidelberg 2014
+
+164
+
+5. Polynome
+
+5.1 Ringe
+Bereits in Abschnitt 3.3 hatten wir Ringe betrachtet, und zwar zu einer natürlichen Zahl n ∈ N den Matrizenring K n×n über einem Körper K, sowie zu einem
+K-Vektorraum V den Endomorphismenring EndK (V ). Um bestimmte Eigenschaften von Elementen in K n×n oder EndK (V ) genauer zu beschreiben, ist es
+zweckmäßig, so genannte Polynomringe zu benutzen. Wir wollen daher zunächst
+einige allgemeine Dinge über Ringe zusammenstellen, wobei wir uns grundsätzlich auf Ringe mit Eins beschränken werden. Wenn wir also im Folgenden von
+einem Ring sprechen, so ist damit stets ein Ring mit Eins im Sinne von 3.3/1
+gemeint. Mit anderen Worten, wir werden mit der folgenden Deﬁnition eines
+Ringes arbeiten:
+Deﬁnition 1. Eine Menge R mit zwei Verknüpfungen “ + ” (Addition) und
+“ · ” (Multiplikation) heißt ein Ring, wenn folgende Bedingungen erfüllt sind :
+(i) R ist eine abelsche Gruppe bezüglich der Addition.
+(ii) Die Multiplikation ist assoziativ, d. h. es gilt
+(a · b) · c = a · (b · c) für
+
+
+============================================================
+Aufgaben
+R sei stets ein kommutativer Ring.
+- R,
+1. Für ein Element t ∈ R betrachte man den Homomorphismus Φ : RT 
+f (t), der t anstelle der Variablen T einsetzt. Man zeige (AT 340):
+f
+
+ker Φ = RT  · (T − t)
+(Hinweis: Man reduziere auf den Fall t = 0, indem man den Einsetzungshomomorphismus RT  - RT  betrachtet, der T durch T + t ersetzt.)
+
+174
+
+5. Polynome
+
+2. Es sei V ein nicht-trivialer Vektorraum über einem Körper K. Zu einem Endomorphismus ϕ ∈ EndK (V ) betrachte man den Einsetzungshomomorphismus
+Φ : KT  - EndK (V ), der ϕ anstelle von T einsetzt. Man bestimme ker Φ in
+den Fällen ϕ = id und ϕ = 0. (AT 341)
+3. Es bezeichne RN die Menge aller Folgen (ai )i∈N von Elementen ai ∈ R.
+(i) Man verwende die gleichen Formeln wie im Falle des Polynomrings einer
+Variablen über R, um anstelle von R(N) auf RN die Struktur eines Ringes
+zu erklären. Dieser Ring wird mit RT  bezeichnet und heißt Ring der
+formalen Potenzreihen 
+einer Variablen über R. Seine Elemente lassen sich
+i
+als unendliche Reihen ∞
+i=0 ai T darstellen.
+
+n
+(ii) Es sei q ∈ RT  · T . Man zeige, dass ∞
+n=0 q zu einem wohldeﬁnierten
+Element f ∈ RT  Anlass gibt und dass f · (1 − q) = 1 gilt.
+(iii) Man bestimme die Gruppe aller Einheiten in RT .
+4. Es seien a, b ⊂ R Ideale. Man zeige, dass die folgenden Teilmengen von R wiederum Ideale bilden:
+(i) a + b = {a + b ; a ∈ a, b ∈ b}
+(ii) a · b = Menge aller endlichen Summen von Produkten a · b mit a ∈ a und
+b∈b
+(iii) a ∩ b
+5. Man zeige, dass R genau dann ein Körper ist, wenn R genau zwei verschiedene
+Ideale besitzt.
+6. Für ein Ideal a ⊂ R zeige man, dass die Menge aller Elemente a ∈ R, zu denen
+es ein n ∈ N mit an ∈ a gibt, ebenfalls wieder ein Ideal in R bildet. Dieses wird
+mit rad a bezeichnet und heißt das Nilradikal von a. (AT 343)
+7. Für eine Familie (ai )i∈I von Elementen in R zeige man:
+(i) Es existiert ein kleinstes Ideal a ⊂ R mit ai ∈ a für alle i ∈ I.
+
+i∈I ri ai ; ri ∈ R, ri = 0 für fast alle i ∈ I}.
+
+(ii) Es gilt a = {
+
+Man nennt a das von den Elementen ai , i ∈ I, in R erzeugte Ideal.
+8. (Isomorphiesatz ) Es seien a ⊂ b ⊂ R Ideale. Man zeige:
+(i) Die kanonische Abbildung b ⊂ - R - R/a besitzt a als Kern und induziert eine Injektion b/a ⊂ - R/a, wobei man b/a zunächst als Menge der
+Restklassen b + a mit b ∈ b erkläre. Weiter lässt sich b/a mit seinem Bild
+in R/a identiﬁzieren und als Ideal in R/a auffassen.
+(ii) Die Projektion R - R/b faktorisiert über R/a, d. h. lässt sich als Kompofsition R π- R/a
+R/b schreiben, mit einem Ringhomomorphismus
+f und der kanonischen Projektion π.
+(iii) f besitzt b/a als Kern und induziert einen Isomorphismus
+(R/a)/(b/a)
+
+∼- R/b.
+
+5.2 Teilbarkeit in Integritätsringen
+
+175
+
+5.2 Teilbarkeit in Integritätsringen
+In diesem Abschnitt seien alle Ringe als Integritätsringe und damit insbesondere
+als kommutativ vorausgesetzt. Im Wesentlichen interessieren wir uns für den
+Polynomring KT  in einer Variablen T über einem Körper K, für den wir
+Teilbarkeits- und Faktorisierungsaussagen herleiten wollen. Als Ring mit ganz
+analogen Eigenschaften soll aber auch der Ring Z der ganzen Zahlen betrachtet
+werden. Grundlegend ist in beiden Ringen das Verfahren der Division mit Rest,
+welches wir insbesondere benutzen wollen, um den Satz über die eindeutige
+Primfaktorzerlegung in Polynomringen herzuleiten. Zunächst erinnern wir an
+dieses Verfahren, wobei wir davon ausgehen, dass die Division mit Rest im
+Ring Z der ganzen Zahlen wohlbekannt ist.
+Satz 1. Zu a, b ∈ Z mit b > 0 existieren eindeutig bestimmte Zahlen q, r ∈ Z
+mit
+a = qb + r,
+0 ≤ r < b.
+Satz 2. Zu Polynomen f, g ∈ KT , g = 0, mit Koeﬃzienten aus einem Körper
+K existieren eindeutig bestimmte Polynome q, r ∈ KT  mit
+f = qg + r,
+
+grad r < grad g.
+
+Beweis zu Satz 2. Wir beginnen mit der Existenzaussage. Für grad f < grad g
+gilt die gewünschte Zerlegung trivialerweise mit q = 0 und r = f . Hat man
+andererseits
+m = grad f ≥ grad g = n,
+so sei a (bzw. b) der höchste Koeﬃzient von f (bzw. g), und man setze
+q1 :=
+
+a
+· T m−n ,
+b
+
+f1 := f − q1 g.
+
+Dann gilt
+grad(q1 g) = grad q1 + grad g = (m − n) + n = m = grad f
+nach 5.1/2, und die höchsten Koeﬃzienten von q1 g und f stimmen überein.
+Insbesondere ergibt sich
+f = q1 g + f1 ,
+
+grad f1 < grad f.
+
+Im Falle grad f1 < grad g erhält man die gewünschte Zerlegung mit q = q1
+und r = f1 . Falls aber grad f1 ≥ grad g gilt, so kann man nach dem gerade
+
+============================================================
+Aufgaben
+1. Man betrachte die folgenden Polynome f, g ∈ RT  und dividiere jeweils f mit
+Rest durch g:
+(i) f = T 6 + 3T 4 + T 3 − 2, g = T 2 − 2T + 1,
+(ii) f = T n − 1, g = T − 1, mit n ∈ N − {0},
+(iii) f = T n + T n−1 + . . . + 1, g = T + 1, mit n ∈ N − {0}.
+2. Es seien a, b von Null verschiedene Elemente eines Hauptidealrings R. Man zeige
+Ra ∩ Rb = Rv für v = kgV(a, b).
+3. Man bestimme alle Unterringe von Q. (AT 344)
+4. Es sei R ein Integritätsring und p ∈ R − {0}. Man zeige, dass p genau dann prim
+ist, wenn R/(p) ein Integritätsring ist.
+5. Man bestimme die Primfaktorzerlegung des Polynoms T 4 − 1 im Polynomring
+RT .
+6. Man zeige, dass der Polynomring ZT  kein Hauptidealring ist. (AT 345)
+7. Man zeige, dass Z + Zi = {x + yi ∈ C ; x, y ∈ Z} einen Unterring des Körpers
+der komplexen Zahlen bildet und ein Hauptidealring ist.
+8. Man zeige, dass es in Z unendlich viele paarweise nicht-assoziierte Primelemente
+gibt. Gleiches gilt für den Polynomring KT  über einem Körper K.
+9. Es sei F ein endlicher Körper der Charakteristik p, wobei p den Kern des kanonischen Ringhomomorphismus Z - F erzeugt. Man zeige:
+(i) p ist eine Primzahl.
+(ii) Es besteht F aus pr Elementen, wobei r eine geeignete natürliche Zahl ist.
+10. Es sei K ein Körper und A eine K-Algebra mit dimK A < ∞. Für ein Element
+a ∈ A zeige man: Es existiert ein eindeutig bestimmtes normiertes Polynom
+f ∈ KT  kleinsten Grades mit f (a) = 0.
+
+5.3 Nullstellen von Polynomen
+Es sei K ein Körper (oder allgemeiner ein kommutativer Ring) und A eine
+K-Algebra. Ein Element t ∈ A heißt Nullstelle eines Polynoms f ∈ KT ,
+
+184
+
+5. Polynome
+
+wenn f (t) = 0 gilt, d. h. wenn das Bild von f unter dem Einsetzungshomomorphismus KT  - A, der t anstelle der Variablen T einsetzt (vgl. 5.1/7),
+trivial ist. Um ein Beispiel zu geben, betrachte man den Endomorphismenring
+A eines K-Vektorraums V ; dieser wird zu einer K-Algebra unter dem Ringho- A, c
+- c · idV . Für dimK V > 1 ist leicht zu sehen,
+momorphismus K
+2
+dass das Polynom T ∈ KT  außer dem Nullelement 0 ∈ A noch weitere Nullstellen besitzt, sogar unendlich viele, wenn K unendlich viele Elemente hat.
+- V ist nämlich
+Die Gleichung ϕ2 = 0 für einen Endomorphismus ϕ : V
+gleichbedeutend mit im ϕ ⊂ ker ϕ.
+Wir wollen uns zunächst aber nur für Nullstellen von Polynomen f ∈ KT 
+in K interessieren, wobei wir K als Körper voraussetzen. Aufgrund der Nullteilerfreiheit von K sind dann stärkere Aussagen möglich, beispielsweise ist das
+Nullelement 0 ∈ K die einzige Nullstelle in K zu T 2 ∈ KT .
+Satz 1. Sei α ∈ K Nullstelle eines Polynoms f ∈ KT . Dann existiert ein
+Polynom g ∈ KT  mit
+f = (T − α) · g,
+wobei g durch diese Gleichung eindeutig bestimmt ist.
+Beweis. Division mit Rest von f durch (T − α) führt zu einer Gleichung
+f = (T − α) · g + r
+mit r ∈ K. Setzt man hierin α anstelle von T ein, so ergibt sich wegen f (α) = 0
+unmittelbar r = r(α) = 0 und damit die gewünschte Gleichung f = (T − α) · g.
+Die Eindeutigkeit von g folgt aus der Nullteilerfreiheit von K bzw. KT  oder
+aus der Eindeutigkeit der Division mit Rest; vgl. 5.2/2.
+
+Korollar 2. Sei f ∈ KT , f = 0. Dann besitzt f nur endlich viele verschiedene
+Nullstellen α1 , . . . , αr ∈ K, wobei r ≤ grad f gilt. Weiter existieren Exponenten
+n1 , . . . , nr ∈ N − {0} sowie ein Polynom g ∈ KT  ohne Nullstellen in K mit
+r
+
+(T − αi )ni · g.
+
+f=
+i=1
+
+Dabei sind die ni sowie das Polynom g eindeutig durch f bestimmt.
+Beweis. Man betrachte Zerlegungen der Form
+r
+
+(T − αi )ni · g
+
+f=
+i=1
+
+mit paarweise verschiedenen Nullstellen α1 , . . . , αr von f (wobei r variieren
+darf), Exponenten ni ∈ N − {0} und einem Polynom g ∈ KT . Dann gilt stets
+grad f =
+
+r
+
+i=1
+
+ni + grad g,
+
+5.3 Nullstellen von Polynomen
+
+185
+
+und wir können eine solche Zerlegung ﬁnden, für die grad g minimal ist. Dann
+ist g aber wie gewünscht ohne Nullstellen in K, da man ansonsten gemäß Satz 1
+von g einen Linearfaktor der Form T −α abspalten könnte und dies zu einer Zerlegung mit einem echt kleineren Grad von g führen würde. Man erkennt dann,
+dass α1 , . . . , αr aufgrund der Nullteilerfreiheit von K die einzigen Nullstellen
+von f sind und dass r ≤ grad f gilt.
+Die Faktoren (T − αi ) sind irreduzibel und damit insbesondere prim. Die
+Eindeutigkeitsaussage folgt daher leicht aus der Eindeutigkeit der Primfaktorzerlegung in KT . Man benutze dabei, dass in der Primfaktorzerlegung von g
+lediglich Faktoren vom Grad ≥ 2 vorkommen können, da g keine Nullstellen in
+K besitzt.
+
+In der vorstehenden Situation nennt man ni die Vielfachheit der Nullstelle
+αi . Weiter bezeichnet man einen Körper K als algebraisch abgeschlossen, wenn
+jedes nicht-konstante Polynom f ∈ KT  (mindestens) eine Nullstelle in K
+besitzt. In der Zerlegung von Korollar 2 ist g dann konstant. Man kann daher
+sagen, dass ein Körper K genau dann algebraisch abgeschlossen ist, wenn sich
+jedes nicht-konstante Polynom f ∈ KT  als Produkt von Linearfaktoren, d. h.
+Polynomen vom Grad 1 schreiben lässt oder, in äquivalenter Weise, wenn die
+irreduziblen Polynome in KT  gerade die Polynome vom Grad 1 sind. Wir
+wollen in diesem Zusammenhang den so genannten Fundamentalsatz der Algebra
+formulieren.
+
+============================================================
+Aufgaben
+
+1. Es sei K ein Körper. Für ein
+f = i∈N ai T i ∈ KT  deﬁniere man des Polynom
+
+i−1
+sen Ableitung durch f := i>0 iai T , wobei iai jeweils als i-fache Summe von
+ai zu verstehen ist. Man zeige: Ein Element α ∈ K ist genau dann eine mehrfache
+Nullstelle (d. h. der Ordnung > 1) von f , wenn α Nullstelle von ggT(f, f  ) ist.
+2. Es sei K ein Körper und A eine K-Algebra. Für Polynome f, g ∈ KT  − {0}
+und h = ggT(f, g) zeige man: Ist a ∈ A eine gemeinsame Nullstelle von f und g,
+
+186
+
+5. Polynome
+so ist a auch Nullstelle von h. (Hinweis: Man benutze die in 5.2/16 beschriebene
+Charakterisierung des größten gemeinsamen Teilers.)
+
+3. Für eine komplexe Zahl α = u + iv ∈ C mit Realteil u und Imaginärteil v sei
+die zugehörige konjugiert komplexe Zahl deﬁniert durch α = u − iv. Man zeige,
+dass ein normiertes Polynom f ∈ RT  genau dann prim ist, wenn es von der
+Form f = T − α mit α ∈ R oder f = (T − α)(T − α) mit α ∈ C − R ist.
+- C, α
+- α, welche
+(AT 346) (Hinweis: Man betrachte die Abbildung C
+die Eigenschaften eines R-Algebraisomorphismus besitzt, und setze diese fort zu
+einem RT -Algebraisomorphismus CT  - CT .)
+
+6. Normalformentheorie
+
+Vorbemerkungen
+In diesem Kapitel geht es darum, für endlich-dimensionale K-Vektorräume V
+die Struktur der Endomorphismen von V zu klären. Was aber hat man unter
+- V zu verstehen? Man kann
+der Struktur eines Endomorphismus f : V
+beispielsweise die folgenden Fragen stellen:
+1. Gibt es nicht-triviale Untervektorräume U ⊂ V mit f (U ) ⊂ U , auf denen
+f |U von besonders einfacher Gestalt ist, z. B. f |U = λ idU mit einem Skalar
+λ ∈ K?
+2. Um f auf ganz V zu beschreiben: Kann
+ man V in eine direkte Summe
+nicht-trivialer Untervektorräume V = ri=1 Ui zerlegen mit f (Ui ) ⊂ Ui ,
+so dass sich f |Ui in signiﬁkanter Weise charakterisieren lässt? Gibt es eine
+feinste Zerlegung dieses Typs, und ist diese in irgendeiner Weise eindeutig
+charakterisiert?
+Dies sind bereits die wichtigsten Fragen, die wir untersuchen wollen. Zunächst
+ist die Beantwortung der ersten Frage relativ einfach. Wir betrachten für λ ∈ K
+den Endomorphismus f − λ id von V . Sein Kern gibt genau denjenigen (maximalen) Untervektorraum von V an, auf dem sich f wie λ id verhält, und dieser
+Unterraum ist genau dann nicht-trivial, wenn der Kern von f − λ id nicht-trivial
+ist, also gemäß 2.1/11 genau dann, wenn f − λ id nicht invertierbar ist, und damit nach 4.3/3 genau dann, wenn det(f −λ id) = 0 gilt. Es ist also die Gleichung
+det(f − λ id) = 0 für λ ∈ K zu lösen, und wir werden damit automatisch dazu veranlasst, das so genannte charakteristische Polynom χf ∈ KT  zu f zu
+betrachten, das entsteht, wenn wir auf det(λ id −f ) die Deﬁnition der Determinante einer beschreibenden Matrix anwenden, dabei jedoch anstelle von λ die
+Variable T vorsehen.
+Die Nullstellen von χf in K werden als Eigenwerte zu f bezeichnet. Für
+einen solchen Eigenwert λ heißt Vλ = ker(λ id −f ) der zu λ gehörige Eigenraum, und die Elemente von Vλ − {0} werden als Eigenvektoren zum Eigenwert
+λ bezeichnet. Wir werden zeigen, dass Eigenvektoren zu verschiedenen Eigenwerten stets linear unabhängig sind, und daraus folgern, dass die Summe der
+Eigenräume zu den verschiedenen Eigenwerten von f stets direkt ist. Stimmt
+diese Summe bereits mit V überein, so ist f diagonalisierbar, womit wir meinen,
+
+S. Bosch, Lineare Algebra, DOI 10.1007/978-3-642-55260-1_6,
+© Springer-Verlag Berlin Heidelberg 2014
+
+188
+
+6. Normalformentheorie
+
+dass V eine Basis bestehend aus Eigenvektoren zu f besitzt und was zur Folge
+hat, dass die zugehörige beschreibende Matrix von f eine Diagonalmatrix ist.
+Diese Situation ist beispielsweise gegeben, wenn die Anzahl der verschiedenen
+Eigenwerte von f gleich der Dimension von V ist. Wir erhalten damit auch eine
+erste (partielle) Antwort auf die eingangs gestellte Frage 2.
+- V im
+Es ist relativ leicht einzusehen, dass lineare Abbildungen f : V
+Allgemeinen nicht diagonalisierbar sind. Beispielsweise ist eine Drehung um 0
+im R2 nicht diagonalisierbar, es sei denn, der Drehwinkel beträgt 0◦ oder 180◦ .
+So wird man zur Beantwortung der Frage 2 noch nach anderen Möglichkeiten
+suchen müssen, um Untervektorräume U ⊂ V mit f (U ) ⊂ U , d. h. so genannte f -invariante Untervektorräume, zu konstruieren. Folgende Beobachtung ist
+hierbei grundlegend: Man betrachte zu einem Vektor x ∈ V den Untervektorraum U ⊂ V , der von den Elementen x, f (x), f 2 (x), . . . erzeugt wird. Dann ist
+U oﬀenbar ein f -invarianter Untervektorraum in V , oﬀenbar der kleinste, der x
+enthält. Wir nennen U den von x erzeugten f -zyklischen Untervektorraum von
+V . Seine Struktur lässt sich leicht beschreiben, wenn man Ergebnisse aus Kapitel 5 über den Polynomring KT  verwendet. Man kann nämlich die K-lineare
+Abbildung
+
+
+ϕ : KT  - U,
+ci T i
+ci f i (x),
+i∈N
+
+i∈N
+
+betrachten und stellt dabei fest, dass ker ϕ ein Ideal in KT  ist. Denn für
+p=
+
+r
+
+
+ci T i ∈ KT , q =
+
+i=0
+
+s
+
+
+dj T j
+
+∈ ker ϕ
+
+j=0
+
+
+============================================================
+Aufgaben
+V sei stets ein Vektorraum endlicher Dimension über einem Körper K.
+- V . Man un1. Es seien a, b ∈ V Eigenvektoren eines Endomorphismus f : V
+tersuche, in welchen Fällen auch a − b ein Eigenvektor von f ist.
+
+196
+
+6. Normalformentheorie
+
+- V . Man zeige, dass
+2. Es sei λ ∈ K Eigenwert eines Endomorphismus f : V
+für Polynome q ∈ KT  jeweils q(λ) Eigenwert von q(f ) ist.
+
+3. Für die Matrix
+
+⎛
+
+2
+⎜0
+A=⎜
+⎝0
+0
+
+1
+2
+0
+0
+
+0
+0
+2
+0
+
+⎞
+1
+1⎟
+⎟ ∈ R4×4
+1⎠
+2
+
+berechne man alle Eigenwerte und die zugehörigen Eigenräume. Ist A diagonalisierbar? (AT 347)
+4. Die Matrizen A, B ∈ K n×n seien ähnlich. Man zeige in direkter Weise:
+(i) Ein Element λ ∈ K ist genau dann ein Eigenwert von A, wenn es Eigenwert
+von B ist.
+(ii) Für Eigenwerte λ ∈ K von A bzw. B gilt dimK VA,λ = dimK VB,λ , wobei
+- K n,
+VA,λ den Eigenraum zu λ bezüglich der linearen Abbildung K n
+x
+Ax bezeichne; entsprechend für VB,λ .
+5. Es seien A, B ∈ K n×n ähnlich. Dann sind für Polynome q ∈ KT  auch die
+Matrizen q(A) und q(B) ähnlich.
+- V heißen ähnlich, wenn es einen Automor6. Zwei Endomorphismen f, g : V
+- V mit g = h−1 ◦ f ◦ h gibt. Man zeige: f und g sind genau
+phismus h : V
+dann ähnlich, wenn für eine gegebene Basis X von V die beschreibenden Matrizen
+Af,X,X und Ag,X,X ähnlich sind.
+
+7. Für ein kommutatives Diagramm linearer Abbildungen zwischen K-Vektorräumen
+f
+- V
+V
+h
+
+?
+
+W
+
+h
+
+g
+
+?
+
+- W
+
+zeige man:
+(i) Ist h injektiv, so ist jeder Eigenwert von f auch Eigenwert von g.
+(ii) Ist h surjektiv, so ist jeder Eigenwert von g auch Eigenwert von f .
+Man konstruiere einfache Beispiele, die zeigen, dass in den vorstehenden Aussagen
+die Voraussetzungen “injektiv” bzw. “surjektiv” nicht entbehrlich sind. (AT 349)
+
+6.2 Minimalpolynom und charakteristisches Polynom
+Wie wir im vorigen Abschnitt gesehen haben, steht das Problem der Diagonalisierbarkeit von Endomorphismen oder Matrizen in engem Zusammenhang mit
+dem Problem, die zugehörigen Eigenwerte und Eigenvektoren zu bestimmen.
+Wir beschäftigen uns daher zunächst mit der Berechnung von Eigenwerten. Generell sei V in diesem Abschnitt ein K-Vektorraum endlicher Dimension n.
+
+6.2 Minimalpolynom und charakteristisches Polynom
+
+197
+
+- V ein Endomorphismus. Für λ ∈ K ist dann äquivalent:
+Satz 1. Sei f : V
+(i) λ ist Eigenwert zu f .
+(ii) ker(λ id −f ) = 0.
+(iii) λ id −f ist nicht invertierbar.
+(iv) det(λ id −f ) = 0.
+
+Beweis. Sei λ ein Eigenwert zu f . Dann existiert ein Eigenvektor zu λ, d. h.
+ein a ∈ V − {0} mit f (a) = λa. Hieraus ergibt sich a ∈ ker(λ id −f ) und
+damit insbesondere ker(λ id −f ) = 0. Umgekehrt ist jeder von Null verschiedene
+Vektor a ∈ ker(λ id −f ) ein Eigenvektor zum Eigenwert λ. Bedingungen (i) und
+(ii) sind also äquivalent.
+Weiter ergibt sich die Äquivalenz (ii)⇐⇒ (iii) aus 2.1/11 und die Äquivalenz
+(iii) ⇐⇒ (iv) aus 4.3/3 (iv).
+
+Als Beispiel wollen wir alle Eigenwerte der Matrix
+
+
+1 4
+A=
+
+============================================================
+Aufgaben
+V sei stets ein Vektorraum endlicher Dimension n über einem Körper K.
+1. Man bestimme Eigenwerte und zugehörige Eigenräume der folgenden Matrix:
+⎛
+⎞
+2
+0
+0
+0
+⎜ −2
+2
+0
+2 ⎟
+⎟
+A=⎜
+⎝ 1
+0
+2
+0 ⎠
+2 −1
+0 −1
+Ist A diagonalisierbar?
+2. Man bestimme das Minimalpolynom pf zu einem Endomorphismus f : V
+in folgenden Fällen (AT 350):
+(i) V = 0
+(ii) f = id
+
+- V
+
+204
+
+6. Normalformentheorie
+(iii) f = 0
+(iv) Es existieren lineare Unterräume V1 , V2 ⊂ V mit V = V1 ⊕ V2 , und es gilt
+f (v1 + v2 ) = v1 für vi ∈ Vi , i = 1, 2.
+
+- V ein Endomorphismus,
+3. Es seien U1 , U2 ⊂ V lineare Unterräume und f : V
+Ui , i = 1, 2, einschränkt. Man zeige:
+der sich zu Endomorphismen fi : Ui
+
+(i) Gilt V = U1 + U2 , so folgt pf = kgV(pf1 , pf2 ) für die Minimalpolynome von
+f, f1 , f2 .
+- U1 ∩ U2 ein,
+(ii) f schränkt sich zu einem Endomorphismus f12 : U1 ∩ U2
+und es gilt pf12 | ggT(pf1 , pf2 ) für die Minimalpolynome von f12 , f1 , f2 . Gilt
+im Allgemeinen auch die Gleichheit pf12 = ggT(pf1 , pf2 )?
+- V
+4. K sei algebraisch abgeschlossen. Man zeige, ein Endomorphismus f : V
+r
+ist genau dann nilpotent (d. h. erfüllt eine Gleichung der Form f = 0), wenn f
+außer 0 keine weiteren Eigenwerte besitzt.
+- V ein Automorphismus. Man zeige, es existiert ein Polynom
+5. Es sei f : V
+q ∈ KT  mit f −1 = q(f ). (AT 351)
+
+6. Die Folge der Fibonacci-Zahlen c1 , c2 , . . . ∈ N ist deﬁniert durch c1 = c2 = 1
+und cn+2 = cn+1 + cn für n ∈ N. Man gebe für cn einen geschlossenen Ausdruck
+an, der nur von n abhängt. (Hinweis: Man bestimme eine Matrix A ∈ R2×2 mit
+A·(cn+1 , cn )t = (cn+2 , cn+1 )t für n ≥ 1 und eine Basiswechselmatrix S ∈ Gl(2, R),
+derart dass S −1 · A · S Diagonalgestalt besitzt.)
+
+6.3 Der Elementarteilersatz
+- V ein EnEs sei V ein Vektorraum über einem Körper K und f : V
+domorphismus. Dann setzt sich die auf V deﬁnierte skalare Multiplikation
+- V , (α, v)
+- α · v, fort zu einer äußeren Multiplikation
+K×V
+
+KT  × V
+
+- V,
+
+(p, v)
+
+- p · v := p(f )(v).
+
+Dabei ist für p ∈ KT  wie üblich p(f ) derjenige Ausdruck in EndK (V ), der
+aus p entsteht, indem man die Variable T durch f ersetzt. Weiter ist p(f )(v)
+- V . Man prüft leicht
+das Bild von v unter dem Endomorphismus p(f ) : V
+nach, dass V als additive abelsche Gruppe zusammen mit der äußeren Mul- V den in 1.4/1 aufgeführten Vektorraumaxiomen
+tiplikation KT  × V
+genügt, wenn man einmal davon absieht, dass KT  nur ein Ring und kein
+Körper ist; wir sagen, V sei ein KT -Modul. (Man beachte: Im Unterschied zu
+anderem sprachlichen Gebrauch heißt es in der Mathematik “der Modul” bzw.
+“die Moduln”, mit Betonung auf der ersten Silbe.)
+- V studieren, so
+Will man Normalformen von Endomorphismen f : V
+bedeutet dies, dass man die oben erklärte Struktur von V als KT -Modul analysieren muss. Wir wollen daher zunächst ein paar Grundlagen über Moduln
+zusammenstellen. Die zugehörigen Ringe seien dabei stets kommutativ mit 1.
+Deﬁnition 1. Sei R ein kommutativer Ring mit 1. Ein R-Modul ist eine Menge
+- M , (a, b)
+- a + b, genannt
+M mit einer inneren Verknüpfung M × M
+
+6.3 Der Elementarteilersatz
+
+205
+
+- M , (α, a)
+- α · a,
+Addition, und einer äußeren Verknüpfung R × M
+genannt skalare Multiplikation, so dass gilt:
+(i) M ist eine abelsche Gruppe bezüglich der Addition “ + ”.
+(ii) (α + β) · a = α · a + β · a, α · (a + b) = α · a + α · b für alle α, β ∈ R,
+a, b ∈ M , d. h. Addition und skalare Multiplikation verhalten sich distributiv.
+(iii) (α · β) · a = α · (β · a) für alle α, β ∈ R, a ∈ M , d. h. die skalare
+Multiplikation ist assoziativ.
+(iv) 1 · a = a für das Einselement 1 ∈ R und alle a ∈ M .
+
+============================================================
+Aufgaben
+Es sei R ein kommutativer Ring mit 1, sofern nichts anderes verlangt ist.
+1. Man bestimme die Elementarteiler der folgenden Matrizen:
+⎛
+⎞
+2 6 8
+⎝3 1 2⎠ ,
+9 5 4
+
+⎞
+⎛
+4 0 0
+⎝0 10 0 ⎠
+0 0 15
+
+∈ Z3×3
+
+2. Es sei R ein Hauptidealring und A = (αij )i,j ∈ Rm×n eine nicht-triviale Matrix
+mit Koeﬃzienten aus R. Sind dann α1 , . . . , αs die Elementarteiler von A, so gilt
+s > 0 und α1 = ggT(αij ; i = 1, . . . , m, j = 1, . . . , n).
+3. Es seien a11 , . . . , a1n teilerfremde Elemente eines Hauptidealrings R, d. h. es gelte ggT(a11 , . . . , a1n ) = 1. Man zeige, es gibt Elemente aij ∈ R, i = 2, . . . , n,
+j = 1, . . . , n, so dass die Matrix (aij )i,j=1,...,n in Rn×n invertierbar ist. (AT 352)
+- N ein Homomorphismus endlicher freier Moduln über einem
+4. Es sei f : M
+Hauptidealring R, d. h. M und N mögen jeweils endliche Basen besitzen. Man
+verwende die Aussage des Elementarteilersatzes und folgere die Existenz von Basen X von M und Y von N , sowie von Null verschiedener Elemente α1 , . . . , αs ∈ R
+mit αi | αi+1 für 1 ≤ i < s, so dass gilt:
+
+⎛
+α1 0
+⎜ 0 α2
+⎜
+⎜
+⎜
+⎜
+⎜
+Af,X,Y = ⎜ 0 0
+⎜
+⎜0 0
+⎜
+⎜.
+..
+⎝ ..
+.
+0 0
+
+0
+0
+..
+..
+.. .. αs
+.. .. 0
+..
+.
+.. ..
+
+0
+
+⎞
+0 ... 0
+0 . . . 0⎟
+⎟
+⎟
+⎟
+⎟
+⎟
+0 . . . 0⎟
+⎟
+0 . . . 0⎟
+⎟
+.. ⎟
+..
+.⎠
+.
+0 ... 0
+
+Dabei sind die Elemente α1 , . . . , αs bis auf Assoziiertheit eindeutig bestimmt.
+5. Man bestimme die Länge von (Z/15Z)4 als Z-Modul.
+6. Es sei M ein endlich erzeugter R-Modul, der zudem frei ist. Man zeige (AT 353):
+(i) M besitzt eine endliche Basis.
+(ii) Je zwei Basen von M bestehen aus gleichviel Elementen.
+7. Für den Elementarteilersatz (Theorem 4) hatten wir einen Untermodul M eines
+endlichen freien Moduls F betrachtet. Man zeige, dass die Aussage des Satzes
+erhalten bleibt, wenn man alternativ F als frei und M als endlich erzeugt voraussetzt.
+
+6.4 Endlich erzeugte Moduln über Hauptidealringen
+
+217
+
+8. Es sei V ein Vektorraum über einem Körper K. Zu jedem Endomorphismus
+- V kann man auf V die zugehörige Struktur als KT -Modul betrachf: V
+ten, welche charakterisiert ist durch T · v = f (v) für Elemente v ∈ V . Man zeige,
+dass man auf diese Weise eine Bijektion zwischen der Menge EndK (V ) und der
+Menge der KT -Modul-Strukturen auf V erhält, die verträglich sind mit der
+Struktur von V als K-Vektorraum.
+9. (1. Isomorphiesatz für Moduln) Es seien N, N  Untermoduln eines R-Moduls M .
+Man zeige: Die kanonische Abbildung N ⊂ - N + N  - (N + N  )/N  besitzt
+N ∩ N  als Kern und induziert einen Isomorphismus
+∼- (N + N  )/N  .
+
+N/(N ∩ N  )
+
+10. (2. Isomorphiesatz für Moduln) Es seien M ein R-Modul und N ⊂ N  ⊂ M
+Untermoduln. Man zeige:
+- M/N besitzt N als Kern und
+(i) Die kanonische Abbildung N  ⊂ - M
+induziert einen Monomorphismus N  /N ⊂ - M/N . Folglich lässt sich N  /N
+mit seinem Bild in M/N identiﬁzieren und somit als Untermodul von M/N
+auffassen.
+- M/N  faktorisiert über M/N , d. h. lässt sich als
+
+============================================================
+Aufgaben
+Für eine Gruppe G bezeichnet man mit ord G die Anzahl ihrer Elemente und
+nennt dies die Ordnung von G.
+1. Es sei G eine abelsche Gruppe der Ordnung n < ∞. Man zeige: Zu jedem Teiler
+d von n gibt es eine Untergruppe H ⊂ G der Ordnung d. Andererseits besitzt
+jede Untergruppe H ⊂ G eine Ordnung, die ein Teiler von n ist. (AT 354)
+2. Zu n ⊂ N gibt es höchstens endlich viele Klassen isomorpher abelscher Gruppen
+der Ordnung n. Wie groß ist diese Anzahl für n = 20 bzw. n = 30?
+3. Es seien a1 , . . . , an ∈ N − {0} paarweise teilerfremd und r1 , . . . , rn ∈ N Zahlen
+mit 0 ≤ ri < ai für i = 1, . . . , n. Man zeige: Es existiert eine Zahl a ∈ N, so dass
+a bei ganzzahliger Division durch ai jeweils den Rest ri lässt.
+4. Es sei M ein endlich erzeugter Modul über einem Hauptidealring R. Für den
+Fall, dass M kein Torsionsmodul ist, zeige
+ man: Es existieren endlich viele freie
+Untermoduln F1 , . . . , Fr ⊂ M mit M = ri=1 Fi .
+5. Über einem Hauptidealring R betrachte man endliche freie Moduln F und F  mit
+Untermoduln M ⊂ F und M  ⊂ F  , so dass die Restklassenmoduln F/M und
+F  /M  jeweils Torsionsmoduln sind. Man zeige: Es existiert genau dann ein Isomorphismus F/M ∼- F  /M  , wenn die Nichteinheiten unter den Elementarteilern von M ⊂ F mit denen von M  ⊂ F  übereinstimmen.
+6. Es sei K ein Körper und G ⊂ K ∗ eine endliche Untergruppe der multiplikativen
+Gruppe der Einheiten von K. Man zeige, dass G zyklisch ist, d. h. dass es ein
+n ∈ Z mit G ≃ Z/nZ gibt. (AT 356) (Hinweis: Man betrachte Nullstellen aus K
+von Polynomen des Typs T n − 1 ∈ KT .)
+
+6.5 Allgemeine und Jordan’sche Normalform für Matrizen
+
+223
+
+6.5 Allgemeine und Jordan’sche Normalform für Matrizen
+- V ein EndomorEs sei V ein Vektorraum über einem Körper K und f : V
+phismus. Wie wir in Abschnitt 6.3 gesehen haben, lässt sich V unter f als Modul
+über dem Polynomring KT  auffassen, indem man V als additive Gruppe einschließlich der skalaren Multiplikation mit Konstanten aus K erhält, ansonsten
+aber die Multiplikation mit der Variablen T auf V durch Anwenden von f erklärt. Umgekehrt kann man aus einem KT -Modul M einen K-Vektorraum V
+- V zurückgewinnen. Man setze V = M
+mit einem Endomorphismus f : V
+und schränke die skalare Multiplikation von M auf die konstanten Polynome,
+also auf K, ein. Auf diese Weise ergibt sich V als K-Vektorraum, und man kann
+die K-lineare Abbildung
+
+V
+
+- V,
+
+x
+
+- T · x,
+
+als Endomorphismus von V ansehen. Da die beiden Konstruktionen zueinander
+invers sind, erhält man für einen gegebenen K-Vektorraum V eine Bijektion zwi- V und den K
+T -Modulstrukturen
+schen den K-linearen Abbildungen V
+auf V , welche die gegebene K-Vektorraumstruktur von V erweitern.
+Betrachten wir nun einen K-Vektorraum V endlicher Dimension unter ei- V als K
+nem Endomorphismus f : V
+T -Modul, so existiert ein eindeutig
+bestimmtes normiertes Polynom minimalen Grades pf ∈ KT  mit pf · v = 0
+für alle v ∈ V ; man nennt pf das Minimalpolynom zu f , vgl. 6.2/9. Es ist V
+dann insbesondere ein KT -Torsionsmodul, sogar ein endlich erzeugter, da V
+als K-Vektorraum endlich erzeugt ist. Wir können daher das Strukturresultat
+6.4/3 auf V als KT -Modul anwenden.
+- V ein Endomorphismus eines K-Vektorraums
+Deﬁnition 1. Es sei f : V
+V , sowie U ⊂ V ein Untervektorraum.
+(i) U heißt f -invariant, wenn f (U ) ⊂ U gilt. Für die von f auf U induzierte
+- U.
+Abbildung verwenden wir die Notation f |U : U
+(ii) U heißt f -zyklisch, wenn es einen Vektor u ∈ U gibt, so dass die Folge
+u, f (u), f 2 (u), . . . ein Erzeugendensystem von U bildet; insbesondere ist U dann
+auch f -invariant.
+(iii) U heißt f -unzerlegbar, wenn U ein f -invarianter Untervektorraum = 0
+ist, der sich nicht in eine direkte Summe zweier echter f -invarianter Untervektorräume zerlegen lässt.
+
+Wir wollen die gerade eingeführten Eigenschaften von Unterräumen nun
+auch modultheoretisch interpretieren. Ein Modul M über einem Ring R wird
+als monogen bezeichnet, wenn er von einem einzigen Element erzeugt wird, d. h.
+wenn ein a ∈ M existiert mit M = Ra.
+
+224
+
+6. Normalformentheorie
+
+- V ein Endomorphismus eines K-Vektorraums
+Bemerkung 2. Es sei f : V
+V , wobei man V insbesondere auch als KT -Modul bezüglich f betrachte. Für
+eine Teilmenge U ⊂ V gilt dann:
+(i) U ist genau dann ein f -invarianter Untervektorraum von V , wenn U
+ein KT -Untermodul von V ist.
+(ii) U ist genau dann ein f -zyklischer Untervektorraum von V , wenn U ein
+monogener KT -Untermodul von V ist.
+(iii) U ist genau dann ein f -unzerlegbarer Untervektorraum von V , wenn U
+ein KT -Untermodul = 0 von V ist, der sich nicht in eine direkte Summe
+zweier echter KT -Untermoduln zerlegen lässt.
+
+Beweis. Aussage (i) ist unmittelbar klar, denn für Untervektorräume U ⊂ V
+bedeutet die Bedingung f (u) ∈ U für u ∈ U gerade T · u ∈ U und ist daher
+äquivalent zu q · u ∈ U 
+für q ∈ KT , u ∈ U . In ähnlicher Weise erhält man
+i
+Aussage
+(ii),
+denn
+U
+=
+i∈N K · f (u) für ein u ∈ U ist gleichbedeutend mit
+
+i
+U = i∈N K · T · u, also mit U = KT  · u. Aussage (iii) schließlich beruht auf
+der Tatsache, dass für f -invariante Untervektorräume bzw. KT -Untermoduln
+U  , U  ⊂ V die Summe U = U  + U  genau dann direkt ist, wenn jedes u ∈ U
+eine eindeutig bestimmte Darstellung u = u + u mit u ∈ U  , u ∈ U  besitzt.
+Ob wir bei der skalaren Multiplikation Elemente aus K oder KT  zulassen, ist
+
+============================================================
+Aufgaben
+Im Folgenden sei K ein Körper.
+1. Es sei A ∈ R7×7 eine Matrix mit charakteristischem Polynom
+χA = (T 2 + 1)2 (T − 2)(T 2 − 1) ∈ RT .
+Man untersuche, welche Gestalt die allgemeine Normalform von A haben kann.
+2. Man zeige, dass zwei Matrizen A, B ∈ R3×3 genau dann ähnlich sind, wenn
+ihre Minimalpolynome sowie ihre charakteristischen Polynome übereinstimmen.
+(AT 357)
+
+6.5 Allgemeine und Jordan’sche Normalform für Matrizen
+3. Für die Matrizen
+⎛
+⎞
+2 2 0 −3
+⎜1 1 0 −1⎟
+⎜
+⎟
+⎝1 2 −1 −1⎠ ,
+1 2 0 −2
+
+⎛
+
+0
+⎜0
+⎜
+⎝1
+−1
+
+1
+1
+1
+1
+
+⎞
+1 −2
+0 0⎟
+⎟,
+0 −2⎠
+1 −1
+
+⎛
+
+3
+⎜4
+⎜
+⎝0
+4
+
+⎞
+0 1 −2
+1 1 −3⎟
+⎟
+0 −1 0 ⎠
+0 2 −3
+
+239
+
+∈ R4×4
+
+berechne man jeweils charakteristisches und Minimalpolynom sowie, falls existent, die Jordan’sche Normalform.
+4. Es seien A, B ∈ K n×n Matrizen mit den Minimalpolynomen pA , pB ∈ KT  und
+mit Primfaktorzerlegung pA = pn1 1 . . . pnr r , wobei p1 , . . . , pr ∈ KT  paarweise
+verschiedene normierte Primpolynome seien. Man zeige, dass A und B genau
+dann ähnlich sind, wenn pA = pB sowie rg pki i (A) = rg pki i (B) für i = 1, . . . , r und
+1 ≤ ki ≤ ni gilt.
+5. Man betrachte normierte Primpolynome p1 , . . . , pn ∈ KT , die paarweise verschieden seien, sowie natürliche Zahlen 1 ≤ ri ≤ si , i = 1, . . . , n. Gibt es
+- V eines endlich-dimensionalen K-Vektorraums
+einen Endomorphismus f : V
+V mit Minimalpolynom pf = pr11 . . . prnn und mit charakteristischem Polynom
+χf = ps11 . . . psnn ?
+6. Es sei V ein endlich-dimensionaler K-Vektorraum mit einem Endomorphismus
+- V und U ⊂ V ein f -invarianter Unterraum. Man zeige (AT 358):
+f: V
+(i) f induziert einen Endomorphismus f : V /U
+
+- V /U .
+
+(ii) Es gilt pf | pf für die Minimalpolynome von f und f .
+(iii) Es gilt χf = χf |U · χf für die charakteristischen Polynome von f , von f |U
+und von f .
+7. Es sei V ein endlich-dimensionaler K-Vektorraum mit einem Endomorphismus
+- V . Das Minimalpolynom pf sei Potenz eines Primpolynoms p ∈ KT ,
+f: V
+etwa pf = pr mit r > 0. Man zeige:
+(i) Es existiert ein Vektor u ∈ V mit pr−1 (f )(u) = 0.
+(ii) Ist u ∈ V wie in (i), und ist U ⊂ V der von u erzeugte f -zyklische Untervektorraum, so existiert ein f -invarianter Untervektorraum U  ⊂ V mit
+V = U ⊕ U .
+8. Es sei V ein endlich-dimensionaler f -zyklischer K-Vektorraum unter einem Endo- V . Man zeige, dass jeder f -invariante Unterraum U ⊂ V
+morphismus f : V
+wiederum f -zyklisch ist.
+9. Es sei V ein endlich-dimensionaler f -zyklischer K-Vektorraum unter einem En- V , und es sei u ∈ V ein erzeugendes Element. Man
+domorphismus f : V
+zeige:
+(i) Es gibt auf V eine eindeutig bestimmte Ringstruktur, deren Addition mit
+der Vektorraumaddition auf V übereinstimmt und deren Multiplikation
+(af i (u)) · (bf j (u)) = abf i+j (u) für a, b ∈ K und i, j ∈ N erfüllt.
+(ii) Unter dieser Ringstruktur ist V genau dann ein Körper, wenn das Minimalpolynom zu f prim ist.
+
+7. Euklidische und unitäre Vektorräume
+
+Vorbemerkungen
+In den Vorbemerkungen zu Kapitel 1 hatten wir überlegt, auf welche Weise
+man den R-Vektorraum R2 als Modell einer anschaulichen Ebene interpretieren
+kann. Will man in diesem Modell auch Abstände und damit letztendlich Winkel
+korrekt reﬂektieren, so muss man das Modell mit einer Abstandsfunktion ausstatten. Beispielsweise ist im R2 der gewöhnliche euklidische Abstand für zwei
+Punkte P1 = (x1 , y1 ), P2 = (x2 , y2 ) durch
+
+d(P1 , P2 ) = (x1 − x2 )2 + (y1 − y2 )2
+# «
+gegeben, bzw. die Länge oder der Betrag des Vektors 0P1 durch
+
+============================================================
+Aufgaben
+Falls nicht anders bestimmt, sei V ein endlich-dimensionaler R-Vektorraum und
+- R eine symmetrische Bilinearform auf V .
+Φ: V × V
+1. Man deﬁniere den Kern von Φ durch
+
+
+ker Φ = x ∈ V ; Φ(x, y) = 0 für alle y ∈ V
+und zeige, dass Φ eine nicht-ausgeartete symmetrische Bilinearform auf V / ker Φ
+induziert.
+- R, indem man
+2. Man deﬁniere die zu Φ gehörige quadratische Form q : V
+q(x) = Φ(x, x) für x ∈ V setze, und zeige, dass Φ durch q eindeutig bestimmt ist.
+
+3. Es sei Φ positiv deﬁnit. Für x, y ∈ V , y = 0, betrachte man die polynomiale
+Funktion p(t) = |x + ty|2 in t ∈ R. Man bestimme sämtliche Nullstellen von p(t)
+und folgere die Schwarz’sche Ungleichung in der Version von Satz 4 für den Fall
+K = R. (AT 360)
+4. Es sei Φ positiv deﬁnit. Für x, y ∈ V − {0} zeige man:
+(i) Es gilt −1 ≤ Φ(x,y)
+|x|·|y| ≤ 1. Aus der Analysis ergibt sich damit die Existenz
+eines Winkels 0 ≤ ϑ ≤ π mit Φ(x,y)
+|x|·|y| = cos ϑ.
+(ii) Es gilt der Cosinus-Satz:
+|x − y|2 = |x|2 + |y|2 − 2|x||y| cos ϑ
+5. Es sei V ein Vektorraum über einem Körper K und V ∗ sein Dualraum, sowie
+- K. Man zeiW der K-Vektorraum aller K-bilinearen Abbildungen V × V
+- W , welche einem Homomorphismus
+ge, dass die Abbildung HomK (V, V ∗ )
+- V ∗ die Abbildung
+ϕ: V
+V ×V
+
+- K,
+
+(x, y)
+
+- ϕ(x)(y),
+
+zuordnet, ein Isomorphismus von K-Vektorräumen ist. (AT 361)
+
+7.2 Orthogonalität
+- K, (x, y)
+- x, y, eine sBF bzw. HF.
+Deﬁnition 1. Sei Φ : V × V
+Zwei Vektoren x, y ∈ V heißen orthogonal bzw. senkrecht zueinander, wenn
+x, y = 0 gilt. Ein System M von Vektoren aus V mit 0 ∈ M heißt Orthogonalsystem, wenn je zwei Vektoren aus M zueinander orthogonal sind. Gilt
+
+250
+
+7. Euklidische und unitäre Vektorräume
+
+zusätzlich x, x = 1 für alle x ∈ M , so spricht man auch von einem Orthonormalsystem.
+- K ein Skalarprodukt. Ist dann M ein
+Bemerkung 2. Sei Φ : V × V
+Orthogonalsystem von Vektoren aus V , so ist M linear unabhängig.
+
+Beweis. Zu einem endlichen Teilsystem
+x1 , . . . , xn von M betrachte man Koef
+ﬁzienten α1 , . . . , αn ∈ K mit ni=1 αi xi = 0. Dann ergibt sich für j = 1, . . . , n
+
+ 
+n
+n
+0=
+αi x i , x j =
+αi xi , xj  = αj xj , xj 
+i=1
+
+i=1
+
+und damit αj = 0 wegen xj , xj  > 0.
+
+
+
+- K ein Skalarprodukt. Ein System M von
+Deﬁnition 3. Sei Φ : V × V
+Vektoren e1 , . . . , en ∈ V wird als Orthogonalbasis (bzw. Orthonormalbasis) von
+V bezeichnet, wenn M folgende Bedingungen erfüllt:
+(i) M ist eine Basis von V .
+(ii) M ist ein Orthogonalsystem (bzw. Orthonormalsystem).
+
+Das Skalarprodukt von Vektoren, die als Linearkombinationen von Elementen einer Orthonormalbasis M = (e1 , . . . , en ) dargestellt sind, lässt sich in einfacher Weise berechnen:
+
+ 
+n
+n
+n
+
+αi ei ,
+βi ei =
+αi β j ei , ej 
+i=1
+
+i=1
+
+=
+
+n
+
+
+αi β j δij =
+
+i,j=1
+
+i,j=1
+n
+
+
+αi β i
+
+============================================================
+Aufgaben
+1. Man betrachte R3 als euklidischen Vektorraum mit dem kanonischen Skalarprodukt und wende das Orthonormalisierungsverfahren von E. Schmidt auf die Basis
+(1, 1, 0), (1, 0, 1), (0, 1, 1) ∈ R3 an.
+2. Für n ∈ N sei RT n ⊂ RT  der R-Untervektorraum aller Polynome vom Grad
+≤ n. Man zeige, dass durch
+0 1
+f, g =
+f (t)g(t)dt,
+f, g ∈ RT n ,
+0
+
+ein Skalarprodukt auf RT n deﬁniert wird. Für n = 2 wende man das Orthonormalisierungsverfahren von E. Schmidt auf die Basis 1, T, T 2 von RT 2 an.
+(AT 362)
+3. Es sei V ein euklidischer bzw. unitärer K-Vektorraum mit Basis x1 , . . . , xn , aus
+der man durch Anwenden des E. Schmidt’schen Orthonormalisierungsverfahrens
+die Orthonormalbasis e1 , . . . , en erhalte. Man zeige für Konstanten ε1 , . . . , εn ∈ K
+mit |εi | = 1, dass das Orthonormalisierungsverfahren die Basis ε1 x1 , . . . , εn xn in
+die Orthonormalbasis ε1 e1 , . . . , εn en überführt.
+4. Es sei V ein euklidischer bzw. unitärer K-Vektorraum, U ⊂ V ein Untervektorraum und v ∈ V − U . Man zeige (AT 363):
+(i) Es existiert genau ein u0 ∈ U mit v − u0 ∈ U ⊥ .
+(ii) Für alle u ∈ U mit u = u0 gilt |v − u| > |v − u0 |.
+5. Es sei V = Rn×n der R-Vektorraum aller reellen (n × n)-Matrizen. Man zeige:
+(i) Durch Φ(A, B) = Spur(A · B) wird auf V eine nicht-ausgeartete symmetrische Bilinearform erklärt.
+(ii) Sei U+ = {U ∈ V ; U t = U } der Untervektorraum aller symmetrischen und
+U− = {U ∈ V ; U t = −U } der Untervektorraum aller schiefsymmetrischen
+Matrizen. Es gilt
+V = U + ⊕ U− ,
+
+U+⊥ = U− ,
+
+U−⊥ = U+ .
+
+(iii) Es ist Φ positiv deﬁnit auf U+ und negativ deﬁnit auf U− , d. h. es gilt
+Φ(A, A) > 0 für alle A ∈ V+ − {0} und Φ(A, A) < 0 für alle A ∈ V− − {0}.
+
+7.3 Sesquilinearformen und Matrizen
+Für eine Matrix A = (αij )i=1,...,m ∈ Km×n bezeichnet man mit
+j=1,...,n
+
+A = (αij )i=1,...,m ∈ Km×n
+j=1,...,n
+
+die konjugierte Matrix, mit
+At = (αij )j=1,...,n ∈ Kn×m
+i=1,...,m
+
+7.3 Sesquilinearformen und Matrizen
+
+257
+
+die transponierte Matrix, sowie mit
+A∗ = At = (αij )j=1,...,n ∈ Kn×m
+i=1,...,m
+
+die adjungierte Matrix zu A. Dabei ist zu beachten, dass hier die Bezeichnung
+“adjungiert” in einem anderen Sinne als in Abschnitt 4.4 gemeint ist. Für das
+Rechnen mit konjugierten Matrizen gelten folgende Regeln; A, B seien Matrizen,
+c ∈ K eine Konstante:
+A+B =A+B
+c·A=c·A
+A·B =A·B
+A−1 = (A)−1
+det(A) = det(A)
+Für das Transponieren von Matrizen hatten wir bereits die folgenden Rechenregeln kennen gelernt:
+(A + B)t = At + B t
+(c · A)t = c · At
+(A · B)t = B t · At
+(A−1 )t = (At )−1
+det(At ) = det(A)
+Und zwar ergeben sich die ersten beiden Gleichungen aus 3.2/6, die dritte,
+sowie als leichte Folgerung auch die vierte aus 3.2/8, und schließlich die letzte
+aus 4.3/4. Somit ergeben sich folgende Regeln für das Rechnen mit adjungierten
+Matrizen:
+(A + B)∗ = A∗ + B ∗
+(c · A)∗ = c · A∗
+(A · B)∗ = B ∗ · A∗
+(A−1 )∗ = (A∗ )−1
+det(A∗ ) = det(A)
+Wir wollen im Folgenden Sesquilinearformen mit Hilfe von Matrizen beschreiben.
+- K eine Sesquilinearform auf einem K-VekDeﬁnition 1. Sei Φ : V × V
+torraum V mit Basis X = (x1 , . . . , xn ). Dann heißt
+
+AΦ,X = Φ(xi , xj ) i,j=1,...,n ∈ Kn×n
+die zu Φ gehörige Matrix bezüglich der Basis X.
+
+258
+
+7. Euklidische und unitäre Vektorräume
+
+- K eine Sesquilinearform auf einem K-Vektorraum
+Satz 2. Sei Φ : V × V
+V mit Basis X = (x1 , . . . , xn ). Bezeichnet dann wie üblich aX den Koordinatenspaltenvektor zu einem Vektor a ∈ V , so gilt für a, b ∈ V
+
+Φ(a, b) = atX · AΦ,X · bX ,
+und die Matrix AΦ,X ∈ Kn×n ist durch diese Beziehung eindeutig charakterisiert.
+Weiter ist Φ genau dann nicht ausgeartet, wenn det(AΦ,X ) = 0 gilt.
+Beweis. Sei a =
+
+n
+
+i=1 αi xi , b =
+n
+
+
+Φ(a, b) =
+
+n
+
+j=1 βj xj . Dann folgt
+
+
+============================================================
+Aufgaben
+V sei stets ein K-Vektorraum der Dimension n < ∞.
+- K unter der
+1. Man zeige, dass die Menge aller Sesquilinearformen V × V
+Addition und skalaren Multiplikation von K-wertigen Funktionen auf V × V
+einen K-Vektorraum und insbesondere auch einen R-Vektorraum bildet. Man
+berechne jeweils die Dimension. Welche der folgenden Teilmengen bilden lineare
+Unterräume über R bzw. C? Man berechne gegebenenfalls die zugehörige Dimension.
+
+(i) Symmetrische Bilinearformen im Falle K = R
+
+262
+
+7. Euklidische und unitäre Vektorräume
+(ii) Hermitesche Formen im Falle K = C
+(iii) Skalarprodukte
+
+2. Im Falle dimK V ≥ 2 konstruiere man eine nicht-ausgeartete sBF bzw. HF Φ auf V
+sowie einen nicht-trivialen linearen Unterraum U ⊂ V , so dass Φ|U ×U ausgeartet
+ist.
+3. Es sei Φ eine positiv semi-deﬁnite sBF bzw. HF auf V . Man zeige, dass es eine
+Basis X von V gibt, so dass die zugehörige Matrix AΦ,X eine Diagonalmatrix mit
+Diagonaleinträgen 1 oder 0 ist, also mit AΦ,X = Diag(1, . . . , 1, 0, . . . , 0).
+4. Es sei Φ eine sBF bzw. HF auf V und X eine Basis von V . Man zeige, dass
+alle Hauptunterdeterminanten von AΦ,X reelle Zahlen ≥ 0 sind, falls Φ positiv
+semi-deﬁnit ist. Gilt auch die Umkehrung? (AT 364)
+5. Für eine Matrix A ∈ Kn×n gilt genau dann A∗ = A−1 , wenn die Spalten (bzw.
+Zeilen) von A eine Orthonormalbasis in Kn bilden. Eine solche Matrix wird als
+orthogonal (für K = R) bzw. unitär (für K = C) bezeichnet.
+
+6. Es sei Φ ein Skalarprodukt auf V . Man zeige für jedes weitere Skalarprodukt Ψ
+- V mit Ψ (x, y) = Φ(f (x), f (y))
+auf V : Es existiert ein Endomorphismus f : V
+für alle x, y ∈ V .
+7. Für eine Matrix A ∈ Kn×n zeige man: Durch a, b = at · A· b wird genau dann ein
+Skalarprodukt auf Kn deﬁniert, wenn es eine Matrix S ∈ Gl(n, K) mit A = S t · S
+gibt. (AT 365)
+
+7.4 Die adjungierte Abbildung
+- V eines endlichAls Nächstes soll zu einem Endomorphismus ϕ : V
+dimensionalen euklidischen bzw. unitären Vektorraums V die so genannte ad- V deﬁniert werden. Diese Abbildung lässt
+jungierte Abbildung ϕ∗ : V
+sich in einem gewissen Sinne als duale Abbildung zu ϕ interpretieren, weshalb
+sie meist mit ϕ∗ bezeichnet wird. Allerdings werden wir zusätzlich aus Konstruktionsgründen auch die “echte” duale Abbildung zu ϕ (im Sinne von 2.3/2)
+- V ∗ die Notabenötigen, für die wir im Folgenden anstelle von ϕ∗ : V ∗
+
+
+
+tion ϕ : V
+V verwenden werden. Wir beginnen mit einer technischen
+Vorbetrachtung.
+Zu einem K-Vektorraum V kann man wie folgt einen K-Vektorraum V bilden. Man setze V = V als additive abelsche Gruppe, deﬁniere aber die skalare
+Multiplikation von V durch
+
+K×V
+
+- V,
+
+(α, v)
+
+- α • v := α · v,
+
+wobei zur Bildung des Produktes α·v die skalare Multiplikation von V verwendet
+werden soll. Man prüft leicht nach, dass V auf diese Weise ein K-Vektorraum
+ist und dass die K-Endomorphismen von V mit den K-Endomorphismen von
+V übereinstimmen. Weiter gilt (V ) = V , dimK (V ) = dimK (V ) und natürlich
+V = V für K = R.
+
+7.4 Die adjungierte Abbildung
+
+263
+
+- K eine nicht-ausgeartete Sesquilinearform auf
+Lemma 1. Sei Φ : V × V
+einem endlich-dimensionalen K-Vektorraum V . Ist dann V  = HomK (V, K) der
+Dualraum von V , so wird durch
+
+τ: V
+
+- V ,
+
+- Φ(·, x),
+
+x
+
+ein Isomorphismus von K-Vektorräumen erklärt.
+Beweis. Für x, y ∈ V gilt
+τ (x + y) = Φ(·, x + y) = Φ(·, x) + Φ(·, y) = τ (x) + τ (y),
+sowie für α ∈ K, x ∈ V
+τ (α • x) = τ (α · x) = Φ(·, α · x) = α · Φ(·, x) = α · τ (x),
+d. h. τ ist K-linear. Weiter ist τ injektiv, da Φ nicht ausgeartet ist, und es gilt
+dimK (V ) = dimK (V ) = dimK (V  ) gemäß 2.3/6. Dann ist τ aber aufgrund von
+2.1/11 ein Isomorphismus.
+
+- K eine nicht-ausgeartete Sesquilinearform auf einem
+Satz 2. Sei Φ : V ×V
+endlich-dimensionalen K-Vektorraum V , und sei ϕ ∈ EndK (V ). Dann existiert
+eine eindeutig bestimmte Abbildung ϕ∗ ∈ EndK (V ) mit
+
+Φ ϕ(x), y = Φ x, ϕ∗ (y)
+für alle x, y ∈ V . Man nennt ϕ∗ den zu ϕ adjungierten Endomorphismus.
+Beweis. Wir betrachten den Dualraum V  zu V sowie die von ϕ induzierte duale
+Abbildung
+- V ,
+- f ◦ ϕ.
+ϕ : V 
+f
+Indem wir den Isomorphismus τ : V ∼- V  aus Lemma 1 benutzen, können
+wir durch ϕ∗ := τ −1 ◦ ϕ ◦ τ einen K-Endomorphismus ϕ∗ von V bzw. V
+deﬁnieren, so dass folglich das Diagramm
+
+============================================================
+Aufgaben
+V sei stets ein euklidischer bzw. unitärer K-Vektorraum endlicher Dimension, ϕ
+ein Endomorphismus von V und ϕ∗ die zugehörige adjungierte Abbildung.
+1. Man zeige Spur(ϕ ◦ ϕ∗ ) ≥ 0, wobei Spur(ϕ ◦ ϕ∗ ) genau für ϕ = 0 verschwindet.
+(AT 366)
+2. Man zeige:
+(i) Ist ϕ normal, so gilt im ϕ∗ = im ϕ.
+(ii) Ist ψ ein weiterer Endomorphismus von V und sind ϕ, ψ normal, so ist
+ϕ ◦ ψ = 0 äquivalent zu ψ ◦ ϕ = 0.
+3. Für ϕ = ϕ2 zeige man: Es gilt genau dann ϕ = ϕ∗ , wenn ker ϕ und im ϕ orthogonal zueinander sind.
+4. Für K = C zeige man: ϕ ist genau dann normal, wenn es ein Polynom p ∈ CT 
+mit ϕ∗ = p(ϕ) gibt. (AT 367)
+5. Für K = C und ϕ normal zeige man: Sind x, y ∈ V zwei Eigenvektoren zu
+verschiedenen Eigenwerten, so gilt x ⊥ y.
+
+7.5 Isometrien, orthogonale und unitäre Matrizen
+Generell sei V in diesem Abschnitt ein endlich-dimensionaler K-Vektorraum
+- K, also ein euklidischer bzw. unitärer
+mit einem Skalarprodukt Φ : V × V
+- V studieren,
+Vektorraum. Wir wollen im Folgenden Endomorphismen V
+
+268
+
+7. Euklidische und unitäre Vektorräume
+
+die als solche nicht nur mit der Vektorraumstruktur von V verträglich sind,
+sondern zusätzlich auch das Skalarprodukt respektieren und damit längenerhaltend bzw., soweit deﬁniert, auch winkelerhaltend sind. Es handelt sich um die
+so genannten Isometrien.
+Satz 1. Für ϕ ∈ EndK (V ) ist äquivalent:
+(i) Es gilt ϕ(x), ϕ(y) = x, y für alle x, y ∈ V .
+(ii) ϕ ist ein Isomorphismus mit ϕ∗ = ϕ−1 .
+(iii) Es gilt |ϕ(x)| = |x| für alle x ∈ V .
+(iv) Ist X eine Orthonormalbasis von V , so ist deren Bild ϕ(X) ebenfalls
+eine Orthonormalbasis von V .
+(v) Es existiert eine Orthonormalbasis X von V , so dass ϕ(X) eine Orthonormalbasis von V ist.
+Sind diese Bedingungen erfüllt, so bezeichnet man ϕ als eine Isometrie. Im
+Falle K = R nennt man ϕ auch eine orthogonale und im Falle K = C eine
+unitäre Abbildung.
+Aus den Eigenschaften (ii) bzw. (iv) und (v) liest man sofort ab:
+Korollar 2. Ist ϕ ∈ EndK (V ) eine Isometrie, so ist ϕ ein Isomorphismus,
+und ϕ−1 ist ebenfalls eine Isometrie. Die Komposition zweier Isometrien ergibt wiederum eine Isometrie. Insbesondere bilden die Isometrien von V eine
+Untergruppe der Automorphismengruppe AutK (V ).
+Beweis zu Satz 1. Wir beginnen mit der Implikation (i) =⇒ (ii). Sei also (i)
+gegeben. Dann hat man für x, y ∈ V
+
+ 
+
+x, y = ϕ(x), ϕ(y) = x, ϕ∗ ϕ(y) .
+Da die Form ·, · nicht ausgeartet ist, gilt ϕ∗ ◦ ϕ(y) = y für alle y ∈ V und
+damit ϕ∗ ◦ ϕ = idV . Insbesondere ist ϕ injektiv und damit nach 2.1/11 ein
+Isomorphismus, so dass ϕ∗ = ϕ−1 und damit (ii) folgt.
+Ist andererseits (ii) gegeben, also ϕ ein Isomorphismus mit ϕ∗ = ϕ−1 , so
+gilt
+
+
+ 
+ 
+
+ϕ(x), ϕ(x) = x, ϕ∗ ϕ(x) = x, ϕ−1 ϕ(x) = x, x
+
+für x ∈ V , also (iii).
+Um die Implikation (iii) =⇒ (iv) nachzuweisen, nehmen wir (iii) als gegeben
+an und betrachten eine Orthonormalbasis X = (e1 , . . . , en ) von V . Für μ = ν
+und α ∈ K, |α| = 1, gilt dann
+
+7.5 Isometrien, orthogonale und unitäre Matrizen
+
+269
+
+2 = |eμ |2 + |α|2 |eν |2 = |eμ + αeν |2
+/
+/2
+= /ϕ(eμ ) + αϕ(eν )/
+! 
+/
+/2
+/2
+" /
+= /ϕ(eμ )/ + 2Re α ϕ(eμ ), ϕ(eν ) + /ϕ(eν )/
+! 
+"
+= |eμ |2 + 2Re α ϕ(eμ ), ϕ(eν ) + |eν |2
+! 
+"
+= 2 + 2Re α ϕ(eμ ), ϕ(eν ) ,
+! 
+"
+Re α ϕ(eμ ), ϕ(eν ) = 0.
+
+also
+
+Setzen wir α = 1, so folgt Re(ϕ(eμ ), ϕ(eν )) = 0 und damit ϕ(eμ ), ϕ(eν ) = 0
+im Falle K = R. Für K = C kann man aber auch α = i setzen und erhält dann
+!
+! 
+"
+"
+Im ϕ(eμ ), ϕ(eν ) = Re −i ϕ(eμ ), ϕ(eν ) = 0,
+also insgesamt ebenfalls ϕ(eμ ), ϕ(eν ) = 0.
+Da weiter |ϕ(eμ )| = |eμ | für μ = 1, . . . , n gilt, ist (ϕ(e1 ), . . . , ϕ(en )) ein
+Orthonormalsystem in V . Da dieses nach 7.2/2 linear unabhängig ist, handelt
+es sich um eine Orthonormalbasis. Das Bild einer Orthonormalbasis von V unter
+ϕ ist folglich wieder eine Orthonormalbasis.
+Da es in V stets eine Orthonormalbasis gibt, vgl. 7.2/5, ist die Implikation
+(iv) =⇒ (v) trivial. Es bleibt daher lediglich noch die Implikation (v) =⇒ (i)
+zu zeigen. Sei also X = (e1 , . . . , en ) eine Orthonormalbasis von V , so dass ϕ(X)
+ebenfalls eine Orthonormalbasis von V ist. Sind dann
+x=
+
+
+============================================================
+Aufgaben
+Falls nicht anderweitig bestimmt, sei V stets ein euklidischer bzw. unitärer
+K-Vektorraum endlicher Dimension.
+1. Man zeige: Zu x, y ∈ V gibt es genau dann eine Isometrie ϕ ∈ EndK (V ) mit
+ϕ(x) = y, wenn |x| = |y| gilt.
+2. Man zeige für Drehmatrizen R(ϑ1 ), R(ϑ2 ) ∈ R2×2 mit Winkeln 0 ≤ ϑ1 < ϑ2 < 2π,
+dass diese genau dann ähnlich sind, wenn ϑ1 + ϑ2 = 2π gilt. (AT 368)
+3. Es seien e1 , . . . , en ∈ Rn die kanonischen Einheitsvektoren, aufgefasst als Spaltenvektoren. Eine Matrix A ∈ Rn×n heißt Permutationsmatrix, wenn es eine
+Permutation π ∈ Sn mit A = Eπ := (eπ(1) , . . . , eπ(n) ) gibt. Man zeige:
+(i) Jede Permutationsmatrix ist invertierbar, und die kanonische Abbildung
+σ : Sn - Gl(n, R), π - Eπ , deﬁniert einen injektiven Gruppenhomomorphismus.
+(ii) Es gilt Eπ ∈ O(n) für alle π ∈ Sn .
+(iii) Es sei A = (αij ) ∈ O(n) eine orthogonale Matrix mit Koeﬃzienten αij ≥ 0.
+Dann ist A bereits eine Permutationsmatrix.
+4. Es sei A = (αij ) ∈ O(n) eine orthogonale Matrix in unterer Dreiecksgestalt, d. h.
+es gelte αij = 0 für i < j. Man zeige, dass A sogar eine Diagonalmatrix ist. Gilt
+eine entsprechende Aussage auch für Matrizen A ∈ U(n)? (AT 369)
+5. Es seien A, B ∈ Cn×n unitäre Matrizen. Man zeige, dass A und B genau dann
+ähnlich sind, wenn sie unitär ähnlich sind, d. h. wenn es eine unitäre Matrix
+S ∈ Cn×n mit B = S −1 AS gibt. Gilt die entsprechende Aussage auch über dem
+Körper K = R mit “orthogonal” anstelle von “unitär”?
+
+278
+
+7. Euklidische und unitäre Vektorräume
+
+7.6 Selbstadjungierte Abbildungen
+Es sei V weiterhin ein endlich-dimensionaler K-Vektorraum mit einem Skalar- K, also ein euklidischer bzw. unitärer Vektorraum.
+produkt Φ : V × V
+Deﬁnition 1. Ein Endomorphismus ϕ ∈ EndK (V ) heißt selbstadjungiert, wenn
+ϕ∗ = ϕ gilt.
+Eine Matrix A ∈ Kn×n heißt symmetrisch (im Falle K = R) bzw. hermitesch
+(im Falle K = C), wenn A∗ = A gilt.
+- V ist die Komposition
+Für einen beliebigen Endomorphismus ϕ : V
+∗
+ϕ ◦ ϕ selbstadjungiert, wie die Gleichung
+
+ 
+ 
+
+ϕ ◦ ϕ∗ (x), y = ϕ∗ (x), ϕ∗ (y) = x, ϕ ◦ ϕ∗ (y) ,
+x, y ∈ V,
+
+zeigt. Entsprechend ist für jede Matrix A ∈ Kn×n das Produkt AA∗ symmetrisch bzw. hermitesch. Weiter ist jeder selbstadjungierte Endomorphismus von
+V insbesondere normal. Mittels 7.4/4 ergibt sich folgende Charakterisierung
+selbstadjungierter Endomorphismen:
+Bemerkung 2. Sei X eine Orthonormalbasis von V . Für ϕ ∈ EndK (V ) ist
+dann äquivalent:
+(i) ϕ ist selbstadjungiert.
+(ii) (Aϕ,X,X )∗ = Aϕ,X,X , d. h. Aϕ,X,X ist symmetrisch bzw. hermitesch.
+Aufgrund unserer Untersuchungen normaler Endomorphismen können wir
+nun folgende wichtige Beobachtung machen:
+Satz 3. Sei ϕ ∈ EndK (V ) selbstadjungiert. Dann besitzt das charakteristische
+Polynom χϕ reelle Koeﬃzienten und zerfällt in RT  vollständig in Linearfaktoren. Insbesondere besitzt ϕ nur reelle Eigenwerte.
+Beweis. Sei zunächst K = C. Mittels 7.4/7 ergibt sich λ = λ und damit λ ∈ R
+für alle Eigenwerte λ von ϕ bzw. alle Nullstellen von χϕ . Benutzen wir, dass C
+algebraisch abgeschlossen ist, so sehen wir, dass χϕ vollständig in Linearfaktoren
+zerfällt und dass diese alle reell sind. Insbesondere ist χϕ ein reelles Polynom.
+Im Falle K = R wähle man eine Orthonormalbasis X von V und betrachte
+die Matrix A = Aϕ,X,X , wobei dann A∗ = At = A gilt; vgl. 7.4/4. Betrachtet
+man nun Cn mit n = dimR V als unitären Vektorraum unter dem kanonischen
+Skalarprodukt, so deﬁniert A als symmetrische reelle Matrix insbesondere auch
+einen selbstadjungierten Endomorphismus
+Cn
+
+- Cn ,
+
+x
+
+- Ax,
+
+und wir können wie oben schließen, dass das zugehörige charakteristische Polynom, nämlich χA , vollständig in reelle Linearfaktoren zerfällt. Da aber χA mit
+
+χϕ übereinstimmt, sind wir fertig.
+
+7.6 Selbstadjungierte Abbildungen
+
+279
+
+Für selbstadjungierte Endomorphismen können wir daher den Spektralsatz
+für normale Endomorphismen 7.4/8 wie folgt verschärfen:
+Korollar 4. Für einen Endomorphismus ϕ ∈ EndK (V ) ist äquivalent:
+(i) ϕ ist selbstadjungiert.
+(ii) Alle Eigenwerte von ϕ sind reell, und V besitzt eine Orthonormalbasis,
+die aus lauter Eigenvektoren von ϕ besteht.
+(iii) Es gibt in V eine Orthonormalbasis X, so dass Aϕ,X,X eine reelle Diagonalmatrix ist.
+Beweis. Sei zunächst Bedingung (i) gegeben, also ϕ selbstadjungiert. Dann besitzt das charakteristische Polynom χϕ nach Satz 3 reelle Koeﬃzienten und
+zerfällt über R vollständig in Linearfaktoren; alle Eigenwerte sind daher reell.
+Da ϕ insbesondere normal ist, existiert nach 7.4/8 eine Orthonormalbasis X von
+V , bestehend aus Eigenvektoren zu ϕ, d. h. Bedingung (ii) ist erfüllt. Weiter
+folgt aus (ii), dass die Matrix Aϕ,X,X Diagonalgestalt hat, wobei auf der Diagonalen die Eigenwerte von ϕ stehen. Somit ist Aϕ,X,X eine reelle Diagonalmatrix,
+wie in (iii) behauptet.
+Gibt es schließlich eine Orthonormalbasis X von V , so dass Aϕ,X,X eine
+reelle Diagonalmatrix ist, so gilt
+(Aϕ,X,X )∗ = Aϕ,X,X ,
+und es folgt Aϕ∗ ,X,X = Aϕ,X,X bzw. ϕ∗ = ϕ mit 7.4/4. Bedingung (iii) impliziert
+daher (i).
+
+Da man eine Matrix A ∈ Kn×n mit A = A∗ stets als selbstadjungierten
+Endomorphismus von Kn , versehen mit dem kanonischen Skalarprodukt, interpretieren kann, erhält man als unmittelbare Folgerung:
+Korollar 5. Es sei A ∈ Kn×n eine Matrix, welche der Bedingung A∗ = A
+genügt, also eine symmetrische bzw. hermitesche Matrix. Dann ist A ähnlich zu
+einer reellen Diagonalmatrix. Insbesondere gilt χA ∈ RT , und dieses Polynom
+zerfällt in RT  vollständig in Linearfaktoren.
+Im Spezialfall K = R ist also eine symmetrische Matrix A ∈ Rn×n stets
+diagonalisierbar und besitzt daher (für n ≥ 1) mindestens einen (reellen) Eigenwert.
+Wir haben in Korollar 5 noch nicht ausgenutzt, dass die Basiswechselmatrix,
+welche die Ähnlichkeit zwischen einer symmetrischen bzw. hermiteschen Matrix
+A und der zugehörigen reellen Diagonalmatrix vermittelt, nach Konstruktion
+
+============================================================
+Aufgaben
+
+Falls nicht anderweitig bestimmt, sei V stets ein euklidischer bzw. unitärer
+K-Vektorraum endlicher Dimension.
+1. Es sei ϕ ∈ EndK (V ) selbstadjungiert. Man zeige: ϕ besitzt genau dann lauter
+positive reelle Eigenwerte, wenn ϕ(x), x > 0 für alle x ∈ V − {0} gilt. (AT 370)
+2. Für einen normalen Endomorphismus ϕ ∈ End (V ) zeige man: ϕ ◦ ϕ∗ besitzt
+lauter reelle Eigenwerte ≥ 0.
+
+K
+
+3. Für A ∈ Rn×n zeige man: A ist genau dann symmetrisch, wenn es eine Matrix
+S ∈ Cn×n mit A = S t S gibt. (AT 370)
+4. Es sei A ∈ Kn×n symmetrisch bzw. hermitesch. Man zeige, dass A genau dann
+eine positiv semi-deﬁnite Sesquilinearform auf Kn deﬁniert, wenn A von der Form
+S ∗ S mit einer Matrix S ∈ Kn×n ist.
+5. Man zeige: Zwei symmetrische bzw. hermitesche Matrizen A, B ∈ Kn×n sind
+genau dann ähnlich, wenn es eine orthogonale bzw. unitäre Matrix S ∈ Gl(n, K)
+mit B = S t AS gibt.
+
+Aufgabentraining
+
+Allgemeines
+Die Übungsaufgaben zu den einzelnen Abschnitten des Textes bieten die Gelegenheit, die jeweils dargebotene Theorie im Rahmen praktischer Beispiele anzuwenden und damit intensiver zu verarbeiten und zu verstehen. Manchmal sind
+dabei pure routinemäßige Veriﬁkationen gefragt, manchmal aber auch Überlegungen mit etwas Erﬁndungsgabe. Dieser Anhang soll zeigen, wie man die
+Bearbeitung der Aufgaben sinnvoll strukturieren und damit eﬀektiv gestalten
+kann.
+In jedem Abschnitt der einzelnen Kapitel habe ich einige Aufgaben ausgewählt, deren Lösungen im Folgenden exemplarisch diskutiert werden. Diese
+Aufgaben sind mit einem Zusatz der Form (AT xyz) versehen, was bedeutet,
+dass die Diskussion der jeweiligen Lösung im Aufgabentraining auf Seite “xyz”
+zu ﬁnden ist. Natürlich sollte die Bearbeitung einer Aufgabe darauf ausgerichtet
+sein, am Ende eine möglichst einfache Lösung in geschliﬀener Form zu liefern.
+Mindestens ebenso wichtig sind aber Überlegungen, die zuvor angestellt werden
+müssen und die zum Auﬃnden des eigentlichen Lösungswegs führen. Ich fasse
+diese Überlegungen unter dem Stichwort Strategie zusammen. Im Allgemeinen
+sind Strategieüberlegungen in der fertigen Lösung nicht mehr zu erkennen, sie
+nehmen aber aufgrund ihrer zentralen Bedeutung in den nachfolgenden Diskussionen oftmals einen größeren Raum ein als die eigentliche Lösung selbst. In
+der Tat sind Strategieüberlegungen unerlässlich, wenn man in systematischer
+Weise eine eigenständige Lösung erarbeiten möchte, oder auch nur, wenn man
+eine vorgefertigte Lösung nachvollziehen bzw. besser verstehen möchte. Im Folgenden sollen nun die einzelnen Schritte, die bei der Bearbeitung einer Aufgabe
+zu durchlaufen sind, genauer beschrieben werden.
+Start: Zu Beginn sollte man aus dem Aufgabentext die Ausgangssituation
+mit den zur Verfügung stehenden Voraussetzungen herausdestillieren. Es ist
+dabei zweckmäßig, sich die verwendeten Begriﬀsbildungen nochmals zu vergegenwärtigen, inklusive zugehöriger Eigenschaften und Resultate, die im Rahmen
+der dargestellten Theorie abgehandelt wurden.
+Ziel : In einem zweiten Schritt sollte dann das zu beweisende Resultat, sofern
+erforderlich, klar strukturiert werden. Insbesondere sollte festgehalten werden,
+welche Aussagen im Einzelnen zu beweisen sind. Wie im ersten Schritt ist es
+
+S. Bosch, Lineare Algebra, DOI 10.1007/978-3-642-55260-1,
+© Springer-Verlag Berlin Heidelberg 2014
+
+286
+
+Aufgabentraining
+
+auch hier zweckmäßig, sich die verwendeten Begriﬀsbildungen und die zugehörigen Eigenschaften und Resultate nochmals vor Augen zu führen.
+Strategie: Nun beginnt die Planung des eigentlichen Parcours vom Start bis
+zum Ziel. Um eine gangbare Route zu ﬁnden, kann man zunächst einmal die
+Startsituation genauer anschauen und überlegen, ob es äquivalente oder ähnliche Startbedingungen gibt, die in Verbindung mit der abgehandelten Theorie
+eher in Richtung Ziel deuten. Auf der anderen Seite kann man aber auch das
+Ziel weiter analysieren und Fragen des folgenden Typs stellen: Gibt es äquivalente Beschreibungen des Ziels? Gibt es oﬀensichtliche Resultate, die aus dem
+Ziel folgen würden. Mit anderen Worten, gibt es äquivalente Versionen oder Abschwächungen des Ziels, die möglicherweise einfacher zu erreichen sind? Oder
+gibt es einen Reduktionsschritt, der für eine vollständige Induktion nützlich
+sein könnte? Kurz gesagt, jede Überlegung ist von Interesse, die geeignet ist,
+die “Topographie” zwischen Start und Ziel genauer zu erkunden. Dabei sollte
+man insbesondere auch abschätzen, ob sich das Ziel für einen direkten Beweis
+eignet oder ob man es besser indirekt mittels eines Beweises durch Widerspruch
+ansteuern sollte.
+Sehr nützlich ist in der Regel auch, konkrete Beispiele in der Startsituation
+zu betrachten, entweder geometrischer Art oder indem man die Startvoraussetzungen weiter einschränkt. Oftmals kann man hierbei wertvolle Hinweise gewinnen, wie sich das Ziel unter erleichterten Bedingungen erreichen lässt, und
+daraus eventuell lernen, wie man im Allgemeinfall verfahren kann. Leider gibt es
+kein allgemein gültiges Rezept, welches uns in garantierter Weise vom Start zum
+Ziel führen könnte. Zwar kann man das unbekannte Gebiet zwischen den beiden
+Punkten aufgrund der beschriebenen Überlegungen meist beträchtlich eingrenzen, aber vielfach verbleibt noch ein als unüberwindbar erscheinendes Hindernis.
+Dann ist etwas Erﬁndungsgeist gefragt, um vielleicht einen versteckt gelegenen
+Durchbruch zu entdecken. Sobald man schließlich einen gangbaren Weg zum
+Ziel sozusagen “gesehen” hat, kann man zum nächsten Schritt übergehen und
+versuchen, eine vollständige mathematisch präzise Lösung zu formulieren.
+Lösungsweg: In diesem Schritt sollte der mittels Strategieüberlegungen projektierte Weg zum Ziel in präziser mathematischer Form realisiert werden. Alle
+Details, die lediglich zum Auﬃnden des Lösungswegs geführt haben, ansonsten
+aber für den eigentlichen Lösungsvorgang irrelevant sind, entfallen dabei. Auf
+der anderen Seite sind Vereinfachungen, die im Rahmen der Strategiebetrachtungen angenommen wurden, bei diesem Schritt nicht mehr zulässig. Hilfreich
+beim Abfassen einer geschliﬀenen mathematischen Lösung ist natürlich eine
+gewisse Erfahrung, die man sich aber im Laufe der Zeit aneignen wird. Diese
+erstreckt sich insbesondere auf die Wahl einer übersichtlichen und zweckmäßigen Notation, wie auch auf eine wohldurchdachte Folge der Argumente und
+benutzten Resultate. All dies sollte unter dem Gesichtspunkt größtmöglicher
+Übersichtlichkeit und Einfachheit geschehen.
+Sollte man allerdings bei der Realisierung des beabsichtigten Lösungswegs
+wider Erwarten auf unüberwindbare Schwierigkeiten treﬀen, so verbleibt keine andere Alternative als zum vorhergehenden Schritt zurückzukehren und die
+
+1.1 Aufgabe 1
+
+287
+
+Strategiebetrachtungen mit den neu gewonnenen Erfahrungen wieder aufzunehmen.
+Ergänzungen: Unter diesem Punkt geben wir einige zusätzliche optionale
+Informationen zu dem jeweiligen Aufgabenproblem, falls dies von allgemeinem
+Interesse ist. Insofern gehört dieser Punkt nicht zum regulären Verfahren, das
+bei der Lösung einer Übungsaufgabe abgearbeitet werden sollte.
+
+Diskussion der Lösungen
+Die im Folgenden besprochenen Lösungen zu den Übungsaufgaben einschließlich
+der zugehörigen Strategieüberlegungen sind lediglich als exemplarisch anzusehen. Im Allgemeinen gibt es zu einem Aufgabenproblem mehrere verschiedene
+sinnvolle und gleichberechtigte Ansätze. In besonderem Maße gilt dies für Strategieüberlegungen, die zur eigentlichen Lösung hinführen. Es wird daher keineswegs der Anspruch erhoben, dass es sich bei den nachfolgenden Diskussionen
+von Lösungen um obligatorische Verfahrensweisen handelt, die nicht durch anderweitige Überlegungen ersetzt werden könnten.
+1.1 Aufgabe 1
+Start: Gegeben sind Teilmengen A, B, C einer Menge X.
+Ziel : Folgende Identitäten sind zu zeigen:
+(i) A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)

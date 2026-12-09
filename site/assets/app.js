@@ -502,7 +502,8 @@ function viewSkript(c = 'ana', sid, anchor) {
       html += `<div class="lecmark" ${mid}><span>Vorlesung ${esc(l.dayLong)}, ${esc(l.dateLabel)} · Woche ${l.week}</span><label title="Als nachgearbeitet markieren"><input type="checkbox" class="chk mini" data-lec="${l.id}" ${S.lec[l.id] ? 'checked' : ''}>nachgearbeitet</label></div>`;
       blocks.filter(b => ids.has(b.id)).forEach(b => { html += blockHTML(b, c); if (b.label && b.nr) items.push(b); else if (b.kind === 'heading' && !b.secHead && b.level !== 'h4') items.push({id: b.id, head: b.html}); });
     });
-    $('#content').innerHTML = html;
+    $('#content').innerHTML = html + bookBlockHTML([sec.id]);
+    bindBooks($('#content'));
     $('#toc').innerHTML = items.length ? `<h4>In diesem Abschnitt</h4>${items.map(t => t.head ? `<a href="#" class="h" data-goto="${t.id}">${stripTags(t.head)}</a>` : `<a href="#" class="${MINOR.has(t.kind) ? 'mn' : ''}" data-goto="${t.id}"><span class="tn">${esc(ABBR[t.label] || t.label)} ${esc(t.nr)}</span>${t.title ? ' ' + stripTags(t.title).replace(/\s*—\s*wichtig!?/i, '') : ''}</a>`).join('')}` : '';
     $$('#toc a').forEach(a => a.onclick = e => { e.preventDefault(); goBlock(a.dataset.goto); });
     $$('[data-copy]').forEach(a => a.onclick = e => { e.preventDefault(); const u = location.href.split('#')[0] + `#/skript/${c}/${sec.id}/${a.dataset.copy}`; navigator.clipboard && navigator.clipboard.writeText(u); toast('Link kopiert'); });
@@ -601,6 +602,10 @@ function viewTechnik(c) {
 }
 
 /* ================= Üben (aktuelle Woche) ================= */
+function weekSecs(W, c) {
+  const lids = new Set(buildPath(W, c).filter(s => s.lec).map(s => s.lec.id));
+  return D.topics[c].filter(t => t.parts.some(p => lids.has(p.lec))).map(t => t.id);
+}
 function viewUeben(a1, a2, a3) {
   // Routen: #/ueben, #/ueben/<montag>, #/ueben/<montag>/<fach|anker>, alte: #/ueben/ana
   let d = today(), c = S.ui.uebC || 'ana', focus = null;
@@ -626,8 +631,10 @@ function viewUeben(a1, a2, a3) {
     <ol class="path">${steps.map((s, i) => stepHTML(s, i, i === cur)).join('')}</ol>
     ${cur < 0 && steps.length ? '<div class="u-done">Alles erledigt für diese Woche.</div>' : ''}
     ${praesHTML(W, c)}
+    ${bookBlockHTML(weekSecs(W, c), 'Zusatz aus den Büchern')}
   </div>`;
   bindPath(W, c);
+  bindBooks(app);
   bindXrefs(app);
   const target = focus ? (document.getElementById('st-' + focus) || document.getElementById(focus)) : null;
   if (target) { target.open = true; setTimeout(() => target.scrollIntoView({block: 'start', behavior: 'smooth'}), 30); }
@@ -729,6 +736,39 @@ function bindPath(W, c) {
   });
 }
 
+/* ================= Bücher ================= */
+const BK = () => D.books || {books: {}, read: {}, ex: [], selftests: []};
+const bkName = b => (BK().books[b] || {}).short || b;
+function bookExFor(secIds) { const set = new Set(secIds); return BK().ex.filter(e => e.secs.some(x => set.has(x))).sort((a, b) => a.level - b.level); }
+function bookTaskHTML(e) {
+  const id = 'bk-' + e.id, done = isDone(id);
+  return `<div class="bk ${done ? 'done' : ''}" id="${id}"><div class="bk-h"><span class="bk-l t-${['', 'train', 'train', 'mittel', 'tief'][e.level]}">L${e.level}</span><b>${e.title}</b><span class="bk-src">${esc(bkName(e.book))} ${esc(e.sec)} · ${esc(e.nr)} · S.&nbsp;${e.page}</span></div>
+    <div class="content">${e.statement}</div>
+    <div class="reveal"><button class="btn sm ghost" data-bkrv="hint">Tipp</button><button class="btn sm" data-bkrv="sol">Lösung</button><label class="sdone"><input type="checkbox" class="chk" data-bk="${id}" ${done ? 'checked' : ''}> erledigt</label></div>
+    <div class="rv hint content" hidden><div class="nl">Tipp</div>${e.hint}</div><div class="rv sol content" hidden><div class="nl">Lösung</div>${e.solution}</div></div>`;
+}
+function readHTML(secIds) {
+  const seen = new Set(), rows = [];
+  secIds.forEach(sid => (BK().read[sid] || []).forEach(r => { const k = r.book + r.sec; if (seen.has(k)) return; seen.add(k); rows.push(r); }));
+  return rows.map(r => `<a class="bk-read" href="${(BK().books[r.book] || {}).url || '#'}" target="_blank" rel="noopener"><b>${esc(bkName(r.book))} ${esc(r.sec)}</b><span>S. ${r.page}${r.note ? ' · ' + esc(r.note) : ''}</span></a>`).join('');
+}
+function selftestHTML(secIds) {
+  const set = new Set(secIds);
+  return BK().selftests.filter(t => t.secs.some(x => set.has(x))).map(t => `<div class="bk-st"><b>${esc(bkName(t.book))} ${esc(t.ref)}</b> · ${esc(t.title)} · S. ${t.page}, Antworten ab S. ${t.answers}<label class="sdone"><input type="checkbox" class="chk" data-bk="bk-${t.id}" ${isDone('bk-' + t.id) ? 'checked' : ''}> erledigt</label></div>`).join('');
+}
+function bookBlockHTML(secIds, title = 'Aus den Büchern') {
+  const ex = bookExFor(secIds), rd = readHTML(secIds), st = selftestHTML(secIds);
+  if (!ex.length && !rd && !st) return '';
+  return `<section class="bkblock"><h2>${esc(title)}</h2>
+    ${rd ? `<div class="bk-reads"><span class="nl">Zum Weiterlesen</span>${rd}</div>` : ''}
+    ${st ? `<div class="bk-sts"><span class="nl">Selbsttest mit Antworten</span>${st}</div>` : ''}
+    ${ex.length ? `<div class="nl" style="margin-top:14px">Aufgaben (in eigenen Worten, Lösungen von uns)</div>${ex.map(bookTaskHTML).join('')}` : ''}</section>`;
+}
+function bindBooks(root, rerender) {
+  $$('[data-bkrv]', root).forEach(b => b.onclick = () => { const box = b.closest('.bk').querySelector('.rv.' + b.dataset.bkrv); box.hidden = !box.hidden; b.classList.toggle('on', !box.hidden); });
+  $$('[data-bk]', root).forEach(cb => cb.onchange = () => { setDone(cb.dataset.bk, cb.checked); const card = cb.closest('.bk'); if (card) card.classList.toggle('done', cb.checked); if (rerender) rerender(); });
+}
+
 /* ================= Testvorbereitung ================= */
 const testIds = T => [...T.topics.flatMap(x => [`${T.id}-${x.id}-lesson`, `${T.id}-${x.id}-must`, ...x.tasks.map(k => k.id)]), ...T.probe.tasks.map(k => k.id)];
 const testProg = T => { const ids = testIds(T); return [ids.filter(isDone).length, ids.length]; };
@@ -756,7 +796,7 @@ function viewTest(id) {
     const mid = `${T.id}-${x.id}-must`, lid = `${T.id}-${x.id}-lesson`;
     const ldone = isDone(lid), lcur = !ldone && !curSet; if (lcur) curSet = true; n++;
     const lrow = `<li class="st-nach ${ldone ? 'done' : ''} ${lcur ? 'cur' : ''}"><a class="nrow" href="#/lektion/${T.id}/${x.id}"><span class="sn">${ldone ? '✓' : n}</span><span class="stype t-nach">Lektion</span><span class="sti">${esc(x.title)}</span><span class="nr-go">→</span></a></li>`;
-    return lrow + step(mid, 'Kannst du das? Selbst-Check', 'Können', `<div class="content">${x.must}</div><div class="reveal">${secs}${nachL}${chk(mid)}</div>`) + x.tasks.map(taskStep).join('');
+    return lrow + step(mid, 'Kannst du das? Selbst-Check', 'Können', `<div class="content">${x.must}</div><div class="reveal">${secs}${nachL}${chk(mid)}</div>`) + x.tasks.map(taskStep).join('') + (() => { const ex = bookExFor(x.secs), st = selftestHTML(x.secs); if (!ex.length && !st) return ''; return step(`${T.id}-${x.id}-books`, 'Zusatz aus den Büchern', 'Bücher', `${st ? `<div class="bk-sts">${st}</div>` : ''}${ex.map(bookTaskHTML).join('')}<div class="reveal">${chk(`${T.id}-${x.id}-books`)}</div>`, `${ex.length} Aufgaben`); })();
   };
   const days = T.days.map(d => {
     const dt = parse(d.date), isT = d.date === ti, past = d.date < ti;
@@ -782,6 +822,7 @@ function viewTest(id) {
   $$('[data-rv]').forEach(b => b.onclick = () => { const box = b.closest('.sb').querySelector('.rv.sol'); box.hidden = !box.hidden; b.classList.toggle('on', !box.hidden); });
   $$('[data-step]').forEach(cb => cb.onchange = () => { setDone(cb.dataset.step, cb.checked); re(); });
   bindXrefs(app);
+  bindBooks(app);
   const pb = $('#probeStart');
   if (pb) pb.onclick = () => {
     if (probeTimer) { clearInterval(probeTimer); probeTimer = null; pb.textContent = `⏱ ${T.probe.minutes}:00 starten`; return; }

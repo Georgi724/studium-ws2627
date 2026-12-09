@@ -643,3 +643,21 @@ a.tbanner .small{color:var(--tx3)}
 .merk{padding:18px 20px}
 .testpage .path a.nrow .sti{font-weight:700}
 .nach-content .k-zsf,.nach-content .zsf{margin:18px 0}
+
+/* Bücher */
+.bkblock{margin:40px 0 10px;padding-top:22px;border-top:1px solid var(--line)}
+.bkblock h2{font-size:19px;margin:0 0 12px}
+.bk-reads,.bk-sts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.bk-reads .nl,.bk-sts .nl{width:100%}
+a.bk-read{display:flex;flex-direction:column;padding:8px 12px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:inherit;background:var(--card);font-size:13px}
+a.bk-read span{color:var(--tx3);font-size:12px}
+a.bk-read:hover{border-color:var(--line2)}
+.bk-st{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%;padding:9px 12px;border:1px dashed var(--line2);border-radius:10px;font-size:13.5px;color:var(--tx2)}
+.bk-st .sdone{margin-left:auto}
+.bk{border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin:12px 0;background:var(--card)}
+.bk.done{opacity:.6}
+.bk-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin-bottom:6px}
+.bk-l{font-size:11px;font-weight:700;padding:1px 7px;border-radius:6px;border:1px solid currentColor}
+.bk-src{margin-left:auto;font-size:12px;color:var(--tx3)}
+.bk .rv{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--bg2,rgba(0,0,0,.03))}
+.sb .bk{background:none}

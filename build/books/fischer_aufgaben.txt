@@ -1,0 +1,3310 @@
+Aufgaben zu 0.3
+
+l. Zeigen Sie, dass für zwei Punkte v, w E IR!." die folgenden Bedingungen äquivalent
+sind:
+i)    v # 0, und es gibt kein Q E IR!. mit w = Q · v.
+ii)   w # 0, und es gibt kein Q E IR!. mit v = Q · w.
+
+iii) Sind A, 1-1. E IR mit J..v + 1-/.W = 0, so folgt notwendigerweise A = 1-1. = 0.
+Man nennt v und w linear unabhängig, falls eine der obigen Bedingungen erfüllt ist. v
+und w heißen linear abhängig, falls sie nicht linear unabhängig sind. Im untenstehenden
+Bild sind v und w linear unabhängig, v und uJ linear abhängig.
+
+
+
+
+                                                                                       Bild 0.19
+2. a) Beweisen Sie, dass eine Teilmenge E des W genau dann eine Ebene ist, wenn es
+Vektoren u, v, w E JR!.3 gibt, so dass v und w linear unabhängig sind und
+                                     E = u + JR!.v + JR!.w.
+b) Finden Sie für die Ebene E      =I (x 1, x 2, x 3) E JR3 : 3x 1 - 2x2 + x 3 = -1) eine Para-
+metrisierung.
+c) Geben Sie für die in Parameterdarstellung gegebene Ebene
+                         E = (I , 2, 3) + IR!. · (4, 5, 6) + IR!. · (7, 8, 9)
+eine beschreibende lineare Gleichung an.
+3. Zeige Sie: Sind x, y, z E JR!.3 drei Punkte, die nicht auf einer Geraden liegen, so gibt
+es genau eine Ebene E c JR3 , die x, y und z enthält, nämlich
+                           E = x + IR!. · (x - y ) + IR!. · (x- z).
+20                                                   0 Lineare Gleichungssysteme
+
+
+0.4    Das Eliminationsverfahren von GAUSS
+0.4.1. Nach den vielen Spezialfällen und Beispielen ist der Leser hoffentlich
+gerüstet für den allgemeinen Fall. Die Zahl n E N ist die Zahl der Unbestimm-
+ten, davon unabhängig kann man eine Zahl m E N für die Anzahl der linearen
+Bedingungen wählen. Da m die Anzahl der verfügbaren Buchstaben überschrei-
+ten kann, verwenden wir für die Koeffizienten aiJ doppelte Indizes. Das Glei-
+chungssystem lautet also:
+
+
+
+
+                                          +amnXn         b",'
+und gesucht ist die Menge der (x 1, ... , X 11 ) E IR:", die alle Gleichungen erfüllen.
+   Das System (*) ist mühsam aufzuschreiben. Ein Meister in übersichtlichen
+Rechenverfahren war A. CAYLEY, der auch erstmals systematisch Matrizen
+verwendete. Das hilft hier sofort. Die Koeffizienten a iJ schreibt man, wie sie
+in ( *) vorkommen, als rechteckiges Schema (Matrix genannt)
+
+
+                            A·-
+
+
+Nun ist der Kniff, nicht die liegenden Vektoren (oderZei/en) (x 1 , ••• , X 11 ) und
+(b 1 , •.• , b,J zu betrachten, sondern entsprechend der Anordnung der b; in (*)
+die stehenden Vektoren (oder Spalten)
+
+
+
+
+Zwischen der Matrix A und der Spalte x der Höhe n erklärt man ein Produkt,
+das eine Spalte der Höhe m ergibt:
+
+
+                    A·x :=
+
+
+Dabei ist entscheidend, daß x so viele Zeilen wie A Spalten hat. Das lineare
+Gleichungssystem (*)kann man dann in der Form
+                                      A. X= b                                     (*')
+0.4 Das Eliminationsverfahren von GAUSS                                     21
+
+
+schreiben, wobei das eine Gleichheit von zwei Spalten mitjeweils m Zeilen be-
+deutet. Diese geschickte Schreibweise ist gewöhnungsbedürftig und auch etwas
+gefährlich, weil man leicht vergessen kann, was sie explizit bedeutet.
+  Man nennt A die Koeffizientenmatrix des linearen Gleichungssystems. Hängt
+man die Spalte b noch an, so erhält man die Matrix
+
+                                                  a1"
+                     (A, b) :=
+
+                                                  a","
+sie heißt erweiterte Koeffizientenmatrix. Darin ist alle Information über das
+Gleichungssystem enthalten.
+   Hat eine Matrix A insgesamt m Zeilen und n Spalten, so spricht man zur
+Abkürzung von einer (m x n)-Matrix. Man schreibt dafür A = (aiJ), die reellen
+Zahlen aiJ heißen Einträge von A.
+   Eine andere Methode, das Gleichungssystem (*) kürzer aufzuschreiben, be-
+nutzt das Summenzeichen L · Allgemein ist
+                                n
+
+============================================================
+Aufgaben zu 0.4
+1. Lösen Sie folgende lineare Gleichungssysteme:
+a)
+                                 X2 +2x3 +3.q              0
+                         X]   +2x2 +3x3 +4x4               0
+                        2xl +3xz + 4x3 +5x4                0
+                        3xl +4x2 +5x3 +6x4                 0
+b)
+                      -6Xl      +6x2 +2x3 -2X4                 2
+                      -9Xl      +8xz +3x3 -2X4                 3
+                      -3.q      +2xz + X3
+                     -15xl +l4xz +5x3 -4X4                     5
+
+2. Geben Sie die Lösung des linearen Gleichungssystems an, das durch die fol-
+gende erweiterte Koeffizientenmatrix gegeben ist:
+                              -1
+                               0
+                              -5
+                              -1
+                                      2
+                                      3
+
+                                     -1
+                                          -3
+                                           1
+                                           0
+                                           2
+                                                 j)
+                                                 -2
+
+3. Bestimmen Sie, für welche t E lR das folgende lineare Gleichungssystem in
+Matrixdarstellung lösbar ist und geben Sie gegebenenfalls die Lösung an.
+                                 4   2    12t     )
+                                12   7    12t + 7
+                                10   6     7t + 8
+
+4. Lösen Sie das folgende lineare Gleichungssystem auf einem Taschenrechner
+mit einer Rechengenauigkeit von n Stellen hinter dem Komma (Abschneiden
+weiterer Stellen ohne Rundung!) für e =    w-k  für größer werdendes k _:::: n,
+und zwar einmal mit dem Pivot E: und einmal mit dem "maximalen Zeilenpivot"
+1 der ersten Spalte.
+                               X  + y         2,
+                             E:X  + y         1.
+Beschreiben Sie den geometrischen Hintergrund dieser Umformungen.
+Kapitell
+Grundbegriffe
+Zu Beginn dieses Kapitels erklären wir die grundlegenden Begriffe der Algebra, die an
+den verschiedensten Stellen der Mathematik auftauchen. Wie intensiv man dies bei der
+ersten Lektüre studieren soll, ist eine Frage des Geschmacks. Wer gar keinen Appetit dar-
+auf verspürt, kann sofort bis nach 1.4 weiterblättern, wo die wirkliche lineare Algebra,
+nämlich die Theorie der Vektorräume, beginnt, und das, was er von den Grundbegriffen
+später benötigt, bei Bedarf nachschlagen.
+
+1.1    Mengen und Abbildungen
+Wir wollen hier nicht auf die schwierige Frage eingehen, wie der Begriff,,Menge" erklärt
+werden kann; das ist Gegenstand der mathematischen Grundlagenforschung. Für die
+Zwecke der linearen Algebra genügt es, einige elementare Regeln und Bezeichnungen
+zu erläutern. Wer an einer fundierten Darstellung interessiert ist, möge zum Beispiel
+[F-P] konsultieren.
+
+1.1.1. Die endlichen Mengen kann man im Prinzip durch eine vollständige Liste
+ihrer Elemente angeben. Man schreibt dafür
+                               X:= {x 1 ,x2 , • •• ,x"),
+wobei der Doppelpunkt neben dem Gleichheitszeichen bedeutet, daß das links
+stehende Symbol X durch den rechts stehenden Ausdruck definiert wird. Die
+x; heißen Elemente von X, in Zeichen x; E X. Man beachte, daß die Ele-
+mente x; nicht notwendig verschieden sein müssen, und daß die Reihenfolge
+gleichgültig ist. Man nennt die Elemente x 1, ... , x" E X paarweise verschieden,
+wenn
+X; #- x 1 für i #- j . In diesem Fall ist n die Anzahl der Elemente von X .
+   Die leere Menge 0 ist dadurch gekennzeichnet, daß sie kein Element enthält.
+   Eine Menge X' heißt Teilmenge von X, in Zeichen X ' C X, wenn aus x E X '
+immer x E X folgt. Es gilt
+                          X =Y     * X c Y und Y c X .
+Die einfachste unendliche Menge ist die Menge
+                                N := (0, 1, 2, 3, ... }
+der natürlichen Zahlen. Man kann sie charakterisieren durch die PEANO-Axiome
+(vgl. [Z]). Diese enthalten das Prinzip der vollständigen Induktion:
+SeiM c N eine Teilmenge mitfolgenden Eigenschaften:
+a) 0 E M,
+
+
+
+G. Fischer, Lineare Algebra, Grundkurs Mathematik,
+DOI 10.1007/978-3-658-03945-5_2, ©Springer Fachmedien Wiesbaden 2014
+1.1 Mengen und Abbildungen                                                    33
+
+
+b) n E M =? n +I E M.
+Dann ist M = N.
+
+============================================================
+Aufgaben zu 1.1
+1. Beweisen Sie die folgenden Rechenregeln für die Operationen mit Mengen:
+a) X n Y=Y nX,XUY=YUX,
+b) X n (Y n Z) = (X n Y) n Z , X U (Y U Z) = (X U Y) U Z ,
+42                                                                      I Grundbegriffe
+
+
+c) X n (Y u Z) = (X n Y) U (X n Z), X U (Y n Z) = (X U Y) n (X u Z),
+d) X'- (Mr nMz) =(X'- MJ)U{X '- Mz), X'- (Mr UMz ) =(X'- Mr)n(X '- M2) .
+2. Sei f: X -+ Y eine Abbildung. Zeigen Sie:
+a) Ist Mr c Mz c X, so folgt f(MJ) C f(Mz).
+     Ist Nr c N2 c Y , so folgt f - 1(Nt) c f- 1(N2).
+b) M c f - 1(/(M)) für M c X,         f(f - 1 (N)) C N für N c Y
+c) r     1(Y'-N)=X '- r'CN)fürNcY.
+
+d) Für Mr, M2 c X und N,, N2 c Y gilt:
+     r   1 (Nr n Nz) =   /- 1(Nr) n r'(N2),   r'CNt U N2) =     r   1 (Nr) U r'CN2),
+
+     f(M, U Mz) = f(Mt) U /(M2),        /(M, n Mz) C f(MJ) n f(Mz).
+     Finden Sie ein Beispiel, in dem f(M, n Mz) f f(MJ) n f(Mz) gilt!
+3. Seien f: X -+ Y, g: Y -+ Z Abbildungen und g o f: X -> Z die Komposition
+von f und g. Dann gilt:
+a) Sindfund g injektiv (surjektiv), so ist auchgofinjektiv (surjektiv).
+b) Istgof injektiv (surjektiv), so ist auch f injektiv (g surjektiv).
+4. Untersuchen Sie die folgenden Abbildungen auf lnjektivität und Surjektivität:
+a)   f 1 : ~ 2 -+~. (x,y)14x+y,       b)fz: ~ 2 -+ ~. (x, y) 14x2 +y2 -I,
+c)   !J: ~ 2 -+~2 • (x , y)14(x+2y,2x-y),
+5. Zwei Mengen X und Y heißen gleichmächtig genau dann, wenn es eine bijektive
+Abbildung f: X -+ Y gibt. Eine Menge X heißt abzählbar unendlich, falls X und N
+gleichmächtig sind.
+a) Zeigen Sie, dass Z und Q abzählbar unendlich sind.
+b) Zeigen Sie, dass ~ nicht abzählbar unendlich ist.
+c) Für eine nichtleere Menge M sei Abb (M, {0, 1}) die Menge aller Abbildungen von
+   M nach {0, 1}. Zeigen Sie, dass Mund Abb (M, {0, 1}) nicht gleichmächtig sind.
+6. Ein Konferenzhotel für Mathematiker hat genau N Betten. Das Hotel ist bereits voll
+belegt, aber die Mathematiker lassen sich nach Belieben innerhalb des Hotels umquar-
+tieren. Das Hotel soll aus wirtschaftlichen Gründen stets voll belegt sein, und wenn
+möglich, sollen alle neu ankommenden Gäste untergebracht werden. Was macht man in
+folgenden Fällen?
+a) Ein weiterer Mathematiker trifft ein.
+b) Die Insassen eines Kleinbusses mit n Plätzen suchen Unterkunft.
+c) Ein Großraumbus mit N Personen kommt an.
+d) n Großraumbusse treffen ein.
+e) N Großraumbusse fahren vor.
+1.2 Gruppen                                                                      43
+
+
+1.2       Gruppen
+1.2.1. Unter einer Verknüpfung (oder Komposition) auf einer Menge G versteht
+man eine Vorschrift *· die zwei gegebenen Elementen a, b E G ein neues Ele-
+ment *(a , b) E G zuordnet, d.h. eine Abbildung
+                      *: G x G-+ G,          (a , b) r-+ *(a,b) .
+Wir geben einige Beispiele für solche Vorschriften * und schreiben dabei zur
+Abkürzung a * b statt *(a, b):
+a) Ist X eine Menge und G = Abb(X, X) die Menge aller Abbildungen
+                                     f: X-+X,
+so ist für f, g E G nach 1.1.5 auch f o g E G, also kann man
+                                     f * g := f og
+setzen.
+b) In G = N, Z, IQl, IR oder IR: hat man Addition und Multiplikation, also kann
+man für a, b E G
+                      a * b := a + b      oder   a * b := a · b
+setzen. Im Gegensatz zu Beispiel a) ist die Reihenfolge von a und b hier egal.
+c) In G = IQl oder IR kann man
+                                 a*b:=4(a+b)
+als das arithmetische Mittel von a und b erklären.
+1.2.2. Verknüpfungen mit besonders guten Eigenschaften haben eigene Namen.
+Definition. Eine Menge G zusammen mit einer Verknüpfung * heißt Gruppe,
+wenn folgende Axiome erfüllt sind:
+Gl (a * b) * c = a * (b * c) für alle a, b , c E G (Assoziativgesetz).
+G2 Es gibt ein e E G (neutrales Element genannt) mit den folgenden Eigen-
+   schaften:
+      a) e * a = a für alle a E G.
+      b) Zu jedem a E G gibt es ein a' E G (inverses Element von a genannt) mit
+         a' * a = e.
+Die Gruppe heißt abelsch (oder kommutativ), falls außerdem a * b = b * a für
+allea,bEG.
+44                                                               1 Grundbegriffe
+
+
+   Falls das keine Verwirrung stiftet, schreibt man die Verknüpfung zur Verein-
+fachung meist als Multiplikation, also a · b oder nur ab statt a * b.
+   Ist die Verknüpfung als Addition geschrieben, so setzt man stillschweigend
+voraus, daß sie kommutativ ist. Das neutrale Element 0 heißt dann Nullelement,
+das Inverse von a wird mit -a bezeichnet und heißt Negatives.
+Wenn das Assoziativgesetz erfüllt ist, kann man bei mehrfachen Produkten die
+Klammem weglassen, also schreiben:
+                             abc = (ab)c = a(bc).
+Zunächst wollen wir die Gruppenaxiome bei den Beispielen aus 1.2.1 nach-
+prüfen.
+
+============================================================
+Aufgaben zu 1.2
+1. Sei G eine Gruppe mit aa = e für alle a E G, wobeiedas neutrale Element von G
+bezeichnet. Zeigen Sie, dass G abelsch ist.
+2. Bestimmen Sie (bis auf Isomorphie) alle Gruppen mit höchstens vier Elementen. Wel-
+che davon sind abelsch?
+3. Welche der folgenden Abbildungen sind Gruppenhomomorphismen?
+a)/J: Z-> Z, z f-+ 2z,        b)h: Z -> z. z f-+ z +I ,
+c)!J: Z ->Q* , Zt-+z 2 +I, d)j4: iC*->IR*, Zt-+ lzl,
+e)fs: <C -> IR*, z t-+ lzl ,
+Dabei ist die Verknüpfung in Z, <C und Z/ pZ jeweils die Addition, in Q', IR* und <C*
+jeweils die Multiplikation und p eine Primzahl.
+4. Sei G eine Gruppe und A C G. Die von A erzeugte Untergruppe erz(A) ist definiert
+durch
+                erz(A) = {a 1 · ... · an: n E N, a; E A oder a;- 1 E A}.
+erz(A) ist somit die Menge aller endlichen Produkte von Elementen aus A bzw. deren
+Inversen. Zeigen Sie, dass erz(A) die ,,kleinste" Untergruppe von G ist, die A enthält,
+d.h.
+i) erz(A) c G ist eine Untergruppe.
+ii) Ist V c GeineUntergruppe mit Ac V, so folgt erz(A) c V.
+Wie sieht erz(A) aus für den Fall, dass A einelementig ist?
+1.2 Gruppen                                                                          53
+
+5. Für eine natürliche Zahl n ::: 3 sei d E S(IR2 ) die Drehung um den Winkel 2rr In und
+s E S(IR2 ) die Spiegelung an der x-Achse. Die Diedergruppe D" ist definiert durch
+                                    D" := erz({s, d}).
+a) Wie viele Elemente hat D" ?
+b) Geben Sie eine Gruppentafel von 0:3 an.
+
+6. Eine Gruppe G heißt zyklisch, falls es ein g E G gibt mit G = erz({g}).
+a)   Wie sieht die Gruppentafel einer endlichen zyklischen Gruppe aus?
+b)* Zeigen Sie, dassjede zyklische Gruppe entweder isomorph zu Z oder ZlnZ (n E N
+    geeignet) ist.
+
+7. Zeigen Sie: Ist G eine abelsche Gruppe und H c G eine Untergruppe, so ist durch
+                                 x ~ y ~ xy- 1 E H
+eine Äquivalenzrelation auf G erklärt. Sei G I H : =GI~ die Menge der Äquivalenz-
+klassen, und die zu x E G gehörige Äquivalenzklasse sei mit x bezeichnet. Sind
+x , x ' , y, y' E G mit x ~ x' und y ~ y', so ist xy ~ x' y'. Somit kann man auf G I H
+durch
+                                      x · y := xy
+eine Verknüpfung erklären.
+    Zeigen Sie, dass GI H auf diese Weise zu einer abelschen Gruppe wird und für
+G = Z, H = n Z genau die in 1.2.7 definierten zyklischen Gruppen Zl n Z entstehen.
+8. Man gebe ein Beispiel einer nicht assoziativen Verknüpfung auf der Menge
+G = {I. 2, 3}, so dass für alle a E G die Translationen 1fi und a r aus 1.2.4 surjektiv
+sind.
+54                                                                 1 Grundbegriffe
+
+
+1.3    Ringe, Körper und Polynome
+1.3.1. Bei Gruppen hat man eine einzige Verknüpfung; ob man sie als Addition
+oder als Multiplikation bezeichnet, ist nebensächlich. In der linearen Algebra
+braucht man aber Addition und Multiplikation, also zwei Arten der Verknüpfung,
+die miteinander in geregelter Beziehung stehen. Damit beschäftigt sich dieser
+Abschnitt.
+Definition. Eine Menge R zusammen mit zwei Verknüpfungen
+                  +:    R x R--+R, (a,b)r+a+b ,              und
+                        R x R--+ R , (a, b) 1-+ a · b ,
+heißt Ring, wenn folgendes gilt:
+Rl R zusammen mit der Addition + ist eine abelsche Gruppe.
+R2 Die Multiplikation · ist assoziativ.
+R3 Es gelten die Distributivgesetze, d.h. für alle a, b, c E R gilt
+            a · (b + c) = a · b + a · c   und   (a + b) · c = a · c + b · c.
+Ein Ring heißt kommutativ, wenn a · b = b · a für alle a, b E R. Ein Element
+1 E R heißt Einselement, wenn I · a = a · 1 = a für alle a E R.
+  Wie üblich soll dabei zur Einsparung von Klammem die Multiplikation stärker
+binden als die Addition.
+Bemerkung. Ist R ein Ring und 0 E R das Nullelement, so gilt für alle a E R
+                                  O·a=a·O=O.
+Beweis. 0 · a = (0 + 0) · a = 0 · a + 0 · a.                                    0
+
+Beispiele. a) Die Mengen Z der ganzen Zahlen, Q der rationalen Zahlen und IR
+der reellen Zahlen sind zusammen mit der üblichen Addition und Multiplikation
+kommutative Ringe.
+b) Ist I c IR ein Intervall und
+                                  R := {f: I--+ IR}
+die Menge der reellwertigen Funktionen, so sind durch
+         (f + g)(x) := f( x) + g(x)       und(j · g)(x) := f(x) · g(x)
+Verknüpfungen erklärt, und R wird damit zu einem kommutativen Ring. Das
+folgt ganz leicht aus den Ringeigenschaften von R
+c) In der Gruppe ZjmZ der Restklassen modulo maus 1.2.7 kann man durch
+                                    a. b := a. b
+1.3 Ringe, Körper und Polynome                                                      55
+
+auch eine Multiplikation erklären. Denn ist wieder a- a' = mk und b- b' = ml ,
+so folgt
+          a · b = (a' +mk) · (b' +ml) = a' · b' +m(b'k +a'l +mkl).
+Also ist die Definition der Multiplikation unabhängig von der Auswahl der Re-
+präsentanten.
+   Die Regeln R2 und R3 und die Kommutativität der Multiplikation folgen ganz
+
+============================================================
+Aufgaben zu 1.3
+1. Bestimmen Sie (bis auf Isomorphie) alle Körper mit 3 bzw. 4 Elementen.
+2. K und K' seien zwei Körper und 1.fJ : K ---7 K' ein Ringhomomorphismus. Zei-
+gen Sie, dass 1.fJ entweder injektiv oder der Nullhomomorphismus ist.
+3. Ist R ein Ring, M eine beliebige nichtleere Menge und S = Abb (M; R) die
+Menge aller Abbildungen von M nach R, so ist auf S durch
+              (f + g) (m) := f(m) + g(m), (f · g) (m) := f(m) · g(m),
+eine Addition und eine Multiplikation erklärt.
+a) Zeigen Sie, dass S auf diese Weise zu einem Ring wird.
+b) IstSein Körper, fallsRein Körper ist?
+4. * Sei p E ru eine Primzahl und n E ru " {0 f. Zeigen Sie, dass es einen Kör-
+per mit p" Elementen gibt.
+5. Sei K' ein Körper und Kein Unterkörper von K' .
+Zeigen Sie: Sindf, g E K[t], q E K'[t] mitf = qg, so folgt bereits q E K[t].
+6. SeiKein Körperundx0 , .. . ,x",y0 , .. • ,y" EK mitx; 7'Xj für alle i7' j. Zeigen Sie, dass
+es genau ein Polynom jE K[t] vom Grad:'O n gibt, so dassf(x;) = y; für i = 0, ... , n.
+Hinweis: Konstruieren Sie zuerst Polynome i?k E K[t] vom Grad :'0 n mit
+
+                                 gk (x;)-
+                                           -{1          für i=k,
+                                                   0 für i 7' k.
+7. Seien f, g E C[t] Polynome mit f.1 (j, A.) :'0 J.l(g, A.) für alle A. E C. Zeigen Sie,
+dass dannfein Teiler von g ist. Gilt diese Aussage auch in lR [t]?
+8. SieK ein Körper und -: K[t] -> Abb (K, K), f ~-->                die Abbildung aus           J,
+1.3.5, die jedem Polynomfdie zugehörige Abbildung! zuordnet. Zeigen Sie, dass -
+surjektiv, aber nicht injektiv ist, falls der Körper K endlich ist.
+9. Analog zu 1.3.5 definielt man ein Polynom mit Koeffizienten über einem
+KörperKin n Unbestimmten t~o ... , ln als einen formalen Ausdruck der Gestalt
+                     J(tt • .... t") =          I,               a; 1 ... ;" . t~ 1 • . . . .   r:;·.
+                                         0:5. i 1, .... in:5.k
+74                                                                                   I Grundbegriffe
+
+
+wobei k E ru und ai I ... in E K K[t,' ... ' tnl bezeichne die Menge all solcher Poly-
+nome. Wie für Polynome in einer Unbestimmten kann auch in K[tJ. ... , t11] eine
+Addition und eine Multiplikation erklärt werden. Sind.f. g E K[tJ. . .. , t 11], so er-
+folgt die Addition von f und g koeffizientenweise und die Multiplikation wieder
+durch formales Ausmultiplizieren.
+a) Finden Sie Formeln für die Addition und Multiplikation von Polynomen in
+   K[t 1, • •• , t11 ], und zeigen Sie, dass K[t 1, • • • , t11 ] auf diese Weise zu einem null-
+   teilerfreien, kommutativen Ring wird.
+Ein Polynom h E K[t 1, ••• , t11] ".. ( 0} heißt homogen (vom Grad d), falls
+                            h=
+
+b) Für ein homogenes Polynom h E K[t 1, ••• , t11 ] vom Grad d gilt:
+                    h(At~, . .. ,'Atn) = ')._d. h(t~, . .. ,tn) für alle 'A E K.
+
+c) Ist K unendlich und jE K(t" ... ,t0 ) ".. (0}, so folgt aus
+                   /('At,, ... ,At 0)   = 'A" · f(tJ. ... ,!0 )   für alle 'A E K,
+     dass/homogen vom Grad d ist.
+d) Ist h 1 homogen von Grad d, und h2 homogen vom Grad d 2, so ist h 1 • h2 ho-
+   mogen vom Grad d 1 + d 2 .
+10. Sei Kein Körper und K[t] der Polynomring in einer Unbestimmten.
+a) Zeigen Sie, dass in der Menge K[t] x (K[t] \ ( 0]) durch
+                                 (g, h) ~ (g',h') <=> gh' = g'h
+     eine Äquivalenzrelation gegeben ist.
+K(t) sei die Menge der Äquivalenzklassen. Die zu (g, h) gehörige Äquivalenz-
+klasse sei mit S. bezeichnet. Somit ist S. =!{<=> gh' =g'h.
+               h                        h h'
+b) Zeigen Sie, dass in K(t) die Verknüpfungen
+                             g g' gh' + hg' g g' gg'
+                             -+-·=          -·-·=-
+                             h    h' .        hh'       ' h h' .     h' '
+     wohl definiert sind (vgl. 1.2.7).
+c) Zeigen Sie schließlich, dass K(t) mit diesen Verknüpfungen zu einem Körper
+wird. Man nennt K(t) den Kö1per der rationa len Funktionen.
+11. Was folgt aus der Vorzeichenregel von DESCARTES für das Polynom t" + 1?
+12. Man folgere die spezielle Vorzeichenregel aus der Vorzeichenregel von
+DESCARTES.
+1.4 Vektorräume                                                                         75
+
+
+1.4     Vektorräume
+In diesem ganzen Abschnitt bezeichnet K einen Körper. Wer die vorhergehenden De-
+finitionen übersprungen hat, kann sich zunächst mit dem äußerst wichtigen Spezialfall
+K = IR begnügen.
+
+1.4.1. Bevor wir den allgemeinen Begriff des Vektorraums einführen, einige
+Beispiele. a) Das Standardbeispiel ist der Standardraum
+                      K" = {x = (x 1 , • •• , x,.): x; E K} .
+Mit Hilfe der Addition und Multiplikation in K erhält man zwei neue Verknüp-
+fungen
+                  +: K" x K " -+ K", (x, y) 1-+ x y , und          +
+                      K x K" -+ K", (A., x) 1-+ ).. · x ,
+durch
+          (xJ, ... , x,.)   +(yJ , . . . , y,.) := (x1 + YI· ... , x,. + y,.) und
+                            A · (x 1, •• • , x,.) := (A.x 1, ••• , AX,.).
+Zur vorübergehenden Unterscheidung sind die neuen Verknüpfungen mit       und       +
+· bezeichnet. In K wird die Addition durch + und die Multiplikation ohne Sym-
+bol ausgedrückt. Man beachte, daß nur             +
+
+============================================================
+Aufgaben zu 1.4
+
+1. Welche der folgenden Mengen sind Untervektorräume der angegebenen Vektorräu-
+me?
+a) j(xi,xz,x3) E IR 3 : x1       = xz = Zx3} C JR 3.
+b)   ! Cx1, x2) E IR 2 :   xf + xi = 0} C IR2 .
+c) !Cf1+A,I.2)EIR2 : fl,AE IR}ciR2 .
+d) (J E Abb (IR, IR): j(x) = j( - x) für alle x E IR) C Abb (IR, IR).
+e) !CxJ,Xz,x3)EIR3 : XJ2:xz}ciR3
+f) {A E M(m x n; IR): Aistin Zeilenstufenform) C M(m x n; IR).
+
+2. Seien V und W zwei K- Vektorräume. Zeigen Sie, dass das direkte Produkt V x W
+durch die Verknüpfungen
+              (v, w) + (v', w' ) := (v + v', w + w'),      A · (v , w) := (l.v, l.w),
+ebenfalls zu einem K- Vektorraum wird.
+3. Ist X eine nichtleere Menge, V ein K- Vektorraum und Abb (X, V) die Menge aller
+Abbildungen von X nach V, so ist auf Abb (X, V) durch
+                      (j + g)(x) := j(x) + g(x),        (1. · f)(x) := Aj(x),
+eine Addition und eine skalare Multiplikation erklärt.
+   Zeigen Sie, dass Abb(X, V) mit diesen Verknüpfungen zu einem K-Vektorraum
+wird.
+4. Eine Abbildung f: IR -> IR heißt 2rr -periodisch, falls f (x ) = f (x + 2rr) für alle
+x E IR.
+a) Zeigen Sie, dass V = {f E Abb (IR, IR):             f ist 2rr-periodisch) C Abb (IR, IR) ein
+   Untervektorraum ist.
+b) Zeigen Sie, dass W = span (cos nx, sin mx)n.mEN ein Untervektorraum von V ist.
+   (Man nennt W den Vektorraum der trigonometrischen Polynome.)
+1.4 Vektorräume                                                                        85
+
+
+5. Seien
+
+                     €1     .-   { (x;)iEN:     ta 00}
+                                                  lx;l <      c Abb (N , IR:).
+
+                    €   2        {(X; liEf' :   ta 2 00}
+                                                  lx; 1 <      c Abb (N, IR:).
+                  e .- ((x; liEf\i : (x;)i EN konvergiert) c Abb (N, IR:)'
+               € 00 . - ((x;);EN : (x;); EN beschränkt) C Abb (N, IR:).
+Zeigen Sie, dass € 1 C € 2 C i C f 00 c Abb (N, IR:) eine aufsteigende Kette von Unter-
+vektorräumen ist.
+6. Kann eine abzählbar unendliche MengeMeine IR:- Vektorraumstruktur besitzen?
+7. Gibt es eine <C-Vektorraumstruktur auf IR:, so dass die skalare Multiplikation
+<C x IR: -+ IR: eingeschränkt auf IR: x IR: die übliche Multiplikation reeller Zahlen ist?
+8. Sind die folgenden Vektoren linear unabhängig?
+a) I . .J2. v'3 im Q- Vektorraum IR:.
+b) (1 , 2, 3), (4, 5, 6), (7, 8, 9) im JR:3
+
+c) {.,~, )" E:'> in Abb (IR:~ , IR:).
+d) (cosnx, sinmxln.m E~'> '- 101 in Abb(ffi:, IR:).
+
+9. Für welche t E IR: sind die folgenden Vektoren aus W linear abhängig?
+                          (1 , 3, 4), (3, t, II) , (- 1, - 4, 0).
+
+10. Stellen Sie den Vektor w jeweils als Linearkombination der Vektoren l.\, v2 , v3 dar:
+a)   W   = (6, 2, J) , VJ = (1 , 0, J) , v2 = (7, 3, J), V}= (2, 5, 8).
+b)   W   = (2, I, l) , V!= (1 , 5, l) , Vz = (0, 9 , 1), v 3 = (3 , -3, 1).
+86                                                                 l Grundbegriffe
+
+
+1.5    Basis und Dimension
+Nun muß die erste ernsthafte technische Schwierigkeit überwunden werden, um einem
+Vektorraum eindeutig eine Zahl (genannt Dimension) als Maß für seine Größe zuordnen
+zu können.
+
+1.5.1. Zunächst die wichtigste
+Definition. Eine Familie ß = (v;); E1 in einem Vektorraum V heißt Erzeugen-
+densystem von V, wenn
+                                 V = span (v;);EI ,
+d.h. wenn jedes v E V Linearkombination von endlich vielen v; ist.
+   Eine Familie ß = (v;);E1 in V heißt Basis von V, wenn sie ein linear un-
+abhängiges Erzeugendensystem ist.
+   V heißt endlich erzeugt, falls es ein endliches Erzeugendensystem (d.h. eine
+endliche Familie ß = (v 1, ... , Vn) mit V = span (V;) gibt. Ist ß eine endliche
+Basis, so nennt man die Zahl n die Länge der Basis.
+Beispiele. a) Die Begriffe sind so erklärt, daß die leere Familie eine Basis des
+Nullvektorraumes ist. Diese kleine Freude kann man ihr gönnen.
+b) K := (e 1 , .•. , en ) ist eine Basis des Kn, sie heißt die kanonische Basis oder
+Standardbasis (vgl. Beispiel b) in 1.4.4).
+c) Im Vektorraum M(m x n; K) hat man die Matrizen
+                                             0
+
+
+                                        0
+                      E( =      0 ... 0 1 0 ... 0
+                                             0
+
+
+                                             0
+mit einer Eins in der i-ten Zeile und j-ten Spalte und sonst Nullen. Diesem x n-
+
+============================================================
+Aufgaben zu 1.5
+1. Gegeben seien im IR5 die Vektoren v 1 = (4, I, I, 0, -2), u2               (0, I, 4, -I, 2),
+u3 = (4, 3, 9, - 2, 2), v4 = (1 , I, I, I , 1), v 5 = (0, -2, -8, 2, -4).
+a) Bestimmen Sie eine Basis von V= span (u1, ..• , v5 ).
+b) Wählen Sie alle möglichen Basen von V aus den Vektoren 11, ... , vs aus, und kom-
+   binieren Sie jeweils u1, ••• , u5 daraus linear.
+2. Geben Sie für folgende Vektorräume jeweils eine Basis an:
+a) l<xJ,X2,X3) E IR 3 : x1 =x3j,
+b)   I(XJ , x2 , X3, x4) E IR4 : XJ + 3x2 + 2x4 = 0, 2x1 + Xz + X3 = Oj,
+c) span (t2, 12 + t, t 2 +I , 12 + t +I, 17 + r 5 ) c IR[r],
+d) (J E Abb (IR, IR) : j(x) = 0 bis auf endlich viele x E IR).
+
+3. FürdEN sei
+   Klt1 , ... , t"](d) :={FE K[t1, ... , t11 ]: Fist homogen vom Grad d oder F = 0)
+(vgl. Aufgabe 9 zu 1.3). Beweisen Sie, dass K[t1, ... , t"](d ) c K[t 1, ... , t"] ein Unter-
+vektorraum ist und bestimmen Sie dimK[tJ, ... , tn] (d)·
+4. Zeigen Sie, dass IC endlich erzeugt über IR ist, aber IR nicht endlich erzeugt über IQI.
+5. Ist (v;);e/ eine Basis des Vektorraumes V und (wJ)j eJ eine Basis des Vektorraumes
+W. so ist ((u;, O));e/ U (CO, WJ)) }eJ eine Basis von V x W (vgl. Aufgabe 2 zu 1.4).
+Insbesondere gilt
+                              dimV x W = dimV + dimW ,
+falls dim V, dim W < oo.
+6. Sei V ein reeller Vektorraum und a, b, c, d , e E V. Zeigen Sie, dass die folgenden
+Vektoren linear abhängig sind:
+           v1 = a + b + c,     vz = 2a + 2b + 2c - d, V3 = a - b - e,
+        V4 = 5a + 6b -    c+ d + e,      vs = a - c + 3e ,      V6 = a + b + d + e .
+
+7. Für einen endlichdimensionalen Vektorraum V definieren wir
+          h(V) := sup {n E N: es gibt eine Kette Vo C V 1 C ... C Vn-1 C V"
+                                  von Untervektorräumen mit V; "' V;+ 1 ) ·
+Zeigen Sie h(V) = dimV.
+8. Sei R = C(IR, IR) der Ring der stetigen Funktionen und
+           W := {f E R: es gibt ein Q E IR mit j(x) = 0 für x 2: Q) C R.
+Für k E N definieren wir die Funktion
+                                                 für alle x 2: k ,
+                           fk(X) := {      Ü
+                                        k-x      fürx_:::k.
+1.5 Basis und Dimension                                                             99
+
+a) W = span RCfklkE:< ·
+b) W ist über R nicht endlich erzeugt (aber Rist über R endlich erzeugt).
+c) Ist die Familie CfklkENlinear abhängig über R?
+9. Zeigen Sie Z = 2Z + 3Z und folgern Sie daraus, dass es in Z unverkürzbare
+Erzeugendensysteme verschiedener Längen gibt.
+10. Wie viele Elemente hat ein endlichdimensionaler Vektorraum über einem endlichen
+Körper?
+11. * a) Ist K ein Körper mit char K = p > 0, so enthält K einen zu Z/ p Z isomorphen
+Körper und kann somit als Z/ p Z - Vektorraum aufgefasst werden.
+b) Zeigen Sie: IstKein endlicher Körper mit char K = p, so hat K genau tf' Elemente,
+wobein = dimz; pz K.
+12. Zeigen Sie: Zeilenrang = Spaltenrang für Matri zen mit sehr kleiner Zeilenzahl (etwa
+m = I , 2) und beliebig großer Spaltenzahln.
+13. Folgern Sie aus Lemma 1.5.8, dass für eine Matrix A E M(m x n; K)
+a) Zeilenrang A ~ Spaltenrang A,
+b) Zeilenrang A :::-; Spaltenrang A,
+
+und somit insgesamt Zeilenrang A = Spaltenrang A gilt.
+100                                                                       I Grundbegriffe
+
+
+1.6 Summen von Vektorräumen*
+Für die Menge der Linearkombinationen aus Vektoren VI , ... , v, hatten wir in 1.4.4
+auch die Schreibweise
+
+                                     Kv1 + ... +Kv,
+
+angegeben. Das soll andeuten, daß dies die Menge der Summen von Vektoren aus den
+für vJ f= 0 eindimensionalen Räumen K v1 ist. Wir betrachten nun den Fall, daß die
+Summanden aus beliebigen Untervektorräumen stammen, das wird in Kapitel 4 nützlich
+sein. Einem eiligen Leser raten wir, dies zunächst zu überblättem.
+
+1.6.1. Ausgangspunkt ist die folgende
+Definition. Gegeben sei ein K- Vektorraum V                    mit Untervektorräumen
+W1, . . . , W, c V. Dann heißt
+       W1 + ... + W, := { v E V : es gibt v1 E w1 mit v = v1 + ... + v,}
+die Summe von W1, ... , W,.
+Ohne Schwierigkeit beweist man die
+Bemerkung. Für die oben definierte Summe gilt:
+a) W1 + ... + W, C V ist ein Untervektorraum.
+b) W1 + ... + W, = span (W1 U . .. U W, ).
+c) dim(W1 + ... + W,) ::0 dimW1 + ... + dimW,.                                         0
+
+Nun ist die Frage naheliegend, wie unscharf die letzte Ungleichung ist. Im Fall
+r = 2 ist das einfach zu beantworten:
+
+Dimensionsformel für Summen. Für endlichdimensionale Untervektorräume
+W1, W2 C V gilt
+                dim(WI + Wz) = dim W1 + dim Wz - dim(WI n Wz) .
+Beweis. Wir beginnen mit einer Basis (v 1 , .. . , vm) von W1 n W2 und ergänzen
+sie entsprechend 1.5.5 zu Basen
+
+============================================================
+Aufgaben zu 1.6
+
+1. Beweisen Sie, dass für einen Vektorraum V folgende Bedingungen äquivalent sind:
+
+
+ii) Jedes v E V ist eindeutig darstellbar als v = w1 + ... + W k mit w; E W;.
+iii) V = W1 + ... + Wk, W; =/= {0} für alle i und von Null verschiedene Vektoren
+     W! E W1, ... , Wk E Wk sind linear unabhängig.
+
+     Vorsicht! Die Voraussetzung W; =/= {0} ist wesentlich. Ist etwa W1 = {0}, so ist
+     die angegebene zweite Bedingung stets erfüllt!
+                                               k
+iv) V = W1 + ... + Wk und W ; n 2::: Wj = {0}                         für alle i E {1, ... , k }.
+                                           j~ l
+                                               #i
+v) V= W 1 + ... + WkundW;n(Wi+ 1 + ... + W k ) = {O}fürallei E {1, ... ,k - 1}.
+Zeigen Sie anband von Gegenbeispielen, dass die obigen Bedingungen für k > 2 im
+Allgemeinen nicht äquivalent sind zu W1 n ... n Wk = {0} bzw. W; n Wj = {0} für
+allei=/=j.
+2. Sind V und W Vektorräume, so gilt
+                         V x W = (V x {0}) Ell ( {0} x W) .
+
+3. Eine Matrix A E M(n x n; K) heißt symmetrisch, falls A = tA.
+a) Zeigen Sie, dass die symmetrischen Matrizen einen Untervektorraum Sym(n ; K)
+   von M(n x n; K ) bilden. Geben Sie die Dimension und eine Basis von Sym(n; K)
+   an.
+1.6 Summen von Vektorräumen*                                                       105
+
+
+Ist char K oft 2, so heißt A E M(n x n ; K) schiefsymmetrisch (oder alternierend), falls
+'A = -A. Im Folgenden sei stets char K oft 2.
+b) Zeigen Sie, dass die altemierenden Matrizen einen Untervektorraum Alt(n; K) von
+   M(n x n ; K) bilden. Bestimmen Sie auch für Alt(n; K) die Dimension und eine
+   Basis.
+c) Für A E M(n x n ; K) sei As := ~(A + 'A) und Aa := ~(A - 1A). Zeigen Sie: As ist
+   symmetrisch, Aa ist alternierend, und es gilt A = A5 + Aa.
+d) Es gilt: M(n x n ; K) = Sym(n; K) EB Alt(n; K).
+Kapitel2
+Lineare Abbildungen
+
+2.1    Beispiele und Definitionen
+2.1.1. a) Besonders wichtige Funktionen f: lR --+ lR sind die Polynome mit
+                          f(x) = ao +a,x + ... +a"x",
+denn die ganze Abbildungsvorschrift ist durch Angabe der Koeffizienten
+a0 , ... , a," d.h. von n + 1 Zahlen, festgelegt. Ist a" =f. 0, so nennt man n den Grad
+von f . Für Grad 0 hat man die konstanten und für Grad I die linearen Funktio-
+nen. In der Analysis untersucht man, ob sich eine beliebige Funktion bei kleinen
+Veränderungen des Arguments x nahezu wie eine lineare Funktion verhält; das
+führt zum Begriff der Differenzierbarkeit. Daher sind die linearen Funktionen
+unentbehrliches Hilfsmittel der Analysis. Wir betrachten also ein
+                       f: lR--+ JR,     x r-+ ax +b = f(x),
+
+              f(.r)
+
+
+
+
+                                                                              Bild2.1
+mit a, b E JR. Ihr Graph ist eine Gerade mit Steigung a, die durch (0, b) geht.
+Setzt man den konstanten Anteil b = 0, so bleibt eine Funktion f (x) = ax, die
+durch eine einzige reelle Zahl a festgelegt ist, und offensichtlich die Eigenschaf-
+ten
+                f(x + x') = f(x) + f(x ')       und     f(h) = Af(x)
+
+für beliebige x, x', ). E lR hat.
+b) Viel interessanter und anschaulich einfach zu verstehen ist die Situation in
+der Ebene. Zunächst betrachten wir eine Drehung um den Nullpunkt mit dem
+Winkel fJ . Das ist eine Abbildung
+                                    F : JR2 --+ JR2 ,
+
+
+
+G. Fischer, Lineare Algebra, Grundkurs Mathematik,
+DOI 10.1007/978-3-658-03945-5_3, © Springer Fachmedien Wiesbaden 2014
+2.1 Beispiele und Definitionen                                                                                    107
+
+
+die sich wie folgt beschreiben läßt. Es ist
+       F(O)=O,       F(e 1)=(cos0,sin0),              F(e2 )=(-sinO,cosO),
+und für ein beliebiges x = (x 1 , x 2 ) = x 1e 1 + x 2e2 ist
+    F(x) = x 1 F(eJ) + x 2 F(e 2 ) = (x 1 cos 0 - x 2 sin 0 , x 1 sin 0 + x 2 cos 0) .
+
+
+
+                                                     .... ~....                        e,
+                                                                                   ---·-·
+                                                                  ........ _..   ...
+                                                                                            '· ,·., _r (e    1)
+
+
+
+============================================================
+Aufgaben zu 2.1
+
+1. Sei X eine Menge und V der IR-Vektorraum aller Funktionen f: X -+ IR. Beweisen
+Sie: Ist rp: X -+ X eine beliebige Abbildung, so ist die Abbildung
+                                      F"' : V -+ V ,   f f-> f o rp
+IR-linear.
+2. Untersuchen Sie die folgenden Abbildungen auf Linearität:
+a) IR 2 -+ IR2 , (x , y)R(3x+2y,x),          b) IR -+ IR, xf->ax+b ,
+c) lli -+ IR, (x, y) f-> x + .Jiy (über !Q), d) <C -+ <C , z f->               z,
+e) Abb (IR, IR) -+ IR ,     f   f->   f(l),             f) <C -+ <C ,    z f-> z (über IR).
+3. Für einen Endamorphismus F: V -+ V ist die Menge der Fixpunkte von F definiert
+durch Fix F := {v E V : F(v) = v).
+a) Zeigen Sie, dass Fix F c V ein Untervektorraum ist.
+b) Sei der Endamorphismus F gegeben durch
+   , ,., ., , 0 n,
+2.1 Beispiele und Definitionen                                                 113
+
+
+
+               ~          ~         ~
+   ii) F: IR[t] --" IR[t], P 1-+ P',
+   iii) F: V(IR, IR) --'> V(IR, IR), f 1-+ f'.
+   Bestimmen Sie jeweils eine Basis von Fix F.
+
+4. Zeigen Sie, dass die Menge Aut(V) der Automorphismen eines Vektorraums V mit
+der Komposition von Abbildungen als Verknüpfung eine Gruppe ist.
+5. Sei F: V --" V ein Endamorphismus des Vektorraums V und v E V, so dass für eine
+natürliche Zahl n gilt:
+                          F"(v) f. 0 und Fn+ l (v) = 0 .
+Beweisen Sie, dass dann v, F(v), ... , F"(v) linear unabhängig sind.
+6. Ist F: V --" Wein Isomorphismus und V = U1 EI) Uz, so ist W = F(UJ) EI) F(Uz).
+114                                                            2 Lineare Abbildungen
+
+
+2.2    Bild, Fasern und Kern, Quotientenvektorräume*
+Nachdem wir eine ganze Reihe formaler Eigenschaften von linearen Abbildungen be-
+handelt haben, soll nun versucht werden, die "Geometrie" solcher Abbildungen etwas
+besser zu verstehen.
+
+2.2.1. Ist F: V -+ W eine lineare Abbildung, so nennen wir
+         Im F := F(V)                           das Bild von F (vgl. 1.1.3) ,
+         F - (w) := {v E V: F(v) = w) dieFaserüberw E Wund
+             1
+
+                                      den Kern von F.
+
+Bemerkung. Ist F: V -+ W linear, so gilt:
+a) Im F C W und KerF C V sind Untervektorräume .
+b) F surjektiv{:} Im F = W.
+c) F injektiv{:} KerF = {0}.
+d) Ist F injektiv, und sind v 1, ... , v" E V linear unabhängig, so sind auch die
+   Bilder F(v 1 ), ••• , F(v") linear unabhängig.
+Beweis. a) und b) und die "Hinrichtung" von c) sind ganz klar. Gibt es umgekehrt
+zwei verschiedene v, v' E V mit F(v) = F(v' ), so folgt F(v - v' ) = 0, also
+0 "I v - v' E KerF.
+Zu d) nehmen wir an, daß
+                               1-LIF(vi)+ ... J-L"F(v") =0 .
+Die linke Seite hat wegen der Linearität das Urbild I-LI v1 + ... +JA" v", wegen
+der Injektivität folgt
+                           /-LI VJ + ... + J-L 11 V 11 = 0,
+also JA 1 = . . . = JA" = 0.                                                      0
+
+
+Eine besonders wichtige Zahl für eine lineare Abbildung ist die Dimension ihres
+Bildes. Man nennt sie den Rang, in Zeichen
+                             rang F := dimim F.
+Insbesondere beschreibt eine Matrix A E M(m x n; K ) eine lineare Abbildung
+                          A : K" -+ K'" ,      x 1-+ y = Ax ,
+wobei die Vektoren x E K" und y E K'" als Spalten geschrieben sind, und als
+Rang von A, in Zeichen
+                                rang A,
+2.2 Bild, Fasern und Kern, Quotientenvektorräume*                             115
+
+
+bezeichnet man den Rang dieser linearen Abbildung. Ist (e 1 , ••• , en) die kano-
+nische Basis des K", so sind
+                                          Ae 1 , • • • , Ae11
+die Spalten von A, also ist
+                    Im A = A(K") = span (Ae 1 , ••• , Ae11 ) ,
+das ist der Spaltenraum von A. Also ist der gerade erklärte Rang von A gleich
+dem in 1.5.8 eingeführten Spaltenrang. Will man ihn berechnen, so genügt es, A
+auf Spaltenstufenform, d.h. 1 A auf Zeilenstufenform zu bringen (vgl. 1.5.7).
+2.2.2. Die Begriffe Bild und Faser hat man analog für eine beliebige Abbildung
+F : X --* Y zwischen Mengen, und X wird durch die Fasern in disjunkte Teil-
+mengen zerlegt:
+                                 x = U r'(y).
+                                              yEimF
+
+Wir wollen untersuchen, wie diese Faserung im Fall einer linearen Abbildung
+aussieht. Dazu zunächst ein einfaches, aber typisches
+
+============================================================
+Aufgaben zu 2.2
+
+1. Sei F: IR" -> IR'" gegeben durch die folgenden Matrizen:
+                                                        0
+
+
+                         (~    2
+                               5    !) (!               I
+                                                        0 0
+                                                             0
+
+
+                                                             0   :)
+Bestimmen Sie jeweils Basen von Ker F und Im F.
+2. Sei I c IR ein Intervall und
+                           d: D(J; IR) -> D(J; IR),         f f-* J'.
+Zeigen Sie, dassdeine IR-lineare Abbildung ist, und geben Sie eine Basis von Ker d an .
+Wie sieht Ker d aus im Fall, dass I disjunkte Vereinigung von Intervallen ist?
+3. Sei V ein endlichdimensionaler Vektorraum und F: V -> V ein Endomorphismus.
+Es sei definiert: Wo := V und W;+ t := F(W;) für i E N. Dann gilt: Es gibt ein m E N
+mit Wm+i = Wm für alle i E N.
+4. Sei F: V -> V linear mit F 2 = F. Zeigen Sie, dass es Untervektorräume U, W von
+V gibtmit V= U EEl Wund F(W) = 0, F(u) = u füralle u EU.
+5. Sei F: 11?.3 -> 11?.2 gegeben durch die Matrix
+
+
+                                     (-~ -~ _!).
+a) Bestimmen Sie Basen A = (u, v 1 , v2 ) des 11?.3 und B = ( w, w' ) des 11?.2 , so dass
+                  KerF= span (vt, vz), Im F = span (w) und F(u) = w .
+128                                                         2 Lineare Abbildungen
+
+
+b) Geben Sie für x E Im Feine Parametrisierung der Faser r 1 (x) an und zeigen Sie,
+   dass jede nichtleere Faser F- 1(x) genau einen Schnittpunkt mit U = span (u) hat
+   (vgl. 2.2.5).
+
+6. Beweisen Sie das Lemma aus 1.5.8 noch einmal, aber benutzen Sie nun, dass die
+Projektion :n:: W --> K"' - 1 linear und injektiv ist.
+7. Sei F: V --> W linear und U C W ein Untervektorraum. Zeigen Sie, dass dann
+                    dimF- 1 (U) = dim(U n Im F) + dimKer F.
+8. Geben Sie einen neuen Beweis von Teil a) der Bemerkung aus 2.2.3 unter Benutzung
+der Äquivalenzrelation w in V .
+9. Zeigen Sie mit Hilfe der universellen Eigenschaft des Quotientenvektorraumes, dass
+für Vektorräume V, W sowie einen Untervektorraum U C V die lineare Abbildung
+         {FEHom(V,W): FiU=O)->Hom(V(U, W)                     mit   F t4 F
+(vgl. Satz 2.2.7) ein Isomorphismus von Vektorräumen ist.
+2.3 Lineare Gleichungssysteme                                                   129
+
+
+2.3 Lineare Gleichungssysteme
+Mit Hilfe der bisher entwickelten Techniken von Vektorräumen und linearen Abbil-
+dungen können wir nun lineare Gleichungssysteme noch einmal von einem etwas ab-
+strakteren Standpunkt aus behandeln und dabei auch die in Kapitel 0 versprochenen
+Begründungen nachliefern.
+2.3.1. In Kapitel 0 hatten wir nur den reellen Vektorraum lR 11 betrachtet. Man
+kann ihn für einen beliebigen Körper K durch K" ersetzen, da bei der Behand-
+lung von linearen Gleichungssystemen nur die Körpereigenschaften der reellen
+Zahlen verwendet wurden.
+   Wir betrachtenjetzt allgemein eine Matrix A = (aij) E M(m x n; K) und eine
+Spalte b = 1 (b 1 , ••• , b111 ) E M(m x I; K). Daraus ergibt sich das Gleichungssy-
+stem
+                                      II
+
+            A ·x =    b,    d.h.     l::.>iJXJ = bi für i = I , ... , m.       (**)
+                                     }=1
+Man nennt
+                                      II
+
+             A ·x = 0,       d.h.    L:>iJXJ = 0 für i = 1, . .. , m.           (*)
+                                     }=1
+das zu (**) gehörige homogene System; ist b =I= 0, so nennt man das System (**)
+inhomogen. Die Mengen
+                   Lös (A, b) := {x E K": A · x = b) c K"
+nennt man Lösungs räume. Entscheidend für die Theorie ist die Beziehung zu der
+durch A beschriebenen linearen Abbildung
+                           F : K 11 -+ K 111 ,   X !--* A · X ,
+
+denn es ist Lös (A, b) = F- 1 (b), also insbesondere Lös (A, 0) =KerF.
+  Nach 2.2 ist die "Größe" der Lösungsräume festgelegt durch die Zahl
+                     r :=rang F = rang A = Spaltenrang A.
+Genauer folgt aus 2.2.3 und 2.2.4 das
+Korollar. Gegeben sei das lineare Gleichungssystem A · x = b mit m Gleichun-
+gen und n Unbekannten, es sei r = rang A. Dann gilt für die Lösungs räume:
+1) Lös (A, 0) C K" ist ein Untervektorraum der Dimension n - r.
+2) Lös (A, b) C K" ist entweder leeroder ein affiner Raum der Dimension n-r.
+   Ist v E Lös (A, b) beliebig, so ist
+                             Lös(A,b)=v+Lös(A,O).                                0
+130                                                                 2 Lineare Abbildungen
+
+
+
+============================================================
+Aufgaben zu 2.3
+
+1. Ein Nahrungsmittel enthält Schadstoffe S1 , •. . , Ss, die bei der Produktion und Lage-
+rung als Bestandteile von Pflanzenschutzmitteln auftreten. Auf den einzelnen Stationen
+werden die folgenden Pflanzenschutzmittel benutzt:
+                                 Station                              Mittel
+                          I.     Landwirt                                    A
+                          2.     Rohproduktlagerung                          B
+                          3.     Veredelungsbetrieb                          c
+                          4.     Grossist und Transport                      D
+                          5.     Einzelhändler                               E
+Die folgende Tabelle gibt die prozentuale Zusammensetzung der Mittel A, .. . ,E wieder:
+                                       s, s2         S3        s4     Ss
+                                A      0.2    0.5     0        0.3       0
+                                B      0. 1 0.6 0.3            0         0
+                                c 0.1         0.2    0.2       0.3   0.2
+                                D      0       0     0.1 0.4         0.5
+                                E      0      0.1    0.3 0.3 0.3
+Für das fertige Produkt ergibt die Nahrungmittelanalyse die folgenden Werte (in Ge-
+wichtseinheiten):
+                                                                         Ss
+                               0. 75    2.25       0.65    1.60 0. 75
+Ermitteln Sie, wieviel (in Gewichtseinheiten) die einzelnen Stationen zur Schadstoffbe-
+lastung beitragen.
+2. Es seien Metall-Legierungen M 1 , M2 und M3 gegeben, die alle Kupfer, Silber und
+Gold enthalten, und zwar in folgenden Prozentsätzen:
+                                         Kupfer Silber Gold
+                                             20           60         20
+                                             70           10         20
+                                             50           50         0
+Kann man diese Legierungen so mischen, dass eine Legierung entsteht, die 40% Kupfer,
+50% Silber und 10% Gold enthält?
+136                                                               2 Lineare Abbildungen
+
+
+3. Zeigen Sie: Ist die Matrix A E M(m x n; K) in Zeilenstufenform und r der Rang von
+A, so ist (e 1 , •.• , e,.) eine Basis von Im A C K"'.
+4. Bestimmen Sie für das folgende Gleichungssystem in Zeilenstufenform mit beliebiger
+rechter Seite Matrizen C und D wie in 2.3.4, so dass die Spalten von C ein Fundamen-
+talsystem bilden und D · b für jedes b E !Ri eine spezielle Lösung ist.
+
+
+
+
+                        ( ~ ~ -~ =f ~ ~
+                           0 0 0 0 0 -7  1 b4
+                                                            J ~)
+                           0 0 0 0 0  0 -4 b5
+                           00000000
+
+5. Gegeben seien die Matrizen
+
+
+                    A = (~ ~ !)·              B=     ( 32 23 61 43)
+                                                        2   1 3     2    .
+
+
+
+a) Untersuchen Sie die folgenden Gleichungssysteme darauf, ob sie eindeutig lösbar
+   sind:
+
+
+                              Ax = (    ~),       Bx = (     ~) .
+b) Untersuchen Sie die Gleichungssysteme Ax = b und Bx = b für beliebige b E JRl
+   darauf, ob sie universelllösbar sind.
+
+6. Sei der Untervektorraum W c IR'' gegeben durch m lineare Gleichungen(/)[, ... , I{J111 ,
+d. h.
+                       W = {x E IR": 'Pl (x) = ... = I{J111 (X) = 0}.
+Zeigen Sie, dass dann W bereits durch eine einzige (nicht notwendig lineare) Gleichung
+beschrieben werden kann. Genauer gilt: Es existiert ein Polynom f E IR[~, .. . , 111 ) mit
+                    W = {(Xt, . . . , X11 ) E IR": j(Xt, ... , X11 ) = 0}.
+Zeigen Sie, dass diese Aussage auch gilt, falls man IR durch einen endlichen Körper K
+ersetzt.
+7. Finden Sie neue (kürzere) Beweise für Satz 0.2.4 und Aufgabe 2a) zu 0.3.
+8. Zeigen Sie, dass eine Teilmenge L des IR3 eine Gerade ist (d. h. es existieren
+v, w E JFt 3 , w # 0, mit L = v + !Ftw) genau dann, wenn es eine Matrix A E M(2 x 3; IR)
+mit rang A = 2 und ein b E 1Ft2 gibt, so dass L = {x E IR3 : Ax = b}. Was bedeutet das
+geometrisch?
+2.4 Lineare Abbildungen und Matrizen                                                   137
+
+
+2.4 Lineare Abbildungen und Matrizen
+Eine Abbildung F: X -+ Y von Mengen ist nach Definition eine Vorschrift, die je-
+dem Argument x E X einen Wert F(x) E Y zuordnet. Dabei ist im allgemeinen nichts
+darüber ausgesagt, wie die Vorschrift auszusehen hat, also kann man die Bilder verschie-
+dener Argumente völlig unabhängig voneinander wählen.
+   Ganz anders ist die Situation für eine lineare Abbildung F: V -+ W zwischen Vek-
+torräumen. Kennt man einen Wert F(v) , so ist F auf der ganzen Geraden Kv festgelegt.
+Will man für einen weiteren Vektor v E V den Wert beliebig vorschreiben, so darf also
+
+============================================================
+Aufgaben zu 2.4
+
+1. Gibt es eine lineare Abbildung F: IR2 -> IR2 mit
+                 F(2, 0) = (0, 1), F(I, I) = (5, 2) , F(I, 2) = {2, 3)?
+
+2. Sei B = (sin, cos, sin · cos, sin2 , cos 2 ) und V = span B c Abb {IR, IR). Betrachten
+Sie den Endomorphismus F: V -> V, f t-> f', wobei f ' die erste Ableitung von f
+bezeichnet.
+a) Zeigen Sie, dass B eine Basis von V ist.
+b) Bestimmen Sie die Matrix MB(F).
+c) Bestimmen Sie Basen vonKerFund Im F.
+
+3. Für n E N sei V" = span {1 , . .. , t") C IR[t] mit der Basis ß" = (I, . .. , t") und
+                         V": V"-> Vn-1,               f t-> f '
+der Ableitungshomomorphismus.
+a) Bestimmen Sie die Matrix       Mg:_,(V").
+b) Zeigen Sie, dass es eine lineare Abbildung I.,: V" _ 1 -> V" gibt mit V" o I" = id,
+   und bestimmen Sie      Mg:-'
+                              (I").
+
+4. Sei V = {f E IR[t]: deg f      ::: 3} mit der Basis B = (I, t, r2, t 3). Wir betrachten die
+linearen Abbildungen
+
+                         f
+                          I
+
+F: V-> IR,        ft->        f(t)dt   und   G: V-> IR3 ,         ft->{f(-l),f(O),f(l)).
+                         -1
+
+
+a) Es seien K und K' die kanonischen Basen von IR und W. Bestimmen Sie die Matrizen
+                                       M~(F) und M~. (G).
+b) Zeigen Sie: Ker G c Ker F.
+142                                                           2 Lineare Abbildungen
+
+
+c) Es gibt eine lineare Abbildung H: !Rl --> IR mit H o G = F.
+
+5. Seien V und W endlichdimensionale Vektorräume mit V = Vi El1 Vz, W = W1 El1 Wz
+sowie F: V --> W linear mit F(V;) c W; für i = I, 2. Zeigen Sie, dass es Basen A
+von V und ß von W gibt mit
+
+                               A
+                              Ms(F)= ( A
+                                       0
+
+wobei A E M(dimW1 x dimV1; K), BE M(dimWz x dimVz; K).
+6. Zeigen Sie ohne Verwendung von Matrizen, dass die in 2.4.2 definierten Abbildungen
+F/ : V--> Weine Basis von Hom(V, W) bilden.
+
+7. Sei
+
+
+                            A = (   =~ ! ~ ~)
+                                    -1     2 -2 -2
+und F: IR4 --> IR3 die durch F(x) = Ax definierte lineare Abbildung. Bestimmen Sie
+Basen A von IR4 und B von IR3 mit
+
+
+                           M~(F) ~ ~ ~ ~)
+                                    = (                   .
+                                          0 0 0 0
+8. Sei V ein endlichdimensionaler Vektorraum und F: V --> V linear mit F2         F.
+Zeigen Sie, dass es eine Basis B von V gibt mit
+
+                              Ms(F) = (
+                                            Er
+                                            O
+                                                 0)
+                                                 O    .
+
+Hinweis: Aufgabe 5 und Aufgabe 4 zu 2.2.
+9. Zeigen Sie: Ist F: V --> V ein Endamorphismus des endlichdimensionalen Vektor-
+raums V mit dim Fix F = r (vgl. Aufgabe 3 zu 2.1), so existiert eine Basis B von V
+mit
+
+                              Ms(F) = ( Er
+                                        O        *)* .
+2.5 Multiplikation von Matrizen                                                         143
+
+
+2.5    Multiplikation von Matrizen
+2.5.1. In 2.1.3 hatten wir gesehen, daß für lineare Abbildungen G: U ~ V
+und F: V ~ W die Komposition F o G: U ~ W wieder linear ist. Im
+Spezialfall U = K', V = K" , W = Km sind F und G entsprechend 2.4.2 durch
+Matrizen A und B gegeben, und wir wollen ausrechnen, welche Matrix C die
+lineare Abbildung F o G beschreibt. Das folgende Diagramm soll die Übersicht
+erleichtern:
+                             B                    A
+                           ----+      K"        ----+     Km
+
+============================================================
+Aufgaben zu 2.5
+
+1. Gegeben seien die Matrizen
+
+
+
+
+                                                   -n c~U)
+                                             0     1
+                                             I    0
+                                             0 -1
+
+
+
+                   D := ( -1    2 0 8 ) ,
+                                                 E~u n
+Berechnen Sie alle möglichen Produkte.
+2. In dieser Aufgabe betrachten wir Eigenschaften "dünn besetzter" Matrizen, in denen
+viele Einträge null sind.
+a) SeinEN'- {0} und l = {1 , . .. , n). Wir betrachten die Menge l x I C N x N.
+   Finden Sie für k E N Gleichungen für die "Gerade" L in I x I durch (1, k) und
+   (2, k + l) sowie für die Gerade L' durch (k, l) und (k + I, 2). Finden Sie weiter
+   Ungleichungen für den Halbraum H in I x I, der oberhalb von L liegt und den
+   Halbraum H', der unterhalb von L' liegt.
+                     I
+
+
+
+
+   I
+
+
+
+
+b) Formulieren und beweisen Sie folgende Aussagen:
+
+
+
+       C~) (~) (~ )
+!52                                                           2 Lineare Abbildungen
+
+
+
+
+        ( 0~) (~ ) ( 0~ )
+c) Eine Matrix A = (aiJ) E M(n x n; K) heißt echte obere Dreiecksmatrix, falls 4} = 0
+   für i :::: j. Zeigen Sie, dass eine echte obere Dreiecksmatrix A nilpotent ist, d.h. es
+   existiert ein m E N mit A'" = 0.
+
+3. Sind die folgenden Teilmengen Unterringe?
+a) {(aij) E M(n x n; K): aiJ =Ofüri:::: j} C M(n x n; K )
+b) {(aiJ) E M(n x n; K) : aiJ = 0 für i :;:: j + k oder j :;:: i + k} c M(n x n; K), wobei
+   kE N
+
+c) {(   ~ ~ ) E M(2 x 2; IR) : a E IQl, b, c E IR} C M(2 x 2; IR)
+d) {(   ~ ~ ) E M(2 x 2; K): a, b E K} C M(2 x 2; K )
+e) {(aij) E M(n x n; K): aiJ = Ofüri -1 j oderi :::: k} C M (n x n; K), wobeik E N.
+
+4. Sei Kein Körper und n E N '- {0}.
+a) Für Ä E K gilt: (Ä En)B = B(ÄEn) für alle B E M (n x n ; K).
+b) Zeigen Sie: Ist A E M(n x n; K) mit AB = BA für alle B E M(n x n ; K), so
+   existiert ein Ä E K mit A = ÄEn.
+
+5. Sei C = { ( ~    ~b ) : a , b E IR } C M(2 x 2; IR).
+a) Zeigen Sie, dass C ein Körper ist.
+b) In C ist die Gleichung X2 + l = 0 lösbar.
+c) C ist als Körper isomorph zu C.
+
+6. Zeigen Sie, dass für eine Matrix B E M(n x k; IR) die Abbildung
+                  <t>: M(m x n; IR) -+ M(m x k; IR) , A t-+ A · B ,
+stetig ist.
+7. Zeigen Sie, dass die Abschätzung
+                rangA + rangB- n ::::: rang(AB) ::::: min{rangA , rangB}
+aus 2.5.5 für den Rang der Produktmatrix in beide Richtungen scharf ist, d. h. finden Sie
+Beispiele für
+       rangA + rangB - n = rang(AB) und rang( AB) = min{rangA, rangB}.
+2.5 Multiplikation von Matrizen                                                     153
+
+
+8. Wir wollen eine Methode angeben, um die Inverse einer Matrix auszurechnen:
+Sei dazu A E M(n x n; K) invertierbar, d. h. rang A = n. Zeigen Sie: Ist
+
+                                             i- (     X.!i)
+                                         X    -        :
+
+                                                      Xni
+die Lösung des Gleichungssystems Ax = e;, so ist
+
+                                                              X!n )
+
+
+============================================================
+Aufgaben zu 2.6
+
+1. Gegeben sei ein endlichdimensionaler Vektorraum V mit Basen A, ß und C. Beweisen
+Sie die ,,Kürzungsregel "
+
+
+2. Im JR3 seien die Basen
+    A = ((1, -I, 2), (2, 3, 7), (2, 3, 6)) und ß = ((1, 2, 2), (-1, 3, 3), (-2, 7, 6))
+gegeben.
+a) Berechnen Sie die Transformationsmatrix T;f'.
+b) Bestimmen Sie die Koordinaten des Vektors
+                      V =   2 · (I, -I, 2) + 9 · (2, 3, 7) - 8 · (2, 3, 6)
+   bezüglich der Basis ß.
+
+3. V sei ein IR- Vektorraum mit Basis A = (v1 , ••. , v4 ), W sei ein IR- Vektorraum mit
+Basis ß = (w1, ... , w5). F: V-+ W sei die lineare Abbildung, die gegeben ist durch
+                                          3     I    -2       2
+                                        -2 -2          7    -3
+                        Mif(F) =          4     0      3
+                                          I     3     12     4
+                                          0     4   -17       5
+162                                                          2 Lineare Abbildungen
+
+
+Schließlich seien A' = (v;, .. . , v~) mit v; = v1 + vz, v; = vz + v3, v; = v3 + v4,
+V~= V4 und ß' = (w;, .. . ,   w;)    w;
+                                   mit         w;               w;
+                                           = WI, = WI + Wz, = -Wl + W3 ,
+W~ = WI + W4,   w; =   WI   + W5.
+a) Zeigen Sie, dass A' eine Basis von V und B' eine Basis von W ist.
+b) Berechnen Sie M{ (F) , M;j;(F) und M;j;' (F).
+c) Bestimmen Sie F- 1(span (w 1, wz, w3)).
+
+4. Zeigen Sie, dass durch
+                            A ~ B <? A und B sind äquivalent
+(vgl. 2.6.7) tatsächlich eine Äquivalenzrelation auf der Menge M(m x n; K) gegeben ist
+und durch
+                             A ~ B <? A und B sind ähnlich
+(vgl. 2.6.7) eine Äquivalenzrelation auf M(m x m; K) erklärt ist.
+5. Zeigen Sie, dass für A E M(n x n; IR) gilt: rang A = rang (A · 'A). Gilt dies auch,
+falls A E M(n x n; <C)?
+2.7 Elementarmatrizen und Matrizenumformungen                                    163
+
+
+2.7 Elementarmatrizen und Matrizenumformungen
+Die Bedeutung von Matrizenumformungen sieht man schon am Eliminationsverfahren
+von GAUSS. Es gestattet die Lösung durch wiederholte Anwendung elementarer Schrit-
+te. Auf diese Weise kann man in der linearen Algebra viele Probleme lösen. In die-
+sem Abschnitt geben wir weitere Beispiele dafür: die Inversion einer quadratischen Ma-
+trix und die explizite Bestimmung der Transformationsmatrizen, die eine gegebene Ma-
+trix auf Normalform bringen. Zur theoretischen Begründung ist es dabei sehr hilfreich,
+Matrizenumformungen zu interpretieren als Multiplikation mit speziellen invertierbaren
+Matrizen, die ihrerseits die gesamte allgemeine lineare Gruppe erzeugen. Diese soge-
+nannten ,,Elementarmatrizen" kann man als die Heinzelmännchen der linearen Algebra
+bezeichnen: sie erledigen geräuschlos und zuverlässig die kleinen Schmutzarbeiten.
+
+2.7.1. Istmeine beliebige natürliche Zahl, I ~ i, j ~ m mit i f= j und A E K *,
+so nennt man die quadratischen Matrizen
+
+                                   i -te    j-te
+                                  Spalte   Spalte
+                                    -),        -),
+
+
+
+
+                               I
+                              -    }" -    -0-            +- i -te Zeile
+                                    I I        I
+            S;(A) :=
+                                           I
+                              -0-          -I-            +- j-te Zeile
+                                    I          I
+                                    I
+                                    I
+
+                              I
+                              -I-          -1-            +- i -te Zeile
+                                   I           I
+              Q{ :=
+
+                              -0-          - 1-           +- j -te Zeile
+                                   I           I
+164                                                          2 Lineare Abbildungen
+
+
+
+
+                                1
+                                -1-       -J...-             +--- i -te Zeile
+
+============================================================
+Aufgaben zu 2.7
+
+1. Stellen Sie die folgende Matrix A als Produkt von Elementarmatrizen dar:
+2.7 Elementarmatrizen und Matrizenumformungen                                                  173
+
+
+2. Sind die folgenden Matrizen invertierbar? Wenn ja, dann geben die inverse Matrix an.
+
+
+
+
+        (   ;    ~   ;    ;   )     E M(4 x 4,   •J          ( ;   i ~ ;)     E M(4 X 4   R)
+
+
+
+
+            (; :l                   M(3 x 3 •J         (; :        l        M(3 X 3 Zf3Z)
+
+
+3. Zeigen Sie:
+
+            A= ( :            : )    E M(2 x 2; K) ist invertierbar        {} ad- bc # 0.
+
+Berechnen Sie in diesem Fall die Inverse von A.
+4. Modifizieren Sie das Rechenverfahren aus 2.7.6 so, dass man statt S die inverse Matrix
+s-• erhält (benutzen Sie dabei die Inversen der Elementarmatrizen aus 2.7.2).
+5. Finden Sie für die Gleichungssysteme Ax = b aus 0.3.5 sowie aus Aufgabe 2 in
+0.4 jeweils eine Matrix S, so dass A = SA in Zeilenstufenform ist, und berechnen Sie
+b =Sb.
+6. Beweisen Sie:
+a) Für A E M(n x n; K) und m E N gilt:
+                                                  m- 1             m-1
+                         En - Am = (En- A)(L Ai)= (L A; )(En - A).
+                                                      i= O          i =O
+   (Dabei sei A 0 := En. )
+b) Ist A E M(n x n; K) eine Matrix, für die ein m E N existiert mit A'" = 0, so ist
+   En - A invertierbar. Wie sieht die inverse Matrix aus?
+Kapite13
+Determinanten
+In den vorhergehenden Kapiteln wurde laufend mit Linearkombinationen gerechnet, das
+gilt als der "triviale" Teil der linearen Algebra. Nun steigen wir eine Stufe höher zur
+Determinante, das ist eine Zahl, die man einer quadratischen Matrix zuordnet. LEIB-
+NIZ gab schon um 1690 eine Formel zur Berechnung dieser Zahl an ([Kow 1], §!).
+WEIERSTRASS benutzte in seinen Vorlesungen eine andere Methode: Er führte die De-
+terminante mit axiomatisch angegebenen Eigenschaften ein. Dadurch kann man die chro-
+nischen Vorzeichenprobleme erst einmal im Hintergrund halten und all das bereitstellen,
+was man zur praktischen Berechnung der Determinanten benötigt. Es zeigt sich, daß
+auch hier das Verfahren aus Kapitel 0 zur Überführung einer Matrix in Zeilenstufenform
+zum Ziel führt. Diesen Weg haben wir mit Rücksicht auf eilige Leser in 3.1 beschritten.
+Die Vorzeichenspiele werden systematisch in 3.2 vorgeführt.
+   Für genauere historische Hinweise seien die entsprechenden Exkurse in [BI], [Fr],
+[Koe) und [Kowl] zur Lektüre empfohlen.
+
+3.1    Beispiele und Definitionen
+3.1.1. Zunächst geben wir zwei charakteristische Beispiele für das Auftreten von
+Determinanten.
+1) Gegeben sei ein lineares Gleichungssystem
+                          a11x1 + a12X2 = b1,
+                          a21X1 + a 22x2 = b2.      II
+Wir suchen eine Formel für die Lösung, die man bei beliebigen Werten der Ko-
+effizienten anwenden kann. Umformungen ergeben die Gleichungen
+
+
+          (a11a22 - a12a 21)x2 = a11b2 - a 21b1.        anii - a21l
+Definieren wir allgemein für eine (2 x 2)-Matrix eine Determinante durch
+
+                                 I : : I := ad- bc ,
+so erhält man für die Lösungen des obigen Systems
+
+
+                           I :~ :~: I                       I :~: :~ I
+                    x1=    I                     .   x2 =   I                     .
+                               a11    a12                       a11    a12
+                                             1                                1
+                               a 21   a 22                      a 21   a 22
+
+
+
+
+G. Fischer, Lineare Algebra, Grundkurs Mathematik,
+DOI I 0.1007/978-3-658-03945-5_ 4, ©Springer Fachmedien Wiesbaden 20 14
+3.1 Beispiele und Definitionen                                             175
+
+
+Das ist der einfachste Fall der CRAMERschen Regel. Sie versagt, wenn
+
+
+
+
+Das bedeutet, daß der Rang der Koeffizientenmatrix kleiner als 2 ist. Entspre-
+
+============================================================
+Aufgaben zu 3.1
+
+1. Berechnen Sie die Determinanten von
+                          0      I
+                          I     0     I
+                                      0
+                                              0    I
+                                                   0
+2. Zeigen Sie:
+
+
+                         d{               I
+                                          X
+
+                                          I
+                                                  : ) - (x -    n'<>+ 2) ,
+
+
+                 det   ("'+I
+                         ab
+                                      ab
+                                     b 2 +I
+                                                       ac
+                                                       bc    ) - •' +b'   +c' +l
+                         ac           bc           c 2 +I
+3. Berechnen Sie:
+                         sina         cos a            a sina   bcosa      ab
+                        -cosa         sina         -a 2 sina    b2 cosa   a2b2
+                 det      0               0                        a2        b2
+                          0               0              0         a         b
+                          0               0              0        -b         a
+4. Zeigen Sie, dass für eine Matrix A = (a;j) E M(n x n; K) gilt:
+                                det(aij) = det((- l)i+ j · aij).
+
+5. SeiKein Körper mit char K -12 und A E M(n x n; K) alternierend (vgl. Aufgabe 3
+zu 1.6). Zeigen Sie:
+a) Ist n ungerade, so ist det A = 0.
+   (Hinweis: Benutzen Sie Satz 3.2.6)
+3.1 Beispiele und Definitionen                                                        185
+
+
+b) Ist n gerade, so ist det A Quadrat eines Polynoms in den Einträgen von A (vgl. Auf-
+   gabe 8 zu 3.2).
+
+6. Sind f = amtm + ... + ao, g = bnt" + ... + bo E K[t] Polynome mit
+deg f = m, deg g = n, so ist die Resultante von f und g definiert durch
+                          ao
+
+
+                                    ao
+                                                                        1.   ",,k,
+
+
+                          bo
+      Res f ,g := det
+
+                                                                         m Zeilen
+
+
+                                                bo
+Zeigen Sie die Äquivalenz der folgenden Aussagen:
+i)   Resf.g = 0.
+ii) f, tf, ... , t"- 1f, g, tg, ... , tm-l g sind linear abhängig.
+iii) Es existieren p, q    E K[t], p, q =f.   0, mit deg p ::; n - I , deg q ::; m - I und
+     pf = qg.
+Mit etwas Teilbarkeilstheorie von Polynomen kann man zeigen, dass i) bis iii) äquivalent
+sind zu
+iv) f und g haben einen gemeinsamen nichtkonstanten Teiler h E K[t].
+
+Insbesondere ist also Resf.g = 0, falls f und g eine gemeinsame Nullstelle haben, und
+im Fall K = IC gilt: Resf .g = 0 {} f und g haben eine gemeinsame Nullstelle.
+186                                                                    3 Determinanten
+
+
+3.2 Existenz und Eindeutigkeit
+Bei der Berechnung der Determinante nach der Methode aus 3.1.4 bleibt eine kleine,
+wieder spitzfindig erscheinende Frage: die durchzuführenden Zeilenvertauschungen sind
+nicht eindeutig bestimmt, man hat Wahlmöglichkeiten. Aber das Ergebnis
+( - 1/)., 1 · •.. · A" muß unabhängig von allen Auswahlen sein, insbesondere muß klar sein,
+ob k gerade oder ungerade ist. Das wird besonders deutlich an dem charakteristischen
+Beispiel einer Einheitsmatrix mit veränderter Reihenfolge der Zeilen: Dazu kommen wir
+zurück auf die schon in 1.2.2 betrachteten Permutationen. Ist a eine bijektive Abbildung
+von {I , ... , n) auf sich, und bezeichnen e1 , ••• , e" die kanonischen Basisvektoren, so
+betrachten wir die Matrix
+
+
+                                        ·- (    ea(l) )
+                                    Ea .-         :
+                                                ea(n)
+
+
+============================================================
+Aufgaben zu 3.2
+
+1. Stellen Sie die Permutation
+
+                                     a=[s12345]
+                                          4 3 2 1
+als Produkt von Transpositionen dar.
+2. Beweisen Sie mit Induktion nach n, dass für die Vandermonde-Determinante gilt:
+
+
+                                          X~--1)= n (Xj-Xi).
+                           I   x1
+                   det ( ;       ;
+                                                       l:S)<j~n
+                           I   x.,        x~-I
+
+
+3. Geben Sie eine unendliche Teilmenge des llir an, in der jeweils n verschiedene Punkte
+linear unabhängig sind.
+4. Zeigen Sie noch einmal
+                               det(aij) = det((-l)i+j. aij),
+(vgl. Aufgabe 4 zu 3.1), aber benutzen Sie nun zum Beweis die Formel von LEIBNIZ.
+5. ln dieser Aufgabe soll der Aufwand zum Berechnen der Determinante mit Hilfe der
+Leibniz-Formel bzw. des Gauß-Algorithmus verglichen werden.
+a) Bestimmen Sie die Anzahl der Additionen und Multiplikationen, die nötig sind, wenn
+   man die Determinante von A = (aij) E M(n x n; IR)
+   i) mit der Leibniz-Formel,
+   ii) durch Umformung der Matrix in Zeilenstufenform mit dem Gauß-Algorithmus
+       und Aufmultiplizieren der Diagonalelemente berechnet.
+b) Es stehe ein Computer zur Verfügung, der Addition und Multiplikation in 0.2 Mikro-
+   sekunden durchführen kann. Schätzen Sie ab, für welche Größe von Matrizen man
+   mit den Verfahren i) bzw. ii) in einer vorgegebenen Rechenzeit von höchstens 48
+   Stunden auf diesem Computer Determinanten berechnen kann.
+
+6. Beweisen Sie die Regeln D4 bis Dll aus 3.1.3 mit Hilfe der Leibniz-Formel.
+7. Welche der Eigenschaften D4 bis Dll gelten, falls man Determinanten von Matrizen
+aus M(n x n; R) für einen Ring R betrachtet (vgl. 3.2.8)?
+8. (Fortsetzung von Aufgabe 5 zu 3.1.)
+Sei K ein Körper mit char K #- 2, n E N ...._ {0} gerade, also n = 2m für ein m E N und
+A E M(n x n; K) schiefsymmetrisch. Definiert man
+            P(Xii· ... ,Xnn) = "L:sign(a) · Xo-(l)o-(2) · ... · Xo- (2m - l)o-(2m),
+3.2 Existenz und Eindeutigkeit                                                           199
+
+
+wobei über alle a E Sn mit a (2i) > a (2i - I) für i = I, ... , m summiert wird, so gilt
+det A = <;;h P(all, ... , a 1111 )) 2 Man nennt Pein Pfajfsches Polynom.
+9. Seien v, w zwei verschiedene Punkte des K2 und L c K 2 die Gerade durch v und w .
+Dann gilt:
+
+
+
+
+10.* Zeigen Sie, dass die Menge
+                       SL(2; Z) := {A E M(2 x 2; Z): detA =I}
+eine Gruppe bzgl. der Multiplikation ist und erzeugt wird von den Matrizen
+
+
+                          A   =(   ~ :)         B   =(   -~ ~)
+d.h. SL(2; Z) =erz (A, B) (vgl. Aufgabe 4 zu 1.2).
+11. Gegeben sei ein offenes Intervall I c IR und die IR-Vektorräume
+                  C := C(/; IR)= {a: I-> IR: a stetig},
+                  V:= IJ(/; IR") = {'P ='('PI· ... , 'Pn): I--> IR":
+                                          'Pi beliebig oft differenzierbar} .
+Matrizen A E M(n x n ; C) und b E M(n x I; C) bestimmen das lineare Differentialglei-
+chungssystem
+                                  y' = A · y +b.
+Für b = 0 heißt das System homogen. Die Lösungsräume sind erklärt durch
+          .C := {ip E IJ: !p1 = A · 'P + b} und .Co:= {'PE IJ: !p1 = A · ip}
+a) Zeigen Sie, dass Co C V ein Untervektorraum und .C C V ein affiner Unterraum ist.
+b) Zeigen Sie, dass für 'P(l), ... , 'P(n) E .Co folgende Bedingungen äquivalent sind:
+   i)   'P(l), ... , 'P(n) sind über IR linear unabhängig.
+   ii) Für ein xo E I sind !p(I)(xo), ... , !p(n>(xo) E IR" linear unabhängig.
+
+   iii) det ('Pij)) =I 0. Diese Determinante heißt WRONSKI-Determinante.
+
+c) Zeigen Sie, dass dim.C = n (unabhängig von A).
+Hinweis: Man benutze die in der Analysis bewiesene Existenz- und Eindeutigkeitsaus-
+sage ([Fo 2], §12), wonach es bei gegebenem -Xb zu beliebigem Anfangswert c E IR"
+genau eine Lösung !p von (*)mit !p{-Xb) = c gibt.
+200                                                              3 Determinanten
+
+
+12. Bestimmen Sie alle Lösungen der Differentialgleichung j' = -y. Überführen Sie
+dazu die Differentialgleichung mit dem Ansatz )b = y, y 1 = y' in ein lineares Diffe-
+rentialgleichungssystem wie in Aufgabe II, und benutzen Sie, dass rp genau dann eine
+Lösung von y" = - y ist, wenn (rp, rp') eine Lösung des linearen Systems ist.
+3.3 Minoren*                                                                            201
+
+
+3.3    Minoren*
+
+============================================================
+Aufgaben zu 3.3
+
+1. In dieser Aufgabe geht es um weitere Eigenschaften der komplementären Matrix.
+a) Ist die Abbildung M(n x n; K)-+ M(n x n; K), A ,_. AUlinear?
+b) Zeigen Sie: 1 (Al) = (1 A) D, (Aß)D = stt Au.
+c) det A 0 = (det A)"- 1•
+d) (A 0) 0 = (det A)n - l · A .
+
+2. Sind A, BE M(m x n; K) und istm > n, so folgt detA · 1 B = 0.
+3. Beweisen Sie die Formel für det A · 1 B aus 3.3.7 durch direktes Ausrechnen, wenn
+A , BE M(2 x 3; K) sind.
+
+4. Beweisen Sie:
+
+
+                                            ~
+                            a
+                        -b
+                      (           :   _;         ) = (a2 + b2 + c2 + d 2) 2 .
+                  det   -c
+                                  d    a   - b
+                         -d -c         b    a
+3.3 Minoren*                                                                                 211
+
+
+5. Für x = (XI, ... , Xn) und y = (y1 , ... , Yn) aus K" sind äquivalent:
+
+i) x und y sind linear abhängig.
+
+ii) det (   x;   y; ) = 0 f..uraIIet,J.
+                                    ..
+            Xj   Yi
+
+
+6.Ist E = span (x, y) C K" ein 2-dimensionaler Untervektorraum, so definieren wir
+
+                         Pii = det (   X;   Y; ) für I    ~i < j ~n.
+                                       Xj   Yi
+
+Man nennt p(x, y) = (pij)l soi <i Sn E KGl die (homogenen) Plückerkoordinaten von
+E = span (x. y); nach Aufgabe 5 ist p(x, y) i= 0.
+
+a) Zeigen Sie, dass die Plückerkoordinaten bis auf einen Faktor aus K " {0} nur von
+   E abhängen: Ist E = span (x, y) = span (x' , y') , so existiert ein A. E K " {0} mit
+   p(x, y) = 1.. · p(x 1 , y 1 ).In diesem Sinne wollen wir auch einfach von den Plücker-
+   koordinaten p(E) von E reden, diese sind daim bis auf einen Faktor i= 0 eindeutig
+   bestimmt.
+
+b) Zeigen Sie: Sind E1 , Ez C K" Untervektorräume der Dimension 2, so dass p(E1)
+   und p(Ez) linear abhängig sind, so folgt E 1 = E2 .
+
+c) Ist E = span (x, y) c K 4 , so erfüllen die Plückerkoordinaten (pij) von E die Glei-
+   chung P12P34- PI3P24 + PI4P23 = 0. Ist umgekehrt p = (pij)Jsi<i54 E K 6 '-- 0
+   gegeben mit P12P34 - PI3P24 + PI4P23 = 0, so existiert ein 2-dimensionaler Unter-
+   vektorraum E = span (x , y) c K 4 mit p(E) = p.
+
+d) Sind E 1 = span (x, y), E2 = span (x 1 , y 1 ) C K 4 zweidimensionale Untervektor-
+   räume mit Plückerkoordinaten p(E1) = (pij) . p(E2) = (qij ). so gilt:
+
+                                                     X1   Yl
+                                                                I I)
+                                                               XI   Y1
+
+                       E1 n E2 i= {0} {} det     (   x2
+                                                     x3
+                                                          Y2
+                                                          Y3
+                                                               x~ Y~
+                                                               X3   Y3
+                                                                         =0
+
+                                                     X4   Y4   X~   Y~
+
+
+
+
+7. Zeigen Sie, dass det(x) = L uES" sign(a) · Xl a( l ) · ... · Xnu (n) E K[x11, ... , X1111 ] ein
+irreduzibles Polynom ist, das heißt, dass aus det(x ) = P · Q mit Polynomen P und Q
+stets P E K oder Q E K folgt.
+212                                                                       3 Determinanten
+
+
+3.4    Determinante eines Endomorphismus und Orientierung*
+3.4.1. Nach den vielen Rechnungen mit Determinanten kommen wir zurück zur
+Frage nach ihrer geometrischen Bedeutung. Eine Matrix A E M(n x n; K) kann
+auch als Endamorphismus des K" angesehen werden. Dabei wird die Standard-
+basis e 1 , ••• , en auf die Spaltenvektoren a 1 , .•. , a" von A abgebildet. Im Fall
+K =IR hat der von e 1 , •• • , en aufgespannte Würfel im IR" das Volumen 1, das
+von a 1 , ••• , a" aufgespannte Parallelotop hat das Volumen
+                                   fdet 1 Af = ldetAI
+
+============================================================
+Aufgaben zu 3.4
+
+1. Sei V ein K-Vektorraum, X die Menge aller Basen von V und ß E X. Zeigen Sie,
+dass die Abbildung
+                     <ll: X --+ GL(n; K),     .A f-> T!J. = M~ (id)
+bijektiv ist. Wie hängt <ll im Fall V   = !Fr mit der in 3.4.3 definierten kanonischen
+Bijektion
+                                 M: X --+ GL(n; IR)
+zusammen?
+2. Beweisen Sie, dass die Verbindbarkeil von Matrizen in GL(n; IR) eine Äquivalenzre-
+lation in GL(n; IR) definiert.
+3. Zeigen Sie, dass man eine invertierbare Matrix A E GL(n; K) durch Spaltenumfor-
+mungen vom Typ Ili auf Diagonalgestalt bringen kann.
+4. Zeigen Sie, dass in M(m x n; IR) je zwei Matrizen durch einen Weg verbindbar sind.
+5. Beweisen Sie, dass GL(n; I[) zusammenhängend ist, das heißt, dass je zwei Matrizen
+aus GL(n; I[) durch einen Weg in GL(n; C) verbunden sind.
+Kapitel4
+Eigenwerte
+In Abschnitt 2.2.4 hatten wir für eine lineare Abbildung F:       V -+ W ein Paar von
+Basen konstruiert, bezüglich derer F durch
+
+
+
+
+mit r = rang F dargestellt wird. Die nötigen Transformationsmatrizen sind ganz einfach
+explizit zu berechnen (vgl. 2.7.6).
+   Zur Beschreibung eines Endomorphismus benutzt man eine einzige Basis, und ihre
+Anpassung an eine lineare Abbildung ist weit schwieriger als wenn man zwei Basen
+variieren kann. In die Matrizenrechnung übersetzt bedeutet diese Frage, zu einer qua-
+dratischen Matrix A eine möglichst einfache ähnliche Matrix
+                                      B = SAS- 1
+zu finden (vgl. 2.6.7). Insbesondere wird sich zeigen, daß man hierzu stärkere Hilfsmittel
+aus der Algebra, nämlich Polynome höheren Grades benötigt, obwohl in der linearen
+Algebra zunächst nur der Grad I interessiert. Die benutzten Tatsachen über Polynome
+sind in Abschnitt 1.3 zusammengestellt.
+
+4.1    Beispiele und Definitionen
+4.1.1. Wir beginnen mit dem einfachsten Fall, nämlich einem K- Vektorraum V
+mit dim V = 1. Ist F E End (V) und 0 # v E V, so gibt es ein eindeutig
+bestimmtes ).. E K mit
+                                    F(v) =).. · v,
+und dieses ).. hängt nicht von der Wahl von v ab. Denn ist w = J-LV ein anderer
+Vektor von V, so ist
+                      F(w) = F(J-Lv) = J-LAV = AJ-LV = )..w.
+Die Abbildung F ist also durch die Zahl ).. festgelegt.
+   Auch in höherdimensionalen Räumen darf man auf Vektoren hoffen, die bei
+Anwendung von F nur mit einem Faktor multipliziert werden, weil dann die
+Wirkung von F wenigstens in bestimmten Richtungen besonders einfach zu ver-
+stehen ist. Das führt zu der
+Definition. Sei F ein Endamorphismus des K - Vektorraums V. Ein ).. E K heißt
+Eigenwert von F, wenn es ein v E V mit v # 0 gibt, so daß gilt
+                                     F(v) = )..v.
+
+
+
+G. Fischer, Lineare Algebra, Grundkurs Mathematik,
+DOI 10.1007/978-3-658-03945-5_5, ©Springer Fachmedien Wiesbaden 2014
+4.1 Beispiele und Definitionen                                                  223
+
+
+Jedes vom Nullvektor verschiedene v E V mit F(v) = A.v heißt Eigenvektor von
+F (zum Eigenwert A.).
+
+Vorsicht! Man beachte, daß natürlich 0 E K ein Eigenwert sein kann, der Null-
+vektor 0 E V jedoch nach Definition nie Eigenvektor ist.
+  Das zentrale Problem dieses Kapitels ist die Frage nach der Existenz und der
+Vielfalt von Eigenvektoren. Dazu zunächst drei
+Beispiele. a) Es sei V = JR2 undFeine Drehung um den Winkel a, die beschrie-
+ben wird durch die Matrix
+
+                              A = ( cos a        - sin a ) .
+                                         sina     cosa
+
+                 e2
+  F (e,)
+
+
+
+
+                                                                             Bild4.1
+Anschaulich ist klar, daß es mit Ausnahme der Fälle a = 0 und a = rr keinen
+Eigenvektor geben kann.
+b) Wir variieren das erste Beispiel, indem wir die Richtung von F(e 2 ) umkehren.
+Dann ist die beschreibende Matrix
+
+                               ,    ( cosa  sina )
+                             A =
+                                      sina - cosa
+
+Wenn man die Gerade mit dem Winkel ~ einzeichnet, erkennt man, daß die Ab-
+
+============================================================
+Aufgaben zu 4.1
+
+1. Zeigen Sie: Ein nilpotenter Endamorphismus hat null als einzigen Eigenwert.
+2. Gegeben sei die lineare Abbildung F: 7J(/; IR)--* 1J(I; IR) , rp 1-> qJ', wobei I c IR
+ein Intervall ist.
+a) Bestimmen Sie die reellen Eigenwerte von F.
+b) Bestimmen Sie eine Basis von Eig(F, -I).
+
+3. Sei I C IR ein offenes Intervall. Durch eine Matrix A E M(n x n; IR) ist das homogene
+lineare Differentialgleichungssystem
+                                          y' = A. y
+bestimmt; nach Aufgabe II zu 3.2 hat der zugehörige Lösungsraum
+                     l-o   = (rp E 7J(l; IR"): rp' = A · rp} C 1J(l; IR")
+die Dimension n . Um Lösungen zu erhalten, kann man den Ansatz
+                                        rp(t) = e).1 • v
+benutzen, wobei ). E IR und v E IR". Zeigen Sie:
+a) rp(l) = eJ.t · v ist eine Lösung I 0 von y = A · y genau dann, wenn v Eigenvektor
+   von A zum Eigenwert ). ist.
+b) Lösungen rp(l>(t) = eJ.,r ·VI, ... , rp<kl(r) = e'' 1 · Vk sind linear unabhängig genau
+   dann, wenn VI, ... , vk linear unabhängig sind.
+Insbesondere erhält man mit diesem Ansatz eine Basis des Lösungsraums, falls A dia-
+gonalisierbar ist.
+4. Sei V ein K- Vektorraum und F: V --* V linear. Zeigen Sie: Hat F 2 + F den Eigen-
+wert -I, so hat F 3 den Eigenwert l.
+5. Gegeben sei ein K- Vektorraum V und F, G E End( V). Beweisen Sie:
+a) Ist v E V Eigenvektor von F o G zum Eigenwert). E K, und ist G(v) I 0, so ist
+   G(v) Eigenvektor vonG o Fzum Eigenwert A.
+b) Ist V endlichdimensional, so habenF o Gund G o F dieselben Eigenwerte.
+228                                                                   4 Eigenwerte
+
+
+4.2    Das charakteristische Polynom
+In diesem Abschnitt entwickeln wir eine systematische Methode zur Suche von Eigen-
+werten und zur Bestimmung der zugehörigen Eigenräume. Entscheidend dafür ist die
+Determinante eines Endomorphismus, von der wir in 3.4.1 gesehen hatten, daß sie wohl-
+definiert ist, wenn der zugrundeliegende Vektorraum endlichdimensional ist. Das muß in
+diesem ganzen Abschnitt stillschweigend vorausgesetzt werden.
+4.2.1. Grundlegend ist die folgende einfache
+Bemerkung. Für F E End (V) und J... E K sindfolgende Bedingungen gleich-
+wertig:
+i) J... ist Eigenwert von F.
+ii) det(F- J...idv)   = 0.
+Beweis. Für festes ).. E K ist die Existenz eines v i= 0 mit F(v) = J...v gleichbe-
+deutend mit
+
+          F(v)- J...v = 0
+      ~   (F- J...idv)(v) = 0          wegen der Linearität,
+      ~   Ker (F - J...idv) i= {0}     nach der Definition des Kerns,
+      ~   Im (F - "J...idv) i= V       nach der Dimensionsformel aus 2.2.4,
+      ~   rang (F - J...idv) < dim V   nach Definition des Ranges,
+      ~   det(F - J...idv) = 0         nach 3.4.1.                                 D
+
+4.2.2. Durch die obige Bemerkung ist die Suche nach Eigenwerten zurückge-
+führt auf die Suche nach Nullstellen der Abbildung
+                       h: K--> K,       J... r+ det(F- J...id v).
+Diese nennen wir die charakteristische Funktion von F. Wir zeigen, daß sie
+durch ein Polynom beschrieben wird.
+  Sei dazu A eine Basis von V und A = MA(F) . Ist t eine Unbestimmte, so
+definieren wir
+
+
+
+
+                                                  an2
+
+Die Definition dieser Determinante ist etwas problematisch, weil in der Matrix
+die Unbestimmte t vorkommt. Man hat mehrere Möglichkeiten, damit umzuge-
+hen:
+4.2 Das charakteristische Polynom                                               229
+
+
+1) Man kann für t beliebige A E K einsetzen und damit rechnen. Für unendli-
+   ches K ist das nach Korollar 2 aus 1.3.8 keine Einschränkung.
+2) Man kann die Determinante formal nach der Formel von LEIBNIZ aus 3.2.5
+   ausrechnen. Eine Rechtfertigung dafür wurde in 3.2.8 gegeben.
+3) Man kann die Einträge von A - t · En als Elemente des Körpers K(t) der
+   rationalen Funktionen ansehen (vgl. Aufgabe 10 in 1.3).
+Das Ergebnis der Rechnung ist
+                   PA (t) = (a11 - t) · ... · (ann - t) + Q ,
+wobei der erste Summand zur identischen Permutation gehört und Q die rest-
+liche Summe über Sn'-- (id} ist. Da in einem Summanden von Q als Faktoren
+höchstens n - 2 Diagonalkomponenten auftreten können, ist Q ein Polynom
+vom Grad höchstens n - 2. Nun ist
+  (a11- t) · ... · (ann- t)   = (-1)"tn + (-1)n - l(all + ... +ann)tn- I + Ql,
+wobei Q1 ein Polynom vom Grad höchstens n -2 ist. Also ist PA(t) ein Polynom
+vom Grad n mit Koeffizienten aus K, d.h. es gibt a 0 , . • . , an E K, so daß
+                   PA(t) = antn + an-Itn - I + ... + a1t + ao.
+Dabei ist
+                                ( -1)n'
+                                ( - l)n- I(a 11   + ... +ann)     und
+
+============================================================
+Aufgaben zu 4.2
+
+1. Berechnen Sie das charakteristische Polynom, die Eigenwerte und Eigenvektoren von
+
+
+
+                         (     ~ ~~           ) und (   -~ ~ -~         )
+                               2 -2       1             -4 0        6
+
+2. Beweisen Sie: Ist A E M(2 x 2; IR) symmetrisch, so hat A reelle Eigenwerte.
+4.2 Das charakteristische Polynom                                                   233
+
+
+3. Sei V ein endlichdimensionaler Vektorraum und F          E   End(V). Zeigen Sie, dass
+PF(O) 1 0 genau dann, wennFein Isomorphismus ist.
+
+4. Zeigen Sie, dass die Matrix
+                                 0               0 -ao
+                                     0           0   -O't
+
+                         A=                  0
+                                                 0
+                                     0               -an - 1
+
+das charakteristische Polynom PA(t) = (-l)"(t" +a11 _ 1tn - l + ... +a 1t +ao) besitzt.
+5. Sei A E M(n x n; K) und <I>: M(n x n; K) --+ M(n x n ; K) der Endomorphismus,
+der durch die Linksmultiplikation mit A gegeben ist, das heißt <1>(8) = AB. Zeigen Sie,
+dass für die charakteristischen Polynome von A und <I> gilt: P<t> = (PA )11 •
+234                                                                    4 Eigenwerte
+
+
+4.3    Diagonalisierung
+4.3.1. Zunächst halten wir als Ergebnis der vorhergehenden Abschnitte folgen-
+des fest:
+Satz. SeiFein Endamorphismus von V mit n = dimV. Dann gilt:
+
+1) ist F diagonalisierbar, so ist PF = ±(t- A1) • ••• • (t- A"), d.h. das charak-
+    teristische Polynom zerfällt in Linearfaktoren.
+
+2) Ist PF = ±(t- A1) • •• • • (t- A") mit paarweise verschiedenen A1 , • • • , A",
+   so ist F diagonalisierbar.
+
+
+Beweis. 1) ist klar, weil man das charakteristische Polynom mit Hilfe einer Basis
+aus Eigenvektoren berechnen kann, und
+
+
+                                     0
+                                              ) = (A, - t) ..... (A" - t).
+                                      An- t
+
+2) folgt aus 4.1.3 und 4.2.3.                                                        0
+
+
+4.3.2. Nach 4.3.1 bleibt also zu klären, wann F im Falle mehrfacher Nullstel-
+len des charakteristischen Polynoms noch diagonalisierbar ist. Zu diesem Zweck
+fassen wir in PF gleiche Linearfaktoren zusammen, d.h. wir schreiben
+
+
+
+wobei die A1 , ••• , Ak paarweise verschieden sind, 1 :::: ri :::: n für i = 1, ... , k
+und r 1 + ... + '"k = n. Der Exponent ri ist die Vielfachheit der Nullstelle Ai von
+PF, in der Notation von 1.3.8 ist ri = J.t(PF; Ai). Andererseits gehört zu Ai der
+Eigenraum Eig (F; Ai).
+Lemma. Ist A Eigenwert von F, so gilt 1 :::: dimEig (F; A) :::: J.t(PF; A).
+
+Beweis. Sei v 1, ••• , Vs eine Basis von Eig (F; A). Die Ungleichung 1 :::: s ist
+klar, da A Eigenwert ist. Zum Beweis der zweiten Ungleichung ergänzen wir die
+Basis von Eig (F; A) zu einer Basis
+4.3 Diagonalisierung                                                                     235
+
+
+von V. Dann ist
+                                                0
+
+                                                      *
+                                      0
+
+
+                                            0         A'
+
+
+also PF = (t- A)' ·PA' nach D8 und D9 in 3.1.3, und damit
+                          dimEig (F; A) = s:::; J.L(PF; A).                                0
+
+4.3.3. Nun können wir zeigen, daß die obigen Ungleichungen ein leicht nach-
+prüfbares Kriterium für die Diagonalisierbarkeit ergeben. Um den Beweis kürzer
+und die Aussage klarer zu machen, benutzen wir die in 1.6.4 bereitgestellten Tat-
+sachen über direkte Summen.
+Theorem. Sei V ein endlichdimensionaler K- Vektorraum und F                      E   End (V).
+
+============================================================
+Aufgaben zu 4.3
+
+1. Beweisen Sie Teil 2) von Satz 4.3.1 mit Hilfe von Theorem 4.3.3.
+
+
+
+
+          (~ ~ ;;) c: ~ -:) (-: -: -:)
+2. Sind die folgenden Matrizen diagonalisierbar?
+
+
+
+
+                                      (~: n
+3. Für welche a, b E IR ist die Matrix
+
+
+
+
+diagonalisierbar?
+4. Wir betrachten das Differentialgleichungssystem mit Anfangswertbedingung
+                         y = A · y,      Yo(O) = a ,   Yl (0) = ß                 (*)
+für die gedämpfte Schwingung (siehe 4.3.5), wobei
+
+                                A = ( _: 2       -~~   )   ·
+
+
+
+a) Im Fall ~ > w ist A (reell) diagonalisierbar. Bestimmen Sie eine Basis des Ii aus
+   Eigenvektoren von A und geben Sie eine Basis des Lösungsraums von y = A · y an
+   (vgl. Aufgabe 3 zu 4.1). Wie sieht die Lösung von(*) aus?
+b) Im Fall~ < w ist A E M(2 x 2; IC) komplex diagonalisierbar. Bestimmen Sie die
+   Eigenwerte von A und geben Sie eine Basis des       e
+                                                 aus Eigenvektoren von A an. Ist
+4.3 Diagonalisierung                                                                     241
+
+
+   >.. EI[ Eigenwert von A zum Eigenvektor v E C2 , so ist re e'' · v, im e'' · v eine Basis
+   des Lösungsraums von y = A · y ([Fo2], §13). Bestimmen Sie auch in diesem Fall
+   die Lösung von(*).
+
+5. Diagonalisieren Sie die Matrizen
+
+
+
+
+             A   ~ ~: I~ ~;) ~
+                   (         :                   B     ( -: ;       =i    ;i)
+aus M(4 x4; IR) simultan, d. h. bestimmen Sie eine Matrix SE GL(4; IR), so dass SAs- 1
+und SBS- 1 Diagonalmatrizen sind.
+6. Seien A , B E M(n x n ; K) mit AB = BA und alle Eigenwerte von A und B seien
+einfach. Dann gilt: A und B haben die gleichen Eigenvektoren.
+7. Zeigen Sie, dass es für >.. E K und natürliche Zahlen IJ., n mit I :s: iJ. :s: n stets eine
+Matrix A E M(n x n ; K) gibt mit {I.( PA;)..)= Jl. und dim Eig(A; )..) = I.
+8. Es sei K ein Körper mit char K # 2. Zeigen Sie, dass die Lösungen der Gleichung
+A 2 = Ez in M(2 x 2; K) genau von derfolgenden Gestalt sind:
+
+   A = Ez, A = -Ez oder A = SDS- 1 mit D = ( I              O ) und SE GL(2; K).
+                                                         0 -1
+
+9. Sei F ein diagonalisierbarer Endamorphismus eines endlichdimensionalen IR-Vektor-
+raums, für den gilt: Sind v und w Eigenvektoren von F , so ist v + w ein Eigenvektor von
+F oder v + w = 0. Zeigen Sie, dass es ein ).. E IR gibt mit F = ).. · id.
+10. Seien A, B E M(3 x 3; IR) zwei Matrizen mit den charakteristischen Polynomen
+PA (t) = -1 3 + 2t 2 - t und P8 (t) = -t 3 + 7r 2 - 9t + 3. Zeigen Sie, dass der Kern von
+AB die Dimension I hat.
+242                                                                   4 Eigenwerte
+
+
+4.4    Trigonalisierung*
+Wie wir in 4.3.3 gesehen hatten, gibt es zwei Bedingungen für die Diagonalisierbarkeit
+eines Endomorphismus:
+a) Das charakteristische Polynom muß in Linearfaktoren zerfallen, und
+b) die Dimensionen der Eigenräume müssen gleich den Vielfachheilen der Eigen-
+   werte sein.
+In diesem Abschnitt zeigen wir, daß ein Endomorphismus, der nur Bedingung a) erfüllt,
+wenigstens durch eine obere Dreiecksmatrix beschrieben werden kann.
+4.4.1. Um die geometrischen Eigenschaften komplizierter Endamorphismen
+besser verstehen zu können, sind ein paar neue Begriffe nützlich.
+Definition. Sei F: V ~ V ein Endamorphismus und W c V ein Untervektor-
+raum. W heißt F-invariant, wenn F(W) C W.
+Es gibt stets die trivialen, aber nutzlosen Beispiele W = {0} und W = V. Je
+mehr weitere invariante Unterräume existieren, desto übersichtlicher ist ein En-
+domorphismus. Ist etwa F diagonalisierbar und (v 1 , ••. , v") eine Basis aus Ei-
+genvektoren, so ist
+                    V = W1 EB . .. EB W"     mit   W; = K · V;
+eine Zerlegung in eindimensionale invariante Unterräume. Im Falle mehrfacher
+Eigenwerte (4.3.3) hat man eine weitere Zerlegung
+                      V= Eig (F; AI) EB .. . EB Eig (F; Ak)
+in invariante Unterräume der Dimensionen r 1, ... , r k.
+
+============================================================
+Aufgaben zu 4.4
+
+1. Zeigen Sie, dass das Polynom t'' - 2 E IQ[t] für n ;::: 2 keinen Teiler P E IQ[t] mit
+I :S deg P :S n - I besitzt.
+2. Trigonalisieren Sie mit dem Verfahren aus 4.4.5 die Matrizen
+
+
+
+
+3. Zeigen Sie mit Induktion nach n = dim V: Ist V ein endlichdimensionaler K- Vektorraum
+und F: V -+ V ein nilpotenter Endomorphismus, so existiert eine Basis ß von V mit
+
+
+
+
+und es gilt PF (I) = ±t".
+4. (Fortsetzung von Aufgabe 4 in 4.3.) Zeigen Sie, dass die Matrix
+
+
+                                A = ( _: 2     -~~)
+im Fall ~ = w trigonalisierbar ist, und bestimmen Sie eine Matrix S E GL(2; IR), so
+dass 8 = SAs- I obere Dreiecksmatrix ist. Das System y = A · y geht somit durch die
+Substitution z = Sy über in z = 8 · z, und es reicht, das (einfachere) System z = 8 · z
+zu lösen. Bestimmen Sie auf diese Weise eine Basis des Lösungsraums von y = A · y
+und lösen (*)in 4.3.5 auch im aperiodischen Grenzfall.
+250                                                                           4 Eigenwerte
+
+
+4.5 Potenzen eines Endomorphismus*
+Zurgenauen Beschreibung eines Endamorphismus - insbesondere bei der Suche nach
+invarianten Unterräumen - muß man systematisch das Ergebnis der wiederholten An-
+wendung der Abbildung betrachten. Das legt die Weiterentwicklung der algebraischen
+Hilfsmittel nahe. Das wichtigste Ergebnis ist der Satz von CAYLEY-HAMILTON.
+
+4.5.1. Die Eigenwertbedingung F( v) = )..v kann man auch komplizierter aus-
+drücken: in dem linearen Polynom
+                                            L(t) = t - )..
+setzt man F statt t und id v statt 1, das ergibt
+                                       L(F) := F- )..idv ,
+und es ist Eig (F; )..) = Ker L(F). Was hat man damit gewonnen? Ist
+                             P(t) = a,t' + ... + a 1t + a 0 E K[t]
+ein beliebiges Polynom, so kann man analog
+                        P(F) := a , F' + ... + a 1 F + etoidv E End (V)
+setzen. Ist 0 # v E Ker P (F ), so gilt
+                             a,F'(v) + ... +a 1 F(v) +a0 v = 0,
+d.h. die Vektoren v, F(v), . .. , F'(v) sind linear abhängig, wenn P # 0. Ist
+a , # 0, so folgt, daß
+                              W = span ( v, F( v ) , . . . , F r - ! ( v ))
+ein F -invarianter Unterraum von V mit 1 ::0 dim W ::0 r ist. Ist P (F) = 0, so
+kann man diese Konstruktion mitjedem beliebigen v starten.
+Beispiel. Sei F diagonalisierbar mit den paarweise verschiedenen Eigenwerten
+).. 1, • • • , Ak und
+
+                                Q(t) = (I - )..J) · ... · (t - Ad.
+Jedes v E V hat nach 4.3.3 eine Darstellung v = v 1 + ... + vk mit V ;                  E
+Eig (F: A;). Benutzt man, daß für)..# 11- und 0 # v E Eig (F: A)
+                        0 # (F- 11-idv )(v) = ()..- J.i)V E Eig (F; )..) ,
+so folgt sofort Q(F) = 0 und Q'(F) # 0 für jeden echten Teiler Q' von Q .
+Weiter folgt Pr(F) = 0, wenn
+                                Pr = (t - ).. 1)'" ' • •• • • (t - )..d'"'
+das charakteristische Polynom bezeichnet.
+4.5 Potenzen eines Endomorphismus*                                           251
+
+
+4.5.2. Das Einsetzen eines Endamorphismus in Polynome ist beschrieben durch
+die Abbildung
+                    <h: K[t] --+ End (V),     P(t) r--T P(F).
+Dies ist ein Homomorphismus von Ringen und auch von K- Vektorräumen. Das
+Bild
+                    K[F] = {P(F): P(t) E K[t]} c End V
+ist ein kommutativer Unterring des (nicht kommutativen) Ringes End V , und der
+Kern
+                    Ir:= {P(t ) E K[t]: P(F) = 0} C K[t]
+heißt Ideal von F. Wegen dimK[t] = oo und dirnEnd (V) < oo gibt es in IF
+ein normiertes Polynom vom Grad _:s n 2 (vgl. Aufgabe 3). Ist F diagonalisierbar,
+so hatten wir in 4.5.1 sogar ein Polynom Q E IF vom Grad k _:s n angegeben.
+4.5.3. Wir zeigen nun, daß sich die Schranke der Grade in IF für alle Endomor-
+phismen F auf n = dim V verbessern läßt. Es gilt sogar noch mehr:
+Satz von CAYLEY-HAMILTON. Sei V ein endlichdimensionaler K- Vektor-
+raum, F E End (V) und PF E K[t] sein charakteristisches Polynom. Dann
+ist
+                            PF(F) = 0 E End (V).
+
+Insbesondere gilt für jede Matrix A E M(n x n; K)
+                          PA(A) = 0 E M(n x n; K).
+Vorsicht! Es ist entscheidend, daß die Null ein Endamorphismus oder eine Ma-
+trix, nicht die Null in K ist. Daher ist der naheliegende "Beweis"
+            PA(A)   = det(A - A · E") = det(A - A) = det(O) = 0
+nicht richtig. Am Ende steht die 0 E K, der Fehler steht schon in der ersten
+Gleichung, weil ganz naiv bei einem Eintrag der Determinante t = A gesetzt
+
+============================================================
+Aufgaben zu 4.5
+
+1. Sei F: V --+ V linear und P E K[t]. Zeigen Sie: Ist). E Kein Eigenwert von F , so
+ist P(A.) ein Eigenwert von P(F).
+2. Ist F: V --+ V linear und P, Q E K[t] , so ist
+                    P(F) o Q(F) = Q(F) o P(F) = (P · Q)(F).
+
+3. Sei F: V --+ V ein Endamorphismus des K- Vektorraums V. Dann gilt:
+a) Die Abbildung <Pr: K[t] --+ End(V) , P(t) t--> P(F) ist ein Homomorphismus von
+   Ringen und von K- Vektorräumen.
+
+b) K[F] = {P(F): P E K[t]} ist ein kommutativer Unterring von End( V).
+
+c) Ist dim V = n < oo, so existiert ein normiertes Polynom P E K[r] vom Grad ::: ,j2
+   mit P(F) = 0. (Hinweis: Betrachten Sie id, F , F 2 , ... , F" 1 .)
+
+4. Beweisen Sie den Satz von CAYLEY-HAMILTON durch direkte Rechnung für Matri-
+zen
+A E M(2 x 2; K).
+
+5. Beweisen Sie den Satz von CAYLEY-HAMILTON für einen diagonalierbaren Endo-
+morphismus.
+6. Geben Sie noch einen anderen Beweis des Satzes von CAYLEY-HAMILTON durch
+Induktion nach n = dim V mit der folgenden Methode:
+
+a) Zeigen Sie, dass F(W) C Wund berechnen Sie Pc(t) für G := Fl W (siehe Aufga-
+   be 4 in 4.2) .
+
+b) Zeigen Sie Pc(G) = 0 E End (W).
+
+c) Folgern Sie daraus im Fall k < n mit der Bemerkung aus 4.4.4 und der Induktions-
+   annahme, dass Pr(F) = 0.
+
+7. Seien A. 1 , ..• , A.,. E K die paarweise verschiedenen Eigenwerte eines diagonalisier-
+baren Endamorphismus F über einem endlichdimensionalen Vektorraum. Zeigen Sie,
+dass (1- A.J) · ... · (1- A.,.) E K[t] das Minimalpolynom von Fist.
+4.6 Die Jordansehe Normal form*                                                    259
+
+4.6     Die Jordansehe Normalform*
+Gegenstand dieses Abschnittes sind Endomorphismen, deren charakteristisches Poly-
+nom in Linearfaktoren zerfällt. Bedingungen für die Diagonalisierbarkeit sind in 4.1 .3
+und 4.3.3 angegeben. Sind sie nicht erfüllt, so kann man entsprechend 4.4.3 wenigstens
+trigonalisieren. Unbefriedigend dabei ist, daß man gar nichts von den Einträgen über der
+Diagonale weiß. Das wird nun nachgeholt.
+   Wir benutzen dabei nur elementare Methoden der linearen Algebra und verzichten
+darauf, das Minimalpolynom und die Teilbarkeilstheorie im Polynomring einzusetzen.
+Damit geht manches etwas eleganter, aber insgesamt nicht kürzer (vgl. etwa [82]).
+
+4.6.1. Im folgenden sei stets K ein beliebiger Körper und V ein K- Vektorraum
+mit dimV:;:: 1. Ist FE End (V) und
+PF = ±(t- AJ),. 1 • • • • • (t- Ak)'1 mit A1 , ••• , Ak E K paarweise verschieden,
+so ist V nach 4.3.3 genau dann direkte Summe der F-invarianten Eigenräume
+Eig (F; A;), wenn
+                        dimEig (F; A;) = J.L(PF; A;) = r; .
+Ist die Dimension des Eigenraumes zu klein, so kann man ihn mit folgendem
+Trick passend vergrößern. Für einen Eigenwert A der Vielfachheil r :;:: I ist
+         Eig (F; A) = Ker (F - Aidv) c Ker (F - Aidv )' = : Hau (F; A).
+Man nennt Hau (F; A) den Hauptraum (oder verallgemeinerten Eigenraum)
+von F zum Eigenwert A. Damit kann man schon das Ergebnis der ersten Etappe
+formulieren:
+Satz über die Hauptraumzerlegung. Sei F E End K(V) und
+                    PF = ±(t - AJ)'I .... . (t - Ad'
+mit paarweise verschiedenen A1, ••• , Ak E K. Es sei V; :=Hau (F; A;) C V für
+jedes A; der Hauptraum. Dann gilt:
+1) F(V;) C V; unddimV; = r; füri        = 1, ... ,k.
+2)   v = V1 EB ... EB vk.
+3) F hat eine Zerlegung F = F D + F N mit
+     a) Fv diagonalisierbar,
+     b) FN ni/potent,
+     c) Fv o FN = FN o Fv .
+
+Übersetzt man das in die Sprache der Matrizen, und verwendet man noch, daß
+jede nilpotente Matrix in eine obere Dreiecksmatrix transformiert werden kann
+(4.5.7), so erhält man das
+260                                                                 4 Eigenwerte
+
+
+Korollar. Sei A E M(n x n; K), so daß PA = ±(t- A. 1)'"' · ... · (t- A.k)'.'. Dann
+gibt es eine invertierbare Matrix S E GL (n; K) derart, daß
+
+
+
+                           IA,E"+N,I                  0
+
+                                                                  =:A,
+
+
+                                    0
+
+
+
+============================================================
+Aufgaben zu 4.6
+
+
+
+
+                    _: l
+1. Bestimmen Sie die Haupträume der folgenden Matrizen:
+                                          2   3 3               8
+
+
+
+
+                 (~
+                      4    2
+                                          0   2 7         2     8
+                       I   2
+                                          0 0    2        5    4
+                      0    I   -3
+                                          0 0 0          -I   -4
+                      0 0      -I
+                                          0 0 0           0   - I
+272                                                                              4 Eigenwerte
+
+
+2. Bestimmen Sie Basen, bezüglich derer die folgenden nilpotenten Matrizen Jordansehe
+Normalform haben, und geben Sie jeweils das Minimalpolynom an:
+                                               -2             0 -I           2
+
+
+
+                  (: :)
+                         2                I    -3 -I               0         3
+                         0              0           2         I   - I   -3
+                         0              I           0         0 -I      -2
+                                        0 -I                  0    0     2
+3. Bestimmen Sie Basen, bezüglich derer die folgenden Matrizen Jordansehe Normal-
+form haben, und geben Sie jeweils das charakteristische und das Minimalpolynom an:
+                                                  2               0     -2
+                                                          I       0     -I
+                                                          0 2 0 -I
+                                                          0       2 -2
+                                                          0       0      0
+4. Mit Hilfe des Satzes über die Jordansehe Normalform kann man recht einfach hohe
+Potenzen von Matrizen berechnen. Zeigen Sie:
+a) Ist A E M(n x n; K), SE GL(n; K) undm E N, so gilt (SAS- 1)m = SAms- 1•
+b) Sind A, BE M(n x n; K) mit AB= BA und m E N, so gilt
+
+                             (A + B)m =       t
+                                              k=O
+                                                    (m)Ak Bm-k .
+                                                     k
+c) Bestimmen Sie für die Matrix
+
+
+
+
+   eine Matrix S E GL(3; IR), so dass A = S(D + N)S- 1, wobei D Diagonalmatrix,
+   N nilpotent und DN = ND ist. Berechnen Sie mit Hilfe von a) und b) (und ohne
+   Computer) A50
+
+5. Betrachten Sie die Verallgemeinerung der Exponentialfunktion für Matrizen; für jede
+Matrix A E M(n x n; IR) existiert
+
+                             exp(A) := !im          L -I Ak .
+                                                      m
+
+                                        m--> oo k = O k!
+
+
+a) Bestimmen Sie exp(D) für eine Diagonalmatrix D.
+4.6 Die Jordansehe Normalform*                                                      273
+
+
+b) Ist A E M(n x n; IF!:) und SE GL(n; IF!:), so folgt exp(SAS- 1) = S · exp(A) · s- 1.
+c) Sind A , B E M(n x n; IF!:) mit AB= BA, so gilt exp(A + B ) = exp(A)exp(B).
+d) Bestimmen Sie für die Matrix
+
+
+
+
+   eine Matrix SE GL(3; IF!:), so dass A = S(D + N)S- 1, wobei D Diagonalmatrix, N
+   nilpotent und DN = ND ist, und berechnen Sie exp(A).
+
+6. Zeigen Sie, dass für die Zahlen s1, ... , Sd in 4.6.5 gilt:
+                          Si= dim(U,/VJ- 1)- dim(U/+1/ U,) .
+
+7. Gegeben sei ein endlichdimensionaler IC-Vektorraum V. Zwei Endamorphismen F
+und G von V heißen ähnlich, wenn es einen Isomorphismus H von V gibt mit
+G =H o Fo H- 1
+a) Zeigen Sie, dass dadurch eine Äquivalenzrelation auf der Menge der Endamorphis-
+
+============================================================
+Aufgaben zu 5.1
+
+1. Zeigen Sie, dass für alle x, y E IR'' gilt:
+
+a) (x + y, x- y) = llxll 2 - IIYII2
+b)   llx- Yll 2 = llxll 2 + IIYII 2 - 2(x, y) = llxll 2 + IIYII 2 - 211xll · llyll cos !J.
+                               (verallgemeinerter Satz von PYTHAGORAS oder Cosinussatz)
+
+c) llx + .Y II 2 - llx- yll 2 = 4(x, y).
+d)   llx + yf + llx- yll 2 = 211xll 2 + 211YII 2                     (Parallelogramm-Gleichung)
+5.1 Das kanonische Skalarprodukt im JR"                                                279
+
+
+
+
+                                                                                   Bild 5.4
+2. Beweisen Sie die Cauchy-Schwarzsche Ungleichung durch direkte Rechnung im Fall
+n =I, 2, 3.
+3. Mit Hilfe des Winkels zwischen Vektoren kann man auch den Winkel zwischen Gera-
+den erklären. Sind L = v + IRw und L' = v' + IRw' Geraden im IR", so sei der Winkel
+zwischen L und L' erklärt durch
+                                        L. (w w' )      falls (w, w') ~ 0 ,
+                   L. (L , L ' ) := {        '
+                                        L. (-w , w' )   sonst .
+Zeigen Sie, dass diese Definition unabhängig von der Auswahl von w und ul ist, und
+dass 0::: L. (L , L') ::: ~gilt.
+4. Zwei Vektoren x, y E IR" heißen orthogonal (in Zeichen x j_y), wenn (x, y) = 0. Sind
+x, y 'I 0, so gilt offenbar
+                                                           7(
+                                  xj_y {} L(x, y)=z·
+Ist L = v + IRw C IR" eine Gerade, so heißt s E IR" orthogonal zu L , wenn (s, x- y) = 0
+für alle x, y E L. Zeigen Sie:
+a) Ist L = v + IRw C IR" eine Gerade und s E IR", so gilt:
+                                s ist orthogonal zu L {} s j_ w .
+b) Ist L = {(x 1 ,xz) E IR2 : a 1x 1 +azx2 = b} eine Gerade im IR2 , so ist (a 1 ,az) ortho-
+   gonal zu L.
+Zu einer Geraden orthogonale Vektoren kann man benutzen, um den kirzesten Abstand
+zwischen einem Punkt und einer Geraden zu bestimmen. Ist L = v + IRw C ~· eine
+Gerade und u E IR", so ist der Abstand zwischen u und L definiert als
+                            d(u , L ) := min{ llx - ull: x E L}.
+Zeigen Sie, dass für den Abstand zwischen u und L gilt:
+c) Es gibt ein eindeutig bestimmtes x E L , so dass (x - u) orthogonal zu L ist. Für x
+   gilt d(u, L) = ll x - u II (d. h. der senkrechte Abstand ist der kürzeste).
+Für Geraden im IR2 kann man den Abstand von einem Punkt noch einfacher beschreiben.
+280                                           5 Euklidische und unitäre Vektorräume
+
+
+Es gilt:
+d) Ist L c IR2 eine Gerade, s E JR2 '- {0) orthogonal zu L und v E L beliebig, so ist
+                                 L = {x E IR2 : (s, x - v) = 0) .
+    Ist u E JR2 , so folgt aus c), dass
+                                     d(u L) = l(s, u- v)l.
+                                          '         llsll
+    Ist speziell L = {(x1. xz) E IR2 : a1 x1 + azxz = b) und u = (u 1. uz), so ergibt sich
+                                             la1ul + azuz- bi
+                               d(u,L)=            ~            .
+                                                y~a~ + ai
+Mit Hilfe von d) können wir nun für Gleichungen von Geraden im Ii die sogenannte
+Hessesehe Nonna/farm herleiten: Ist s E JR2 '- {0) orthogonal zur Geraden L c JR2 , so
+sein :=    Tih ·
+              s. Dann ist llnll = I. Man nennt n einen Normalenvektor zu L; nach d) gilt
+für beliebiges v E L, dass
+                               L = {x E IR2 : (n, x- v) = 0).
+Für jedes u E IR2 gilt dann d(u , L) = l(n, u- v)l. die Funktion (n, u- v) misst also mit
+Vorzeichen den Abstand von u zu L.
+                   •                                                     L
+
+                                                                     (n.J' - 1') = 0
+
+
+
+                                                                         (11,.1"-v)>O
+                                                                    1?
+                                                                    \8
+                                                                                  Bild5.5
+5. Aufgabe 4 lässt sich leicht verallgemeinern, um den Abstand zwischen einem Punkt
+und einer Hyperebene im IR" zu bestimmen; eine Teilmenge H des IR" heißt dabei Hy-
+perebene, falls H ein affiner Unterraum der Dimension (n - I) ist, d. h. es existiert ein
+v E IR" und ein Untervektorraum W c IR" der Dimension (n- 1), so dass H = v + W.
+Ist H = v + span (w1 • ... , w" _ I) C IR" eine Hyperebene, so heißt s E IR" orthogonal
+zu H, wenn (s, x- y) = 0 für alle x, y EH. Zeigen Sie:
+a) s ist orthogonal zu H {} s ..Lw; für i =I , ... , n- I.
+b) Ist die Hyperebene gegeben durch H = {(x1 , ... , x") E IR" : a 1x 1+ .. .+a"x" = b) ,
+   so ist (ai •... , a") orthogonal zu H.
+5.1 Das kanonische Skalarprodukt im IR"                                                  281
+
+
+Ist die Hyperebene H also durch eine Gleichung gegeben, so findet man leicht einen
+zu H orthogonalen Vektor. Was man tun kann, falls die Ebene in Parameterdarstellung
+gegeben ist, wird in Aufgabe 6 zu 5.2 gezeigt.
+
+============================================================
+Aufgaben zu 5.2
+
+1. Zeigen Sie für x, y, z E IR3 die Grassmann-Identität
+                                   x x (y x z) = (x, z)y- (x, y)z
+und folgern daraus die Jacobi-Identität
+                       X X (y X Z) + y X (z X X)+ Z X (x X y) = 0.
+
+2. Für x, x', y, y' E IR 3 gilt:
+
+
+a) (x x y) x (x' x y') = x ' · det (        :~ ~~ ~~         ) - y' · det (   :~ ~: :l ).
+                                            X3     Y3   Y3                    X3   Y3   X~
+b) (x x y,x' x y') = (x,x')(y,y')- (y,x')(x ,y' ).
+
+3. Seien x, y, z E IR3 Dann gilt:
+    x, y, z sind linear unabhängig        {;>    x x y, y x z, z x x sind linear unabhängig .
+
+4. Gegeben sei eine Ebene E = v + IRw1 + IRw 2 c                       IR 3 . Zeigen Sie: Setzt man
+a := Wt x wz und b := (v, a), so gilt
+                                     E = {x E JR 3 : (x, a) = b}.
+
+5. Wir wollen mit Hilfe des Vektorproduktes eine Parameterdarstellung der Schnitt-
+geraden zweier nichtparalleler Ebenen im W bestimmen. Sind zwei Ebenen
+E = v + IRw1 + IRwz, E' = v' + IRw; + IRw; C IR3 gegeben, so sei W = IRw1 + IRw2,
+W' = IRw; + !Rw;. Da die beiden Ebenen nicht parallel sind, ist W # W, und damit hat
+V = W n W' die Dimension l. Zeigen Sie:
+a) Ist L = E n E' und u E L, so ist L = u +V.
+b) Seien s = w 1 x wz, s' = w; x w; und w = s x s'. Dann gilt V= IRw.
+Bestimmen Sie nach diesem Verfahren eine Parameterdarstellung von E n E, wobei
+                        E = (0, 2, 3) + IR(3, 6, 5) + IR(!, 7, -I),
+                        E' = (-1, 3, 2) + IR(8, 2, 3) + IR(2, -I , -2) .
+5.2 Das Vektorprodukt im JR 3                                                                               285
+
+
+
+
+                s'
+            s
+
+
+                0
+
+
+   u                 L
+                                                                                                        Bild 5.7
+6. Das Vektorprodukt zweier Vektoren im W lässt sich für n > 3 folgendermaßen zu
+einem Produkt von n- I Vektoren im IR" verallgemeinern: Sind xCil, ... , x<n - I) E ~".
+so sei
+                                                               n
+                         x 0 l x ... x x <n-l) := L(- l)i+I(detA;) · e; ,
+                                                             i= l
+wobei A E M((n - I) x n; ~)die Matrix ist, die aus den Zeilen x<l), ... , x<n-I) besteht
+und A; aus A durch Streichen der i-ten Spalte entsteht. Wie im Fall n = 3 entsteht
+x<l) x ... x x<n-I) also durch formales Entwickeln von
+
+
+                                             er           e2                        en    )
+                                         x~l)            xfl                    x,\ 1)
+                                    (
+
+                              det        (n:- 1)         (n - 1)                (n:- 1)
+                                        Xr           x2                        Xn
+
+nach der ersten Zeile. Zeigen Sie, dass für das verallgemeinerte Vektorprodukt gilt:
+a) xOl x . . . x x(i-I) x (x + y) x x(i+l) x . . . x x<n-l ) =
+    X(l) X ... X X(i-l) X X X X(i + l) X ... X X(n-l)+
+    X (I) X ... X X(i-l) X y X X(i + l) X ... X X(n - l),
+
+    x<l)   x ... x x(i - I ) x (J,.x) x x U+I) x . . . x x<n - l ) =
+    A(X(l) X ... X X(i - l) X X X X (i +l) X . .. X X(n - l)) .
+
+b) xOl x ... x x<n-I) = 0 {} xOl, ... , x<n - l) linear abhängig.
+
+                                                    YI                                     Yn
+
+
+                                                                                                    )
+                                                    (!)                                    (! )
+                                                   Xr                                     Xn
+c) (xOl x ... x x<n - l) , y) = det (                ;
+
+                                                   (n - l)          (n - l )              (n - I)
+                                                  Xr               x2                    x"
+d) (x(l) x . .. x x<n - l ) , x<il) = 0, für i = I, ... , n - I.
+286                                            5 Euklidische und unitäre Vektorräume
+
+
+5.3    Das kanonische Skalarprodukt im C"
+5.3.1. Zu einer komplexen Zahl z = x + iy hatten wir in 1.3.4
+                      z=x-iy          und     lzl = -.fil =Jx 2+y2
+
+============================================================
+Aufgaben zu 5.3
+
+1. Zeigen Sie, dass die schiefsymmetrische Bi linearform (vgl. 5.4.1) w: W" x IR2" --+ IR
+aus 5.3.2 nicht-entartet ist, d. h. : Ist w(v, w) = 0 für alle w E W", so ist v = 0.
+2. Sei 1 : IR2" --+ IR 2" der Endomorphismus, der gegeben ist durch
+                   l(XI, YI, ... , Xn, y") = (-Y I, XJ, ... , -y,. , x,.).
+(Identifiziert man IR2" mit IC" wie in 5.3.2, so ist 1 einfach die Multiplikation mit i.)
+Zeigen Sie, dass für das kanonische Skalarprodukt ( , ) im W", die Abbildung w aus
+5.3.2 und 1 der folgende Zusammenhang besteht:
+                     Für alle v, w E IR2" ist (v, w) = w(v , l(w) ).
+
+3. Eine komplexe Struktur auf einem IR-Vektorraum V ist ein Endamorphismus 1 von V
+mit 1 2 = - id. Zeigen Sie:
+
+a) Mit der skalaren Multiplikation (x + iy) · v := xv + yl(v) wird V zu einem
+   C -Vektorraum.
+
+b) Ist V endlichdimensional, so ist diiTR V gerade.
+288                                     5 Euklidische und unitäre Vektorräume
+
+
+5.4     Bilinearformen und Sesquilinearformen
+Nachdem wir die wichtigsten Beispiele beschrieben haben, werden nun die üblichen
+allgemeinen Begriffe eingeführt.
+
+5.4.1. Zunächst darf K wieder ein allgemeiner Körper sein. Ist V ein Vektor-
+raum darüber, so betrachten wir eine Abbildung
+                    s: V x V~ K,           (v, w) H- s(v, w).
+Sie heißt Bilinearform auf V, wenn folgendes gilt:
+BI s(v + v', w) = s(v, w) + s(v', w),       s(A.v, w) = A.s(v, w),
+
+B2 s(v, w + w') = s(v, w) + s(v, w'),       s(v, A.w) = A.s(v, w).
+
+Die Abbildung s heißt symmetrisch, falls
+S     s(v, w) = s(w, v),
+und alternierend (oder schiefsymmetrisch), falls
+A     s(w, v) = -s(v, w).
+
+Dabei istjeweils v, v', w, w' E V und A. E K .
+Beispiel. Sei K = IR, I = [a, b] C IR ein Intervall und V = C(l; IR) der
+Vektorraum der darauf stetigen Funktionen. Da jede stetige Funktion integrierbar
+ist, hat man eine Abbildung
+
+                                                 J
+                                                     b
+
+                   V x V~ IR,       (J,g) H-             f(t)g(t)dt,
+                                                 a
+
+und diese ist nach den Rechenregeln für Integrale eine symmetrische Bilinear-
+forrn.
+
+5.4.2. Ist V im Gegensatz zu obigem Beispiel endlich-dimensional, so kann man
+Bilinearforrnen durch Matrizen beschreiben. Sei also s eine Bilinearforrn und
+ß = (v 1 , • • • , vn) eine Basis von V. Wir betrachten die Matrix
+                    M 8 (s) := (s(v;, v1 ));1 E M(n x n; K ) .
+Wie bei linearen Abbildungen nennt man sie die darstellende Matrix von s be-
+züglich ß. Durch sie ist s vollständig festgelegt. Genauer gilt:
+Bemerkung. Sei s eine Bilinearform auf V mit Basis ß, <1> 8 : K" ~ V das
+zugehörige Koordinatensystem. Wir betrachten die Matrix A = M 8 (s) undfür
+5.4 Bilinearformen und Sesquilinearformen                                   289
+
+
+v, w E V die Koordinaten x = <l>ß 1 (v), y = <l>ß 1(w). Dann ist
+
+                                                  a11
+
+         s(v,w)= xAy=(XJ, . ..
+                      1                ,xn) (      ;
+
+                                                  an I
+
+Beweis. Es ist
+                 s(v, w) = s(XJ VJ + ... +xnVn, YJVJ + ... + YnVn)'
+also folgt die Behauptung durch wiederholte Anwendung von Bl und B2, weil
+aij = s(v;, v1). Das Ergebnis kann man auch als Doppelsumme mit n 2 Summan-
+den schreiben:
+
+                                          L aijXiYJ .
+                                            n
+
+                              s(v, w) =                                       0
+                                          i.j=l
+
+Ist umgekehrt auf V mit Basis ß eine beliebige quadratische Matrix A = (aij)
+gegeben, so ist durch die obige Formel eine Bilinearform s mit
+                                   s(v;, v 1) = aij
+erklärt. Das folgt etwa aus den Rechenregeln für die Matrizenmultiplikation. Die
+Symmetrie von s ist gleichbedeutend mit der Symmetrie von A. Zusammenfas-
+send gilt:
+
+============================================================
+Aufgaben zu 5.4
+
+1. Sei K ein Körper mit char K f= 2 und V ein K -Vektorraum. Zeigen Sie, dass sich
+jede Bilinearform auf V in eindeutiger Weise als Summe einer symmetrischen und einer
+schiefsymmetrischen Bilinearform darstellen lässt.
+300                                           5 Euklidische und unitäre Vektorräume
+
+
+2. Sei V ein 3-dimensionaler IR-Vektorraum, A = (v1, v2 , v 3 ) eine Basis von V und s
+eine Bilinearform auf V mit
+
+                                                   I 2)
+                                                   I   I
+                                                       I
+Zeigen Sie, dass ß = (v, + vz, vz + v3, vz) eine Basis von V ist, und berechnen Sie
+MB(S).
+
+3. Gegeben seien F, G E Hom(IR3 , IR) mit F(x 1, x 2 , x3) = a 1x 1 + azxz + a3x3 ,
+G(x, , xz , x3) = b,x, + bzxz + b3x3. Zeigen Sie, dass s: IR3 x IR3 --+ IR,
+(x, y) >--> F(x) · G(y) eine Bilinearform ist, und bestimmen Sie die Matrix von s
+bezüglich der kanonischen Basis des IR'.
+4. Zeigen Sie, dass für einen IR-Vektorraum V der folgende Zusammenhang zwischen
+Normen und Skalarprodukten gilt:
+a) Ist ( , } ein Skalarprodukt auf V mit zugehöriger Norm ll vll = J\V,V), so gilt die
+   Parallelogramm-Gleichung
+                         llv + wll 2 + llv- wll 2 = 211vll 2 + 211wll 2 .
+b)* Ist umgekehrt II II eine Norm auf V, die die Parallelogrammgleichung erfüllt, so
+   existiert ein Skalarprodukt ( , } auf V mit II v II = J\V,V).
+
+5. Wir wollen zeigen, dass auf einem IR-Vektorraum nicht jede Metrik aus einer Norm
+und nicht jede Norm aus einem Skalarprodukt entsteht. (Zur Erinnerung: Eine Norm auf
+einem IR-Vektorraum V ist eine Abbildung V--+ IRt- mit den Eigenschaften NI, N2, N3
+aus 5.1.2, eine Metrik auf V ist eine Abbildung V x V --+ IRt- mit den Eigenschaften
+01 , 02,03 aus 5.1.2.)
+a) Zeigen Sie, dass für n 2:: 2 auf dem IR" durch llxll := max{lx;l: I :::; i :::; n) eine
+   Norm definiert ist, für die kein Skalarprodukt (           } auf nr existiert mit
+   llx II = v'{X,X)
+b) Sei V = C(IR; IR) der Vektorraum der stetigen Funktionen, und für k E N, f       E V sei
+   llfllk := max{lf(x)l: x E [-k,k]}. Zeigen Sie, dass durch
+
+                           d(f,g ):=frk llf-gllk
+                                         k=O     l+llf- gllk
+   eine Metrik auf V definiert ist, für die keine Norm II II : V --+ IR.r existiert, so dass
+   II!- gll = d(f, g).
+6. Sei V ein endlichdimensionaler Vektorraum mit Skalarprodukt ( , } und (LI , . . . , v,)
+eine orthonormale Familie in V . Beweisen Sie, dass die folgenden Bedingungen äquiva-
+lent sind:
+5.4 Bilinearformen und Sesquilinearformen                                                        301
+
+
+i)    (v 1 , ••• , v,) ist eine Basis von V.
+ii) Ist v E V, so folgt aus (v, v; ) = 0 für alle i, dass v = 0 ist.
+                                 r
+iii) Ist v E V, so gilt: v = l::(v, v;) · v;.
+                                i= l
+                                              r
+iv) Für alle v, w E V gilt: (v, w) = :L (v, v;} · (v;, w).
+                                             i=l
+
+
+v) Füralle v E V gilt: llvll 2 =        t l(v, v;}l
+                                       i=l
+                                                      2
+
+
+
+7. Sei B = ( ~ J2, cos x, sin x , cos 2x, sin 2x, ... ) und
+                                W = span B c C([O, 2rr]; IR) = V
+(vgl. mit dem Vektorraum der trigonometrischen Polynome in Aufgabe 4 zu 1.4). Zeigen
+Sie:
+                          2JT
+a) Durch (f, g) := ~ J f(x)g(x) dx ist ein Skalarprodukt auf V definiert.
+                          0
+
+b) Bist eine Orthonorrnalbasis (bzgl. ( , }) von W.
+
+c) Ist f(x) =       ~J2 + 'tcakcoskx + bksinkx) E W, so gilt ak                            (f,coskx),
+                                k=l
+     bk = (f, sin kx}. Für f E V heißen die Zahlen
+               ak = (f. coskx ), k E N '- (0),                 bt = (f, sinlx}, l E N '- (0},
+     die Fourierkoeffizienten von f.
+d)* Ist f E V und sind ako bk die Fourierkoeffizienten von f , so gilt die Ungleichung
+   von Bessel:
+                                                            00
+
+                                       11!11 2 2: a6 + L;cai + bf) ·
+                                                           k=l
+
+e)* Sind f, g E V stückweise stetig differenzierbar, und sind ~ . bk die Fourierkoef-
+    fizienten von f und a~, b~ die Fourierkoeffizienten von g, so gilt die Formel von
+
+============================================================
+Aufgaben zu 5.5
+
+1. Zeigen Sie, dass für FE 0(3) gilt: F(x) x F(y) = (det F) · F(x x y).
+2. Ist V ein euklidischer Vektorraum und F E End( V), so heißt F winkeltreu, falls F
+injektiv ist und
+                .{ (v, w) = .{ (F(v), F(w))        für alle v, w E V'- {0}.
+Zeigen Sie, dass F winkeltreu ist genau dann, wenn ein orthogonales G E End( V) und
+ein A. E IR'- {0} existieren mit F = A. • G.
+3. Sei z = x+iy E IC", wobei x, y E IR". Zeigen Sie:
+  x und y sind linear unabhängig über IR {} z und z sind linear unabhängig über IC.
+4. Bestimmen Sie für die Matrix
+
+
+                       A~ 9~
+                                      66         -I8J6    IO.ji8 )
+                                (    6J6           n      1sJT2
+                                    -]4.ji8 -9JT2           60
+eine Matrix SE U(3), so dass SAS Diagonalgestalt hat und eine Matrix TE 0(3), so
+                                1
+
+dass für ein a E [0, 2rr [ gilt:
+                                        I    0
+                          'TAT= ( 0 cosa
+                                        0   sina
+
+5. Sei rr E Sn eine Permutation und die lineare Abbildung frr : IR" --+ IR" definiert durch
+j"(x 1, •.• , Xn) = (x"o 1, ... , X 11 (n)l· Bestimmen Sie die Eigenwerte von frr·
+6. Gegeben sei ein symplektischer Vektorraum V (vgl. Aufgabe 10 zu 5.4) und eine
+komplexe Struktur 1 auf V (vgl. Aufgabe 3 zu 5.3), so dass für alle v, w E V gilt:
+w(v , w) = w(l(v), 1(w)).
+
+a) Zeigen Sie, dass durch (v, w) := w(v, 1(w)) eine symmetrische Bilinearform auf V
+   definiert wird, und dass 1 orthogonal bezüglich (           ) ist, d. h. es gilt
+   (v, w) = (J(v), 1(w) ) für alle v, w E V.
+b) Die komplexe Struktur 1 heißt w-kalibriert, wenn (    ) positiv definit ist. Zeigen
+   Sie, dass in diesem Fall durch s(v, w) := (v, w) - iw(v , w) eine positiv definite
+   hermitesche Form auf dem von 1 induzierten IC-Vektorraum V gegeben ist.
+312                                        5 Euklidische und unitäre Vektorräume
+
+
+5.6 Seihstadjungierte Endomorphismen*
+Dieser Abschnitt dient dem Studium von Endomorphismen, die durch symmetrische
+Matrizen beschrieben werden. Insbesondere werden wir zeigen, daß sie stets diagonali-
+sierbar sind. Das hat zahlreiche Anwendungen in Geometrie und Analysis.
+
+5.6.1. Mit V wird stets ein endlichdimensionaler euklidischer bzw. unitärer
+Vektorraum bezeichnet. Zu einem F E End V werden wir in 6.2.4 einen ad-
+jungierten Endamorphismus Fad erklären, der durch die Bedingung
+                    (F(v), w) = (v, Fad(w))      für alle v, w E V
+charakterisiert ist. Das erklärt die folgende
+Definition. Ein Endamorphismus F eines euklidischen bzw. unitären Vektorrau-
+mes V heißt selbstadjungiert, wenn
+                    (F(v), w) = (v, F(w))       für alle v, w E V.
+In Matrizen übersetzt ist diese Beziehung gut bekannt:
+Satz. Sei F ein Endamorphismus von V und B eine Orthonormalbasis. Dann
+gilt: F seihstadjungiert <? M 6 (F) symmetrisch bzw. hermitesch.
+Beweis. Es genügt, den unitären Fall zu behandeln. Sind x, y E K" Spaltenvek-
+toren, v = <f> 6 (x), w = <f> 6 (y) und A = M 6 (F) , so ist (v, w) = 1xji, da B
+orthonormal ist, also
+             (F(v), w) = 1 (Ax)ji = 1 x 1Aji    und   (v, F(w )) = 1 xAji.
+Also ist F genau dann selbstadjungiert, wenn 1A = A.                              0
+
+5.6.2. Die Diagonale einer hermiteschen Matrix muß reell sein. Analog gilt das
+Lemma. Ist F selbstadjungiert, so sind (auch im komplexen Fall) alle Eigenwer-
+te reell. Insbesondere hat eine hermiresehe Matrix nur reelle Eigenwerte.
+Beweis. Ist F(v) = A.v mit v f. 0, so folgt
+        A.(v, v) = (A.v, v) = (F(v), v) = (v, F(v)) = (v, A.v) = X(v, v),
+also ist A. = 5:.                                                                 0
+
+Theorem. Ist F ein seihstadjungierter Endamorphismus eines euklidischen
+bzw. unitären Vektorraumes, so gibt es eine Orthonormalbasis von V, die aus
+Eigenvektoren von F besteht.
+Korollar. Ist A E M(n x n; K) eine symmetrische bzw. hermitesche Matrix, so
+gibt es eine orthogonale bzw. unitäre Matrix S, so daß
+5.6 Seihstadjungierte Endomorphismen*                                             313
+
+
+
+
+                1
+                    SAS = ( AO'        'On )
+                                       A
+                                                mit At, ... , An E lR.
+
+                                                                                    0
+
+Beweis des Theorems. Wir behandeln zunächst den Fall !K = C. Da IC algebra-
+isch abgeschlossen ist, zerfällt das charakteristische Polynom in Linearfaktoren,
+und nach dem Lemma sind alle Eigenwerte reell, also ist
+            PF =±(t-At) ..... (t- An) mit At, ... ' An E JR.
+
+============================================================
+Aufgaben zu 5.6
+
+1. Sei F: IK" ~ IK" ein seihstadjungierter, nilpotenter Endomorphismus. Zeigen Sie,
+dass F = 0 ist.
+2. Seien F und G zwei seihstadjungierte Endamorphismen auf einem endlichdimensio-
+nalen euklidischen hzw. unitären Vektorraum V. Zeigen Sie, dass F o G seihstadjungiert
+ist genau dann, wenn F o G = G o F.
+3. Bestimmen Sie für die Matrix
+
+
+
+
+eine orthogonale Matrix SE 0(3), so dass 1 SAS eine Diagonalmatrix ist.
+318                                           5 Euklidische und unitäre Vektorräume
+
+
+5.7    Hauptachsentransformation*
+Ist eine symmetrische Bilinearform positiv definit, so kann man dazu nach dem Verfah-
+ren von GRAM-SCHMIDT entsprechend 5.4.9 eine Orthonormalbasis konstruieren. Das
+wirft folgende Fragen auf:
+I) Wie kann man einfach entscheiden, ob eine symmetrische Bilinearform positiv defi-
+   nit ist?
+2) Gibt es einen Ersatz für eine Orthonormalbasis im nicht positiv definiten Fall?
+Darauf werden in diesem Abschnitt Antworten gegeben.
+5.7.1. Wir behandeln zunächst den reellen Fall und betrachten erst einmal eine
+symmetrische Bilinearform
+                            S : JR" X JR" -+ JR.
+
+Sie ist nach 5.4.2 bestimmt durch die symmetrische Matrix A = (s(e;, e1 )). Für
+Spaltenvektoren x, y E JR" gilt
+                     s(x, y) = 1 xAy = (Ax, y) = (x, Ay ) ,
+wobei ( , ) das kanonische Skalarprodukt des JR" bezeichnet. Die Matrix A kann
+auch angesehen werden als ein seihstadjungierter Endamorphismus
+                                  A : JR" -+ JR" ,
+der nach 5.6.2 diagonalisierbar ist. Es gibt also eine orthonormale Basis
+B = (w 1 , •• • , W 11 ) des Rn aus Eigenvektoren, d.h. A; E lR mit
+    Aw; = A;W;, also s(w;, w 1) = (Aw;, w 1) = A; (w;, w 1) = A; · 8iJ.
+Sind die Eigenwerte A1 , ... , An so numeriert, daß
+      AJ, . .. ,Ak>O,        Ak+J, ... ,A111 <Ü      und    Am+t= ... =An=O,
+so setzen wir
+                    ,       { jA;I-~ · w;    füri = 1, ... ,m,
+                  w ·-
+
+
+
+
+                                   I
+                    i .-      w;             für i = m + 1, . . . , n.
+Das ergibt eine bezüglich ( , ) orthogonale Basis B' = (w;, ... , w~) des JR" mit
+                                    +1 für1:Si=j:Sk ,
+                 s(w;,w)=           -1 fürk+1:Si=j:Sm,
+                                     0      sonst.
+Mit Matrizen beschreibt man das so: Ist S E 0 (n) derart, daß
+
+
+                           SAS- 1 = ( At ·.               ) = :D,
+
+                                                     An
+5.7 Hauptachsentransformation*                                                   319
+
+
+so folgt aus s- 1 ='Sund der Transformationsformel 5.4.3 mit T := s- 1, daß
+                              Ms(s) ='TAT = D.
+Weiter ist
+
+
+                       M,(.<)   ~    ( E, -E,      O) ~' D'
+mit k + l = m. Wir fassen das Ergebnis zusammen:
+Hauptachsentransformation symmetrischer Matrizen. Sei A E M(n x n; JR)
+symmetrisch und s die durch A beschriebene Bilinearform auflR.". Dann gilt:
+1) Ist ß = (w1, . .. , Wn) eine Orthonormalbasis des JR." bezüglich des Standard-
+   skalarproduktes bestehend aus Eigenvektoren des Endamorphismus A, so ist
+
+
+             Ms(s) = ( A.o,           "•o,, )     d.h. s(w;, w 1) = A.; · 8iJ,
+
+
+   wobei ).. 1 , ... , An die Eigenwerte von A sind.
+2) Es gibt eine Basis ß' des JR.", so daß
+
+
+                         Mw(<)   ~   ( :•       -H, : )    ~   D',
+
+
+   d.h. es gibt ein T' E GL (n; lR) mit D' = 'T' AT'.                             0
+
+Es sei bemerkt, daß man Teil 2) auch ohne Benutzung von 5.6.2 direkt durch
+simultane Zeilen- und Spaltenumformungen von A über jedem Körper K mit
+char(K) # 2 beweisen kann (siehe 5.7.5).
+Vorsicht! Die Eigenwerte von A sind nur Invarianten des Endomorphismus, für
+
+============================================================
+Aufgaben zu 5.7
+
+1. Sei s die symmetrische Bi linearform auf dem W, die gegeben ist durch die Matrix
+
+
+
+                                (-: ~: -n
+Bestimmen Sie eine BasisAdes ~R3 , so dass MA (s) Diagonalgestalt hat und eine weitere
+Basis ß, so dass
+
+
+                             Mß(S) = (    ~   O    ~   )
+                                          0 0 -1
+
+2. Sei V = V(]- I , I[; IR) der Vektorraum der auf)- I, I [differenzierbaren Funktio-
+nen.
+a) Zeigen Sie, dass d : V x V -+ IR, (f, g) t-+ (fg )' (0) eine symmetrische Bilinear-
+   forrn ist.
+b) Bestimmen Sie den Ausartungsraum 'Do von d.
+
+3. Diagonalisieren Sie die Matrizen
+
+
+
+
+mit der symmetrischen Umformungsmethode aus 5.7.6.
+330                                           5 Euklidische und unitäre Vektorräume
+
+
+4. Eine symmetrische Matrix A E M(n x n; JF.) heißt negativ definit, wenn
+                                        1   xAx < 0
+für jedes 0 f x E JF.n. Zeigen Sie: A negativ definit <=? - A positiv definit.
+5. Überprüfen Sie die folgenden Matrizen auf Definitheit:
+
+                    ~ ~ -2 )       ( -3  -~ -3 )             (    ~ 0 -8 )
+                   -2 0 -~            -~ 0 -~                    -8 2 1~
+               (
+
+
+6. Eine Teilmenge C eines K-Vektorraumes V heißt Kegel, wenn für v E C und .>.. E K
+auch .>.. · v E C gilt.
+   Man zeige, dass die in 5.7.4 erklärten Mengen C0 , C+ und C_ im Fall K = R Kegel
+sind, und man bestimme diese Kegel sowie Vo explizit für V = R 2 , wennsdurch die
+Matrix
+
+                                       ( ~ -~)
+erklärt ist.
+7. Sei seine symmetrische Bilinearform auf V, n := dimV, Beine Basis von V und
+A := MB(s). Ist
+
+Lösungsraum des homogenen Gleichungssystems und <I>B : R n _, V das Koordinaten-
+system zu B, so folgt
+                                Vo = <I>B(L).
+Insbesondere gilt rang (s) = rang ( A) und dimVo = n - rang A.
+Kapitel6
+
+Dualität und Tensorprodukte*
+In diesem letzten Kapitel werden noch einige Dinge angefügt, die höchstens dadurch
+Schwierigkeiten bereiten, daß sie relativ abstrakt sind. Das ist vergleichbar mit den
+Atembeschwerden, die sich im Hochgebirge wegen der immer dünner werdenden Luft
+einstellen können.
+
+6.1    Dualräume
+Vektoren des Standardraumes K" hatten wir als Zeilen oder Spalten geschrieben, je
+nachdem, was gerade günstiger war. Daraus kann man eine schöne Theorie machen,
+die eine neue Sicht auf lineare Gleichungssysteme und quadratische Matrizen eröffnet.
+Was hier zunächst als reine Spielerei erscheinen mag, ist ein wichtiges Hilfsmittel der
+theoretischen Physik.
+6.1.1. Die linke Seite einer linearen Gleichung hat die Form
+                                a1x1   + ... +a"x".
+Schreibt man x = '(x 1 , . . . , x") als Spalte und a = (a 1, ... , a") als Zeile, so
+kann man x als Element des K" und a als eine lineare Abbildung
+                a: K" --+ K ,      x ~ a · x = a 1x 1 + ... + a"x" ,
+d.h. als Element von Horn (K" , K) betrachten. Das ist nach 2.1.3 wieder ein
+Vektorraum.
+Definition. Ist V ein K- Vektorraum, so heißt
+                 V*:= HomK(V, K) = {rp: V--+ K: rp linear}
+der Dualraum von V. Die Elemente von V* heißen Linearformen auf V .
+Im folgenden wird sich zeigen, daß der Name Dualraum gerechtfertigt ist. Be-
+sonders interessant ist der Fall, daß V ein unendlichdimensionaler Funktionen-
+raum ist.
+Beispiel. Sei I = [a , b] C IR ein Intervall und V := D(I ; IR) der Vektorraum
+der auf I differenzierbaren Funktionen. Dann sind
+
+                                                 J
+                                                  b
+
+                         u: V--+ IR,       f ~        f(x)dx
+
+und                                                df
+
+============================================================
+Aufgaben zu 6.1
+
+1. Gegeben sei ein endlichdimensionaler Vektorraum V mit Basen A und ß. Sind A'
+und ß* die zugehörigen dualen Basen von V*, so gilt für die Transformationsmatrizen
+                                    rf,' = ('TifT'.
+2. Gegeben sei der Untervektorraum
+
+
+               v~·~,((l) (_!) . (J)) CR·
+Bestimmen Sie eine Basis von U0 .
+3. Zeigen Sie, dass für Vektorräume V, W durch Hom(V , W) --+ Hom(W* , V*),
+F f-+ F* , ein Isomorphismus von Vektorräumen gegeben ist.
+4. Sei F: V --+ W ein Homomorphismus und V        c W ein Untervektorraum. Zeigen
+Sie: F*(U 0 ) = (F - 1(U)) 0 .
+5. Es seien w,, Wz C V Untervektorräume. Zeigen Sie:
+a) (W 1 + W 2) 0 =   w? n wf,
+b) (W1 n W2 ) 0 =    w? + wf.
+340                                                  6 Dualität und Tensorprodukte*
+
+
+6.2 Dualität und Skalarprodukte
+In diesem Abschnitt wollen wir zeigen, wie schön und kanonisch die Dualitätstheorie in
+euklidischen und unitären Vektorräumen wird.
+6.2.1. Zunächst wollen wir den Begriff einer Bilinearforrn aus 5.4.1 noch leicht
+verallgemeinern. Gegeben seien K- Vektorräume V und W sowie eine Abbildung
+                     b: V x W ~ K,            (v, w) f-+ b(v, w).
+Für festes v E V und w E W definieren wir
+                       bv: W ~ K,       w f-+ b(v, w),         und
+                       b w: V ~ K,       v f-+ b(v, w).
+Man nennt b bilinear, wenn bv und bw für alle v E V und w E W linear sind.
+Ist das der Fall, so erhält man lineare Abbildungen
+                        b': V ~ W* ,          v f-+ b v ,   und
+                        b": W ~ V* ,        W f-+ bw .
+
+Eine Bilinearform b heißt nicht ausgeartet, wenn b' und b" injektiv sind.
+Beispiele dafür sind    V x V*~ K,          (v, rp) f-+ rp(v) ,
+für jeden K- Vektorraum V und seinen Dualraum V* , sowie ein Skalarprodukt
+                        V x V~ IR,        (v, v' ) f-+ (v, v'),
+für jeden IR-Vektorraum V . Das folgt aus Korollar 1 in 6.1.2 und der Definition
+eines Skalarproduktes in 5.4.6.
+Satz. Sind V und W endlichdimensional, und ist
+                                 b: V X     w~ K
+eine nicht ausgeartete Bilinearform, so sind die Abbildungen
+                       b' : V -+ W*     und      b": W ~ V*
+/somorphismen.
+Beweis. Da b' und b" injektiv sind, ist nach 6.1 .2
+         dimV:::: dimW * = dimW         und     dimW:::: dimV* = dimV.
+Also folgt dim V = dim W = dim V* = dim W* .                                       0
+
+6.2.2. Aus dem obigen Satz folgt sofort das
+Korollar. In einem euklidischen Vektorraum V ist die Abbildung
+                          \jJ:   V ~ V* ,      v f-+ (v, ) ,
+ein Isomorphismus.                                                                 0
+6.2 Dualität und Skalarprodukte                                                     341
+
+
+Man beachte die suggestive Notation: Für rp = (v, ) ist rp(v') = (v, v'). Wegen
+der Symmetrie des Skalarproduktes kann man IJI ebensogut durch v r+ ( , v)
+erklären.
+   Im Gegensatz zu den Isomorphismen IJI 6 : V ~ V* aus 6.1.2, die von der
+Wahl der Basis abhängen, ist der obige Isomorphismus kanonisch, wenn ein Ska-
+larprodukt vorgegeben ist.
+   Im Spezialfall V = IR" hat man die kanonische Basis K = (e 1 , ••• , e") und
+das kanonische Skalarprodukt ( , ) mit
+                                      (ei,ej)=Öij.
+In diesem Fall stimmt der Isomorphismus
+                       IJI:    IR" ~ (IR")* ,       v r+ (v, ) ,
+mit dem Isomorphismus
+                          IJ!~e:   IR" ~ (IR")* ,    ei ~--+ e;,
+aus 6.1.2 überein.
+6.2.3. In dem Beispiel aus 6.1.3 kann man neben L c IR2 und L 0 c (IR2)* auch
+die zu L senkrechte Gerade
+                   L .L = {(a, , a2) E IR2 : a,x, +a2x 2 =0}
+
+
+                      L
+
+
+
+
+                                                                                 Bild6.2
+betrachten. Ihr Bild unter dem kanonischen Isomorphismus ist L 0 . Allgemein
+hat man die folgende Beziehung zwischen dem in 5.4.8 definierten orthogonalen
+Komplement und dem in 6.1.3 definierten Annulator:
+Satz. Sei V ein euklidischer Vektorraum und IJI:            V      ~   V* der kanonische
+Isomorphismus. Dann gilt:
+1) Für jeden Untervektorraum U c V ist IJI ( U .L) = U 0 .
+2) Ist ß = (v 1, ••• , v") eine Orthonormalbasis von V und ß* = (vt , ... , v:)
+   die duale Basis entsprechend 6.1.2, so ist IJI(vi) = v;.
+342                                                6 Dualität und Tensorprodukte*
+
+============================================================
+Aufgaben zu 6.2
+
+1. Seien V , W euklidische Vektorräume, F: V -+ W linear und U c W ein Untervek-
+torraum. Dann gilt: pd(Ul.) = (F- 1(U))1..
+2. Ist V ein euklidischer Vektorraum und F: V -+ V selbstadjungiert, so gilt
+F(Ul.) = (F - 1(U))l. für alle Untervektorräume U c V. Gilt die Umkehrung auch?
+3. Zeigen Sie, dass für einen unitären Vektorraum V durch End(V) -+ End(V),
+F >-+ pct ein Semi-Isomorphismus gegeben ist.
+4. Sei A E M(n x n; IC) antihermitesch, das heißt -A = 'A. Zeigen Sie, dassAnormal
+ist und alle Eigenwerte von A in i!R liegen.
+6.2 Dualität und Skalarprodukte                                                        349
+
+
+5. Seien L = v + IF!.w und L' = v' + IF!.w' zwei Geraden im IR:." und x := v' - v. Zeigen
+Sie:
+           L und L' sind windschief {} x, w und w' sind linear unabhängig .
+
+6. Gegeben seien zwei windschiefe Geraden L = v + IF!.w und I.: = v' + IF!.w' im IR:.".
+Wir wollen zwei Methoden angeben, um den Abstand
+                 d(L, L') = min{d(u , u') = llu'- ull: u E L , u' E L')
+zu berechnen. Zur Vereinfachung nehmen wir llwll = llu/11 = I an und definieren
+                   8: IR:.2 --> IR:.,   (J" , J"'),_. llv' +J"'w' -v-J"w11 2 .
+
+a) Untersuchen Sie die Funktion omit Hilfe der Differentialrechnung auf Extrema und
+   bestimmen damit den Abstand d(L, L').
+b) Es gilt o(J", J"') = ;" 2 + aH' + ;"'2 + bJ" + cJ"' + d. Setzen Sie J-1. := ;" + ~;"' und
+   11-' =  7    J"' und zeigen Sie, dass man auf diese Weise              o
+                                                                   durch quadratische
+   Ergänzung schreiben kann als o(J", J.!) = (J-L - e) 2 + (J-L' - f) 2 + g. Dann ist
+   g = d(L, L').
+350                                                    6 Dualität und Tensorprodukte*
+
+
+6.3    Tensorprodukte
+                                                           " . . . what is the use of a book
+                                                           without pictures or conversa-
+                                                           tion?"
+                                                           aus Alice in Wanderfand
+Der Begriff eines ,,Tensors" wird in der theoretischen Physik seit langer Zeit benutzt; es
+hat etwas gedauert, bis es den Mathematikern gelungen ist, dafür einen befriedigenden
+formalen Rahmen zu zimmern. Er ist sehr präzise, aber höchst abstrakt und daher nicht
+allgemein beliebt.
+   Vom naiven Standpunkt startet man mit "skalaren" Größen a: das sind die Elemen-
+te des Grundkörpers. Folgen davon, also (a1, a 2 , ... ) sind "Vektoren", sie haben einen
+einzigen Index. Folgen von Vektoren sind gegeben durch au, dazu benötigt man zwei
+Indizes, und diese Objekte heißen "Tensoren". Das wirft die Frage auf, warum man statt
+Tensor nicht einfach Matrix sagt. Dabei muß man bedenken, daß Matrizen Hilfsmittel
+sind, mit denen man verschiedenartige abstrakte Vorgänge beschreiben kann. Etwa eine
+quadratische Matrix kann sowohl einen Endamorphismus (2.4.4) als auch eine Bilinear-
+form (5.4.2) beschreiben. Daher ist etwas Vorbereitung nötig, bis man sagen kann, was
+die charakteristischen Eigenschaften eines Tensors sind.
+
+6.3.1. Der Begriff der Bi linearform aus 5.4.1 und 6.2.1 muß noch einmal verall-
+gemeinert werden. Sind V, W und U Vektorräume über demselben Körper K,
+so heißt eine Abbildung
+                                    ~:VxW-+U
+
+bilinear, wenn für jeweils festes v E V und w E W die Abbildungen
+                        ~v:    W -+ U,     w 1-+ t(v, w),         und
+                        ~"':   V -+ U,     v 1-+ ~(v, w),
+linear sind. Es ist leicht zu sehen, daß die Menge
+               Bi! (V, W; U) := {~: V x W-+ U:                ~ist bilinear}
+
+wieder ein K- Vektorraum ist.
+Beispiele. a) Seien V = W = K[t]d bzw. U = K[tb die Vektorräume der
+Polynome vom Grad :::: d bzw. :::: 2d mit Basen
+                       1, t, ... , td   bzw.   1, t, ... , t 2d    und
+               ~ :   K[t]d x K[t]d -+ K[tbJ ,          (P, Q) 1-+ P · Q ,
+die Multiplikationsabbildung, wobei das Produkt P · Q nach der in 1.3.6 angege-
+benen Formel erklärt ist. Daran sieht man sofort, daß ~ bilinear ist. Insbesondere
+ist t(t;, ti) = ri+J, also liegt die Basis von K[t]u im Bild Im~ c K[thJ. Dies
+6.3 Tensorprodukte                                                                      351
+
+
+istjedoch im allgemeinen kein Untervektorraum. Sei etwa d = 1:
+               für K = Q ist t 2 - 2f{_ Im~, obwohl t 2 , -2 E Im~,
+                für K = lR ist t 2 + I f{_ Im ~ , obwohl t 2 , 1 E Im ~ ,
+denn diese quadratischen Polynome sind nicht Produkt von linearen Polynomen,
+weil .J2 f{_ IQ und i f{_ JR.
+b) Seien nun V = W = K[t] bzw. U = K[t 1 , t 2 ) die unendlich dimensionalen
+Vektorräume der Polynome in einer Veränderlichen t bzw. in zwei Veränderli-
+chen 11> t 2 mit Basen
+              ( t 1EN   von K[t]    bzw.     (r; · ti)   (i.j)ENXN
+                                                                     von K[t 1, 12] .
+Auch hier hat man eine Multiplikation
+         ~:   K[t] x K[t]-+ K[t 1 , t2l ,       (P(t) , Q(t)) t-+ P(t 1) • Q(t2).
+Das bedeutet, man ersetzt vor der Multiplikation die Variabletin P durch t 1 und
+in Q durch t2 • Mit etwas Rechnung (vgl. Aufgabe 9 zu 1.3) sieht man, daß ~
+wieder bilinear ist. Auch hier liegt die Basis von U im Bild von ~, denn es ist
+                                    wi, tj) = t; . t~ '
+
+============================================================
+Aufgaben zu 6.3
+
+1. Es sei V ein Vektorraum über einen Körper K und L ::J K ein Erweiterungskörper
+von L, d.h. L ist ein Körper und Kein Unterring von L (vgl. 1.3.2).
+a) Zeigen Sie, dass L eine Struktur als K- Vektorraum trägt.
+b) Für Elemente L: J...; 181 v; E L 181K V und J... E L definieren wir eine skalare Multipli-
+   kation durch
+                             A.   (LA; 181 V;) := LU; 181           V; .
+
+   Zeigen Sie, dass L 181K V mit der üblichen Addition und dieser skalaren Multiplika-
+   tion zu einem L-Vektorraum wird.
+c) Ist die Familie (v;);EI eine Basis von V über K, so ist die Familie (1181 t-!);EI eine
+   Basis von L 181K V über L. Insbesondere gilt dimK V = dimL(L 181K V).
+d) Durch die Abbildung
+                          <p: V-+ K 181K V '   V 1-+ 1181 V'
+
+   ist ein Isomorphismus von K -Vektorräumen gegeben.
+
+2. Es seien U, V, W Vektorräume über demselben Körper K.
+6.3 Tensorprodukte                                                                 363
+
+
+a) Zeigen Sie, dass die Menge Bi! (V, W; U) mit der Addition von Abbildungen und der
+   üblichen Multiplikation mit Skalaren ein K- Vektorraum ist und dass die kanonische
+   Abbildung
+                         Bi!( V, W; U) --+ Hom(V ® W , U) ,
+                                        ~    t-+    ~®'
+     ein Vektorraumisomorphismus ist. Insbesondere erhält man für V = W und U = K
+     einen Isomorphismus
+                           Bi! (V ; K)--+ (V® V)*,            ~ r+ ~ 0 .
+
+b) Zeigen Sie analog, dass die Menge Al~ (V; W) mit der Addition von Abbildungen
+   und der üblichen Multiplikation von Skalaren ein K- Vektorraum ist, und dass die
+   kanonische Abbildung
+                         Alt 2 (V; W) --+ Hom(V 1\ V, W),
+                                      ~     t-+     ~A'
+     ein Vektorraumisomorphismus ist. Für W = K erhält man einen Isomorphismus
+                           Alt2 (V; K) --+ V* 1\ V*,          ~ t-+ ~".
+
+3. In dieser Aufgabe betrachten wir die kanonische Abbildung
+                      7J: V x W--+ V® W,                (v, w) r+ v ® w,
+noch etwas genauer.
+a)   Zeigen Sie, dass Q := TJ(V x W) c V® Wein Kegel ist, d.h. für u E Q und).. E K
+     ist AUE Q.
+b)* Für V= Km und W = K" gebe man Gleichungen für Q in Km® K" = Km·n an.
+    (Hinweis: Beschreiben Sie 71 durch Zij := x;yj .)
+c)   Wann ist 71 injektiv/smjektivlbijektiv?
+
+4. Es seien V und W Vektorräume über einenKörperKund (lJ)iE/ bzw. (wj)jEJ Fami-
+lien linear unabhängiger Vektoren in V bzw. W.
+a) Die Familie
+                                     (v; ® Wj)(i.j)EixJ
+     ist linear unabhängig in V ®K W.
+b) Für Vektoren v E V und w E W gilt:
+                             v ® w = 0 => v = 0 oder w = 0.
+
+5. Für K-Vektorräume V, V', W, W' sowie Homomorphismen F:                  V --+ V' und
+G: W --+ W' definieren wir das Tensorprodukt von F und G durch
+                     (F ® G): V ® W --+ V'® W',
+                                     v®w           r+     F(v)®G(w).
+364                                                           6 Dualität und Tensorprodukte*
+
+
+Zeigen Sie, dass hierdurch ein Vektorraurn-Isomorphismus
+               HomK(V , V') 0 HomK{W, W' ) ___,. HomK(V 0 W, V' 0 W')
+definiert wird.
+6. Für Vektoren VI , vz E V gilt:
+                    VI,   vz sind linear abhängig {} VI 1\ vz = 0 in V 1\ V .
+7. Sei A ein K- Vektorraum. A heißt K -Algebra, falls es zusätzlich eine Multiplikations-
+abbildung
+                     JA: A x A ___,. A,        (a , a') 1-+ JA(a,a ' ) =: a · a',
+mit folgenden Eigenschaften gibt:
+I) JA ist K -bilinear.
+2) A zusammen mit der Vektorraumaddition und der Multiplikation JA ist ein Ring.
+a) Zeigen Sie, dass die folgenden K- Vektorräume auch K -Algebren sind:
+   i)      der IR-Vektorraum IC,
+   ii) der K- Vektorraum M(n x n; K) bzgl. der Matrizenmultiplikation,
+
+   iii) der K-Vektorraum K[ti , ... , tn] bzgl. der üblichen Multiplikation von Polyno-
+        men (vgl. Aufgabe 9 zu 1.3).
+b) Sind K -Algebren A und B gegeben, so ist A 0 B als K- Vektorraum erklärt. Zeigen
+   Sie, dass A 0 B auf eindeutige Weise so zu einer K -Algebra gemacht werden kann,
+   dass für alle a, a' E A und b, b' E B
+                               (a 0 b) · (a' 0 b' ) = (a · a' ) 0 (b · b')
+   gilt.
+c) Wird K[t]0K[t] wie in b) zu einer K -Algebra gemacht, so definiert der Vektorraurn-
+   Isomorphismus
+                            K[t]0 K[t] ___,. K[ti , t 2 ] ,   ti 0 t i ~--+ t(t{,
+   aus Beispiel6.3.4 a) einen Isomorphismus von Ringen mit IK[r] ® K[rJ 1-+ IK[r 1.r2 J·
+
+
+============================================================
+Aufgaben zu 6.4
+
+1. Führen Sie die Einzelheiten des Beweises von Theorem 6.4.1 aus.
+2. Zeigen Sie, dass für K- Vektorräume V1, Vz und V3 die kanonischen Abbildungen, die
+gegeben sind durch
+
+
+
+
+Isomorphismen sind. Folgern Sie daraus, dass für jeden K- Vektorraum W die Vek-
+torräume
+                   Bi! ((VI ® Vz), V3 ; W),      Bi! CV1, (Vz ® V3); W)
+(vgl. Aufgabe 2 zu 6.3) und
+            Tri! (VI, Vz, V3; W) := (~: VI X Vz X v3 -+ w:           ~ trilinear}
+kanonisch isomorph sind.
+3. Beweisen Sie Theorem 6.4.2.
+4. Es sei V ein K- Vektorraum.
+a) Für Vektoren v1, ... , vk E V gilt:
+              VI, . . . , Vk sind linear abhängig <;> VI 1\ ... 1\ Vk = 0 in 1\k V .
+
+b) Ist dimV = n, so gilt 1\k V = 0 für k > n.
+
+5. Beweisen Sie die folgende Verallgemeinerung von Aufgabe 7 zu Abschnitt 6.3:
+Zu einem K- Vektorraum V und einer natürlichen Zahl k ;::: I gibt es einen K- Vektor-
+raum Vk V zusammen mit einer universellen symmetrischen Abbildung
+                                     v : vk-+ vkv,
+d.h. zu jeder symmetrischen Abbildung
+                                       ~: vk-+     w
+gibt es genau eine lineare Abbildung l;v derart, dass das Diagramm
+                     vk
+
+
+
+
+                                          w
+kommutiert. Ist ( VJ , ... , Vn) eine Basis von V, so ist eine Basis von vk V gegeben
+durch die Produkte
+370                                                                6 Dualität und Tensorprodukte*
+
+
+Insbesondere ist dim Vk V = (        n+!-   1) .
+
+   Der Raum Vk V heißt symmetrisches Produkt der Ordnung k über V.
+6. Es sei (e i , ... , en ) eine Basis des Standardraumes K" . Mit K[ti , .. . , tnl (k) bezeich-
+nen wir den Vektorraum der homogenen Polynome vom Grad k in den Unbestimmten
+t 1 , ... , tn (vgl. Aufgabe 9 zu 1.3). Zeigen Sie, dass durch die Zuordnung
+                  Vk K" ~ K[ti, . .. , tn](k) ,
+                                        e;, V . . . V e;, r+ t; 1 • ••• • t;, ,
+ein Isomorphismus von K- Vektorräumen definiert wird .
+7. V sei ein endlichdimensionaler K- Vektorraum und a = (a1 /\ .. . 1\ ak) E 1\k V sowie
+ß = (ßi 1\ .. · 1\ ßtl E /\ 1 V·
+a) Zeigen Sie, dass eine bilineare Abbildung
+                                   J.l:   1\k V X f\ 1 V~ 1\k+/ V
+    mit
+                              (a , ß) f-+ CXJ 1\ . .. 1\ O!k 1\ ßi 1\ · · · 1\ ßt
+   existiert. Das Element a 1\ ß := J.L(a , ß) heißt äußeres Produkt von a und ß.
+b) Esgilt
+
+
+
+8. Es sei V ein endlichdimensionaler K- Vektorraum mit dim V = n.
+a) Zeigen Sie, dass die bilinearen Abbildungen, die durch die folgenden Zuordnungen
+   definiert werden, nicht ausgeartet sind (vgl. 6.2.1).
+   i) 1\k V x 1\"- k V~ /\"V~ K , (a , ß) r+ a 1\ ß .
+      Die Isomorphie von 1\" V und K ergibt sich dabei aus Theorem 6.4.2.
+    ii) Als Verallgemeinerung des Beispiels aus 6.2.1
+              1\k V* x 1\k V~ K ,             (cp 1 A . . . I\ Cf?ko V I I\ . .. /\ Vk) r+ detcp(v) ,
+          wobei
+                                                   CJ?I (vi)    .. ·
+                                  cp(v) = (            :
+                                                   CJ?k ( vi)
+
+b) Folgern Sie aus Teil a), dass es kanonische Isomorphismen
+
+    i) 1\k   v• ~ (1\k v)* und
+    ii) 1\k V~ 1\n- k V *
+
+   gibt.
+6.4 Multilineare Algebra                                                     371
+
+
+9. V und W seien K- Vektorräume. Zeigen Sie, dass die Menge
+                 Altk(V; W) := ~~: Vk ~ W: ~ist alternierend}
+zusammen mit der Addition von Abbildungen und der üblichen Multiplikation mit Ska-
+laren ein K- Vektorraum ist, und dass die kanonische Abbildung
+                   Altk(V; W) ~ Hom(;\k V, W),       ~ 1-+ ~1\ ,
+ein Vektorraumisomorphismus ist. Insbesondere erhält man für W = K einen kanoni-
+schen Isomorphismus
+                             AI~(V; K) ~ ;\k V*.
+Literaturverzeichnis
