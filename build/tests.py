@@ -222,6 +222,17 @@ Basis: linear unabhängig und ein Erzeugendensystem, also $\langle v_i\mid i\in 
 ]
 
 
+# Zusätzliche Aufgaben aus den Büchern (Formulierung in eigenen Worten, siehe books.py)
+import books as _BK
+_EXTRA = {'ua': ['f-2.1-2'], 'basis': ['b-1.5-1'], 'dim': ['f-1.5-6'], 'rang': ['b-1.5-8'], 'summe': ['b-1.6-1']}
+_EXB = {e['id']: e for e in _BK.EX}
+for _t in TESTS:
+    for _x in _t['topics']:
+        for _eid in _EXTRA.get(_x['id'], []):
+            _e = _EXB[_eid]
+            _x['tasks'].append({'kind': _e['kind'], 'title': _e['title'], 'statement': _e['statement'], 'solution': _e['solution']})
+
+
 def build(tex2html, add_xrefs):
     def h(s, c):
         return add_xrefs(tex2html(s), c)

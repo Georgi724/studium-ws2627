@@ -510,6 +510,34 @@ und geben Sie ein Beispiel an, in dem „$<$“ gilt.''',
     'hint': r'''Für $k\ge n$ gilt $a_k+b_k\le\sup_{j\ge n}a_j+\sup_{j\ge n}b_j$. Dann Supremum über $k\ge n$ und $n\to\infty$. Beispiel: zwei Folgen, die sich gegenseitig ausgleichen.''',
     'solution': r'''Setze $A_n := \sup_{k\ge n}a_k$, $B_n := \sup_{k\ge n}b_k$, $S_n := \sup_{k\ge n}(a_k+b_k)$. Für $k\ge n$ ist $a_k+b_k\le A_n+B_n$, also $S_n\le A_n+B_n$. Alle drei Folgen sind monoton fallend und beschränkt, also konvergent, mit Grenzwerten $\limsup(a_n+b_n)$, $\limsup a_n$, $\limsup b_n$ (Def.~3.18). Grenzübergang (Ungleichungen bleiben erhalten) liefert die Behauptung.\\
 Beispiel: $a_n = (-1)^n$, $b_n = (-1)^{n+1}$. Dann $a_n+b_n = 0$, also $\limsup(a_n+b_n) = 0<1+1 = 2$.'''},
+   {'level': 1, 'title': r'''Komplexe Folge''',
+    'statement': r'''Untersuchen Sie die komplexe Folge $z_n = \dfrac{n+i}{n}+\dfrac{i^n}{n^2}$ auf Konvergenz und bestimmen Sie gegebenenfalls den Grenzwert.''',
+    'hint': r'''Eine komplexe Folge konvergiert genau dann, wenn Real- und Imaginärteil konvergieren (Satz~4.4). Oder direkt mit $|i^n| = 1$.''',
+    'solution': r'''$z_n = 1+\frac in+\frac{i^n}{n^2}$. Es gilt $\bigl|\frac in\bigr| = \frac1n\to0$ und $\bigl|\frac{i^n}{n^2}\bigr| = \frac1{n^2}\to0$. Also $|z_n-1|\le\frac1n+\frac1{n^2}\to0$ und $z_n\to1$.'''},
+   {'level': 2, 'title': r'''Unbestimmte Produkte''',
+    'statement': r'''Geben Sie Folgen $(a_n)$, $(b_n)$ mit $a_n\to+\infty$ und $b_n\to0$ an, so dass
+\begin{enumerate}[label=(\alph*)]
+\item $a_nb_n\to+\infty$,
+\item $a_nb_n\to c$ für ein vorgegebenes $c\in\R$,
+\item $(a_nb_n)$ beschränkt, aber nicht konvergent ist.
+\end{enumerate}
+Was sagt das über „$\infty\cdot0$“ in $\overline\R$?''',
+    'hint': r'''Nimm $a_n = n$ und wähle $b_n$ passend: $\frac1{\sqrt n}$, $\frac cn$, $\frac{(-1)^n}n$.''',
+    'solution': r'''(a) $a_n = n$, $b_n = \frac1{\sqrt n}$: $a_nb_n = \sqrt n\to\infty$. (b) $a_n = n$, $b_n = \frac cn$: $a_nb_n = c$. (c) $a_n = n$, $b_n = \frac{(-1)^n}n$: $a_nb_n = (-1)^n$.\\
+Also lässt sich „$\infty\cdot0$“ nicht sinnvoll definieren. Deshalb fehlt dieser Fall in den Rechenregeln von Satz~3.11.'''},
+   {'level': 3, 'title': r'''Cauchy über kleine Schritte''',
+    'statement': r'''Sei $(x_n)$ eine reelle Folge mit $|x_n-x_{n+1}|\le2^{-n}$ für alle $n\in\N$. Zeigen Sie, dass $(x_n)$ eine Cauchyfolge ist (Def.~3.22), also konvergiert (Satz~3.25).''',
+    'hint': r'''Für $m>n$ die Differenz $x_n-x_m$ als Summe von Einzelschritten schreiben (Teleskopsumme) und mit der geometrischen Summe abschätzen.''',
+    'solution': r'''Für $m>n$ gilt mit der Dreiecksungleichung
+\[ |x_n-x_m|\le\sum_{k=n}^{m-1}|x_k-x_{k+1}|\le\sum_{k=n}^{m-1}2^{-k}<2^{-n}\sum_{j=0}^\infty2^{-j} = 2^{1-n}. \]
+Zu $\varepsilon>0$ wähle $N$ mit $2^{1-N}<\varepsilon$. Dann ist $|x_n-x_m|<\varepsilon$ für alle $m>n\ge N$.\\
+\emph{Merke:} Kleine Abstände \emph{benachbarter} Glieder reichen allein nicht ($\sqrt n$ hat Abstände $\to0$). Hier sind die Abstände aber summierbar.'''},
+   {'level': 4, 'title': r'''Monotone Teilfolge (Abgabe-Niveau)''',
+    'statement': r'''Zeigen Sie: Jede reelle Folge besitzt eine monotone (wachsende oder fallende) Teilfolge. Folgern Sie daraus mit Kor.~3.14 erneut den Satz von Bolzano-Weierstraß (Satz~3.21).''',
+    'hint': r'''Nenne $n$ eine „Gipfelstelle“, wenn $a_n\ge a_m$ für alle $m>n$. Unterscheide: unendlich viele Gipfelstellen oder nur endlich viele.''',
+    'solution': r'''\emph{Unendlich viele Gipfelstellen} $n_1<n_2<\dots$: Dann $a_{n_1}\ge a_{n_2}\ge\dots$, eine fallende Teilfolge.\\
+\emph{Endlich viele:} Ab einem $N$ ist keine Stelle mehr Gipfel. Zu $n_1 = N$ gibt es also $n_2>n_1$ mit $a_{n_2}>a_{n_1}$, dazu $n_3>n_2$ mit $a_{n_3}>a_{n_2}$, und so weiter. Das ist eine (streng) wachsende Teilfolge.\\
+\emph{Bolzano-Weierstraß:} Ist $(a_n)$ beschränkt, so auch die monotone Teilfolge. Nach Kor.~3.14 konvergiert sie.'''},
   ]},
 
  {'id': 'lag-basis', 'course': 'lag', 'week': 6, 'title': r'''Basen und Dimension''',
@@ -635,6 +663,34 @@ Also: $\varphi_t$ surjektiv $\iff t\neq-1$.'''},
     'statement': r'''Es seien $U,W\subseteq\R^4$ Unterräume mit $\dim U = 3$ und $\dim W = 2$. Zeigen Sie, dass $U\cap W\neq0$ gilt. Welche Werte kann $\dim(U\cap W)$ annehmen?''',
     'hint': r'''Prop.~3.70 und $\dim(U+W)\le4$.''',
     'solution': r'''Nach Prop.~3.70 gilt $\dim(U\cap W) = 3+2-\dim(U+W)\ge5-4 = 1$, also $U\cap W\neq0$. Außerdem $\dim(U\cap W)\le\dim W = 2$. Beide Werte kommen vor: $U = \langle e_1,e_2,e_3\rangle$, $W = \langle e_3,e_4\rangle$ liefert $1$; $W = \langle e_1,e_2\rangle\subseteq U$ liefert $2$.'''},
+   {'level': 1, 'title': r'''Äquivalenzrelation oder nicht?''',
+    'statement': r'''Ist $\sim$ eine Äquivalenzrelation? Geben Sie gegebenenfalls die Klassen an.
+\begin{enumerate}[label=\alph*)]
+\item auf $\R$: $a\sim b\iff|a| = |b|$,
+\item auf $\R$: $a\sim b\iff|a-b|<1$,
+\item auf $\R^2$: $v\sim w\iff v-w\in\R\cdot(1,1)^T$.
+\end{enumerate}''',
+    'hint': r'''Bei b) Transitivität mit drei konkreten Zahlen testen. c) ist der Fall $V/U$ aus Lemma~3.74.''',
+    'solution': r'''a) Ja, Klassen $\{a,-a\}$. b) Nein: $0\sim0{,}6$ und $0{,}6\sim1{,}2$, aber $0\not\sim1{,}2$. c) Ja (Lemma~3.74), die Klassen sind die Geraden $v+\R(1,1)^T$, also die Parallelen zur Winkelhalbierenden.'''},
+   {'level': 2, 'title': r'''Wann ist $a+U$ ein Unterraum?''',
+    'statement': r'''Sei $U\subseteq V$ ein Unterraum und $a\in V$. Für welche $a$ ist der affine Unterraum $a+U$ selbst ein Unterraum von $V$?''',
+    'hint': r'''Ein Unterraum enthält $0$. Wann liegt $0$ in $a+U$?''',
+    'solution': r'''Genau für $a\in U$. Ist $a\in U$, so ist $a+U = U$. Ist umgekehrt $a+U$ ein Unterraum, so ist $0 = a+u$ für ein $u\in U$, also $a = -u\in U$. In $V/U$ heißt das: $\overline a = \overline0$.'''},
+   {'level': 3, 'title': r'''Dimension von $\Hom_K(V,W)$''',
+    'statement': r'''Seien $\dim V = n$ und $\dim W = m$. Bestimmen Sie $\dim\Hom_K(V,W)$.''',
+    'hint': r'''Kor.~3.37: Eine lineare Abbildung ist durch die Bilder einer Basis festgelegt, und diese sind frei wählbar.''',
+    'solution': r'''Zu einer Basis $v_1,\dots,v_n$ ist $\Hom_K(V,W)\to W^n$, $\varphi\mapsto(\varphi(v_1),\dots,\varphi(v_n))$, linear und nach Kor.~3.37 bijektiv. Also $\Hom_K(V,W)\cong W^n$ und $\dim\Hom_K(V,W) = nm$.'''},
+   {'level': 4, 'title': r'''Projektionen: $f\circ f = f$ (Abgabe-Niveau)''',
+    'statement': r'''Sei $f\colon V\to V$ linear mit $f\circ f = f$. Zeigen Sie, dass $\Kern f$ ein Komplement von $\Bild f$ ist.''',
+    'hint': r'''Zerlege jedes $v$ als $v = (v-f(v))+f(v)$.''',
+    'solution': r'''\emph{Summe:} $v = (v-f(v))+f(v)$ mit $f(v-f(v)) = f(v)-f(f(v)) = 0$, also $v-f(v)\in\Kern f$, und $f(v)\in\Bild f$.\\
+\emph{Schnitt:} Ist $w\in\Kern f\cap\Bild f$, so $w = f(u)$ und $0 = f(w) = f(f(u)) = f(u) = w$.\\
+Nach Def.~3.71 (konkret: $U\cap W = 0$, $U+W = V$) ist $\Kern f$ ein Komplement von $\Bild f$.'''},
+   {'level': 4, 'title': r'''Erster Isomorphiesatz (Abgabe-Niveau)''',
+    'statement': r'''Seien $U,U'\subseteq V$ Unterräume. Zeigen Sie, dass $U\to(U+U')/U'$, $u\mapsto\overline u$, einen Isomorphismus $U/(U\cap U')\cong(U+U')/U'$ induziert. Leiten Sie daraus für endlich-dimensionales $V$ die Dimensionsformel (Prop.~3.70) erneut her.''',
+    'hint': r'''Homomorphiesatz (Satz~3.79): Es fehlen nur Kern und Surjektivität.''',
+    'solution': r'''Die Abbildung ist linear (Inklusion, dann Projektion). \emph{Kern:} $\overline u = 0\iff u\in U'$, also Kern $= U\cap U'$. \emph{Surjektiv:} $\overline{u+u'} = \overline u$, da $u'\in U'$. Satz~3.79 liefert den Isomorphismus.\\
+Mit Bem.~3.76: $\dim U-\dim(U\cap U') = \dim(U+U')-\dim U'$, das ist Prop.~3.70.'''},
   ]},
 ]
 

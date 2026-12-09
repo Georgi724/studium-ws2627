@@ -18,9 +18,11 @@ import re
 # → am Ende „So gehst du bei Aufgaben vor“ (falls passend) und \section*{Das Wichtigste in fünf Sätzen}.
 # Nichts verraten, was eine Präsenz-/Abgabeaufgabe eines Blattes löst.
 
-# BÜCHER – bei neuen Abschnitten auch build/books.py ergänzen: READ (Buchkapitel + Seite) und 3–6 passende
-# Buchaufgaben (EX, Aufgabentext in eigenen Worten, eigene Tipps/Lösungen). Rohtexte: build/books/*.txt.
-# Bei neuen Übungsblättern prüfen, ob Aufgaben aus Bosch/Fischer/Jänich stammen → OVERLAP eintragen.
+# BÜCHER – nur interne Quelle (build/books.py, Rohtexte build/books/*.txt: Bosch, Fischer, Jänich, Forster/Wessoly).
+# KEINE Buch-Verweise im Skript, KEINE eigenen Buch-Bereiche auf der Website. Beim Erstellen der Lernpfade
+# (uebung.py LADDERS, tests.py) neben/statt eigenen Aufgaben passende Buchaufgaben übernehmen – in eigenen Worten,
+# ohne Quellenangabe, eigene Lösungen. Ziel: Wer die Leiter durcharbeitet, geht den GESAMTEN Stoff der Woche durch.
+# Nachbereiten-Texte dürfen sich an Büchern orientieren. Aufgaben, die laufenden Abgaben ähneln → OVERLAP, nicht nutzen.
 
 # (Kapitel-Nr, Kapitel-Titel, [(Abschnitt-Nr, Titel, Regeln)])
 # Regeln: ('h', 'text')  -> Überschrift enthält text

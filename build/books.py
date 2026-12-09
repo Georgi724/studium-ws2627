@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
-"""Literatur aus den offiziellen Empfehlungen, verknüpft mit dem Skript.
+"""Literatur aus den offiziellen Empfehlungen – NUR als Quelle für Lernpfad-Aufgaben und Nachbereiten-Texte.
+Auf der Website gibt es KEINE eigenen Buch-Bereiche/Verweise: Buchaufgaben werden ganz normal in die
+Übungsleitern (uebung.py) bzw. Testvorbereitung (tests.py) übernommen, in eigenen Worten, mit eigenen Lösungen.
 
 REGELN (auch für die geplante Aufgabe):
 * READ: zu jedem Skript-Abschnitt die passenden Buchkapitel mit Seitenzahl (Buchseite, nicht PDF-Seite).
@@ -16,6 +18,7 @@ REGELN (auch für die geplante Aufgabe):
 BOOKS = {
     'bosch':   {'short': 'Bosch',   'title': 'S. Bosch: Lineare Algebra (5. Aufl., Springer 2014)', 'url': 'https://link.springer.com/book/10.1007/978-3-642-55260-1'},
     'fischer': {'short': 'Fischer', 'title': 'G. Fischer: Lineare Algebra (18. Aufl., Springer Spektrum 2014)', 'url': 'https://link.springer.com/book/10.1007/978-3-658-03945-5'},
+    'forster': {'short': 'Forster/Wessoly', 'title': 'O. Forster, R. Wessoly: Übungsbuch zur Analysis 1 (7. Aufl., Springer Spektrum 2017)', 'url': 'https://link.springer.com/book/10.1007/978-3-658-17213-8'},
     'jaenich': {'short': 'Jänich',  'title': 'K. Jänich: Lineare Algebra (11. Aufl., Springer 2008)', 'url': 'https://link.springer.com/book/10.1007/978-3-540-75502-9'},
 }
 
@@ -229,6 +232,9 @@ OVERLAP = [
  {'src': ('fischer', '1.5', 'Aufgabe 10', 99), 'sheet': 'lag-a6', 'task': 'A.21'},
  {'src': ('bosch', '2.1', 'Aufgabe 2 (AT 303)', 64), 'sheet': 'lag-a7', 'task': 'A.25'},
  {'src': ('fischer', '1.5', 'Aufgabe 7', 98), 'sheet': 'lag-a7', 'task': 'A.28 b'},
+ {'src': ('forster', '§4', 'Aufgabe 4 A* (mit Lösung S. 81ff)', 12), 'sheet': 'ana-b7', 'task': 'H5'},
+ {'src': ('forster', '§4', 'Aufgabe 4 B (Variante)', 12), 'sheet': 'ana-b7', 'task': 'H5'},
+ {'src': ('forster', '§5', 'Aufgabe 5 H', 16), 'sheet': 'ana-b7', 'task': 'P1'},
 ]
 
 
