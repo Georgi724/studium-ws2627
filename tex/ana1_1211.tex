@@ -1,0 +1,175 @@
+\input{preamble}
+\setheader{Analysis 1 · WS 26/27}{Woche 8 · Freitag, 11.12.2026}
+\begin{document}
+\skripttitel{Analysis 1}{Woche 8, Freitag}{11.12.2026}{Komplexe Folgen: Beweis von Satz 4.4 · $\C$ ist vollständig (Korollar 4.5) · Bolzano-Weierstraß komplex (Satz 4.6) · Kapitel 5: Reihen · Partialsummen · geometrische, Teleskop- und harmonische Reihe · Satz 5.1, 5.2 · 5.2 Konvergenzkriterien: Cauchykriterium (Satz 5.3)}
+\quelle{7 Tafelfotos.}
+
+\subsection*{Komplexe Folgen (Fortsetzung von Kapitel 4)}
+
+\begin{satz}{4.4}{}
+\begin{enumerate}[label=(\arabic*)]
+  \item Eine komplexe Folge $(z_n)_{n\in\N}$ konvergiert genau dann, wenn die Folgen $(\Real z_n)_{n\in\N}$ und $(\Imag z_n)_{n\in\N}$ konvergieren. In diesem Fall gilt
+  \[ \Real\lim_{n\to\infty}z_n = \lim_{n\to\infty}\Real z_n\quad\text{und}\quad\Imag\lim_{n\to\infty}z_n = \lim_{n\to\infty}\Imag z_n . \]
+  \item Eine komplexe Folge $(z_n)$ ist eine Cauchyfolge genau dann, wenn $(\Real z_n)$ und $(\Imag z_n)$ Cauchyfolgen sind.
+\end{enumerate}
+\end{satz}
+\begin{beweis}
+(1) Nach Satz~4.2\,(8) gilt
+\[
+\max\bigl\{|\Real(z-z_n)|,\,|\Imag(z-z_n)|\bigr\}\le|z-z_n|\le|\Real(z-z_n)|+|\Imag(z-z_n)| .
+\]
+Es gelte $|z-z_n|\xrightarrow[n\to\infty]{}0$ $\Rightarrow$ $\Real(z-z_n)\xrightarrow[n\to\infty]{}0$ und $\Imag(z-z_n)\xrightarrow[n\to\infty]{}0$\\
+$\iff$ $\Real z_n\to\Real z$ und $\Imag z_n\to\Imag z$.
+
+Umgekehrt, es gelte $\Real z_n\to a$ und $\Imag z_n\to b$, $a,b\in\R$. Setze $z = a+ib$ $\Rightarrow$ $\Real(z-z_n) = \Real z-\Real z_n = a-\Real z_n\to0$ und $\Imag(z-z_n) = \Imag z-\Imag z_n = b-\Imag z_n\to0$ $\Rightarrow$ $|z-z_n|\to0$.
+\end{beweis}
+\luecke{Ein Beweis von (2) steht nicht auf den Fotos.}
+\begin{ergaenzung}
+\textbf{(2) geht genauso (eigene Skizze):} Man wendet Satz~4.2\,(8) auf $z_n-z_m$ statt auf $z-z_n$ an:
+\[
+\max\bigl\{|\Real z_n-\Real z_m|,\,|\Imag z_n-\Imag z_m|\bigr\}\le|z_n-z_m|\le|\Real z_n-\Real z_m|+|\Imag z_n-\Imag z_m| .
+\]
+Links: Ist $(z_n)$ Cauchy, so auch Real- und Imaginärteil. Rechts: Sind beide Teile ab einem $N$ kleiner als $\frac\varepsilon2$, ist $|z_n-z_m|<\varepsilon$.\\
+\textbf{Zum Beweis von (1):} Die linke Ungleichung liefert „$\Rightarrow$“, die rechte „$\Leftarrow$“. In der Rückrichtung muss man den Grenzwert $z$ erst \emph{bauen}, nämlich aus den beiden reellen Grenzwerten $a$ und $b$.
+\end{ergaenzung}
+
+\begin{korollar}{4.5}{$\C$ ist vollständig}
+Jede komplexe Cauchyfolge ist konvergent.
+\end{korollar}
+\begin{beweis}
+Es sei $(z_n)$ eine komplexe Cauchyfolge $\overset{\text{4.4\,(2)}}{\Longrightarrow}$ $(\Real z_n)$ und $(\Imag z_n)$ sind Cauchyfolgen in $\R$ $\overset{\text{3.25}}{\Longrightarrow}$ $(\Real z_n)$ und $(\Imag z_n)$ sind konvergent $\overset{\text{4.4\,(1)}}{\Longrightarrow}$ $(z_n) = (\Real z_n+i\Imag z_n)$ ist konvergent.
+\end{beweis}
+\begin{ergaenzung}
+An der Tafel stehen nur Pfeile ohne Satznummern. Die Verweise über den Pfeilen sind von mir ergänzt.
+\end{ergaenzung}
+
+\begin{satz}{4.6}{Bolzano-Weierstraß, komplexe Fassung}
+Jede beschränkte Folge komplexer Zahlen (d.\,h.\ $|z_n|\le C$ $\forall n$) besitzt einen Häufungswert und damit eine konvergente Teilfolge.
+\end{satz}
+\begin{beweis}
+Sei $(z_n)$, $z_n\in\C$, eine beschränkte Folge $\Rightarrow$ $(\Real z_n)$ und $(\Imag z_n)$ sind beschränkt wegen
+\[
+\max\bigl\{|\Real z_n|,\,|\Imag z_n|\bigr\}\le|z_n|
+\ \overset{\text{Satz 3.20}}{\Longrightarrow}\ \text{Es gibt eine konvergente Teilfolge }(\Real z_{n_k})_k .
+\]
+Wir betrachten die Teilfolge $(\Imag z_{n_k})_k$, sie ist beschränkt $\overset{\text{Satz 3.20}}{\Longrightarrow}$ es gibt eine konvergente Teilfolge $(\Imag z_{n_{k_\ell}})_\ell$ $\Rightarrow$ die Folgen $(\Real z_{n_{k_\ell}})_\ell$ und $(\Imag z_{n_{k_\ell}})_\ell$ sind konvergent $\Rightarrow$ $(z_{n_{k_\ell}})_\ell$ ist konvergent in $\C$.
+\end{beweis}
+\begin{ergaenzung}
+\textbf{Zur Nummerierung:} Im Skript vom 08.12.\ (aus dem Kurzskript) hieß dieser Satz 4.5. An der Tafel ist er Satz~4.6, und 4.5 ist das Korollar „$\C$ ist vollständig“.\\
+\textbf{Verweis „Satz 3.20“:} So steht es an der Tafel. Gemeint ist der Satz von Bolzano-Weierstraß, der in unserem Skript Satz~3.21 ist (3.20 ist das Korollar über $\limsup$/$\liminf$).\\
+\textbf{Warum ist $(\Real z_{n_{k_\ell}})_\ell$ noch konvergent?} Sie ist eine Teilfolge der konvergenten Folge $(\Real z_{n_k})_k$, und Teilfolgen konvergenter Folgen konvergieren gegen denselben Grenzwert. Dann liefert Satz~4.4\,(1) die Konvergenz von $(z_{n_{k_\ell}})_\ell$.
+\end{ergaenzung}
+
+\section*{Kapitel 5 \quad Reihen}
+\subsection*{5.1 \quad Reihen}
+
+\begin{definition}{}{Reihe}
+Sei $(a_n)_n$ eine Folge in $\C$. Wir bezeichnen
+\[
+S_n := \sum_{j=0}^n a_j
+\]
+als \textbf{Partialsummen}. Die Folge $(S_n)$ heißt \textbf{(unendliche) Reihe} und wird mit $\sum\limits_{j=0}^\infty a_j$ bezeichnet. Konvergiert die Folge $(S_n)$ gegen $S\in\C$, so heißt die Reihe \textbf{konvergent}. Man schreibt $\sum\limits_{j=0}^\infty a_j = S$. Nicht konvergente Reihen heißen \textbf{divergent}.
+\end{definition}
+\begin{ergaenzung}
+\textbf{Doppelte Bedeutung:} Das Symbol $\sum_{j=0}^\infty a_j$ steht für zwei Dinge: für die Folge der Partialsummen $(S_n)$ und, falls sie konvergiert, für ihren Grenzwert $S$. Eine Reihe ist also nichts Neues, sondern eine spezielle Folge. Alle Sätze über Folgen (Kapitel~3 und 4) gelten für $(S_n)$.
+\end{ergaenzung}
+
+\begin{beispiel}{}{}
+\begin{enumerate}[label=(\arabic*)]
+  \item \textbf{Geometrische Reihe.} Sei $q\in\C$ mit $|q|<1$ beliebig, $a_n = q^n$
+  \[
+  \Rightarrow\ S_n = \sum_{j=0}^n q^j = \frac{1-q^{n+1}}{1-q} .
+  \]
+  $\lim\limits_{n\to\infty}q^{n+1} = 0$, denn $|q^{n+1}-0| = |q^{n+1}| = |q|^{n+1}\xrightarrow[n\to\infty]{}0$
+  \[
+  \Rightarrow\ \lim_{n\to\infty}S_n = \frac1{1-q} .
+  \]
+  \item $\displaystyle\sum_{n=1}^\infty\frac1{n(n+1)} = 1$.
+
+  \emph{Bew.} $\dfrac1{n(n+1)} = \dfrac1n-\dfrac1{n+1}$
+  \[
+  \Rightarrow\ S_n = \sum_{k=1}^n\frac1{k(k+1)} = \sum_{k=1}^n\Bigl(\frac1k-\frac1{k+1}\Bigr) = \Bigl(1-\frac12\Bigr)+\Bigl(\frac12-\frac13\Bigr)+\Bigl(\frac13-\frac14\Bigr)+\dots+\Bigl(\frac1n-\frac1{n+1}\Bigr)
+  \]
+  \[
+  = 1-\frac1{n+1}\xrightarrow[n\to\infty]{}1 .
+  \]
+  \item \textbf{Harmonische Reihe:} $\sum\limits_{k=1}^\infty\frac1k$ ist divergent.
+
+  \emph{Bew.} Sei $n = 2^m$, $m\in\N$.
+  \[
+  S_n = \sum_{k=1}^{2^m}\frac1k = 1+\Bigl(\frac12\Bigr)+\Bigl(\frac13+\frac14\Bigr)+\underbrace{\Bigl(\frac15+\frac16+\frac17+\frac18\Bigr)}_{4\text{ Glieder}}
+  \]
+  \[
+  +\underbrace{\Bigl(\frac19+\frac1{10}+\frac1{11}+\dots+\frac1{16}\Bigr)}_{8\text{ Glieder}}+\dots+\underbrace{\Bigl(\frac1{2^{m-1}+1}+\dots+\frac1{2^m}\Bigr)}_{2^{m-1}\text{ Glieder}}
+  \]
+  \[
+  \ge 1+\frac12+\Bigl(\frac14+\frac14\Bigr)+\Bigl(\frac18+\frac18+\frac18+\frac18\Bigr)+\underbrace{\Bigl(\frac1{16}+\dots+\frac1{16}\Bigr)}_{8\text{ Glieder}}+\dots+\underbrace{\Bigl(\frac1{2^m}+\dots+\frac1{2^m}\Bigr)}_{2^{m-1}\text{ Glieder}}
+  \]
+  \[
+  = 1+\frac12+\frac12+\frac12+\dots+\frac12 = 1+\frac m2\xrightarrow[m\to\infty]{}\infty\ \Rightarrow\ S_{2^m}\xrightarrow[m\to\infty]{}\infty .
+  \]
+  $S_n = \sum\limits_{k=1}^n\frac1k$ ist monoton wachsend $\Rightarrow$ $(S_n)$ ist eigentlich oder uneigentlich konvergent $\Rightarrow$ $\lim\limits_{n\to\infty}S_n = +\infty$.
+  \item Seien $p_k$ Primzahlen, $\mathbb P = \{p_k\mid k\in\N\}$:
+  \[
+  \sum_{k=1}^\infty\frac1{p_k} = \infty
+  \]
+  „Buch der Beweise“
+\end{enumerate}
+\end{beispiel}
+\begin{ergaenzung}
+\textbf{Zu (1):} Die Formel für $S_n$ ist die geometrische Summenformel ($q\neq1$). Man prüft sie durch $(1-q)\sum_{j=0}^nq^j = 1-q^{n+1}$ (alle mittleren Terme heben sich weg).\\
+\textbf{Zu (2) – Teleskopsumme:} Nach der Partialbruchzerlegung hebt sich jeder Term $-\frac1{k+1}$ mit dem $+\frac1{k+1}$ der nächsten Klammer weg. Übrig bleiben nur der erste und der letzte Term.\\
+\textbf{Zu (3):} In der Klammer $\bigl(\frac1{2^{j-1}+1}+\dots+\frac1{2^j}\bigr)$ stehen $2^{j-1}$ Glieder, jedes ist $\ge\frac1{2^j}$. Also ist jede Klammer $\ge2^{j-1}\cdot\frac1{2^j} = \frac12$. Es gibt $m$ solche Klammern ($j = 1,\dots,m$), daher $S_{2^m}\ge1+\frac m2$. Die Teilfolge $(S_{2^m})$ ist unbeschränkt. Für den letzten Schritt braucht man die Monotonie: Eine monotone Folge mit einer unbeschränkten Teilfolge ist selbst unbeschränkt und strebt daher gegen $+\infty$.\\
+\textbf{Zu (4):} Hier wurde nur das Ergebnis genannt, mit Verweis auf das Buch „Das BUCH der Beweise“ (Aigner/Ziegler), das mehrere Beweise dafür enthält. Bemerkenswert: Obwohl es „viel weniger“ Primzahlen als natürliche Zahlen gibt, divergiert auch diese Reihe.
+\end{ergaenzung}
+
+\begin{satz}{5.1}{}
+Konvergiert die Reihe $\sum\limits_{n=1}^\infty a_n$, so ist $(a_n)$ eine Nullfolge.
+\end{satz}
+\begin{beweis}
+Es gelte $S_n = \sum\limits_{k=1}^na_k\xrightarrow[n\to\infty]{}S$ $\Rightarrow$ $\lim\limits_{n\to\infty}S_{n+1} = S$
+\[
+\Rightarrow\ \lim_{n\to\infty}a_n = \lim_{n\to\infty}(S_{n+1}-S_n) = S-S = 0 .
+\]
+\end{beweis}
+\begin{ergaenzung}
+\textbf{Genau genommen} ist $S_{n+1}-S_n = a_{n+1}$. Das ändert nichts, denn $(a_{n+1})_n$ und $(a_n)_n$ haben dasselbe Grenzverhalten.\\
+\textbf{Achtung, die Umkehrung ist falsch:} Bei der harmonischen Reihe (Beispiel~(3)) ist $\frac1k\to0$, trotzdem divergiert die Reihe. Satz~5.1 ist also nur ein \emph{notwendiges} Kriterium. Man benutzt ihn in der Form: \emph{Ist $(a_n)$ keine Nullfolge, so divergiert $\sum a_n$.}
+\end{ergaenzung}
+
+\begin{beispiel}{}{}
+Die geometrische Reihe $\sum\limits_{k=0}^\infty q^k$ mit $q\in\C$, $|q|\ge1$, ist divergent, denn $(|q|^n)_n$ ist keine Nullfolge.
+\end{beispiel}
+
+\begin{satz}{5.2}{}
+Sind $\sum\limits_{n=0}^\infty a_n$ und $\sum b_n$ konvergente Reihen und $\lambda\in\C$, so sind $\sum(a_n+b_n)$ und $\sum(\lambda a_n)$ konvergent. Es gilt $\sum(a_n+b_n) = \sum a_n+\sum b_n$ und $\sum(\lambda a_n) = \lambda\sum a_n$.
+\end{satz}
+\begin{beweis}
+$S_n = \sum\limits_{k=0}^na_k$ und $\sigma_n = \sum\limits_{k=0}^nb_k$, $S_n\to S$ und $\sigma_n\to\sigma$
+\[
+\sum_{k=0}^n(a_k+b_k) = S_n+\sigma_n\xrightarrow[n\to\infty]{}S+\sigma .
+\]
+\end{beweis}
+\begin{ergaenzung}
+An der Tafel wurde nur die Summe gezeigt. Für $\lambda a_n$ geht es genauso: $\sum_{k=0}^n\lambda a_k = \lambda S_n\to\lambda S$ (Rechenregeln für Grenzwerte, Satz~3.11, die nach Satz~4.4 auch für komplexe Folgen gelten).\\
+\textbf{Vorsicht:} Für Produkte gilt nichts Entsprechendes: $\sum a_nb_n$ ist im Allgemeinen \emph{nicht} $\bigl(\sum a_n\bigr)\bigl(\sum b_n\bigr)$. Wie man Reihen multipliziert, kommt später (Abschnitt~5.6, Cauchyprodukt).
+\end{ergaenzung}
+
+\subsection*{5.2 \quad Konvergenzkriterien}
+
+\begin{satz}{5.3}{Cauchykriterium}
+Eine Reihe $\sum\limits_{n=0}^\infty a_n$ konvergiert genau dann, wenn es zu jedem $\varepsilon>0$ ein $n_0\in\N$ gibt derart, dass für alle $m\ge n\ge n_0$ gilt
+\[
+\Bigl|\sum_{k=n}^ma_k\Bigr|<\varepsilon .
+\]
+\end{satz}
+\begin{beweis}
+Die Folge der Partialsummen $S_n = \sum\limits_{k=0}^na_k$ ist genau dann konvergent, wenn $(S_n)$ eine Cauchyfolge ist. Aus $S_m-S_n = \sum\limits_{k=n}^ma_k$ folgt die Behauptung.
+\end{beweis}
+\begin{ergaenzung}
+\textbf{Indexverschiebung:} Für $m>n$ ist genau genommen $S_m-S_n = \sum_{k=n+1}^ma_k$, und $\sum_{k=n}^ma_k = S_m-S_{n-1}$. Das ändert die Aussage nicht: Ist $|S_m-S_{n'}|<\varepsilon$ für alle $m,n'\ge N$, so gilt mit $n' = n-1$ die Bedingung aus Satz~5.3 für alle $m\ge n\ge N+1$. Umgekehrt folgt aus der Bedingung für $n = n'+1$ die Cauchy-Bedingung für $(S_n)$.\\
+\textbf{Wo steckt die Vollständigkeit?} „Konvergent $\iff$ Cauchy“ gilt, weil $\C$ vollständig ist (Korollar~4.5 bzw.\ Satz~3.25 für $\R$).\\
+\textbf{Bedeutung:} Man kann über Konvergenz entscheiden, ohne den Wert der Reihe zu kennen. Man muss nur zeigen, dass beliebig lange „Endstücke“ $a_n+\dots+a_m$ weit hinten beliebig klein sind. Mit $m = n$ erhält man $|a_n|<\varepsilon$, also wieder Satz~5.1.
+\end{ergaenzung}
+
+\end{document}

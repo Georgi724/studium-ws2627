@@ -531,8 +531,8 @@ Was sagt das über „$\infty\cdot0$“ in $\overline\R$?''',
     'solution': r'''(a) $a_n = n$, $b_n = \frac1{\sqrt n}$: $a_nb_n = \sqrt n\to\infty$. (b) $a_n = n$, $b_n = \frac cn$: $a_nb_n = c$. (c) $a_n = n$, $b_n = \frac{(-1)^n}n$: $a_nb_n = (-1)^n$.\\
 Also lässt sich „$\infty\cdot0$“ nicht sinnvoll definieren. Deshalb fehlt dieser Fall in den Rechenregeln von Satz~3.11.'''},
   ]},
- {'id': 'ana-cauchy', 'course': 'ana', 'week': 9, 'title': r'''Bolzano-Weierstraß, Cauchyfolgen, komplexe Folgen''',
-  'intro': r'''Werkzeuge: Satz~3.21 (Bolzano-Weierstraß), Def.~3.22, Satz~3.23, Satz~3.25, Satz~4.4. \emph{Faustregel:} Um Konvergenz ohne bekannten Grenzwert zu zeigen, zeige die Cauchy-Bedingung.''',
+ {'id': 'ana-cauchy', 'course': 'ana', 'week': 9, 'title': r'''Bolzano-Weierstraß, Cauchyfolgen, komplexe Folgen, erste Reihen''',
+  'intro': r'''Werkzeuge: Satz~3.21 (Bolzano-Weierstraß), Def.~3.22, Satz~3.23, Satz~3.25, Satz~4.4, Kor.~4.5, Satz~4.6, Reihen: Satz~5.1, Satz~5.2, Satz~5.3. \emph{Faustregel:} Um Konvergenz ohne bekannten Grenzwert zu zeigen, zeige die Cauchy-Bedingung.''',
   'tasks': [
    {'level': 1, 'title': r'''Komplexe Folge''',
     'statement': r'''Untersuchen Sie die komplexe Folge $z_n = \dfrac{n+i}{n}+\dfrac{i^n}{n^2}$ auf Konvergenz und bestimmen Sie gegebenenfalls den Grenzwert.''',
@@ -559,6 +559,34 @@ Zu $\varepsilon>0$ wähle $N$ mit $2^{1-N}<\varepsilon$. Dann ist $|x_n-x_m|<\va
     'solution': r'''\emph{Unendlich viele Gipfelstellen} $n_1<n_2<\dots$: Dann $a_{n_1}\ge a_{n_2}\ge\dots$, eine fallende Teilfolge.\\
 \emph{Endlich viele:} Ab einem $N$ ist keine Stelle mehr Gipfel. Zu $n_1 = N$ gibt es also $n_2>n_1$ mit $a_{n_2}>a_{n_1}$, dazu $n_3>n_2$ mit $a_{n_3}>a_{n_2}$, und so weiter. Das ist eine (streng) wachsende Teilfolge.\\
 \emph{Bolzano-Weierstraß:} Ist $(a_n)$ beschränkt, so auch die monotone Teilfolge. Nach Kor.~3.14 konvergiert sie.'''},
+   {'level': 1, 'title': r'''Reihen: notwendiges Kriterium''',
+    'statement': r'''Zeigen Sie, dass die Reihen
+\begin{enumerate}[label=(\alph*)]
+\item $\displaystyle\sum_{n=1}^\infty\frac n{2n+1}$
+\item $\displaystyle\sum_{n=0}^\infty i^n$
+\end{enumerate}
+divergent sind.''',
+    'hint': r'''Satz~5.1: Konvergiert $\sum a_n$, so ist $(a_n)$ eine Nullfolge. Prüfe also, ob die Summanden gegen $0$ gehen.''',
+    'solution': r'''(a) $\frac n{2n+1} = \frac1{2+\frac1n}\to\frac12\neq0$. Die Summanden bilden keine Nullfolge, nach Satz~5.1 divergiert die Reihe.\\
+(b) $|i^n-0| = |i|^n = 1$ für alle $n$. Also ist $(i^n)$ keine Nullfolge (für $\varepsilon = 1$ liegt kein Glied in $U_1(0)$), und die Reihe divergiert nach Satz~5.1. Das ist der Fall $|q| = 1$ der geometrischen Reihe.'''},
+   {'level': 2, 'title': r'''Komplexe geometrische Reihe''',
+    'statement': r'''Man bestimme (mit Begründung) Real- und Imaginärteil von $\displaystyle\sum_{n=0}^\infty\Bigl(\frac i2\Bigr)^n$.''',
+    'hint': r'''Geometrische Reihe mit $q = \frac i2$, $|q| = \frac12<1$. Den Bruch $\frac1{1-q}$ mit dem konjugiert Komplexen des Nenners erweitern (Satz~4.2\,(3)).''',
+    'solution': r'''Wegen $|q| = \bigl|\frac i2\bigr| = \frac12<1$ konvergiert die Reihe (Beispiel~(1) in 5.1) mit
+\[
+\sum_{n=0}^\infty\Bigl(\frac i2\Bigr)^n = \frac1{1-\frac i2} = \frac2{2-i} = \frac{2(2+i)}{(2-i)(2+i)} = \frac{4+2i}5 .
+\]
+Also Realteil $\frac45$, Imaginärteil $\frac25$.\\
+\emph{Probe:} Die geraden Summanden sind $\bigl(\frac i2\bigr)^{2k} = \bigl(-\frac14\bigr)^k$ mit Summe $\frac1{1+\frac14} = \frac45$. Die ungeraden sind $\frac i2\bigl(-\frac14\bigr)^k$ mit Summe $\frac i2\cdot\frac45 = \frac{2i}5$.'''},
+   {'level': 3, 'title': r'''Teleskopreihe''',
+    'statement': r'''Zeigen Sie, dass die Reihe $\displaystyle\sum_{k=2}^\infty\frac1{k^2-1}$ konvergiert, und bestimmen Sie ihren Wert.''',
+    'hint': r'''$k^2-1 = (k-1)(k+1)$. Partialbruchzerlegung $\frac1{k^2-1} = \frac A{k-1}+\frac B{k+1}$, dann wie im Beispiel $\sum\frac1{n(n+1)} = 1$ aus der Vorlesung. Achtung: Hier heben sich Terme im Abstand $2$ weg.''',
+    'solution': r'''Es ist $\frac1{k^2-1} = \frac12\Bigl(\frac1{k-1}-\frac1{k+1}\Bigr)$. Für $n\ge2$:
+\[
+S_n = \sum_{k=2}^n\frac1{k^2-1} = \frac12\Bigl(\sum_{k=1}^{n-1}\frac1k-\sum_{k=3}^{n+1}\frac1k\Bigr) = \frac12\Bigl(1+\frac12-\frac1n-\frac1{n+1}\Bigr).
+\]
+(Die Terme $\frac13,\dots,\frac1{n-1}$ kommen in beiden Summen vor.) Wegen $\frac1n\to0$ und $\frac1{n+1}\to0$ folgt $S_n\to\frac12\cdot\frac32 = \frac34$.\\
+\emph{Probe:} $S_2 = \frac13$ und $\frac12\bigl(\frac32-\frac12-\frac13\bigr) = \frac13$. ✓'''},
   ]},
 
  {'id': 'lag-basis', 'course': 'lag', 'week': 6, 'title': r'''Basen und Dimension''',
