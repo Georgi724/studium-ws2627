@@ -13,6 +13,7 @@ EXTRA_COURSES = {'eip': {'name': 'Einführung in die Programmierung', 'short': '
 # Tag, Beginn, Ende, Fach, Art, Raum
 # Einmalige Termine (Tests etc.), erscheinen fest im Stundenplan
 EVENTS = [
+    {'date': '2026-12-15', 'start': '14:00', 'end': '16:00', 'course': 'eip', 'type': 'Zwischenklausur', 'room': 'S1', 'note': '14:00 s.t., 100 Min, 100 Punkte; erlaubt: 1 A4-Cheat-Sheet beidseitig handschriftlich'},
     {'date': '2026-12-11', 'start': '12:00', 'end': '12:15', 'course': 'lag', 'type': 'Zwischentest 2', 'room': 'N1', 'note': '12:00 s.t., 5 Min vorher da sein; Dauer unbekannt'},
 ]
 TIMETABLE = [
@@ -43,7 +44,7 @@ def lecture_week_index(monday):
 
 def build(lectures, ueb):
     tasks = {}
-    deadlines = [{'date': e['date'], 'time': e['start'], 'course': e['course'], 'text': ('LAG ' if e['course']=='lag' else 'Ana ') + e['type'], 'assumed': False} for e in EVENTS]
+    deadlines = [{'date': e['date'], 'time': e['start'], 'course': e['course'], 'text': ({'ana':'Ana ','lag':'LAG ','eip':'EiP '}[e['course']]) + e['type'], 'assumed': False} for e in EVENTS]
     weeks = []
     DUR = {'nacharbeiten': 60, 'praesenz': 30, 'hausaufgabe': 120, 'abgabe-prep': 90, 'abgabe': 15, 'leiter': 60, 'upload': 15}
     def add(d, course, text, kind, ref=None, when='', short=None, dur=None, at=None):

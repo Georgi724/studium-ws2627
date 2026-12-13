@@ -193,6 +193,8 @@ def main():
     import uebung
     ueb = uebung.build(tex2html, add_xrefs)
     import tests as TS
+    import eip as EIPB
+    EIPB.build(ROOT if 'ROOT' in globals() else __import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))))
     tests = TS.build(tex2html, add_xrefs)
 
     # ---- figures

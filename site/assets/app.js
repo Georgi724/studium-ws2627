@@ -92,7 +92,7 @@ const MINOR = new Set(['beispiel', 'bemerkung', 'notation']);
 const secLabel = s => (s.num ? s.num + ' ' : '') + s.title;
 
 /* ================= Router ================= */
-const routes = { lektion: viewLesson, test: viewTest, nach: viewNach, hochladen: viewUpload, heute: viewHeute, woche: viewWoche, skript: viewSkript, ueben: viewUeben };
+const routes = { eip: viewEip, lektion: viewLesson, test: viewTest, nach: viewNach, hochladen: viewUpload, heute: viewHeute, woche: viewWoche, skript: viewSkript, ueben: viewUeben };
 function route() {
   const h = location.hash.replace(/^#\/?/, '') || 'heute';
   const [name, ...args] = h.split('/');
@@ -742,6 +742,35 @@ function bindPath(B, c) {
     if (!box.hidden) { box.hidden = true; b.textContent = 'Aufdecken'; return; }
     loadLec(lec).then(blocks => { const bl = blocks.find(x => x.id === bid); box.innerHTML = bl ? bl.html : '<span class="dim">nicht gefunden</span>'; box.hidden = false; b.textContent = 'Verdecken'; bindXrefs(box); });
   });
+}
+
+/* ================= EiP ================= */
+const EIP_TAG = {start: ['Start', 'start'], neu: ['Neu für dich', 'neu'], wichtig: ['Klausurwichtig', 'wichtig'], ueberfliegen: ['Kurz überfliegen', 'skim'], aufgaben: ['Üben', 'auf']};
+let EIP_P = null;
+function loadEip() {
+  if (window.EIP) return Promise.resolve(window.EIP);
+  if (!EIP_P) EIP_P = new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'data/eip.js?v=' + (D.built || Date.now()); sc.onload = () => res(window.EIP); sc.onerror = rej; document.head.appendChild(sc); });
+  return EIP_P;
+}
+function viewEip(sid) {
+  app.innerHTML = '<div class="empty">Lade EiP …</div>';
+  loadEip().then(E => {
+    const T = (D.events || P.events || []).find(e => e.course === 'eip');
+    const dn = E.filter(x => isDone('eip-' + x.id)).length;
+    const days = T ? Math.round((parse(T.date) - today()) / 864e5) : null;
+    app.innerHTML = `<div class="eip c-eip">
+      <div class="page-h"><div><div class="hero-date">Einführung in die Programmierung · Prof. Schömer</div><h1>EiP</h1></div></div>
+      ${T && days >= 0 ? `<div class="eip-banner"><span class="eb-i">⚑</span><div><b>Zwischenklausur</b><div class="small dim">${fmtShort(parse(T.date))} · ${T.start} s.t. · ${esc(T.room)} · ${days === 0 ? 'heute' : days === 1 ? 'morgen' : 'in ' + days + ' Tagen'}</div></div><span class="small dim" style="margin-left:auto">${dn}/${E.length} Abschnitte</span></div>` : ''}
+      <div class="u-prog"><div class="prog"><i style="width:${100 * dn / E.length}%"></i></div></div>
+      <nav class="eip-toc">${E.map((x, i) => `<a href="#/eip/${x.id}" class="${isDone('eip-' + x.id) ? 'ok' : ''}"><span class="et-n">${isDone('eip-' + x.id) ? '✓' : i}</span>${esc(x.title.replace(/^\d+\.\s*/, ''))}<span class="etag t-${EIP_TAG[x.tag][1]}">${EIP_TAG[x.tag][0]}</span></a>`).join('')}</nav>
+      ${E.map((x, i) => `<details class="eip-sec ${isDone('eip-' + x.id) ? 'done' : ''}" id="eip-${x.id}" ${(sid ? sid === x.id : i === 0) ? 'open' : ''}>
+        <summary><span class="et-n">${isDone('eip-' + x.id) ? '✓' : i}</span><span class="es-t">${esc(x.title)}</span><span class="etag t-${EIP_TAG[x.tag][1]}">${EIP_TAG[x.tag][0]}</span></summary>
+        <div class="eip-body content">${x.html}
+          <label class="sdone big"><input type="checkbox" class="chk" data-eip="${x.id}" ${isDone('eip-' + x.id) ? 'checked' : ''}> durchgearbeitet</label></div></details>`).join('')}
+    </div>`;
+    $$('[data-eip]').forEach(cb => cb.onchange = () => { setDone('eip-' + cb.dataset.eip, cb.checked); const y = scrollY; viewEip(cb.checked ? (E[E.findIndex(x => x.id === cb.dataset.eip) + 1] || {}).id : cb.dataset.eip); if (!cb.checked) scrollTo(0, y); });
+    if (sid) setTimeout(() => { const el = document.getElementById('eip-' + sid); el && el.scrollIntoView({block: 'start', behavior: 'smooth'}); }, 30); else scrollTo(0, 0);
+  }).catch(() => { app.innerHTML = '<div class="empty">EiP-Daten konnten nicht geladen werden.</div>'; });
 }
 
 /* ================= Testvorbereitung ================= */
