@@ -23,20 +23,21 @@ Lösungen in <details class="sol" markdown="1"><summary>Lösung</summary> … </
 
 **So ist diese Seite gebaut:**
 
-- Abschnitte mit **Neu für dich** sind Python-Eigenheiten und Vorlesungsstoff, den du als C++-Programmierer nicht automatisch kannst. Die solltest du gründlich lesen.
-- **Kurz überfliegen** heißt: Das kannst du im Prinzip, aber die Klausur fragt genau diese Form ab (z. B. Schömers Bubblesort mit Invariante).
+- **Neu für dich** markiert die Theorie: Graphen, Breitensuche, Rekursion, Backtracking, Laufzeitanalyse. Diese Abschnitte sind ausführlich erklärt, mit durchgerechneten Beispielen.
+- **Klausurwichtig** sind Algorithmen und Beweise, die genau in Schömers Form abgefragt werden, z. B. Bubblesort mit Invariante oder die binäre Suche.
+- **Kurz überfliegen** ist Python-Grundwissen. Du kennst Python, dort stehen nur die Details, die auf Papier gern schiefgehen.
 - Am Ende stehen die **Aufgabentypen** aus den In-Class-Blättern, **16 Übungsaufgaben** mit Lösungen und ein **Cheat-Sheet-Vorschlag**.
 
 **Plan für morgen (etwa 4 Stunden):**
 
-1. Abschnitte 1–3 (Python-Fallen) gründlich, **45 min**
-2. Algorithmen-Abschnitte 4–9 lesen, Code jeweils einmal **selbst auf Papier** schreiben, **90 min**
+1. Abschnitte 1–3 (Python-Details, Programmablaufpläne, Referenzen) zügig, **30 min**
+2. Abschnitte 4–9 gründlich, vor allem Graphen, Rekursion und Backtracking. Jeden Algorithmus einmal **selbst auf Papier** schreiben, ohne hinzuschauen. **105 min**
 3. Aufgabentypen + Übungsaufgaben auf Papier, **75 min**
 4. Cheat Sheet schreiben, **30 min**. Das Schreiben ist schon die halbe Wiederholung.
 
-## python | 1. Python für C++-Programmierer: die Unterschiede | neu
+## python | 1. Python-Details, die in der Klausur zählen | ueberfliegen
 
-Fast alle Punktabzüge bei erfahrenen Programmierern kommen von C++-Gewohnheiten. Diese Liste ist das Wichtigste auf der ganzen Seite.
+Du kennst Python. Hier stehen nur die Stellen, die beim Programmieren **auf Papier** (ohne Interpreter) gern schiefgehen. Wenn dir alles bekannt vorkommt: weiter zu Abschnitt 2.
 
 **Syntax**
 
@@ -49,11 +50,11 @@ Fast alle Punktabzüge bei erfahrenen Programmierern kommen von C++-Gewohnheiten
 
 **Zahlen (Klausurfalle!)**
 
-| Ausdruck | Ergebnis | Anders als C++ |
+| Ausdruck | Ergebnis | Achtung |
 |---|---|---|
 | `7 / 2` | `3.5` | `/` ist **immer** float, auch `21 / 7` ergibt `3.0` |
 | `7 // 2` | `3` | ganzzahlige Division |
-| `-7 // 2` | `-4` | Python rundet **ab** (floor), C++ schneidet ab (−3) |
+| `-7 // 2` | `-4` | `//` rundet **ab** (floor), nicht Richtung 0 |
 | `-7 % 2` | `1` | Rest hat das Vorzeichen des **Divisors** |
 | `2 ** 10` | `1024` | `**` ist Potenz (`^` ist XOR!) |
 | `int(3.9)`, `int(-3.9)` | `3`, `-3` | `int()` schneidet ab |
@@ -83,7 +84,7 @@ Das ist **nicht** dasselbe wie `a = b` gefolgt von `b = a + b`. Mit der Mehrfach
 - Vergleich `<` ist **lexikographisch** nach Zeichencode: `'Zebra' < 'apfel'` ist `True` (Großbuchstaben vor Kleinbuchstaben), `'10' < '9'` ist `True`.
 - `zeile.split()` zerlegt an Leerraum, `split('\t')` bzw. `split(',')` an Trennzeichen. `zeile.rstrip()` entfernt `'\n'` am Ende.
 
-## schleifen | 2. Kontrollfluss: Schleifen, else, Programmablaufpläne | neu
+## schleifen | 2. Kontrollfluss: Schleifen, else, Programmablaufpläne | wichtig
 
 **`range` genau kennen**
 
@@ -131,7 +132,7 @@ Typisches Muster „Suche, sonst …“: `for … : if gefunden: …; break` und
 
 **Wertetabelle (Schreibtischtest):** Eine Spalte pro Variable und eine Zeile pro Schleifendurchlauf, eingetragen wird der Zustand **am Ende** des Durchlaufs. Die erste Zeile ist der Startzustand. Saubere Tabellen bringen hier sichere Punkte.
 
-## daten | 3. Listen, 2D-Felder, Dateien, Funktionen und Referenzen | neu
+## daten | 3. Listen, 2D-Felder, Dateien, Funktionen und Referenzen | wichtig
 
 **Listen (= „Felder“ in der Vorlesung)**
 
@@ -213,7 +214,7 @@ Beispiel aus der Vorlesung: `shift(a)` baut eine **neue** Liste und gibt sie zur
 
 **Flache Kopie (Take-Home 6):** `copy(A)` für eine 2D-Liste kopiert nur die äußere Liste. Die Zeilen sind weiterhin dieselben Objekte, also ändert `A[1][1] = 42` auch die Kopie. Für eine echte Kopie muss jede Zeile kopiert werden: `[zeile[:] for zeile in A]`.
 
-## grundalgos | 4. Erste Algorithmen: Zinsen, Euklid, Primtest | ueberfliegen
+## grundalgos | 4. Erste Algorithmen: Zinsen, Euklid, Primtest | wichtig
 
 **Euklidischer Algorithmus (V02)**
 
@@ -242,7 +243,27 @@ Im Code schreibt man `x * x <= n` statt `x <= math.sqrt(n)`, ohne float.
 
 **Datentypen (V02):** `float`, `int`, `str`, `bool`; `type(x)` zeigt den Typ. Ein float hat 1 Bit Vorzeichen, 52 Bit Mantisse und 11 Bit Exponent.
 
-## sortieren | 5. Sortieren und Laufzeit: Bubblesort, Maximumsuche | ueberfliegen
+## sortieren | 5. Laufzeit verstehen; Bubblesort, Maximumsuche | neu
+
+**Was „Laufzeit“ in dieser Vorlesung heißt.** Man misst nicht Sekunden, sondern **zählt die wichtigste Grundoperation** (meist Vergleiche) in Abhängigkeit von der Eingabegröße n. Diese Zahl heißt T(n). Konstante Faktoren interessieren nicht, nur wie T(n) **wächst**:
+
+| Wachstum | typischer Algorithmus | n = 1000 | n verdoppeln → |
+|---|---|---|---|
+| log₂ n | binäre Suche | ≈ 10 | +1 Schritt |
+| n | einmal durch die Liste (Maximum, BFS) | 1000 | doppelt so lang |
+| n · log₂ n | Mergesort | ≈ 10.000 | etwas mehr als doppelt |
+| n² | Bubblesort, zwei verschachtelte Schleifen | 1.000.000 | **4-mal** so lang |
+| 2ⁿ | Hanoi, naives Fibonacci, alle Teilmengen | astronomisch | quadriert sich |
+
+**So zählt man Schleifen:**
+
+- Eine Schleife über n Elemente: n.
+- Zwei verschachtelte Schleifen, beide über n: n · n = n².
+- Innere Schleife hängt von der äußeren ab (`for j in range(n - i)`): Summe (n−1) + (n−2) + … + 1. Mit dem **Gauß-Trick** ist das n(n−1)/2. Die Summe vorwärts und rückwärts untereinanderschreiben: Jede Spalte ergibt n, es gibt n−1 Spalten, also 2·T = n(n−1).
+- Eine Schleife, die n jedes Mal halbiert: log₂ n, weil n/2ᵏ ≤ 1 ⇔ k ≥ log₂ n.
+
+**Experiment statt Formel (so prüft Schömer es in der Vorlesung):** Wenn T(n) ≈ c·n², dann ist T(2n) ≈ c·4n² = 4·T(n). Verdoppelt man n und die Zeit vervierfacht sich, ist der Algorithmus quadratisch.
+
 
 **Bubblesort, genau in Schömers Form**
 
@@ -319,7 +340,32 @@ for i in range(n):
 
 Laufzeit n·m·d, also n³ für quadratische Matrizen.
 
-## graphen | 7. Graphen und Breitensuche (BFS) | wichtig
+## graphen | 7. Graphen und Breitensuche (BFS) | neu
+
+**Grundbegriffe**
+
+- Ein **Graph** G = (V, E) besteht aus **Knoten** V (engl. vertices) und **Kanten** E (edges). In der Vorlesung sind die Knoten durchnummeriert: 0, 1, …, n−1 (oder ab 1, dann ist `G[0]` leer).
+- **Gerichtet:** Eine Kante u → v ist eine Einbahnstraße. **Ungerichtet:** Kanten gelten in beide Richtungen, wie bei der London Tube.
+- **Nachbarn** von u: alle v mit einer Kante u → v.
+- **Weg:** Eine Folge von Knoten, bei der jeweils eine Kante zum nächsten führt. Seine **Länge** ist die Zahl der Kanten.
+- **Abstand** von s zu v: die Länge eines kürzesten Weges. Genau den berechnet die Breitensuche.
+
+**Ein durchgerechnetes Beispiel.** G = `[[1], [2, 3], [0, 1, 3, 4], [2, 4], []]` hat 5 Knoten. Knoten 2 hat Kanten nach 0, 1, 3 und 4. Knoten 4 hat keine ausgehenden Kanten.
+
+Breitensuche ab Knoten 0, Zustand von Q nach jedem Entnehmen:
+
+| entnommen u | neu entdeckt (pred = u) | Q danach |
+|---|---|---|
+| – | Start: 0 besucht | [0] |
+| 0 | 1 | [1] |
+| 1 | 2, 3 | [2, 3] |
+| 2 | 4 (0, 1, 3 schon besucht) | [3, 4] |
+| 3 | – (2, 4 schon besucht) | [4] |
+| 4 | – | [] |
+
+Ergebnis: pred[1] = 0, pred[2] = 1, pred[3] = 1, pred[4] = 2. Kürzester Weg 0 → 4: rückwärts 4 ← 2 ← 1 ← 0, also **0 → 1 → 2 → 4**. Die Abstände sind 0: 0, 1: 1, 2: 2, 3: 2, 4: 3.
+
+**Die Idee in einem Satz:** Die Breitensuche breitet sich wie eine Welle aus. Erst werden alle Knoten mit Abstand 1 gefunden, dann alle mit Abstand 2, und so weiter. Die Warteschlange (first in, first out) sorgt für diese Reihenfolge.
 
 **Darstellung eines gerichteten Graphen G = (V, E) mit Knoten 0 … n−1:**
 
@@ -357,9 +403,25 @@ print(start)
 - Erst beim Entnehmen markieren, dann landen Knoten doppelt in Q.
 - `Q.pop()` statt `Q.pop(0)` nehmen: Das ergibt einen Stack und damit **Tiefensuche**, die keine kürzesten Wege liefert.
 
-## rekursion | 8. Rekursion, Hanoi, Mergesort | wichtig
+## rekursion | 8. Rekursion, Hanoi, Mergesort | neu
 
 **Rekursive Funktion = Rekursionsanker + Selbstaufruf mit kleinerem Problem.**
+
+**Wie man rekursiv denkt:** Man nimmt an, die Funktion löst das **kleinere** Problem schon richtig (wie bei einer Induktion), und überlegt nur: Wie baue ich daraus die Lösung für n? Dazu kommt ein Anker, der ohne Selbstaufruf auskommt.
+
+**Was der Rechner dabei tut (Aufrufstapel):** Jeder Aufruf bekommt seine eigenen lokalen Variablen und wartet, bis der innere Aufruf zurückkommt. Für f(3) mit der Fakultät:
+
+```text
+f(3) = 3 * f(2)          wartet
+       f(2) = 2 * f(1)   wartet
+              f(1) = 1 * f(0)
+                     f(0) = 1      ← Anker
+              f(1) = 1
+       f(2) = 2
+f(3) = 6
+```
+
+Fehlt der Anker oder wird das Problem nicht kleiner, läuft die Rekursion endlos (in Python: `RecursionError`).
 
 ```python
 def f(n):                  # Fakultät
@@ -450,7 +512,7 @@ def potenzmenge(n, A):                    # alle Teilmengen der ersten n Element
 
 Permutationen (Take-Home 7): Jedes Element einmal an die letzte Stelle tauschen, den Rest rekursiv permutieren und danach zurücktauschen. Das ergibt n! Permutationen.
 
-## backtracking | 9. Backtracking: n-Damen, Sudoku, Färbung | wichtig
+## backtracking | 9. Backtracking: n-Damen, Sudoku, Färbung | neu
 
 **Idee:** Eine Teillösung Schritt für Schritt erweitern. Ist die Erweiterung **zulässig**, wird rekursiv weitergemacht. Führt sie nicht zum Ziel, wird sie **rückgängig gemacht** (Backtracking) und die nächste Möglichkeit probiert.
 
@@ -493,7 +555,24 @@ def vervollstaendige(S):
     return False
 ```
 
-Für n = 6 ist die erste gefundene Lösung `[1, 3, 5, 0, 2, 4]`. **Diagonalbedingung:** Zwei Damen (i, S[i]) und (k, S[k]) stehen genau dann auf einer Diagonalen, wenn |S[k] − S[i]| = |k − i|.
+Für n = 6 ist die erste gefundene Lösung `[1, 3, 5, 0, 2, 4]`.
+
+**Durchgespielt für n = 4** (✗ = unzulässig, wird sofort wieder entfernt):
+
+| Schritt | Stellung S | Ergebnis |
+|---|---|---|
+| 1 | [0] | ok |
+| 2 | [0,0], [0,1] | ✗ gleiche Zeile, ✗ Diagonale |
+| 3 | [0,2] | ok |
+| 4 | [0,2,0] … [0,2,3] | alle ✗ → **Backtrack**: 2 entfernen |
+| 5 | [0,3] | ok |
+| 6 | [0,3,1] | ok |
+| 7 | [0,3,1,0] … [0,3,1,3] | alle ✗ → Backtrack |
+| 8 | [0,3,2], [0,3,3] | ✗ → Backtrack bis ganz nach oben: 0 entfernen |
+| 9 | [1], [1,3], [1,3,0] | ok, ok, ok |
+| 10 | [1,3,0,2] | ok, **len(S) = 4 → Lösung** |
+
+Insgesamt werden nur 26 Stellungen geprüft statt aller 4⁴ = 256. **Diagonalbedingung:** Zwei Damen (i, S[i]) und (k, S[k]) stehen genau dann auf einer Diagonalen, wenn |S[k] − S[i]| = |k − i|.
 
 **Sudoku:** Ein 9×9-Feld, 0 steht für leer.
 - `freiesFeld(S)` liefert `(z, s)` des ersten leeren Felds oder `(-1, -1)`.
