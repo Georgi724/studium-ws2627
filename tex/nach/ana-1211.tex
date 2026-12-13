@@ -1,0 +1,106 @@
+\section*{Der rote Faden}
+
+Zuerst wird Kapitel~4 sauber abgeschlossen: Komplexe Folgen konvergieren genau dann, wenn Real- und Imaginärteil konvergieren (Satz~4.4). Daraus folgen sofort zwei große Sätze für $\C$: \textbf{$\C$ ist vollständig} (Kor.~4.5) und \textbf{Bolzano-Weierstraß gilt in $\C$} (Satz~4.6). Dann beginnt Kapitel~5, die \textbf{Reihen}. Eine Reihe ist eine „unendliche Summe“. Genauer: die Folge der Partialsummen. Man lernt drei Standardbeispiele (geometrische Reihe, Teleskopreihe, harmonische Reihe) und die ersten Werkzeuge: Summanden einer konvergenten Reihe gehen gegen $0$ (Satz~5.1), Reihen darf man addieren (Satz~5.2), und das Cauchykriterium (Satz~5.3).
+
+\section*{1. Komplexe Folgen: alles über Real- und Imaginärteil}
+
+\textbf{Die Idee.} Ein Punkt $z = a+ib$ in der Ebene ist nah an $w$, genau dann wenn beide Koordinaten nah sind. Das steckt in der Ungleichung (Satz~4.2\,(8))
+\[ \max\{|\Real z|,|\Imag z|\}\le|z|\le|\Real z|+|\Imag z|. \]
+Anschaulich: Die Diagonale eines Rechtecks ist mindestens so lang wie jede Seite und höchstens so lang wie beide zusammen.
+
+Damit überträgt sich fast alles aus Kapitel~3:
+\begin{itemize}
+  \item \textbf{Konvergenz} (Satz~4.4\,(1)): $z_n\to z$ $\iff$ $\Real z_n\to\Real z$ und $\Imag z_n\to\Imag z$.
+  \item \textbf{Cauchy} (Satz~4.4\,(2)): genauso.
+  \item \textbf{Vollständigkeit} (Kor.~4.5): Komplexe Cauchyfolge $\Rightarrow$ Real- und Imaginärteil Cauchy $\Rightarrow$ beide konvergent (Satz~3.25) $\Rightarrow$ $(z_n)$ konvergent.
+\end{itemize}
+
+\begin{beispiel}{}{Zerlegen und getrennt behandeln}
+$z_n = \dfrac{n}{n+1}+i\Bigl(1+\dfrac1n\Bigr)^{\!2}$. Realteil $\frac n{n+1}\to1$, Imaginärteil $\bigl(1+\frac1n\bigr)^2\to1$. Also $z_n\to1+i$.
+\end{beispiel}
+
+\section*{2. Bolzano-Weierstraß in $\C$: zweimal auswählen}
+
+\textbf{Aussage (Satz~4.6).} Jede beschränkte komplexe Folge ($|z_n|\le C$ für alle $n$) hat eine konvergente Teilfolge.
+
+\textbf{Der Trick: Teilfolge einer Teilfolge.}
+\begin{enumerate}
+  \item Der Realteil ist beschränkt. Bolzano-Weierstraß in $\R$ liefert Indizes $n_1<n_2<\dots$, auf denen der Realteil konvergiert.
+  \item Auf diesen Indizes ist auch der Imaginärteil beschränkt. Nochmal Bolzano-Weierstraß: Man wählt aus den $n_k$ noch einmal aus, $n_{k_1}<n_{k_2}<\dots$, sodass auch der Imaginärteil konvergiert.
+  \item Der Realteil konvergiert auf der kleineren Auswahl \emph{weiterhin}, denn eine Teilfolge einer konvergenten Folge hat denselben Grenzwert.
+\end{enumerate}
+Beide Teile konvergieren, also nach Satz~4.4 die ganze Teilfolge.
+
+\begin{bemerkung}{}{Typischer Fehler}
+Man darf \emph{nicht} einfach für den Realteil und den Imaginärteil getrennt je eine konvergente Teilfolge nehmen. Die beiden Indexfolgen können völlig verschieden sein, und dann hat man keine gemeinsame Teilfolge von $(z_n)$. Deshalb wählt man im zweiten Schritt \emph{aus der ersten Teilfolge} aus.
+\end{bemerkung}
+
+\begin{beweis}[Kurz-Check: Welche Teilfolge von $z_n = i^n$ konvergiert?]
+$i^n$ durchläuft $i,-1,-i,1,i,\dots$. Zum Beispiel $z_{4k} = 1$ konvergiert gegen $1$. Jeder der vier Werte $\pm1,\pm i$ ist ein Häufungswert.
+\end{beweis}
+
+\section*{3. Was ist eine Reihe?}
+
+\textbf{Die Idee.} „$a_0+a_1+a_2+\dots$“ ergibt erst einmal keinen Sinn, man kann nicht unendlich oft addieren. Man addiert deshalb immer nur endlich viele und schaut, wohin das läuft:
+\[ S_n = a_0+a_1+\dots+a_n\qquad(\text{Partialsumme}). \]
+Die \textbf{Reihe} $\sum_{j=0}^\infty a_j$ ist die Folge $(S_n)$. Konvergiert sie gegen $S$, schreibt man $\sum_{j=0}^\infty a_j = S$.
+
+\textbf{Wichtig:} Eine Reihe ist also nur eine besondere Folge. Alles aus Kapitel~3 gilt für $(S_n)$: Monotonie, Beschränktheit, Cauchy, \dots
+
+\section*{4. Drei Standardbeispiele}
+
+\textbf{Geometrische Reihe.} Für $|q|<1$:
+\[ \sum_{j=0}^\infty q^j = \frac1{1-q}. \]
+Grund: $S_n = \frac{1-q^{n+1}}{1-q}$, und $q^{n+1}\to0$. Für $|q|\ge1$ divergiert sie (die Summanden gehen nicht gegen $0$).
+
+\begin{beispiel}{}{Zahlen einsetzen}
+$\sum_{j=0}^\infty\bigl(\frac13\bigr)^j = \frac1{1-\frac13} = \frac32$. Und $\sum_{j=1}^\infty\bigl(\frac13\bigr)^j = \frac32-1 = \frac12$, weil nur der Summand $j = 0$ fehlt. Auf den Startindex achten!
+\end{beispiel}
+
+\textbf{Teleskopreihe.} $\sum_{n=1}^\infty\frac1{n(n+1)} = 1$. Der Trick ist $\frac1{n(n+1)} = \frac1n-\frac1{n+1}$. Dann heben sich in $S_n$ fast alle Terme weg, und es bleibt $S_n = 1-\frac1{n+1}$. Wie ein ausziehbares Fernrohr: Alles in der Mitte verschwindet.
+
+\textbf{Harmonische Reihe.} $\sum_{k=1}^\infty\frac1k = \infty$, obwohl $\frac1k\to0$. Man bündelt die Summanden in Blöcke $\frac13+\frac14$, $\frac15+\dots+\frac18$, $\frac19+\dots+\frac1{16}$, \dots. Jeder Block ist mindestens $\frac12$ (z.\,B. $\frac15+\dots+\frac18\ge4\cdot\frac18$). Unendlich viele Blöcke, je $\ge\frac12$: Die Summe wächst über alle Grenzen, wenn auch sehr langsam.
+
+\begin{beweis}[Kurz-Check: Wie viele Summanden braucht die harmonische Reihe ungefähr, um über $6$ zu kommen?]
+Aus $S_{2^m}\ge1+\frac m2$: Für $m = 10$ ist $S_{1024}\ge6$. (In Wahrheit reichen schon gut 220 Summanden, die Abschätzung ist grob. Für $S_n\ge20$ braucht man aber schon rund $270$ Millionen.)
+\end{beweis}
+
+\section*{5. Erste Werkzeuge}
+
+\textbf{Satz~5.1 (Summanden gehen gegen $0$).} Konvergiert $\sum a_n$, dann $a_n\to0$. Grund: $a_{n+1} = S_{n+1}-S_n\to S-S = 0$.
+
+\begin{bemerkung}{}{Typischer Fehler}
+Die Umkehrung ist \textbf{falsch}! $a_n\to0$ reicht \emph{nicht} für Konvergenz, siehe harmonische Reihe. Satz~5.1 benutzt man nur in eine Richtung: \emph{Gehen die Summanden nicht gegen $0$, divergiert die Reihe.}
+\end{bemerkung}
+
+\textbf{Satz~5.2 (Rechnen mit Reihen).} Konvergente Reihen darf man gliedweise addieren und mit Konstanten multiplizieren:
+\[ \sum(a_n+b_n) = \sum a_n+\sum b_n,\qquad\sum\lambda a_n = \lambda\sum a_n. \]
+Das folgt direkt aus den Rechenregeln für Folgen, angewandt auf die Partialsummen. \emph{Für Produkte gilt das nicht.}
+
+\textbf{Satz~5.3 (Cauchykriterium).} $\sum a_n$ konvergiert genau dann, wenn die „Endstücke“ klein werden: Zu jedem $\varepsilon>0$ gibt es $n_0$ mit
+\[ |a_n+a_{n+1}+\dots+a_m|<\varepsilon\qquad\text{für alle }m\ge n\ge n_0. \]
+Das ist einfach „$(S_n)$ ist Cauchyfolge“, umgeschrieben. Und weil $\R$ und $\C$ vollständig sind, ist Cauchy dasselbe wie konvergent.
+
+\textbf{Wozu?} Man kann Konvergenz zeigen, ohne den Wert der Reihe zu kennen. Bei den meisten Reihen kennt man ihn nicht.
+
+\begin{beweis}[Kurz-Check: Was sagt das Cauchykriterium mit $m = n$?]
+$|a_n|<\varepsilon$ für alle $n\ge n_0$, also $a_n\to0$. Das ist wieder Satz~5.1.
+\end{beweis}
+
+\section*{So gehst du bei Aufgaben vor}
+
+\begin{enumerate}
+  \item \textbf{Erst Satz~5.1 prüfen:} Gehen die Summanden gegen $0$? Wenn nein: divergent, fertig.
+  \item \textbf{Bekannte Form?} Geometrische Reihe ($q^n$, Startindex beachten) oder Teleskop (Partialbruchzerlegung, dann $S_n$ ausrechnen).
+  \item \textbf{Sonst:} Partialsummen anschauen. Sind sie monoton? Beschränkt? Oder Cauchykriterium. Weitere Kriterien kommen in Abschnitt~5.2.
+\end{enumerate}
+
+\section*{Das Wichtigste in fünf Sätzen}
+
+\begin{enumerate}
+  \item Komplexe Folgen behandelt man über Real- und Imaginärteil. So überträgt man Vollständigkeit und Bolzano-Weierstraß auf $\C$.
+  \item Eine Reihe ist die Folge ihrer Partialsummen $S_n = a_0+\dots+a_n$.
+  \item Geometrische Reihe: $\sum q^j = \frac1{1-q}$ für $|q|<1$, divergent für $|q|\ge1$.
+  \item Konvergente Reihe $\Rightarrow$ Summanden $\to0$. Die Umkehrung ist falsch (harmonische Reihe).
+  \item Cauchykriterium: Konvergenz $\iff$ weit hinten sind alle Endstücke beliebig klein.
+\end{enumerate}

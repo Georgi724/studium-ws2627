@@ -1,0 +1,92 @@
+\section*{Der rote Faden}
+
+Eine kurze Vorlesung mit einer Botschaft: \textbf{Lineare Abbildungen bilden selbst wieder Räume, und man kann mit ihnen rechnen.} Zuerst sieht man, dass die Endomorphismen $V\to V$ sogar einen \textbf{Ring} bilden. Dann lernt man zwei Werkzeuge kennen: $\varphi_*$ (hinten dranhängen) und $\varphi^*$ (vorne davorschalten). Mit $\operatorname{pr}^*$ bekommt die universelle Eigenschaft des Quotienten eine neue, kompakte Form. Zum Schluss beginnt der \textbf{Dualraum} $V^*$: der Raum aller linearen Abbildungen $V\to K$.
+
+Reihenfolge: $\End_K(V)$ ist ein Ring $\to$ $\varphi_*$, $\varphi^*$ $\to$ $\operatorname{pr}^*$ und Quotient $\to$ Dualraum, duale Abbildung, Beispiele.
+
+\section*{1. Der Endomorphismenring}
+
+\textbf{Die Idee.} In $\Hom_K(V,V)$ kann man addieren (punktweise) und hintereinanderschalten ($\circ$). Damit hat man zwei Verknüpfungen, genau wie $+$ und $\cdot$ bei Zahlen. Alle Ringaxiome sind schon bekannt:
+\begin{itemize}
+  \item $(\Hom_K(V,V),+)$ ist eine abelsche Gruppe (es ist ja ein Vektorraum),
+  \item $\circ$ ist assoziativ, das Einselement ist $\id_V$,
+  \item die Distributivgesetze sind Prop.~3.80\,a) und b).
+\end{itemize}
+Im Skript: Kor.~3.81. Der Ring heißt $\End_K(V)$ (Def.~3.82).
+
+\begin{beispiel}{}{Der Ring ist nicht kommutativ}
+In $\End_\R(\R^2)$ sei $d$ die Drehung um $90^\circ$, $d(x,y) = (-y,x)$, und $s$ die Spiegelung an der $x$-Achse, $s(x,y) = (x,-y)$. Dann
+\[ (d\circ s)(x,y) = d(x,-y) = (y,x),\qquad(s\circ d)(x,y) = s(-y,x) = (-y,-x). \]
+Also $d\circ s\neq s\circ d$. Wie bei Matrizen kommt es auf die Reihenfolge an.
+\end{beispiel}
+
+\begin{bemerkung}{}{Typischer Fehler}
+Der Ring $\End_K(V)$ hat \emph{Nullteiler}: Es kann $\varphi\circ\psi = 0$ sein, obwohl $\varphi\neq0$ und $\psi\neq0$. Beispiel im $\R^2$: $\varphi(x,y) = (x,0)$ und $\psi(x,y) = (0,y)$. Er ist also kein Körper.
+\end{bemerkung}
+
+\section*{2. Hinten dran oder vorne davor: $\varphi_*$ und $\varphi^*$}
+
+Ist $\varphi\colon V\to W$ fest, kann man damit \emph{andere} lineare Abbildungen umbauen:
+\begin{itemize}
+  \item $\varphi_*(\psi) = \varphi\circ\psi$: Erst $\psi\colon U\to V$, dann $\varphi$. Aus einer Abbildung nach $V$ wird eine nach $W$.
+  \item $\varphi^*(\psi) = \psi\circ\varphi$: Erst $\varphi$, dann $\psi\colon W\to U$. Aus einer Abbildung \emph{auf} $W$ wird eine auf $V$.
+\end{itemize}
+Merkhilfe: Der \textbf{untere} Stern $_*$ zeigt in dieselbe Richtung wie $\varphi$. Der \textbf{obere} Stern $^*$ dreht die Richtung um.
+
+Beide sind linear (Bem.~3.83), das ist genau Prop.~3.80. Und bei Hintereinanderschaltung gilt
+\[ (\mu\circ\varphi)_* = \mu_*\circ\varphi_*,\qquad(\mu\circ\varphi)^* = \varphi^*\circ\mu^*. \]
+Beim oberen Stern dreht sich die Reihenfolge um, wie bei $(AB)^{-1} = B^{-1}A^{-1}$ oder beim Anziehen und Ausziehen von Socken und Schuhen.
+
+\begin{beweis}[Kurz-Check: Warum dreht sich bei $^*$ die Reihenfolge um?]
+$(\mu\circ\varphi)^*(\psi) = \psi\circ\mu\circ\varphi$. Zuerst wird $\mu$ an $\psi$ gehängt (das ist $\mu^*$), danach $\varphi$ (das ist $\varphi^*$). Also $\varphi^*(\mu^*(\psi))$.
+\end{beweis}
+
+\section*{3. Die universelle Eigenschaft, neu verpackt}
+
+Am Montag hieß es (Satz~3.78): Verschwindet $\psi\colon V\to W$ auf $U$, dann gibt es \emph{genau ein} $\overline\psi\colon V/U\to W$ mit $\psi = \overline\psi\circ\operatorname{pr}$.
+
+Jetzt sagt man dasselbe mit einer einzigen Abbildung (Bem.~3.84):
+\[ \operatorname{pr}^*\colon\Hom_K(V/U,W)\xrightarrow{\ \cong\ }\{\psi\in\Hom_K(V,W)\mid\psi|_U = 0\},\qquad\overline\psi\mapsto\overline\psi\circ\operatorname{pr}. \]
+\begin{itemize}
+  \item \textbf{Bild liegt richtig:} $\overline\psi\circ\operatorname{pr}$ ist auf $U$ null, weil $\operatorname{pr}$ ganz $U$ auf $\overline0$ schickt.
+  \item \textbf{Surjektiv:} Das ist das „es gibt ein $\overline\psi$“ aus Satz~3.78.
+  \item \textbf{Injektiv:} Das ist das „genau ein“. Grund: $\operatorname{pr}$ ist surjektiv, also legt $\overline\psi\circ\operatorname{pr}$ den Wert von $\overline\psi$ auf jeder Klasse fest.
+\end{itemize}
+
+\begin{beispiel}{}{Konkret}
+$V = \R^2$, $U = \R e_1$ (die $x$-Achse), $W = \R$. Die linearen $\psi\colon\R^2\to\R$ mit $\psi|_U = 0$ sind genau $\psi(x,y) = c\,y$ mit $c\in\R$. Andererseits ist $\R^2/U\cong\R$ (Klasse $\leftrightarrow$ Höhe $y$), und lineare Abbildungen $\R\to\R$ sind „mal $c$“. Beide Seiten werden durch eine Zahl $c$ beschrieben, und $\operatorname{pr}^*$ ordnet sie einander zu.
+\end{beispiel}
+
+\section*{4. Der Dualraum}
+
+\textbf{Die Idee.} Eine \textbf{Linearform} ist eine lineare Abbildung $V\to K$, also eine lineare „Messung“, die jedem Vektor eine Zahl zuordnet. Alle Linearformen zusammen bilden den \textbf{Dualraum} $V^* = \Hom_K(V,K)$ (Def.~3.85).
+
+\begin{beispiel}{}{Linearformen aus der Vorlesung (Bsp.~3.86)}
+\begin{itemize}
+  \item $\R^3\to\R$, $(x,y,z)\mapsto2x+y+3z$. Allgemein ist jede Linearform auf $\R^3$ von der Form $(x,y,z)\mapsto\alpha x+\beta y+\gamma z$, mit $\alpha,\beta,\gamma$ den Werten auf $e_1,e_2,e_3$.
+  \item Auf den stetigen Funktionen $C([a,b],\R)$: „an der Stelle $x_0$ auswerten“, $f\mapsto f(x_0)$.
+  \item Ebenfalls auf $C([a,b],\R)$: „integrieren“, $f\mapsto\int_a^bf(x)\,dx$.
+\end{itemize}
+\end{beispiel}
+
+\begin{bemerkung}{}{Typischer Fehler}
+$(x,y,z)\mapsto2x+y+3z+1$ ist \emph{keine} Linearform: Der Nullvektor geht nicht auf $0$. Ebenso wenig $f\mapsto f(x_0)^2$, denn $(2f)(x_0)^2 = 4f(x_0)^2\neq2f(x_0)^2$ im Allgemeinen.
+\end{bemerkung}
+
+\textbf{Die duale Abbildung.} Zu $\varphi\colon V\to W$ gehört
+\[ \varphi^*\colon W^*\to V^*,\quad\varepsilon\mapsto\varepsilon\circ\varphi. \]
+In Worten: Eine Messung $\varepsilon$ auf $W$ wird zu einer Messung auf $V$, indem man jeden Vektor erst mit $\varphi$ nach $W$ schickt und dann misst. Das ist der obere Stern aus Abschnitt~2 mit $U = K$. Deshalb geht $\varphi^*$ \emph{rückwärts}, von $W^*$ nach $V^*$.
+
+\begin{beweis}[Kurz-Check: $\varphi\colon\R^2\to\R^3$, $\varphi(x,y) = (x,y,x+y)$, und $\varepsilon(a,b,c) = c$. Was ist $\varphi^*(\varepsilon)$?]
+$\varphi^*(\varepsilon)(x,y) = \varepsilon(\varphi(x,y)) = \varepsilon(x,y,x+y) = x+y$. Das ist eine Linearform auf $\R^2$.
+\end{beweis}
+
+\section*{Das Wichtigste in fünf Sätzen}
+
+\begin{enumerate}
+  \item $\End_K(V) = \Hom_K(V,V)$ ist mit $+$ und $\circ$ ein Ring, im Allgemeinen nicht kommutativ.
+  \item $\varphi_*$ hängt $\varphi$ hinten an, $\varphi^*$ schaltet $\varphi$ vorne davor. Beide sind linear.
+  \item Beim oberen Stern dreht sich die Reihenfolge um: $(\mu\circ\varphi)^* = \varphi^*\circ\mu^*$.
+  \item $\operatorname{pr}^*$ identifiziert $\Hom_K(V/U,W)$ mit den Abbildungen $V\to W$, die auf $U$ verschwinden.
+  \item Der Dualraum $V^* = \Hom_K(V,K)$ besteht aus den Linearformen. Die duale Abbildung $\varphi^*\colon W^*\to V^*$ geht rückwärts.
+\end{enumerate}

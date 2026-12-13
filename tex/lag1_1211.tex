@@ -1,0 +1,117 @@
+\input{preamble}
+\setheader{Lineare Algebra 1 · WS 26/27}{Woche 8 · Freitag, 11.12.2026}
+\begin{document}
+\skripttitel{Lineare Algebra 1}{Woche 8, Freitag}{11.12.2026}{Endomorphismenring (Kor.~3.81, Def.~3.82) · $\varphi_*$ und $\varphi^*$ (Bem.~3.83) · universelle Eigenschaft des Quotienten mit $\Hom$ (Bem.~3.84) · Dualraum und duale Abbildung (Def.~3.85) · Linearformen (Bsp.~3.86)}
+\quelle{5 Tafelfotos (Kurzvorlesung).}
+
+\section*{Homomorphismenräume (Fortsetzung)}
+
+\begin{korollar}{3.81}{}
+Sei $V$ ein $K$-Vektorraum, dann ist $(\Hom_K(V,V),+,\circ)$ ein Ring.
+\end{korollar}
+\begin{beweis}
+Haben schon gesehen: $(\Hom_K(V,V),+)$ ist abelsche Gruppe, $\circ$ assoziativ, Eins ist $\id_V$. Die Distributivgesetze folgen aus Prop.~3.80\,a), b).
+\end{beweis}
+\begin{ergaenzung}
+Prop.~3.80\,a) ist das Distributivgesetz $(\varphi+\varphi')\circ\psi = \varphi\circ\psi+\varphi'\circ\psi$, b) das andere $\varphi\circ(\psi+\psi') = \varphi\circ\psi+\varphi\circ\psi'$. Man braucht beide, weil $\circ$ im Allgemeinen \emph{nicht} kommutativ ist. Beispiel im $\R^2$: Drehung um $90^\circ$ und Spiegelung an der $x$-Achse vertauschen nicht.
+\end{ergaenzung}
+
+\begin{definition}{3.82}{Endomorphismenring}
+$\End_K(V) := \Hom_K(V,V)$ heißt \textbf{Endomorphismenring} von $V$, seine Elemente heißen \textbf{Endomorphismen} von $V$.
+\end{definition}
+
+\begin{bemerkung}{3.83}{}
+Seien $U,V,W$ $K$-Vektorräume und $\varphi\colon V\to W$ $K$-linear. Dann sind die Abbildungen
+\[
+\varphi_*\colon\Hom_K(U,V)\to\Hom_K(U,W),\quad\psi\mapsto\varphi\circ\psi
+\]
+und
+\[
+\varphi^*\colon\Hom_K(W,U)\to\Hom_K(V,U),\quad\psi\mapsto\psi\circ\varphi
+\]
+nach Prop.~3.80 $K$-linear.\\
+Ist $\mu\colon W\to X$ eine weitere $K$-lineare Abbildung, dann gelten
+\[
+(\mu\circ\varphi)^* = \varphi^*\circ\mu^*,\qquad(\mu\circ\varphi)_* = \mu_*\circ\varphi_* .
+\]
+\end{bemerkung}
+\begin{ergaenzung}
+\textbf{Merkregel:} $\varphi_*$ setzt $\varphi$ \emph{hinten dran} (nach $\psi$), $\varphi^*$ setzt $\varphi$ \emph{vorne davor} (vor $\psi$). Deshalb dreht sich bei $^*$ die Reihenfolge um: $(\mu\circ\varphi)^*(\psi) = \psi\circ\mu\circ\varphi = \varphi^*(\mu^*(\psi))$. Bei $_*$ bleibt sie: $(\mu\circ\varphi)_*(\psi) = \mu\circ\varphi\circ\psi = \mu_*(\varphi_*(\psi))$.\\
+\textbf{Wo genau steht die Linearität in Prop.~3.80?} Für $\varphi_*$: $\varphi\circ(\psi+\psi') = \varphi\circ\psi+\varphi\circ\psi'$ ist 3.80\,b), Skalare 3.80\,c). Für $\varphi^*$: $(\psi+\psi')\circ\varphi = \psi\circ\varphi+\psi'\circ\varphi$ ist 3.80\,a), Skalare wieder c). Die Beweise der beiden Formeln mit $\mu$ stehen nicht auf den Fotos, die Rechnung oben ist meine.
+\end{ergaenzung}
+
+\begin{bemerkung}{3.84}{Universelle Eigenschaft des Quotienten}
+Sei $V$ ein $K$-Vektorraum, $U\subseteq V$ ein $K$-Unterraum, $\operatorname{pr}\colon V\to V/U$ die kanonische Projektion. Dann kann man die universelle Eigenschaft von $V/U$ (Satz~3.78) äquivalent wie folgt formulieren:\\
+Ist $W$ ein $K$-Vektorraum, dann ist
+\[
+\operatorname{pr}^*\colon\Hom_K(V/U,W)\to\Hom_K(V,W)
+\]
+injektiv mit Bild
+\[
+\{\psi\colon V\to W\mid\psi|_U = 0\}\subseteq\Hom_K(V,W).
+\]
+Also induziert $\operatorname{pr}^*$ einen Isomorphismus
+\[
+\operatorname{pr}^*\colon\Hom_K(V/U,W)\xrightarrow{\ \cong\ }\{\psi\in\Hom_K(V,W)\mid\psi|_U = 0\}.
+\]
+\end{bemerkung}
+\begin{beweis}
+$\operatorname{pr}^*$ ist injektiv, da $\operatorname{pr}$ surjektiv ist:\\
+Ist $\operatorname{pr}^*(\overline\psi) = 0$ für ein $\overline\psi\colon V/U\to W$, dann ist $\overline\psi\circ\operatorname{pr} = 0$. Also gilt für jedes $\overline v\in V/U$
+\[
+\overline\psi(\overline v) = \underbrace{\overline\psi\circ\operatorname{pr}}_{=0}(v) = 0 .
+\]
+\[
+\begin{array}{ccc}
+V & \xrightarrow{\ \overline\psi\circ\operatorname{pr}\ } & W\\
+{\scriptstyle\operatorname{pr}}\big\downarrow & \nearrow{\scriptstyle\overline\psi} & \\
+V/U & &
+\end{array}
+\]
+Für jedes $\overline\psi\colon V/U\to W$ gilt $\operatorname{pr}^*(\overline\psi)|_U = \overline\psi\circ\underbrace{\operatorname{pr}|_U}_{=0} = 0$. Also ist $\operatorname{im}(\operatorname{pr}^*)$ in $\{\psi\in\Hom_K(V,W)\mid\psi|_U = 0\}$ enthalten.
+
+Gilt für $\psi\in\Hom_K(V,W)$, dass $\psi|_U = 0$, dann gibt es nach der universellen Eigenschaft des Quotienten ein $\overline\psi\in\Hom_K(V/U,W)$ mit $\psi = \overline\psi\circ\operatorname{pr} = \operatorname{pr}^*(\overline\psi)$.
+\end{beweis}
+\begin{ergaenzung}
+\textbf{Wie hängt das mit Satz~3.78 zusammen?} Satz~3.78 sagt: Zu jedem $\psi$ mit $\psi|_U = 0$ gibt es \emph{genau ein} $\overline\psi$ mit $\psi = \overline\psi\circ\operatorname{pr}$. „Es gibt eins“ ist die Surjektivität von $\operatorname{pr}^*$ auf die Menge $\{\psi\mid\psi|_U = 0\}$, „genau eins“ ist die Injektivität. Neu ist nur die Sprechweise: Statt über einzelne Abbildungen redet man über die lineare Abbildung $\operatorname{pr}^*$ zwischen Hom-Räumen.\\
+\textbf{Warum ist die Menge rechts ein Unterraum?} Sie ist der Kern der linearen Abbildung $\Hom_K(V,W)\to\Hom_K(U,W)$, $\psi\mapsto\psi|_U = \psi\circ\iota$ (mit der Inklusion $\iota\colon U\to V$), also $\iota^*$ aus Bem.~3.83.
+\end{ergaenzung}
+
+\section*{Der Dualraum}
+
+\begin{definition}{3.85}{Dualraum, duale Abbildung}
+Sei $V$ ein $K$-Vektorraum. Dann heißt
+\[
+V^* := \Hom_K(V,K)
+\]
+der \textbf{Dualraum} von $V$. Elemente von $V^*$ heißen \textbf{lineare Funktionale} oder \textbf{Linearformen}.\\
+Ist $\varphi\colon V\to W$ $K$-linear, dann heißt
+\[
+\varphi^*\colon W^*\to V^*,\quad\varepsilon\mapsto\varepsilon\circ\varphi,
+\]
+die \textbf{duale Abbildung} zu $\varphi$.
+\end{definition}
+\begin{ergaenzung}
+Die duale Abbildung ist genau das $\varphi^*$ aus Bem.~3.83 mit $U = K$. Insbesondere ist sie linear, und es gilt $(\mu\circ\varphi)^* = \varphi^*\circ\mu^*$. \textbf{Achtung Richtung:} $\varphi$ geht von $V$ nach $W$, $\varphi^*$ geht \emph{zurück} von $W^*$ nach $V^*$. Eine Linearform $\varepsilon$ auf $W$ wird zu einer Linearform auf $V$, indem man erst $\varphi$ anwendet.
+\end{ergaenzung}
+
+\begin{beispiel}{3.86}{}
+\begin{enumerate}[label=\alph*)]
+  \item $\R^3\to\R$, $\begin{pmatrix}x\\y\\z\end{pmatrix}\mapsto2x+y+3z$ ist eine Linearform auf $\R^3$.
+  \item Seien $a<b$ reelle Zahlen, $x_0\in[a,b]$. Dann sind
+  \[
+  C([a,b],\R)\to\R,\quad f\mapsto f(x_0),
+  \]
+  und
+  \[
+  f\mapsto\int_a^bf(x)\,dx
+  \]
+  Linearformen auf $C([a,b],\R)$.
+\end{enumerate}
+\end{beispiel}
+\begin{ergaenzung}
+Zu b): $C([a,b],\R)$ ist der $\R$-Vektorraum der stetigen Funktionen $[a,b]\to\R$ (punktweise Addition und Skalarmultiplikation). Die Auswertung ist linear, weil $(f+\lambda g)(x_0) = f(x_0)+\lambda g(x_0)$ nach Definition gilt. Beim Integral ist die Linearität eine Rechenregel aus der Analysis, die dort erst später kommt (Kapitel~8).\\
+Zu a): Jede Linearform auf $\R^3$ hat diese Form $(x,y,z)\mapsto\alpha x+\beta y+\gamma z$, denn sie ist durch ihre Werte auf $e_1,e_2,e_3$ festgelegt (lineare Fortsetzung).
+\end{ergaenzung}
+
+\end{document}

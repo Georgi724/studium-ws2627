@@ -80,7 +80,8 @@ TOPICS = {
      ('3.7', 'Der Rangsatz', [('h', 'Dimensionsformeln'), ('n', (3, 61))]),
      ('3.8', 'Direkte Summen, Summen und Komplemente', [('h', 'Direkte Summen, Summen'), ('n', (3, 66))]),
      ('3.9', 'Quotientenvektorräume', [('h', 'Quotientenvektorräume'), ('n', (3, 74))]),
-     ('3.10', 'Homomorphismenräume', [('h', 'Homomorphismenräume'), ('n', (3, 80))])]),
+     ('3.10', 'Homomorphismenräume', [('h', 'Homomorphismenräume'), ('n', (3, 80))]),
+     ('3.11', 'Der Dualraum', [('h', 'Dualraum'), ('n', (3, 85))])]),
  ],
 }
 # Zwischenüberschriften für lange Abschnitte ohne eigene Tafel-Überschriften (vor Block mit dieser Nummer)
