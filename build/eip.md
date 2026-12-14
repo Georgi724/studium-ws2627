@@ -28,6 +28,8 @@ Lösungen in <details class="sol" markdown="1"><summary>Lösung</summary> … </
 - **Kurz überfliegen** ist Python-Grundwissen. Du kennst Python, dort stehen nur die Details, die auf Papier gern schiefgehen.
 - Am Ende stehen die **Aufgabentypen** aus den In-Class-Blättern, **16 Übungsaufgaben** mit Lösungen und ein **Cheat-Sheet-Vorschlag**.
 
+**Neu: Abschnitt 14 ist Schömers echte Zwischenklausur von 2023/24 mit Lösungen.** Das ist die wichtigste Übung, mach sie unbedingt einmal mit Uhr auf Papier.
+
 **Plan für heute (etwa 5 Stunden):**
 
 1. Abschnitte 1–3 (Python-Details, Programmablaufpläne, Referenzen) zügig, **30 min**
@@ -1102,7 +1104,302 @@ Die In-Class-Blätter sind laut Moodle „klausurähnlich“. Diese Aufgabentype
 - Zwei verschachtelte Schleifen mit `j < n - i`: n(n−1)/2.
 - Rekursion mit zwei Aufrufen auf n−1: etwa 2ⁿ. Zwei Aufrufe auf n/2 plus linearer Aufwand: n·log₂ n.
 
-## aufgaben | 14. Übungsaufgaben (auf Papier lösen!) | aufgaben
+## altklausur | 14. Alte Zwischenklausur 2023/24 mit Lösungen | wichtig
+
+Das ist Schömers Zwischenklausur von 2023/24: **7 Aufgaben, 100 Punkte**. Damals hatte man dafür nur **60 Minuten**, ihr habt morgen 100. Das ist die beste Vorlage, die es gibt. Löse sie **auf Papier** mit Uhr und klappe erst danach die Lösungen auf. Alle Lösungen sind ausgeführt und getestet.
+
+**Was man daraus über den Stil lernt:**
+
+- Fast alles ist „**Schreiben Sie eine Funktion …**“, oft mehrere kleine Funktionen, die aufeinander aufbauen (erst `zeilensumme`, dann `istMagisch`).
+- Es gibt **Mathe-Teile**: eine Summenformel beweisen, eine Laufzeit begründen, eine Rekursion erkennen (Treppe → Fibonacci).
+- Die Vorlesungsalgorithmen werden **abgewandelt**: Breitensuche zum Zweifärben, Backtracking für magische Quadrate.
+
+| Aufgabe | Thema | Punkte |
+|---|---|---|
+| 1 | iterativ / rekursiv / konstante Laufzeit (Halbieren, log₂) | 18 |
+| 2 | Periode eines Feldes | 12 |
+| 3 | Matrix: Zeilen-/Spaltensummen, magisches Quadrat, Backtracking, Beweis | 25 |
+| 4 | 3D-Feld erzeugen, Summe, Beweis der Summenformel | 16 |
+| 5 | Adjazenzmatrix → Liste, Zweifärbbarkeit mit Breitensuche | 14 |
+| 6 | Pangramm | 8 |
+| 7 | Treppensteigen (Fibonacci) | 7 |
+
+**Aufgabe 1 (6 + 6 + 6 P).**
+1. Schreiben Sie eine iterative Funktion `f(n)`, die eine positive reelle Zahl n solange halbiert, bis ihr Wert kleiner oder gleich 1 wird. Die Funktion soll die Anzahl von Teilungsschritten zurückgeben.
+2. Schreiben Sie eine rekursive Funktion `r(n)`, so dass r(n) = f(n) für n ∈ ℝ⁺.
+3. Schreiben Sie eine Funktion `c(n)` mit konstanter Laufzeit, so dass c(n) = f(n) für n ∈ ℝ⁺.
+
+<details class="sol" markdown="1"><summary>Lösung Aufgabe 1</summary>
+
+```python
+import math
+
+def f(n):                      # iterativ
+    k = 0
+    while n > 1:
+        n = n / 2
+        k += 1
+    return k
+
+def r(n):                      # rekursiv
+    if n <= 1:                 # Anker: kein Schritt nötig
+        return 0
+    return 1 + r(n / 2)        # ein Schritt + Rest
+
+def c(n):                      # konstante Laufzeit: Formel statt Schleife
+    if n <= 1:
+        return 0
+    return math.ceil(math.log2(n))
+```
+
+**Warum die Formel:** Nach k Schritten ist der Wert n/2ᵏ. Man braucht das kleinste k mit n/2ᵏ ≤ 1, also 2ᵏ ≥ n, also k ≥ log₂ n. Das kleinste solche k ist ⌈log₂ n⌉ (aufrunden). Beispiele: f(8) = 3, f(5) = 3, f(1000) = 10.
+**Rekursion denken:** Ist n ≤ 1, braucht man 0 Schritte. Sonst braucht man einen Schritt und danach so viele, wie für n/2 nötig sind.
+
+</details>
+
+**Aufgabe 2 (6 + 6 P).** Gegeben sei ein Feld a der Länge n mit ganzzahligen Einträgen. Wenn für alle Indizes 0 ≤ i < n − k gilt, dass aᵢ = aᵢ₊ₖ, nennen wir die Folge periodisch mit einer Periode der Länge k, d. h. die ersten k Zeichen wiederholen sich.
+1. Schreiben Sie eine Funktion `hatPeriode(a, k)`, die entscheidet, ob die Feldeinträge eine Periode der Länge k aufweisen.
+2. Schreiben Sie eine Funktion `kleinstePeriode(a)`, die den kleinsten Wert k berechnet, sodass das Feld periodisch ist.
+
+Beispiel: `a = [2,3,1,2,2,3,1,2,2,3,1,2,2,3]`: `hatPeriode(a,3)` → False, `hatPeriode(a,8)` → True, `kleinstePeriode(a)` → 4.
+
+<details class="sol" markdown="1"><summary>Lösung Aufgabe 2</summary>
+
+```python
+def hatPeriode(a, k):
+    for i in range(len(a) - k):     # i = 0 … n-k-1
+        if a[i] != a[i + k]:
+            return False            # ein Gegenbeispiel reicht
+    return True
+
+def kleinstePeriode(a):
+    for k in range(1, len(a) + 1):  # kleinstes k zuerst testen
+        if hatPeriode(a, k):
+            return k
+```
+
+Idee: „für alle i gilt …“ heißt im Code: eine Schleife, die beim ersten Verstoß `False` zurückgibt, und `True` erst nach der Schleife. Bei `kleinstePeriode` von klein nach groß testen, dann ist der erste Treffer der kleinste. k = n ist immer eine Periode (die Schleife läuft dann gar nicht), es gibt also immer ein Ergebnis. Mit k = 0 anzufangen wäre falsch, denn aᵢ = aᵢ gilt trivialerweise.
+
+</details>
+
+**Aufgabe 3 (5 + 5 + 5 + 6 + 4 P).** Gegeben sei eine n×n-Matrix M mit natürlichen Zahlen.
+1. Schreiben Sie eine Funktion `zeilensumme(M, i)`, die die Summe der i-ten Zeile berechnet.
+2. Schreiben Sie eine Funktion `spaltensumme(M, j)`, die die Summe der j-ten Spalte berechnet.
+3. Schreiben Sie eine Funktion `istMagisch(M)`, die prüft, ob M ein magisches Quadrat ist: Alle Spaltensummen, alle Zeilensummen und die Summen der beiden Diagonalen stimmen überein.
+4. Schreiben Sie ein Programm, das ein magisches Quadrat der Größe n×n mit Hilfe von Backtracking finden kann. Als Einträge sollen die Zahlen 1 bis n² jeweils einmal verwendet werden.
+5. Zeigen Sie, dass die Zeilen- und Spaltensummen in Teilaufgabe 4 den Wert n(n² + 1)/2 annehmen.
+
+Beispiel: M = [[2,7,6],[9,5,1],[4,3,8]].
+
+<details class="sol" markdown="1"><summary>Lösung Aufgabe 3.1–3.3</summary>
+
+```python
+def zeilensumme(M, i):
+    s = 0
+    for j in range(len(M)):
+        s += M[i][j]          # Zeile i fest, Spalte läuft
+    return s
+
+def spaltensumme(M, j):
+    s = 0
+    for i in range(len(M)):
+        s += M[i][j]          # Spalte j fest, Zeile läuft
+    return s
+
+def istMagisch(M):
+    n = len(M)
+    S = zeilensumme(M, 0)                 # Vergleichswert
+    for i in range(n):
+        if zeilensumme(M, i) != S or spaltensumme(M, i) != S:
+            return False
+    d1 = 0                                # Hauptdiagonale M[i][i]
+    d2 = 0                                # Nebendiagonale M[i][n-1-i]
+    for i in range(n):
+        d1 += M[i][i]
+        d2 += M[i][n - 1 - i]
+    return d1 == S and d2 == S
+```
+
+Merke die Diagonalen: **Hauptdiagonale `M[i][i]`**, **Nebendiagonale `M[i][n-1-i]`**.
+
+</details>
+
+<details class="sol" markdown="1"><summary>Lösung Aufgabe 3.4 (Backtracking)</summary>
+
+Die Felder werden der Reihe nach gefüllt, Position p = 0 … n²−1, also Zeile `p // n` und Spalte `p % n`. Für jedes Feld werden alle noch unbenutzten Zahlen probiert. Das ist das Schema aus Abschnitt 12.
+
+```python
+def zulaessig(M, i, j):
+    n = len(M)
+    S = n * (n * n + 1) // 2                  # Zielsumme (Teil 5)
+    if zeilensumme(M, i) > S or spaltensumme(M, j) > S:
+        return False                          # schon zu groß
+    if j == n - 1 and zeilensumme(M, i) != S:
+        return False                          # Zeile fertig, aber falsch
+    if i == n - 1 and spaltensumme(M, j) != S:
+        return False                          # Spalte fertig, aber falsch
+    return True
+
+def vervollstaendige(M, p, benutzt):
+    n = len(M)
+    if p == n * n:                            # alle Felder belegt
+        return istMagisch(M)                  # Diagonalen prüfen
+    i = p // n
+    j = p % n
+    for z in range(1, n * n + 1):
+        if not benutzt[z]:
+            M[i][j] = z                       # erweitern
+            benutzt[z] = True
+            if zulaessig(M, i, j):
+                if vervollstaendige(M, p + 1, benutzt):
+                    return True
+            M[i][j] = 0                       # rückgängig
+            benutzt[z] = False
+    return False
+
+n = 3
+M = [[0 for j in range(n)] for i in range(n)]
+benutzt = [False for z in range(n * n + 1)]
+print(vervollstaendige(M, 0, benutzt))        # True
+print(M)                                      # [[2,7,6],[9,5,1],[4,3,8]]
+```
+
+Leere Felder sind 0 und tragen nichts zur Summe bei. Darum funktioniert der Test „Summe > S“ schon für halb gefüllte Zeilen.
+
+</details>
+
+<details class="sol" markdown="1"><summary>Lösung Aufgabe 3.5 (Beweis)</summary>
+
+Alle Einträge zusammen sind die Zahlen 1, 2, …, n². Ihre Summe ist nach Gauß 1 + 2 + … + n² = n²(n² + 1)/2.
+Die n Zeilen zerlegen das Quadrat, jede Zahl liegt in genau einer Zeile. Alle n Zeilensummen sind gleich (= S). Also gilt n · S = n²(n² + 1)/2 und damit **S = n(n² + 1)/2**. Für die Spalten genauso.
+Kontrolle: n = 3 ergibt 3·10/2 = 15, und 2 + 7 + 6 = 15.
+
+</details>
+
+**Aufgabe 4 (6 + 6 + 4 P).**
+1. Schreiben Sie eine Funktion `erzeuge3DFeld(n)`, die ein dreidimensionales Feld F der Dimension n×n×n erzeugt und alle Elemente F[i][j][k] (0 ≤ i, j, k < n) mit dem Wert i + j + k initialisiert. Rückgabewert ist F.
+2. Schreiben Sie ein Programm, das mit `erzeuge3DFeld` ein Feld für n = 4 erzeugt, die Summe s aller Feldelemente berechnet und mit `print` ausgibt.
+3. Beweisen Sie: s = (3/2) · n³ · (n − 1).
+
+<details class="sol" markdown="1"><summary>Lösung Aufgabe 4</summary>
+
+```python
+def erzeuge3DFeld(n):
+    F = [[[i + j + k for k in range(n)] for j in range(n)] for i in range(n)]
+    return F
+
+n = 4
+F = erzeuge3DFeld(n)
+s = 0
+for i in range(n):
+    for j in range(n):
+        for k in range(n):
+            s += F[i][j][k]
+print(s)            # 288
+```
+
+**3D-Feld lesen:** eine Liste von n „Ebenen“, jede Ebene eine n×n-Matrix. `F[i][j][k]`: Ebene i, Zeile j, Spalte k. Die **äußerste** Klammer gehört zu i, die **innerste** zu k.
+
+Langform ohne Kurzschreibweise (genauso richtig):
+
+```python
+F = []
+for i in range(n):
+    ebene = []
+    for j in range(n):
+        zeile = []
+        for k in range(n):
+            zeile.append(i + j + k)
+        ebene.append(zeile)
+    F.append(ebene)
+```
+
+**Beweis:** s = Σᵢ Σⱼ Σₖ (i + j + k) = Σ i + Σ j + Σ k, jeweils über alle n³ Kombinationen.
+Im Teil Σᵢ Σⱼ Σₖ i hängt der Summand nicht von j und k ab. Jeder Wert i kommt also n²-mal vor: n² · (0 + 1 + … + (n−1)) = n² · n(n−1)/2.
+Für j und k gilt dasselbe. Also s = 3 · n² · n(n−1)/2 = **(3/2) n³ (n−1)**. Für n = 4: 1,5 · 64 · 3 = 288.
+
+</details>
+
+**Aufgabe 5 (8 + 6 P).** Gegeben sei die Adjazenzmatrix A eines ungerichteten Graphen G = (V, E) mit V = {0, 1, …, n−1}, als zweidimensionales Feld von booleschen Werten. Eine Kante (u, v) existiert genau dann, wenn `A[u][v]` den Wert True hat.
+1. Schreiben Sie eine Funktion `konvertiere(A, G)`, die aus A eine Adjazenzliste G erstellt: G ist ein Feld von Feldern, `G[u]` enthält alle v mit `A[u][v] == True`.
+2. Ein ungerichteter Graph heißt **zweifärbbar**, wenn man jedem Knoten eine von zwei Farben geben kann, so dass jede Kante Knoten mit unterschiedlichen Farben verbindet. Schreiben Sie eine Funktion `istZweiFaerbbar(G)` für einen ungerichteten, zusammenhängenden Graphen. Verwenden Sie eine modifizierte Breitensuche.
+
+<details class="sol" markdown="1"><summary>Lösung Aufgabe 5</summary>
+
+```python
+def konvertiere(A, G):
+    n = len(A)
+    for u in range(n):
+        G.append([])                 # Nachbarliste für u anlegen
+        for v in range(n):
+            if A[u][v]:              # == True
+                G[u].append(v)
+```
+
+Achtung: G wird als **Parameter übergeben** (anfangs `[]`) und in der Funktion **verändert** (`append`). Das ist sichtbar beim Aufrufer, siehe Abschnitt 3 (Referenzen). Ein `return` ist nicht nötig. `G = [...]` in der Funktion wäre dagegen falsch, denn der Aufrufer sähe nichts davon.
+
+```python
+def istZweiFaerbbar(G):
+    n = len(G)
+    farbe = [-1 for v in range(n)]   # -1 = noch nicht gefärbt (statt besucht)
+    farbe[0] = 0
+    Q = [0]
+    while len(Q) > 0:
+        u = Q.pop(0)
+        for v in G[u]:
+            if farbe[v] == -1:            # neu entdeckt:
+                farbe[v] = 1 - farbe[u]   #   Gegenfarbe geben
+                Q.append(v)
+            elif farbe[v] == farbe[u]:    # Nachbar hat gleiche Farbe
+                return False
+    return True
+```
+
+**Was ist modifiziert?** Statt `besucht` gibt es `farbe` (−1 heißt unbesucht). Jeder neu entdeckte Knoten bekommt die Gegenfarbe seines Entdeckers. Trifft man auf einen schon gefärbten Nachbarn **mit derselben Farbe**, ist der Graph nicht zweifärbbar.
+Beispiele: Ein Viereck 0–1–2–3–0 ist zweifärbbar, ein Dreieck nicht. Allgemein ist ein Graph genau dann nicht zweifärbbar, wenn er einen Kreis ungerader Länge hat.
+
+</details>
+
+**Aufgabe 6 (8 P).** Gegeben sei eine Folge von kleinen Buchstaben, z. B. `"franz jagt im komplett verwahrlosten taxi quer durch bayern"`. Schreiben Sie eine Funktion `pangramm(satz)`, die prüft, ob jeder Buchstabe des Alphabets (ohne Umlaute) vorkommt.
+
+<details class="sol" markdown="1"><summary>Lösung Aufgabe 6</summary>
+
+```python
+def pangramm(satz):
+    gesehen = [False for i in range(26)]      # a … z
+    for c in satz:
+        if 'a' <= c <= 'z':                   # Leerzeichen, Umlaute ignorieren
+            gesehen[ord(c) - ord('a')] = True # 'a' → 0, 'b' → 1, …
+    for i in range(26):
+        if not gesehen[i]:
+            return False
+    return True
+```
+
+Der Trick ist `ord(c) - ord('a')`: Das macht aus einem Buchstaben einen Index 0–25. Dasselbe Muster („Merkliste abhaken“) wie beim Sudoku-Test. Das Beispiel ergibt True.
+
+</details>
+
+**Aufgabe 7 (7 P).** Eine Treppe hat n Stufen. Man kann pro Schritt eine oder zwei Stufen nehmen. Schreiben Sie eine Funktion `zahlDerSchrittfolgen(n)`, die die Zahl der verschiedenen Schrittfolgen berechnet. Hinweis: Fibonacci-Folge.
+
+<details class="sol" markdown="1"><summary>Lösung Aufgabe 7</summary>
+
+**Überlegung:** Der **letzte** Schritt war entweder 1 Stufe (davor stand man auf Stufe n−1) oder 2 Stufen (davor auf n−2). Also gilt z(n) = z(n−1) + z(n−2) mit z(0) = 1 (nichts tun ist eine Möglichkeit) und z(1) = 1. Werte: 1, 1, 2, 3, 5, 8, 13, … Das ist die Fibonacci-Folge, um eins verschoben: z(n) = fib(n+1).
+
+```python
+def zahlDerSchrittfolgen(n):
+    a, b = 1, 1              # z(0), z(1)
+    for i in range(n):
+        a, b = b, a + b
+    return a
+# z(3) = 3: 1+1+1, 1+2, 2+1;  z(4) = 5
+```
+
+Die rekursive Version `if n <= 1: return 1` / `return z(n-1) + z(n-2)` ist auch richtig, aber exponentiell langsam (Abschnitt 10).
+
+</details>
+
+## aufgaben | 15. Übungsaufgaben (auf Papier lösen!) | aufgaben
 
 Löse jede Aufgabe zuerst auf Papier und klappe erst dann die Lösung auf. Die mit ★ sind auf Klausurniveau.
 
@@ -1389,7 +1686,7 @@ Kürzester Weg 1 → 6 (rückwärts: 6 ← 4 ← 2 ← 1): **1 → 2 → 4 → 6
 
 </details>
 
-## cheat | 15. Vorschlag für dein Cheat Sheet (A4, beidseitig) | start
+## cheat | 16. Vorschlag für dein Cheat Sheet (A4, beidseitig) | start
 
 Schreib das selbst mit der Hand, denn das Schreiben ist schon eine Wiederholung. Nimm nur auf, was du nicht sicher im Kopf hast.
 
