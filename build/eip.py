@@ -4,6 +4,15 @@ import json, re, markdown, os
 def build(root):
     src = open(os.path.join(root, 'build', 'eip.md'), encoding='utf-8').read()
     src = re.sub(r'<!--.*?-->', '', src, flags=re.S)
+    # python-markdown braucht eine Leerzeile vor Listen
+    lines, out_l, fence = src.split('\n'), [], False
+    for ln in lines:
+        if ln.lstrip().startswith('```'):
+            fence = not fence
+        if not fence and re.match(r'^(- |\d+\. )', ln) and out_l and out_l[-1].strip() and not re.match(r'^\s*(- |\d+\. )', out_l[-1]) and not out_l[-1].startswith('    '):
+            out_l.append('')
+        out_l.append(ln)
+    src = '\n'.join(out_l)
     parts = re.split(r'^## (.+)$', src, flags=re.M)
     out = []
     for i in range(1, len(parts), 2):

@@ -28,10 +28,10 @@ Lösungen in <details class="sol" markdown="1"><summary>Lösung</summary> … </
 - **Kurz überfliegen** ist Python-Grundwissen. Du kennst Python, dort stehen nur die Details, die auf Papier gern schiefgehen.
 - Am Ende stehen die **Aufgabentypen** aus den In-Class-Blättern, **16 Übungsaufgaben** mit Lösungen und ein **Cheat-Sheet-Vorschlag**.
 
-**Plan für morgen (etwa 4 Stunden):**
+**Plan für heute (etwa 5 Stunden):**
 
 1. Abschnitte 1–3 (Python-Details, Programmablaufpläne, Referenzen) zügig, **30 min**
-2. Abschnitte 4–9 gründlich, vor allem Graphen, Rekursion und Backtracking. Jeden Algorithmus einmal **selbst auf Papier** schreiben, ohne hinzuschauen. **105 min**
+2. Abschnitte 6–12 gründlich, Schritt für Schritt: Binäre Suche, Matrizen, Graphen, Breitensuche, Rekursion, Hanoi/Mergesort, Backtracking. Bei jedem durchgerechneten Beispiel selbst mitrechnen und den Code einmal **ohne Hinschauen auf Papier** schreiben. Am Ende jedes Abschnitts steht eine Checkliste. **2,5–3 Stunden**
 3. Aufgabentypen + Übungsaufgaben auf Papier, **75 min**
 4. Cheat Sheet schreiben, **30 min**. Das Schreiben ist schon die halbe Wiederholung.
 
@@ -292,270 +292,731 @@ def istSortiert(L):
     return True
 ```
 
-## suche | 6. Binäre Suche und 2D-Felder | wichtig
+## suche | 6. Binäre Suche | wichtig
 
-**Binäre Suche (V04)**, Voraussetzung: Die Liste ist **sortiert**.
+### Worum geht es?
+
+Du suchst ein Wort in einem Wörterbuch mit 2 Millionen Einträgen. Von vorne nach hinten durchzugehen (**lineare Suche**) dauert im schlimmsten Fall 2 Millionen Vergleiche. Im echten Wörterbuch schlägst du aber die Mitte auf und schaust, ob dein Wort davor oder danach kommt. Dann machst du mit der passenden Hälfte weiter. Genau das ist die **binäre Suche**. Nach etwa 21 Schritten bist du fertig.
+
+**Wichtigste Voraussetzung:** Die Liste muss **sortiert** sein. Sonst kann man aus „das Element in der Mitte ist kleiner“ nichts schließen.
+
+### Die Idee in Bildern
+
+Man merkt sich einen Suchbereich mit zwei Grenzen: `links` und `rechts` (Indizes). Am Anfang ist das die ganze Liste. In jedem Schritt:
+
+1. Mitte berechnen: `mitte = (links + rechts) // 2`.
+2. Suchwert mit `L[mitte]` vergleichen:
+    - kleiner → er kann nur **links** von der Mitte liegen → `rechts = mitte - 1`
+    - größer → nur **rechts** davon → `links = mitte + 1`
+    - gleich → **gefunden**, fertig.
+3. Wird der Bereich leer (`links > rechts`), ist der Wert nicht in der Liste.
+
+### Durchgerechnet
+
+L = `[2, 5, 8, 12, 16, 23, 38, 56, 72, 91]` (Indizes 0 bis 9). Gesucht: **23**.
+
+| Schritt | links | rechts | mitte | L[mitte] | Vergleich | Folge |
+|---|---|---|---|---|---|---|
+| 1 | 0 | 9 | 4 | 16 | 23 > 16 | links = 5 |
+| 2 | 5 | 9 | 7 | 56 | 23 < 56 | rechts = 6 |
+| 3 | 5 | 6 | 5 | 23 | gleich | **gefunden an Index 5** |
+
+Gesucht: **24** (nicht vorhanden). Die ersten drei Schritte sind gleich, bis auf das Ende von Schritt 3:
+
+| Schritt | links | rechts | mitte | L[mitte] | Folge |
+|---|---|---|---|---|---|
+| 3 | 5 | 6 | 5 | 23 | 24 > 23 → links = 6 |
+| 4 | 6 | 6 | 6 | 38 | 24 < 38 → rechts = 5 |
+| – | 6 | 5 | | | links > rechts → **nicht gefunden** |
+
+### Der Code (so wie in der Vorlesung)
 
 ```python
 links = 0
-rechts = n - 1
+rechts = len(L) - 1
 while links <= rechts:
     mitte = (links + rechts) // 2
-    if suchwort < lexikon[mitte]:
+    if suchwert < L[mitte]:
         rechts = mitte - 1
-    elif suchwort > lexikon[mitte]:
+    elif suchwert > L[mitte]:
         links = mitte + 1
     else:
         gefunden = True
         break
-else:
+else:                  # Schleife ohne break beendet → Bereich leer
     gefunden = False
 ```
 
-- **Invariante:** Wenn das Suchwort vorkommt, dann im Bereich `lexikon[links..rechts]`.
-- **Abbruch:** Gefunden, oder der Bereich ist leer (`links > rechts`).
-- **Laufzeit:** Nach k Schritten ist der Bereich n/2ᵏ groß. Aus n/2ᵏ ≤ 1 folgt k ≥ log₂ n. Also reichen **⌈log₂ n⌉** Schritte. Beispiel: 2.000.000 ≈ 2²¹ Wörter, also höchstens 21 Schritte. Lineare Suche bräuchte bis zu 2 Millionen.
-- **Typische Fehler:** `mitte = (links + rechts) / 2` (float!), `rechts = mitte` statt `mitte - 1` (Endlosschleife), `<` statt `<=` in der Schleifenbedingung (verfehlt das letzte Element).
+Zeile für Zeile:
+- `//` statt `/`, weil ein Index eine ganze Zahl sein muss.
+- `<=` in der Bedingung, denn auch ein Bereich aus **einem** Element (links = rechts) muss noch geprüft werden.
+- `mitte - 1` bzw. `mitte + 1`: Die Mitte ist schon geprüft und muss raus. Sonst kann die Schleife hängen bleiben.
+- `else` der while-Schleife: läuft nur, wenn kein `break` kam, also nichts gefunden.
 
-**2D-Felder: Abstandstabelle (V04)**
+### Warum so schnell? (Laufzeit)
+
+Jeder Schritt halbiert den Bereich: n → n/2 → n/4 → … Nach k Schritten sind noch n/2ᵏ Elemente übrig. Schluss ist spätestens, wenn n/2ᵏ ≤ 1, also bei **k = ⌈log₂ n⌉**.
+
+| n | lineare Suche (schlimmster Fall) | binäre Suche |
+|---|---|---|
+| 10 | 10 | 4 |
+| 1.000 | 1.000 | 10 |
+| 1.000.000 | 1.000.000 | 20 |
+| 2.000.000 | 2.000.000 | 21 |
+
+Merke: 2¹⁰ = 1024 ≈ 1000, also ist log₂ 1000 ≈ 10 und log₂ 10⁶ ≈ 20.
+
+### Was du für den Test können musst
+
+- ☐ Den Code aus dem Kopf schreiben, mit `<=`, `//` und `±1`.
+- ☐ Eine Wertetabelle wie oben ausfüllen (links, rechts, mitte).
+- ☐ Sagen, wie viele Schritte höchstens nötig sind (⌈log₂ n⌉).
+- ☐ Erklären, warum die Liste sortiert sein muss.
+
+## matrizen | 7. Zweidimensionale Felder und Matrizen | neu
+
+### Worum geht es?
+
+Eine **Matrix** ist einfach eine **Tabelle aus Zahlen** mit Zeilen und Spalten. Eine Matrix mit n Zeilen und m Spalten heißt **n×m-Matrix**. Beispiele aus der Vorlesung:
+
+- eine **Entfernungstabelle**: Zeile = Startstadt, Spalte = Zielstadt, Eintrag = Kilometer,
+- ein **Sudoku**: 9×9 Felder,
+- später die **Adjazenzmatrix** eines Graphen (Abschnitt 8).
+
+### Wie speichert man eine Tabelle in Python?
+
+Als **Liste von Zeilen**, wobei jede Zeile selbst eine Liste ist (eine „Liste von Listen“):
+
+```python
+A = [[1, 2, 3],      # Zeile 0
+     [4, 5, 6]]      # Zeile 1
+```
+
+- `A[0]` ist die ganze Zeile 0, also `[1, 2, 3]`.
+- `A[1][2]` ist **Zeile 1, Spalte 2**, also 6. Immer erst Zeile, dann Spalte.
+- Anzahl der Zeilen: `len(A)` = 2. Anzahl der Spalten: `len(A[0])` = 3.
+
+**Alle Einträge durchgehen**, Zeile für Zeile, mit zwei verschachtelten Schleifen:
+
+```python
+for i in range(len(A)):          # i = Zeilennummer
+    for j in range(len(A[0])):   # j = Spaltennummer
+        print(A[i][j], end=' ')
+    print()                      # Zeilenumbruch nach jeder Zeile
+```
+
+**Eine leere n×m-Tabelle anlegen** (gefüllt mit 0):
+
+```python
+M = [[0 for j in range(m)] for i in range(n)]
+```
+
+Lies das von außen nach innen: „Baue n Zeilen. Jede Zeile besteht aus m Nullen.“ **Nicht** `[[0] * m] * n` schreiben: Damit hast du n-mal **dieselbe** Zeile, und eine Änderung erscheint in allen Zeilen.
+
+### Beispiel 1: Entfernungstabelle (Vorlesung 04)
 
 ```python
 stadt = ['MZ', 'KO', 'TR', 'SP', 'WO', 'KL', 'LU']
-dist = [[0, 61, 119, ...], ...]       # dist[i][j] = Entfernung Stadt i → Stadt j
-print(dist[stadt.index('MZ')][stadt.index('KL')])
+dist = [[  0,  61, 119,  77,  41,  71,  61],
+        [ 61,   0,  95, 129,  97, 101, 116],
+        ...]
+A = input('Von ?')               # z. B. 'MZ'
+B = input('Nach ?')              # z. B. 'KL'
+print(dist[stadt.index(A)][stadt.index(B)])   # 71
 ```
 
-Die Tabelle ist symmetrisch: `dist[A][B] = dist[B][A]`. Darum läuft die innere Schleife beim Aufbau nur über `range(Aidx + 1, n)`.
+`stadt.index('MZ')` liefert die Position 0, `stadt.index('KL')` die Position 5. `dist[0][5]` ist dann die Entfernung Mainz → Kaiserslautern. Die Tabelle ist **symmetrisch**, `dist[i][j] == dist[j][i]`, denn der Weg hin ist so lang wie zurück.
 
-**Matrixmultiplikation (V05):** C = A·B mit A als n×d- und B als d×m-Matrix:
+### Beispiel 2: Matrixmultiplikation (Vorlesung 05)
+
+**Die Regel:** Für C = A · B ist der Eintrag `C[i][j]` gleich **Zeile i von A „mal“ Spalte j von B**. Dazu multipliziert man die Einträge paarweise und addiert alles:
+
+```text
+C[i][j] = A[i][0]·B[0][j] + A[i][1]·B[1][j] + … + A[i][d-1]·B[d-1][j]
+```
+
+Damit das geht, muss eine Zeile von A genauso lang sein wie eine Spalte von B. Ist A eine **n×d**-Matrix, muss B also eine **d×m**-Matrix sein. Das Ergebnis C ist dann **n×m**.
+
+**Durchgerechnet** (Beispiel aus der Vorlesung):
+
+```text
+A = | 1 2 |      B = | -1 1 |
+    | 3 4 |          |  1 1 |
+    | 5 6 |
+   (3×2)            (2×2)        → C ist 3×2
+```
+
+| Eintrag | Zeile von A · Spalte von B | Wert |
+|---|---|---|
+| C[0][0] | (1, 2) · (−1, 1) = 1·(−1) + 2·1 | 1 |
+| C[0][1] | (1, 2) · (1, 1) = 1·1 + 2·1 | 3 |
+| C[1][0] | (3, 4) · (−1, 1) = −3 + 4 | 1 |
+| C[1][1] | (3, 4) · (1, 1) = 3 + 4 | 7 |
+| C[2][0] | (5, 6) · (−1, 1) = −5 + 6 | 1 |
+| C[2][1] | (5, 6) · (1, 1) = 5 + 6 | 11 |
+
+Ergebnis: `C = [[1, 3], [1, 7], [1, 11]]`.
+
+**Der Code**, und warum er drei Schleifen hat:
 
 ```python
-n = len(A); d = len(A[0]); m = len(B[0])
+n = len(A)        # Zeilen von A
+d = len(A[0])     # Spalten von A = Zeilen von B
+m = len(B[0])     # Spalten von B
 C = [[0 for j in range(m)] for i in range(n)]
-for i in range(n):
-    for j in range(m):
-        for k in range(d):
+for i in range(n):              # für jede Zeile von C
+    for j in range(m):          # für jede Spalte von C
+        for k in range(d):      # Summe über die d Produkte
             C[i][j] += A[i][k] * B[k][j]
 ```
 
-Laufzeit n·m·d, also n³ für quadratische Matrizen.
+Die beiden äußeren Schleifen laufen über alle Einträge von C. Die innerste berechnet die Summe für einen Eintrag. **Laufzeit:** n · m · d Multiplikationen, bei quadratischen n×n-Matrizen also n³.
 
-## graphen | 7. Graphen und Breitensuche (BFS) | neu
+### Beispiel 3: Zeilen und Spalten prüfen (In-Class 5, Sudoku)
 
-**Grundbegriffe**
+Typische Klausuraufgabe: „Prüfe, ob in jeder Zeile alle Ziffern 1–9 vorkommen.“ Der Trick ist eine **Merkliste** `gesehen`, in der man abhakt, welche Ziffern schon vorkamen:
 
-- Ein **Graph** G = (V, E) besteht aus **Knoten** V (engl. vertices) und **Kanten** E (edges). In der Vorlesung sind die Knoten durchnummeriert: 0, 1, …, n−1 (oder ab 1, dann ist `G[0]` leer).
-- **Gerichtet:** Eine Kante u → v ist eine Einbahnstraße. **Ungerichtet:** Kanten gelten in beide Richtungen, wie bei der London Tube.
-- **Nachbarn** von u: alle v mit einer Kante u → v.
-- **Weg:** Eine Folge von Knoten, bei der jeweils eine Kante zum nächsten führt. Seine **Länge** ist die Zahl der Kanten.
-- **Abstand** von s zu v: die Länge eines kürzesten Weges. Genau den berechnet die Breitensuche.
+```python
+ok = True
+for i in range(9):                         # jede Zeile
+    gesehen = [False for d in range(10)]   # Index 1..9 benutzt
+    for j in range(9):                     # jedes Feld der Zeile
+        z = A[i][j]
+        if gesehen[z]:
+            ok = False                     # Ziffer doppelt
+        gesehen[z] = True
+print(ok)
+```
 
-**Ein durchgerechnetes Beispiel.** G = `[[1], [2, 3], [0, 1, 3, 4], [2, 4], []]` hat 5 Knoten. Knoten 2 hat Kanten nach 0, 1, 3 und 4. Knoten 4 hat keine ausgehenden Kanten.
+**Für die Spalten** vertauschst du nur die Rolle der Schleifen: außen die Spalte `j`, innen die Zeile `i`, und weiterhin `A[i][j]`.
 
-Breitensuche ab Knoten 0, Zustand von Q nach jedem Entnehmen:
+### Was du für den Test können musst
 
-| entnommen u | neu entdeckt (pred = u) | Q danach |
+- ☐ `A[i][j]` richtig lesen (Zeile, Spalte) und `len(A)`, `len(A[0])` benutzen.
+- ☐ Eine n×m-Tabelle korrekt anlegen.
+- ☐ Zwei verschachtelte Schleifen über alle Einträge schreiben, zeilenweise **und** spaltenweise.
+- ☐ Eine Matrixmultiplikation von Hand ausrechnen und den Code mit drei Schleifen schreiben.
+
+## graphen | 8. Graphen: was sie sind und wie man sie speichert | neu
+
+### Worum geht es?
+
+Ein **Graph** beschreibt **Dinge und Verbindungen zwischen ihnen**. Beispiele:
+
+| Dinge (Knoten) | Verbindungen (Kanten) |
+|---|---|
+| U-Bahn-Stationen | direkte Fahrt zwischen zwei Stationen (London Tube, V06) |
+| Städte | Straßen |
+| Personen | „ist befreundet mit“ |
+| Webseiten | Links |
+| Länder auf einer Karte | „haben eine gemeinsame Grenze“ (Färbung, V08) |
+
+Die Dinge heißen **Knoten**, die Verbindungen **Kanten**. Man schreibt G = (V, E): V ist die Menge der Knoten, E die Menge der Kanten.
+
+### Begriffe, die du brauchst
+
+- **gerichtet / ungerichtet:** In einem **gerichteten** Graphen ist eine Kante eine Einbahnstraße u → v. Links auf Webseiten sind so. In einem **ungerichteten** Graphen geht jede Kante in beide Richtungen, wie bei U-Bahn-Strecken.
+- **Nachbarn** von u: alle Knoten, zu denen eine Kante von u führt.
+- **Grad:** Zahl der Kanten an einem Knoten. Gerichtet unterscheidet man den **Ausgangsgrad** (Kanten, die von u weggehen) und den **Eingangsgrad** (Kanten, die bei u ankommen).
+- **Weg:** eine Folge von Knoten, bei der jeweils eine Kante zum nächsten führt. Die **Länge** des Weges ist die Zahl der Kanten.
+- **Abstand** von s nach v: die Länge eines **kürzesten** Weges, also die kleinste Zahl von „Umsteigen“.
+
+### Unser Beispielgraph
+
+Sechs Knoten 0 bis 5, ungerichtet. Die Kanten sind 0–1, 0–2, 1–3, 2–3, 2–4, 3–5, 4–5:
+
+```text
+    0 ─── 1
+    │     │
+    2 ─── 3
+    │     │
+    4 ─── 5
+```
+
+Weg von 0 nach 5 zum Beispiel: 0 → 1 → 3 → 5 (Länge 3). Ein anderer: 0 → 2 → 4 → 5 (auch Länge 3). Der Abstand von 0 zu 5 ist 3.
+
+### Wie speichert man einen Graphen in Python?
+
+Die Knoten sind durchnummeriert (0 bis n−1). Für die Kanten gibt es zwei übliche Arten.
+
+**1. Adjazenzliste** (die nimmt Schömer meistens): Für jeden Knoten u eine Liste seiner Nachbarn. `G[u]` = Liste der Nachbarn von u.
+
+```python
+G = [[1, 2],       # Nachbarn von 0
+     [0, 3],       # Nachbarn von 1
+     [0, 3, 4],    # Nachbarn von 2
+     [1, 2, 5],    # Nachbarn von 3
+     [2, 5],       # Nachbarn von 4
+     [3, 4]]       # Nachbarn von 5
+```
+
+Weil der Graph ungerichtet ist, steht jede Kante **zweimal** drin: 0–1 als „1 in G[0]“ **und** als „0 in G[1]“.
+
+**2. Adjazenzmatrix:** eine n×n-Tabelle (Abschnitt 7) mit `A[u][v] = 1`, wenn es eine Kante u → v gibt, sonst 0.
+
+```text
+      0 1 2 3 4 5
+  0 | 0 1 1 0 0 0
+  1 | 1 0 0 1 0 0
+  2 | 1 0 0 1 1 0
+  3 | 0 1 1 0 0 1
+  4 | 0 0 1 0 0 1
+  5 | 0 0 0 1 1 0
+```
+
+**Vergleich:**
+
+| | Adjazenzliste | Adjazenzmatrix |
 |---|---|---|
-| – | Start: 0 besucht | [0] |
-| 0 | 1 | [1] |
-| 1 | 2, 3 | [2, 3] |
-| 2 | 4 (0, 1, 3 schon besucht) | [3, 4] |
-| 3 | – (2, 4 schon besucht) | [4] |
-| 4 | – | [] |
+| Speicher | n + Zahl der Kanten | n² (auch für fehlende Kanten) |
+| Nachbarn von u durchgehen | `for v in G[u]:` (nur die echten) | `for v in range(n): if A[u][v] == 1:` |
+| „Gibt es Kante u → v?“ | `v in G[u]` (Liste durchsuchen) | `A[u][v] == 1` (sofort) |
 
-Ergebnis: pred[1] = 0, pred[2] = 1, pred[3] = 1, pred[4] = 2. Kürzester Weg 0 → 4: rückwärts 4 ← 2 ← 1 ← 0, also **0 → 1 → 2 → 4**. Die Abstände sind 0: 0, 1: 1, 2: 2, 3: 2, 4: 3.
+### Typische Operationen in Python
 
-**Die Idee in einem Satz:** Die Breitensuche breitet sich wie eine Welle aus. Erst werden alle Knoten mit Abstand 1 gefunden, dann alle mit Abstand 2, und so weiter. Die Warteschlange (first in, first out) sorgt für diese Reihenfolge.
+**Grad bestimmen:**
 
-**Darstellung eines gerichteten Graphen G = (V, E) mit Knoten 0 … n−1:**
+```python
+ausgangsgrad = len(G[u])            # Länge der Nachbarliste
 
-- **Adjazenzliste:** `G[u]` = Liste der Knoten v mit einer Kante u → v. Beispiel: `G = [[1], [2, 3], [0, 1, 3, 4], [2, 4], []]`.
-- **Adjazenzmatrix:** `A[u][v] = 1` genau dann, wenn u → v eine Kante ist. Sie braucht n² Speicher, die Liste nur n + |E|.
-- **Ausgangsgrad** von u = `len(G[u])` = Zeilensumme von A. **Eingangsgrad** von v = Anzahl der u mit v in `G[u]` = Spaltensumme von A.
-- Ein **ungerichteter** Graph speichert jede Kante in beide Richtungen (LondonTube: `G[u].append(v)` und `G[v].append(u)`).
+eingangsgrad = 0                    # wie oft kommt v in den Listen vor?
+for u in range(len(G)):
+    for w in G[u]:
+        if w == v:
+            eingangsgrad += 1
+```
 
-**Breitensuche (V05/V06)**, liefert kürzeste Wege (gemessen in der Zahl der Kanten) vom Startknoten aus.
+**Liste → Matrix umwandeln** (In-Class 6):
+
+```python
+def AdjListsToMatrix(G):
+    n = len(G)
+    A = [[0 for v in range(n)] for u in range(n)]
+    for u in range(n):
+        for v in G[u]:          # jede Kante u -> v
+            A[u][v] = 1
+    return A
+```
+
+**Graph aus einer Datei lesen** (Vorlesung 05): In der ersten Zeile stehen die Knotenzahl n und die Kantenzahl, danach pro Zeile eine Kante `u v`.
+
+```python
+datei = open('graph.txt', 'r')
+nve = datei.readline().split()      # erste Zeile, z. B. "6 7"
+n = int(nve[0])
+G = [[] for i in range(n)]          # n leere Nachbarlisten
+for zeile in datei:                 # restliche Zeilen: Kanten
+    kante = zeile.split()
+    u = int(kante[0]); v = int(kante[1])
+    G[u].append(v)                  # gerichtet: nur u -> v
+    # ungerichtet zusätzlich: G[v].append(u)
+datei.close()
+```
+
+### Was du für den Test können musst
+
+- ☐ Aus einer Zeichnung die Adjazenzliste und die Adjazenzmatrix aufschreiben, und umgekehrt.
+- ☐ Gerichtet und ungerichtet unterscheiden (ungerichtet: Kante zweimal eintragen).
+- ☐ Aus- und Eingangsgrad im Code bestimmen, und den Knoten mit maximalem Grad finden.
+- ☐ Die Funktion Liste → Matrix schreiben.
+
+## bfs | 9. Breitensuche: kürzeste Wege in Graphen | neu
+
+### Worum geht es?
+
+Du stehst an Station s im U-Bahn-Netz und willst wissen, wie du **mit möglichst wenigen Stationen** zu jeder anderen Station kommst. Die **Breitensuche** (engl. Breadth-First Search, BFS) löst genau das. Sie findet von einem Startknoten aus die kürzesten Wege zu allen erreichbaren Knoten. „Kürzest“ heißt hier: mit den wenigsten Kanten.
+
+### Die Idee: eine Welle
+
+Stell dir vor, du wirfst einen Stein ins Wasser bei s:
+1. Zuerst erreicht die Welle alle **Nachbarn** von s (Abstand 1).
+2. Dann deren Nachbarn, die noch nicht erreicht waren (Abstand 2).
+3. Dann deren Nachbarn (Abstand 3) und so weiter.
+
+Damit die Knoten wirklich in dieser Reihenfolge bearbeitet werden, benutzt man eine **Warteschlange** Q (wie an der Supermarktkasse): Neue Knoten stellen sich **hinten** an (`Q.append(v)`). Bearbeitet wird immer der **vorderste** (`Q.pop(0)`). Wer zuerst kommt, wird zuerst bearbeitet („first in, first out“).
+
+Dazu kommen zwei Hilfslisten:
+- `besucht[v]`: Wurde v schon entdeckt? So kommt kein Knoten zweimal in die Schlange.
+- `pred[v]` („predecessor“, Vorgänger): Von welchem Knoten aus wurde v entdeckt? Damit rekonstruiert man am Ende den Weg.
+
+### Der Code (Vorlesung 05/06), Zeile für Zeile
 
 ```python
 besucht = [False for i in range(n)]
-pred = [0 for i in range(n)]          # Vorgänger auf dem kürzesten Weg
-Q = [start]                           # Warteschlange
-besucht[start] = True
-while len(Q) > 0:
-    u = Q.pop(0)                      # vorne entnehmen
-    for v in G[u]:
-        if not besucht[v]:
-            Q.append(v)               # hinten anfügen
-            besucht[v] = True         # SOFORT markieren, nicht erst beim Entnehmen
-            pred[v] = u
-# Weg rückwärts ausgeben: ziel -> pred[ziel] -> ... -> start
-u = ziel
-while u != start:
-    print(u, '<-', end=' ')
-    u = pred[u]
-print(start)
+pred = [0 for i in range(n)]
+
+Q = [start]                   # Warteschlange enthält zuerst nur den Start
+besucht[start] = True         # Start gilt als besucht
+
+while len(Q) > 0:             # solange noch jemand in der Schlange steht
+    u = Q.pop(0)              # den vordersten herausnehmen
+    for v in G[u]:            # alle Nachbarn von u anschauen
+        if not besucht[v]:    # neu entdeckt?
+            Q.append(v)       #   hinten anstellen
+            besucht[v] = True #   sofort als besucht markieren
+            pred[v] = u       #   merken: v wurde von u aus entdeckt
 ```
 
-**Warum kürzeste Wege?** Die Warteschlange arbeitet die Knoten in der Reihenfolge ihres Abstands ab: erst alle mit Abstand 1, dann alle mit Abstand 2 usw. Jeder Knoten wird genau einmal eingereiht. **Laufzeit:** O(|V| + |E|) (mit `pop(0)` streng genommen langsamer).
+### Durchgerechnet am Beispielgraphen
 
-**Typische Fehler:**
-- Den Startknoten nicht als besucht markieren.
-- Erst beim Entnehmen markieren, dann landen Knoten doppelt in Q.
-- `Q.pop()` statt `Q.pop(0)` nehmen: Das ergibt einen Stack und damit **Tiefensuche**, die keine kürzesten Wege liefert.
+Graph aus Abschnitt 8: `G = [[1,2], [0,3], [0,3,4], [1,2,5], [2,5], [3,4]]`, Start = 0.
 
-## rekursion | 8. Rekursion, Hanoi, Mergesort | neu
+| Schritt | u = Q.pop(0) | Nachbarn G[u] | neu entdeckt (pred = u) | Q danach |
+|---|---|---|---|---|
+| Start | – | – | 0 (besucht) | [0] |
+| 1 | 0 | 1, 2 | 1, 2 | [1, 2] |
+| 2 | 1 | 0, 3 | 3 (0 schon besucht) | [2, 3] |
+| 3 | 2 | 0, 3, 4 | 4 (0 und 3 schon besucht) | [3, 4] |
+| 4 | 3 | 1, 2, 5 | 5 | [4, 5] |
+| 5 | 4 | 2, 5 | – (beide schon besucht) | [5] |
+| 6 | 5 | 3, 4 | – | [] → Ende |
 
-**Rekursive Funktion = Rekursionsanker + Selbstaufruf mit kleinerem Problem.**
+Am Ende: `pred = [0, 0, 0, 1, 2, 3]`, also pred[1] = 0, pred[2] = 0, pred[3] = 1, pred[4] = 2, pred[5] = 3.
 
-**Wie man rekursiv denkt:** Man nimmt an, die Funktion löst das **kleinere** Problem schon richtig (wie bei einer Induktion), und überlegt nur: Wie baue ich daraus die Lösung für n? Dazu kommt ein Anker, der ohne Selbstaufruf auskommt.
+Die Knoten wurden in der Reihenfolge 0, 1, 2, 3, 4, 5 bearbeitet, das heißt erst Abstand 0, dann 1 (1, 2), dann 2 (3, 4), dann 3 (5). Genau die Welle.
 
-**Was der Rechner dabei tut (Aufrufstapel):** Jeder Aufruf bekommt seine eigenen lokalen Variablen und wartet, bis der innere Aufruf zurückkommt. Für f(3) mit der Fakultät:
+### Den kürzesten Weg ablesen
+
+Man läuft vom **Ziel rückwärts** über die Vorgänger bis zum Start:
+
+5 → pred[5] = 3 → pred[3] = 1 → pred[1] = 0 = Start.
+
+Rückwärts gelesen ist der kürzeste Weg also **0 → 1 → 3 → 5**. Im Code:
+
+```python
+u = ziel
+print(u, end='')
+while u != start:
+    u = pred[u]
+    print(' <- ', u, end='')
+# Ausgabe: 5 <- 3 <- 1 <- 0
+```
+
+### Erweiterung: Abstände mitzählen
+
+Die Vorlesung speichert nur `pred`. Eine Klausuraufgabe kann aber nach dem **Abstand** fragen. Dann gibt man jedem neu entdeckten Knoten den Abstand seines Entdeckers + 1:
+
+```python
+abstand = [-1 for i in range(n)]     # -1 = noch nicht erreicht
+abstand[start] = 0
+...
+        if not besucht[v]:
+            ...
+            abstand[v] = abstand[u] + 1
+```
+
+Im Beispiel: abstand = [0, 1, 1, 2, 2, 3]. Bleibt am Ende ein Knoten bei −1, ist er vom Start aus **nicht erreichbar**.
+
+### Warum funktioniert das?
+
+- Jeder Knoten wird **genau einmal** in Q gestellt, weil er sofort als besucht markiert wird.
+- Die Schlange enthält immer erst alle Knoten mit Abstand k, dahinter welche mit Abstand k+1. Ein Knoten wird also zum ersten Mal über einen kürzesten Weg entdeckt.
+- **Laufzeit:** Jeder Knoten wird einmal entnommen, und jede Kante wird einmal angeschaut. Das ergibt proportional zu Knoten + Kanten.
+
+### Typische Fehler
+
+1. **Start nicht als besucht markieren:** Der Start landet später nochmal in Q.
+2. **Erst beim Entnehmen markieren statt beim Einfügen:** Knoten kommen doppelt in Q.
+3. **`Q.pop()` statt `Q.pop(0)`:** Das nimmt das **letzte** Element (Stapel statt Schlange). Dann ist es keine Breitensuche mehr, und die Wege sind nicht unbedingt kürzest.
+4. **Den Weg vorwärts ablesen wollen:** pred zeigt rückwärts, also vom Ziel aus starten.
+
+### Was du für den Test können musst
+
+- ☐ Die Idee in zwei Sätzen erklären (Welle, Warteschlange).
+- ☐ Den Code aus dem Kopf schreiben: `besucht`, `pred`, `Q`, `pop(0)`, `append`.
+- ☐ Eine Tabelle wie oben ausfüllen (Q nach jedem Schritt, pred).
+- ☐ Den kürzesten Weg aus pred rückwärts ablesen.
+- ☐ Die Abstände mitzählen können.
+
+## rekursion | 10. Rekursion | neu
+
+### Worum geht es?
+
+Eine Funktion ist **rekursiv**, wenn sie **sich selbst aufruft**, mit einem kleineren Problem. Das klingt nach Endlosschleife, funktioniert aber, solange das Problem jedes Mal kleiner wird und es einen kleinsten Fall gibt, den man direkt lösen kann.
+
+**Alltagsbeispiel:** „Wie viele Leute stehen vor mir in der Schlange?“ Du fragst die Person vor dir. Die fragt die Person vor sich, und so weiter. Die erste Person sagt „0“. Jede Antwort wird nach hinten +1 weitergegeben.
+
+### Die zwei Bausteine jeder rekursiven Funktion
+
+1. **Rekursionsanker (Basisfall):** Der kleinste Fall, den man ohne Selbstaufruf beantwortet. Zum Beispiel 0! = 1.
+2. **Rekursionsschritt:** Man führt das Problem auf ein **kleineres** zurück und ruft sich damit selbst auf. Zum Beispiel n! = n · (n−1)!.
+
+```python
+def f(n):                  # Fakultät n! = 1·2·…·n
+    if n == 0:             # Anker
+        return 1
+    return n * f(n - 1)    # Schritt: kleineres Problem n-1
+```
+
+### Was der Computer dabei tut
+
+Jeder Aufruf „wartet“, bis der innere fertig ist. Die wartenden Aufrufe stapeln sich (**Aufrufstapel**):
 
 ```text
-f(3) = 3 * f(2)          wartet
-       f(2) = 2 * f(1)   wartet
-              f(1) = 1 * f(0)
-                     f(0) = 1      ← Anker
-              f(1) = 1
-       f(2) = 2
-f(3) = 6
+f(3) = 3 * f(2)                    ← wartet auf f(2)
+           f(2) = 2 * f(1)         ← wartet auf f(1)
+                      f(1) = 1 * f(0)   ← wartet auf f(0)
+                                 f(0) = 1      ← Anker, gibt 1 zurück
+                      f(1) = 1 * 1 = 1
+           f(2) = 2 * 1 = 2
+f(3) = 3 * 2 = 6
 ```
 
-Fehlt der Anker oder wird das Problem nicht kleiner, läuft die Rekursion endlos (in Python: `RecursionError`).
+Erst geht es „hinunter“ bis zum Anker, dann werden die Ergebnisse „hinauf“ zusammengesetzt. Jeder Aufruf hat sein **eigenes** n.
+
+### Rezept: Wie schreibe ich selbst eine rekursive Funktion?
+
+1. **Was ist der kleinste Fall?** (leere Liste, n = 0, n < 10, …) Was ist dort die Antwort?
+2. **Angenommen, die Funktion funktioniert schon für das kleinere Problem.** Wie baue ich daraus die Antwort für das große? Das ist dasselbe Denken wie bei einer Induktion.
+3. Prüfen: Wird das Problem **wirklich kleiner** und erreicht es den Anker?
+
+**Beispiel Quersumme:** Kleinster Fall: eine einstellige Zahl ist ihre eigene Quersumme. Schritt: letzte Ziffer `n % 10` plus Quersumme vom Rest `n // 10`.
 
 ```python
-def f(n):                  # Fakultät
-    if n == 0:
-        return 1
-    return n * f(n - 1)
+def qs(n):
+    if n < 10:
+        return n
+    return n % 10 + qs(n // 10)
+# qs(4711) = 1 + qs(471) = 1 + 1 + qs(47) = 1 + 1 + 7 + qs(4) = 13
+```
 
-def fib(n):                # Fibonacci: 0, 1, 1, 2, 3, 5, 8, 13, …
+**Beispiel Summe einer Liste:**
+
+```python
+def summe(L):
+    if len(L) == 0:
+        return 0
+    return L[0] + summe(L[1:])      # erstes Element + Summe vom Rest
+```
+
+### Fibonacci: wenn Rekursion teuer wird
+
+Fibonacci-Zahlen: 0, 1, 1, 2, 3, 5, 8, 13, … Jede ist die Summe der beiden davor.
+
+```python
+def fib(n):
     if n == 0: return 0
     if n == 1: return 1
-    return fib(n - 1) + fib(n - 2)
+    return fib(n - 1) + fib(n - 2)    # ZWEI Selbstaufrufe
 ```
 
-**Aufrufbaum:** `fib(5)` erzeugt **15 Aufrufe**, weil dieselben Werte immer wieder berechnet werden. Die Zahl der Aufrufe wächst exponentiell, etwa wie fib(n) selbst. Die iterative Version mit `a, b = b, a + b` braucht nur n Schritte.
+Der **Aufrufbaum** für fib(4):
 
-**Memoisierung:** Bereits berechnete Werte werden gespeichert, dann braucht man nur noch linear viele Aufrufe.
+```text
+                fib(4)
+             /          \
+        fib(3)          fib(2)
+        /    \          /    \
+    fib(2)  fib(1)  fib(1)  fib(0)
+    /    \
+fib(1) fib(0)
+```
+
+fib(2) wird zweimal berechnet, bei größeren n wird es immer schlimmer: fib(5) braucht 15 Aufrufe, fib(30) über eine Million. Die Zahl der Aufrufe wächst **exponentiell**.
+
+**Lösung 1, Memoisierung:** Ergebnisse speichern und nicht neu berechnen.
 
 ```python
-G = [0, 1]
+G = [0, 1]                    # schon bekannte Werte fib(0), fib(1)
 def f(n):
-    if n < len(G):
+    if n < len(G):            # schon berechnet?
         return G[n]
     G.append(f(n - 1) + f(n - 2))
     return G[n]
 ```
 
-**Türme von Hanoi (V07)**
+**Lösung 2, iterativ:** `a, b = b, a + b` in einer Schleife (Vorlesung 06).
+
+### Was du für den Test können musst
+
+- ☐ Anker und Schritt in einer gegebenen Funktion erkennen.
+- ☐ Einen Aufruf von Hand verfolgen (Aufrufstapel wie bei f(3)) und den Rückgabewert angeben.
+- ☐ Den Aufrufbaum von fib zeichnen und erklären, warum er so groß wird.
+- ☐ Einfache rekursive Funktionen selbst schreiben (Quersumme, Summe, Potenz, Fakultät).
+
+## hanoi | 11. Türme von Hanoi und Mergesort | neu
+
+### Türme von Hanoi: worum geht es?
+
+Drei Stäbe (1, 2, 3). Auf Stab 1 liegen n Scheiben, unten die größte, oben die kleinste. **Ziel:** alle Scheiben auf Stab 2 bringen. **Regeln:** Es wird immer nur eine Scheibe bewegt, und nie liegt eine größere auf einer kleineren.
+
+**Die rekursive Idee** (für n Scheiben von start nach ziel):
+
+1. Die oberen n−1 Scheiben von start auf den **Hilfsstab** bringen, und zwar rekursiv.
+2. Die größte Scheibe von start nach ziel legen.
+3. Die n−1 Scheiben vom Hilfsstab auf ziel bringen, wieder rekursiv.
+
+Man muss sich also nur überlegen, wie man die größte Scheibe bewegt. Den Rest erledigt die Rekursion.
 
 ```python
 def hanoi(n, start, ziel, hilf):
-    if n == 0:
+    if n == 0:                       # nichts zu tun
         return
-    hanoi(n - 1, start, hilf, ziel)   # n-1 Scheiben aus dem Weg
-    print(start, ' -> ', ziel)        # größte Scheibe bewegen
-    hanoi(n - 1, hilf, ziel, start)   # n-1 Scheiben darauf
+    hanoi(n - 1, start, hilf, ziel)  # 1. n-1 Scheiben auf den Hilfsstab
+    print(start, ' -> ', ziel)       # 2. größte Scheibe bewegen
+    hanoi(n - 1, hilf, ziel, start)  # 3. n-1 Scheiben auf das Ziel
 ```
 
-**Zahl der Züge:** T(n) = 2·T(n−1) + 1 mit T(0) = 0, also **T(n) = 2ⁿ − 1** (n = 3: 7 Züge, n = 64: astronomisch). Beweis per Induktion: 2·(2ⁿ⁻¹ − 1) + 1 = 2ⁿ − 1.
-`hanoi(2, 1, 2, 3)` gibt aus: 1→3, 1→2, 3→2.
+**Durchgespielt** für `hanoi(3, 1, 2, 3)`, die Ausgabe:
 
-**Mergesort, Divide and Conquer (V07)**
+| Zug | Bewegung | was passiert |
+|---|---|---|
+| 1 | 1 → 2 | kleinste Scheibe |
+| 2 | 1 → 3 | mittlere auf den Hilfsstab |
+| 3 | 2 → 3 | kleinste darauf. Jetzt liegen 2 Scheiben auf Stab 3. |
+| 4 | 1 → 2 | **größte Scheibe ans Ziel** |
+| 5 | 3 → 1 | kleinste zurück |
+| 6 | 3 → 2 | mittlere ans Ziel |
+| 7 | 1 → 2 | kleinste ans Ziel, fertig |
 
-1. **Teilen:** Liste in zwei Hälften.
-2. **Herrschen:** Beide Hälften rekursiv sortieren.
-3. **Kombinieren:** Die zwei sortierten Listen **mischen** (merge).
+**Wie viele Züge?** Für n Scheiben: zweimal so viele wie für n−1, plus 1 für die größte Scheibe. Also T(n) = 2·T(n−1) + 1 mit T(0) = 0. Werte: T(1) = 1, T(2) = 3, T(3) = 7, T(4) = 15. Allgemein **T(n) = 2ⁿ − 1**. Bei 64 Scheiben sind das über 18 Trillionen Züge.
+
+### Mergesort: worum geht es?
+
+Bubblesort braucht etwa n²/2 Vergleiche, bei einer Million Zahlen also 500 Milliarden. **Mergesort** schafft das mit etwa n · log₂ n, also rund 20 Millionen. Die Idee heißt **Teile und herrsche** (Divide and Conquer):
+
+1. **Teilen:** Liste in eine linke und eine rechte Hälfte teilen.
+2. **Herrschen:** Beide Hälften getrennt sortieren, und zwar rekursiv mit Mergesort.
+3. **Zusammenfügen:** Die zwei sortierten Hälften zu einer sortierten Liste **mischen** (merge).
+
+Der Anker: Eine Liste mit einem Element ist schon sortiert.
+
+### Der Kern: merge
+
+Zwei **schon sortierte** Listen zusammenfügen ist einfach: Man vergleicht immer die beiden vordersten Elemente und nimmt das kleinere. Wie beim Zusammenlegen zweier sortierter Kartenstapel.
+
+Beispiel: A = [2, 5, 8], B = [1, 3, 9, 10]
+
+| i (in A) | j (in B) | Vergleich | kommt nach C | C |
+|---|---|---|---|---|
+| 0 | 0 | 2 vs 1 | 1 (aus B) | [1] |
+| 0 | 1 | 2 vs 3 | 2 (aus A) | [1, 2] |
+| 1 | 1 | 5 vs 3 | 3 (aus B) | [1, 2, 3] |
+| 1 | 2 | 5 vs 9 | 5 (aus A) | [1, 2, 3, 5] |
+| 2 | 2 | 8 vs 9 | 8 (aus A) | [1, 2, 3, 5, 8] |
+| 3 | 2 | A ist leer | Rest von B: 9, 10 | [1, 2, 3, 5, 8, 9, 10] |
 
 ```python
 def merge(A, B):
     C = []
     i = j = 0
-    while i < len(A) and j < len(B):
+    while i < len(A) and j < len(B):    # beide haben noch Elemente
         if A[i] < B[j]:
             C.append(A[i]); i += 1
         else:
             C.append(B[j]); j += 1
-    while i < len(A):
+    while i < len(A):                   # Rest von A
         C.append(A[i]); i += 1
-    while j < len(B):
+    while j < len(B):                   # Rest von B
         C.append(B[j]); j += 1
     return C
 
 def sort(L):
     n = len(L)
-    if n == 1:
+    if n == 1:                          # Anker
         return L
     mitte = n // 2
-    A = sort(L[0:mitte])
-    B = sort(L[mitte:n])
-    return merge(A, B)
+    A = sort(L[0:mitte])                # linke Hälfte sortieren
+    B = sort(L[mitte:n])                # rechte Hälfte sortieren
+    return merge(A, B)                  # zusammenfügen
 ```
 
-**Laufzeit:** T(n) = 2·T(n/2) + n mit T(1) = 0, das ergibt **T(n) = n·log₂ n**. Für n = 1024 sind das 10.240 Vergleiche, bei Bubblesort etwa 523.000.
-Warum? Es gibt log₂ n Rekursionsebenen, und auf jeder Ebene wird insgesamt n-mal gemischt.
-Achtung: `sort([])` würde hier unendlich rekursieren, der Anker deckt nur n == 1 ab.
+### Mergesort durchgespielt: [5, 2, 8, 1, 9, 3]
 
-**Weitere Rekursionen aus den Take-Home-Blättern**
-
-```python
-def potenzmenge(n, A):                    # alle Teilmengen der ersten n Elemente
-    if n == 0:
-        return [[]]
-    P = []
-    for M in potenzmenge(n - 1, A):
-        P.append(M)                       # ohne A[n-1]
-        P.append(M + [A[n - 1]])          # mit A[n-1]
-    return P                              # 2^n Teilmengen
+```text
+             [5, 2, 8, 1, 9, 3]
+            /                  \
+      [5, 2, 8]              [1, 9, 3]
+      /       \              /       \
+   [5]      [2, 8]        [1]      [9, 3]
+            /    \                 /    \
+          [2]    [8]             [9]    [3]
+            \    /                 \    /
+            [2, 8]                 [3, 9]
+      \       /                \       /
+      [2, 5, 8]                [1, 3, 9]
+            \                  /
+             [1, 2, 3, 5, 8, 9]
 ```
 
-Permutationen (Take-Home 7): Jedes Element einmal an die letzte Stelle tauschen, den Rest rekursiv permutieren und danach zurücktauschen. Das ergibt n! Permutationen.
+### Warum n · log₂ n?
 
-## backtracking | 9. Backtracking: n-Damen, Sudoku, Färbung | neu
+- Man kann n nur etwa **log₂ n**-mal halbieren, bis die Stücke Größe 1 haben. Das ist die Zahl der Ebenen im Bild oben.
+- Auf jeder Ebene wird insgesamt jedes Element einmal gemischt, das sind etwa **n** Vergleiche pro Ebene.
+- Zusammen: n · log₂ n. Formal: T(n) = 2·T(n/2) + n, T(1) = 0, also T(n) = n · log₂ n.
 
-**Idee:** Eine Teillösung Schritt für Schritt erweitern. Ist die Erweiterung **zulässig**, wird rekursiv weitergemacht. Führt sie nicht zum Ziel, wird sie **rückgängig gemacht** (Backtracking) und die nächste Möglichkeit probiert.
+### Was du für den Test können musst
 
-**Das allgemeine Schema (Vorlesung 08), unbedingt auswendig:**
+- ☐ Hanoi: die drei Schritte erklären, den Code schreiben, die Ausgabe für n = 2 oder 3 angeben, Zugzahl 2ⁿ − 1.
+- ☐ merge von Hand (Tabelle wie oben) und als Code.
+- ☐ Mergesort-Baum für eine kleine Liste zeichnen.
+- ☐ Laufzeiten vergleichen: Bubblesort n², Mergesort n · log₂ n.
+
+## backtracking | 12. Backtracking: n-Damen, Sudoku, Färbung | neu
+
+### Worum geht es?
+
+**Backtracking** ist systematisches **Ausprobieren mit Zurückgehen**. Wie in einem Labyrinth: An jeder Kreuzung nimmst du einen Gang. Landest du in einer Sackgasse, gehst du bis zur letzten Kreuzung **zurück** und probierst den nächsten Gang.
+
+Man baut eine Lösung **Schritt für Schritt** auf, zum Beispiel Dame für Dame oder Ziffer für Ziffer:
+- Passt der neue Schritt (ist er **zulässig**), macht man mit dem nächsten weiter.
+- Passt er nicht, oder führt er später in eine Sackgasse, wird er **rückgängig gemacht**, und man probiert die nächste Möglichkeit.
+- Gibt es für einen Schritt gar keine Möglichkeit, meldet man „Sackgasse“ an den vorherigen Schritt zurück. Der probiert dann seine nächste Option.
+
+Der Vorteil gegenüber „alle Kombinationen ausprobieren“: Sobald eine Teillösung unzulässig ist, werden **alle** ihre Fortsetzungen übersprungen.
+
+### Das allgemeine Schema (Vorlesung 08), auswendig lernen
 
 ```python
-def vervollstaendige(K):
+def vervollstaendige(K):          # K = bisherige Teillösung
     if ist_vollstaendig(K):
-        return True
-    for E in moegliche_Erweiterungen:
-        erweitere(K, E)
+        return True               # fertig, Lösung gefunden
+    for E in moegliche_Schritte:
+        erweitere(K, E)           # Schritt ausprobieren
         if zulaessig(K):
-            if vervollstaendige(K):
-                return True
-        mache_rueckgaengig(K, E)
-    return False
+            if vervollstaendige(K):   # rekursiv weitermachen
+                return True           # Erfolg nach oben melden
+        mache_rueckgaengig(K, E)  # Schritt zurücknehmen
+    return False                  # nichts hat geklappt: Sackgasse
 ```
 
-**n-Damen:** Die Stellung ist eine Liste `S`, wobei `S[i]` die Zeile der Dame in Spalte i ist. Damit gibt es automatisch nur eine Dame pro Spalte.
+Jede Backtracking-Aufgabe in der Vorlesung ist genau dieses Schema. Man muss nur festlegen: Was ist K? Was sind die möglichen Schritte? Was heißt zulässig?
+
+### Das n-Damen-Problem
+
+**Aufgabe:** n Damen so auf ein n×n-Schachbrett stellen, dass keine eine andere schlagen kann. Damen schlagen in derselben Zeile, derselben Spalte und auf den Diagonalen.
+
+**Geschickte Darstellung:** In jeder Spalte steht genau eine Dame. Man speichert nur, in **welcher Zeile** sie steht: `S[i]` = Zeile der Dame in Spalte i. Zum Beispiel heißt `S = [1, 3, 0, 2]`: Spalte 0 → Zeile 1, Spalte 1 → Zeile 3 usw. Damit sind Spaltenkonflikte automatisch ausgeschlossen.
+
+**Zulässig?** Man prüft nur die **zuletzt gesetzte** Dame (Spalte k) gegen alle vorherigen (Spalte i < k):
+- **gleiche Zeile:** `S[i] == S[k]`
+- **gleiche Diagonale:** Der Zeilenabstand ist so groß wie der Spaltenabstand, also `abs(S[k] - S[i]) == k - i`.
 
 ```python
-def zulaessig(S):                 # prüft nur die zuletzt gesetzte Dame
-    k = len(S) - 1
+def zulaessig(S):
+    k = len(S) - 1                         # Spalte der neuen Dame
     for i in range(k):
-        if S[i] == S[k]:                    # gleiche Zeile
+        if S[i] == S[k]:                   # gleiche Zeile
             return False
-        if abs(S[k] - S[i]) == k - i:       # gleiche Diagonale
+        if abs(S[k] - S[i]) == k - i:      # gleiche Diagonale
             return False
     return True
 
 def vervollstaendige(S):
-    if len(S) == n:
+    if len(S) == n:                        # n Damen gesetzt
         return True
-    for i in range(n):
-        S.append(i)
+    for zeile in range(n):                 # nächste Dame in jede Zeile probieren
+        S.append(zeile)                    # erweitern
         if zulaessig(S):
             if vervollstaendige(S):
                 return True
-        S.pop()
+        S.pop()                            # rückgängig
     return False
-```
 
-Für n = 6 ist die erste gefundene Lösung `[1, 3, 5, 0, 2, 4]`.
+n = 4
+S = []
+print(vervollstaendige(S), S)             # True [1, 3, 0, 2]
+```
 
 **Durchgespielt für n = 4** (✗ = unzulässig, wird sofort wieder entfernt):
 
@@ -564,35 +1025,50 @@ Für n = 6 ist die erste gefundene Lösung `[1, 3, 5, 0, 2, 4]`.
 | 1 | [0] | ok |
 | 2 | [0,0], [0,1] | ✗ gleiche Zeile, ✗ Diagonale |
 | 3 | [0,2] | ok |
-| 4 | [0,2,0] … [0,2,3] | alle ✗ → **Backtrack**: 2 entfernen |
+| 4 | [0,2,0] … [0,2,3] | alle ✗ → **Sackgasse**: 2 entfernen |
 | 5 | [0,3] | ok |
 | 6 | [0,3,1] | ok |
-| 7 | [0,3,1,0] … [0,3,1,3] | alle ✗ → Backtrack |
-| 8 | [0,3,2], [0,3,3] | ✗ → Backtrack bis ganz nach oben: 0 entfernen |
+| 7 | [0,3,1,0] … [0,3,1,3] | alle ✗ → Sackgasse |
+| 8 | [0,3,2], [0,3,3] | ✗ → zurück bis ganz nach oben, 0 entfernen |
 | 9 | [1], [1,3], [1,3,0] | ok, ok, ok |
-| 10 | [1,3,0,2] | ok, **len(S) = 4 → Lösung** |
+| 10 | [1,3,0,2] | ok, len(S) = 4 → **Lösung** |
 
-Insgesamt werden nur 26 Stellungen geprüft statt aller 4⁴ = 256. **Diagonalbedingung:** Zwei Damen (i, S[i]) und (k, S[k]) stehen genau dann auf einer Diagonalen, wenn |S[k] − S[i]| = |k − i|.
+Geprüft werden nur 26 Stellungen statt aller 4⁴ = 256.
 
-**Sudoku:** Ein 9×9-Feld, 0 steht für leer.
-- `freiesFeld(S)` liefert `(z, s)` des ersten leeren Felds oder `(-1, -1)`.
-- Für jede Ziffer 1…9: `S[z][s] = ziffer` setzen. Ist das zulässig und klappt `vervollstaendige(S)`, gib `True` zurück. Sonst `S[z][s] = 0`.
-- Zulässig heißt: Die Ziffer steht nicht schon in Zeile z, Spalte s oder im 3×3-Block ab `(3*(z//3), 3*(s//3))`.
+### Sudoku
 
-**Graphfärbung (Vier-Farben-Problem):** Die Knoten werden der Reihe nach mit den Farben 1–4 gefärbt. Eine Farbe ist zulässig, wenn kein Nachbar sie schon hat. Schömer prüft das mit dem `for … else`-Muster:
+- **K** ist das 9×9-Feld, 0 heißt leer.
+- **Schritt:** Das erste leere Feld (z, s) suchen und die Ziffern 1 bis 9 probieren.
+- **Zulässig:** Die Ziffer steht nicht schon in Zeile z, nicht in Spalte s und nicht im 3×3-Block. Der Block beginnt bei `(3*(z//3), 3*(s//3))`.
+- **Rückgängig:** `S[z][s] = 0`.
+- **Fertig:** kein leeres Feld mehr.
 
 ```python
-for v in G[u]:
-    if farbe[v] == farbe[u]:
-        break
-else:
-    if faerbeKnoten(u + 1, farbe):
+def vervollstaendige(S):
+    z, s = freiesFeld(S)            # (-1, -1), wenn keins mehr frei
+    if z == -1:
         return True
+    for ziffer in range(1, 10):
+        S[z][s] = ziffer
+        if zulaessig(S, z, s):
+            if vervollstaendige(S):
+                return True
+        S[z][s] = 0
+    return False
 ```
 
-**Warum Backtracking schneller ist als „alles ausprobieren“:** Eine unzulässige Teillösung wird sofort verworfen, und mit ihr alle ihre Vervollständigungen. Im schlimmsten Fall bleibt die Laufzeit aber exponentiell.
+### Graphfärbung (Vier-Farben-Problem)
 
-## typen | 10. Aufgabentypen aus den In-Class-Blättern | wichtig
+Länder auf einer Karte so färben, dass Nachbarländer verschiedene Farben haben. Die Länder sind die Knoten eines Graphen (Abschnitt 8), die gemeinsamen Grenzen sind Kanten. Man färbt Knoten 0, 1, 2, … der Reihe nach mit einer der Farben 1–4. Eine Farbe ist zulässig, wenn kein Nachbar sie schon hat.
+
+### Was du für den Test können musst
+
+- ☐ Das allgemeine Schema aus dem Kopf schreiben.
+- ☐ n-Damen: Darstellung `S[i]`, beide Bedingungen in `zulaessig`, den Code.
+- ☐ Einen Backtracking-Ablauf ein paar Schritte weit von Hand verfolgen (Tabelle wie oben).
+- ☐ Für ein neues Problem sagen: Was ist K, was sind die Schritte, was heißt zulässig?
+
+## typen | 13. Aufgabentypen aus den In-Class-Blättern | wichtig
 
 Die In-Class-Blätter sind laut Moodle „klausurähnlich“. Diese Aufgabentypen kamen bisher vor:
 
@@ -626,7 +1102,7 @@ Die In-Class-Blätter sind laut Moodle „klausurähnlich“. Diese Aufgabentype
 - Zwei verschachtelte Schleifen mit `j < n - i`: n(n−1)/2.
 - Rekursion mit zwei Aufrufen auf n−1: etwa 2ⁿ. Zwei Aufrufe auf n/2 plus linearer Aufwand: n·log₂ n.
 
-## aufgaben | 11. Übungsaufgaben (auf Papier lösen!) | aufgaben
+## aufgaben | 14. Übungsaufgaben (auf Papier lösen!) | aufgaben
 
 Löse jede Aufgabe zuerst auf Papier und klappe erst dann die Lösung auf. Die mit ★ sind auf Klausurniveau.
 
@@ -913,7 +1389,7 @@ Kürzester Weg 1 → 6 (rückwärts: 6 ← 4 ← 2 ← 1): **1 → 2 → 4 → 6
 
 </details>
 
-## cheat | 12. Vorschlag für dein Cheat Sheet (A4, beidseitig) | start
+## cheat | 15. Vorschlag für dein Cheat Sheet (A4, beidseitig) | start
 
 Schreib das selbst mit der Hand, denn das Schreiben ist schon eine Wiederholung. Nimm nur auf, was du nicht sicher im Kopf hast.
 
