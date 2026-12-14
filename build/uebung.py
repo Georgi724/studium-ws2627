@@ -335,6 +335,114 @@ Mit anderen Worten, die Dimension von $V$ ist gleich der maximalen Länge einer 
     'pitfall': r'''Bei „$\le$“ in (b) brauchst du: $U\subsetneq W$ endlich-dimensional $\Rightarrow\dim U<\dim W$. Das ist Kor.~3.49, nicht automatisch.'''},
   ]},
 
+ {'id': 'ana-b8', 'course': 'ana', 'title': 'Blatt 8', 'week': 9,
+  'topic': 'Cauchyfolgen, komplexe Zahlen und Folgen, Reihen',
+  'tasks': [
+   {'nr': 'P1', 'typ': 'Präsenz', 'title': 'Cauchyfolgen über die Abstände',
+    'statement': r'''\begin{enumerate}[label=(\alph*)]
+\item Es sei $(a_n)_{n\in\N_0}$ eine Folge komplexer Zahlen derart, dass ein $M\ge0$ und ein $\gamma\in(0,1)$ existieren, sodass
+\[ |a_{n+1}-a_n|\le M\gamma^n \]
+für alle $n\in\N_0$. Zeigen Sie, dass $(a_n)_{n\in\N}$ eine Cauchyfolge ist.
+\item Folgern Sie, dass es genügt zu wissen, dass
+\[ |a_{n+1}-a_n|\le\gamma|a_n-a_{n-1}| \]
+für alle $n\ge1$ gilt, damit $(a_n)_{n\in\N_0}$ eine Cauchyfolge ist.
+\item Begründen Sie, ob es auch reicht zu wissen, dass
+\[ \lim_{n\to\infty}|a_{n+1}-a_n| = 0. \]
+\item Zeigen Sie, dass die rekursiv definierte Folge
+\[ a_0 := 1,\qquad a_{n+1} := 1+\frac1{1+a_n},\quad n\in\N_0, \]
+$(a_n)_{n\in\N_0}$ konvergiert. Bestimmen Sie auch den Grenzwert.
+\end{enumerate}''',
+    'needs': 'Def.~3.22 (Cauchyfolge), Satz~3.25 bzw. Kor.~4.5 (Cauchyfolgen konvergieren), geometrische Summe, Dreiecksungleichung.',
+    'approach': 'Für $m>n$ die Differenz $a_m-a_n$ als Teleskopsumme der Einzelschritte schreiben. (b) per Induktion auf (a) zurückführen. (d): Abstand zweier aufeinanderfolgender Glieder durch den vorherigen abschätzen.',
+    'pitfall': 'Bei (c) reicht ein Gegenbeispiel. Bei (d) erst Konvergenz zeigen, dann den Grenzwert aus der Rekursion bestimmen (und die negative Lösung ausschließen).'},
+   {'nr': 'P2', 'typ': 'Präsenz', 'title': 'Betrag komplexer Zahlen',
+    'statement': r'''Seien $z,w\in\C$. Beweisen Sie die folgenden Aussagen:
+\begin{enumerate}[label=(\alph*)]
+\item $|zw| = |z||w|$.
+\item $\max\{|\operatorname{Re}(z)|,|\operatorname{Im}(z)|\}\le|z|\le|\operatorname{Re}(z)|+|\operatorname{Im}(z)|$.
+\item $|z+w|\le|z|+|w|$.
+\end{enumerate}''',
+    'needs': r'$|z|^2 = z\overline z$, $\overline{zw} = \overline z\,\overline w$, $\operatorname{Re}(z)\le|z|$ (Satz~4.2).',
+    'approach': r'Bei (a) und (c) mit Quadraten arbeiten. Für (c) $|z+w|^2 = (z+w)\overline{(z+w)}$ ausmultiplizieren und den gemischten Term mit (b) abschätzen.',
+    'pitfall': 'Wurzeln erst ziehen, wenn beide Seiten nichtnegativ sind.'},
+   {'nr': 'P3', 'typ': 'Präsenz', 'title': 'Reihe mit Quadratzahl-Indizes',
+    'statement': r'''Untersuchen Sie die Konvergenz der Reihe $\sum_{n=1}^\infty a_n$ mit
+\[ a_n := \begin{cases}\dfrac1n & \text{falls } n = m^2 \text{ für ein } m\in\N\\[2mm] \dfrac1{n^2} & \text{falls } n\neq m^2 \text{ für alle } m\in\N.\end{cases} \]''',
+    'needs': 'Partialsummen, monotone beschränkte Folgen konvergieren, Teleskopsumme.',
+    'approach': 'Die Partialsummen sind monoton wachsend. Finde eine obere Schranke, indem du die beiden Fälle getrennt abschätzt.',
+    'pitfall': 'Die Glieder $a_n$ sind nicht monoton. Man darf nicht einfach „wie $1/n$“ argumentieren.'},
+   {'nr': 'H4', 'typ': 'Abgabe', 'title': 'Komplexe Folgen und Grenzwerte',
+    'statement': r'''Man untersuche auf Konvergenz und bestimme gegebenenfalls den Grenzwert in $\C$ (mit Begründung):
+\begin{enumerate}[label=(\alph*)]
+\item $\Bigl(\dfrac{2n^2+5i}{(7+i)n^2-5ni+2}\Bigr)_{n\in\N}$,
+\item $\Bigl(\dfrac{(3+4i)^n}{(7+i)^n}\Bigr)_{n\in\N}$,
+\item $\Bigl(\dfrac{(1+i)^n}{2^{n/2}}\Bigr)_{n\in\N}$,
+\item $\Bigl(\sum_{k=1}^n\Bigl(\dfrac{1+i}2\Bigr)^k\Bigr)_{n\in\N}$.
+\end{enumerate}''',
+    'needs': 'Satz~4.4 (Konvergenz über Real- und Imaginärteil bzw. Betrag), Rechenregeln für Grenzwerte, $|zw| = |z||w|$, geometrische Summe.',
+    'approach': r'(a) Zähler und Nenner durch $n^2$ teilen. (b), (c) den Betrag $|q|$ der Basis berechnen. (d) geometrische Summe mit $q = \frac{1+i}2$.',
+    'pitfall': r'Bei $|q| = 1$ folgt aus dem Betrag allein nichts über Konvergenz. Dann die Folge selbst anschauen.'},
+   {'nr': 'H5', 'typ': 'Abgabe', 'title': 'Kontraktion',
+    'statement': r'''Seien $f\colon\R\to\R$ und $\gamma\in(0,1)$, so dass
+\[ |f(x)-f(y)|\le\gamma|x-y|\quad\text{für alle } x,y\in\R. \]
+Sei $x_0\in\R$ und betrachten Sie die Folge mit
+\[ x_{n+1} := f(x_n). \]
+\begin{enumerate}[label=(\alph*)]
+\item Zeigen Sie, dass $(x_n)$ eine Cauchyfolge ist.
+\item Sei $x := \lim_{n\to\infty}x_n$. Zeigen Sie, dass $f(x) = x$.
+\end{enumerate}''',
+    'needs': 'Def.~3.22, Satz~3.25, geometrische Summe; für (b) Grenzwertregeln.',
+    'approach': r'(a) Den Abstand $|x_{n+1}-x_n|$ per Induktion durch $\gamma^n|x_1-x_0|$ abschätzen. Präsenzaufgabe 1 ist genau das Werkzeug. (b) $|f(x_n)-f(x)|\le\gamma|x_n-x|$ benutzen.',
+    'pitfall': r'In (b) darf man $f(\lim x_n) = \lim f(x_n)$ nicht einfach annehmen, Stetigkeit hattet ihr noch nicht. Es folgt aber direkt aus der Voraussetzung.'},
+   {'nr': 'H6', 'typ': 'Abgabe', 'title': 'Komplexe Cauchyfolgen',
+    'statement': r'''Sei $(z_n)$ eine komplexe Folge. Zeigen Sie, dass $(z_n)$ eine Cauchyfolge ist genau dann, wenn $(\operatorname{Re}(z_n))$ und $(\operatorname{Im}(z_n))$ Cauchyfolgen sind.''',
+    'needs': r'Def.~3.22 (für komplexe Folgen mit $|\cdot|$), Präsenzaufgabe 2\,(b).',
+    'approach': r'Beide Richtungen mit der Ungleichungskette $\max\{|\operatorname{Re}w|,|\operatorname{Im}w|\}\le|w|\le|\operatorname{Re}w|+|\operatorname{Im}w|$ für $w = z_m-z_n$.',
+    'pitfall': r'Bei „$\Leftarrow$“ zu $\varepsilon$ die Schranken für Real- und Imaginärteil mit $\frac\varepsilon2$ wählen.'},
+  ]},
+ {'id': 'lag-a8', 'course': 'lag', 'title': 'Abgabe 8', 'week': 9,
+  'topic': 'Quotientenräume, Modularität, Isomorphiesätze, Projektoren',
+  'tasks': [
+   {'nr': 'A.1', 'typ': 'Abgabe', 'title': 'Basis des Quotienten',
+    'statement': r'''Wir betrachten den von
+\[ \begin{pmatrix}1\\0\\1\\0\end{pmatrix},\quad\begin{pmatrix}0\\1\\1\\1\end{pmatrix} \]
+aufgespannten Unterraum $U$ von $\mathbb Q^4$. Geben Sie eine Familie in $\mathbb Q^4$ an, deren Bild unter der kanonischen Projektion $\operatorname{pr}\colon\mathbb Q^4\to\mathbb Q^4/U$ eine Basis von $\mathbb Q^4/U$ bildet.''',
+    'needs': r'Bem.~3.76 ($\dim V/U = \dim V-\dim U$), Basisergänzung, Lemma~3.74.',
+    'approach': 'Ergänze die Basis von $U$ zu einer Basis von $\\mathbb Q^4$. Welche Rolle spielen die ergänzten Vektoren in $\\mathbb Q^4/U$?',
+    'pitfall': 'Begründen, dass die Bilder linear unabhängig sind und erzeugen. Die Dimension allein liefert nur eine der beiden Eigenschaften gratis.'},
+   {'nr': 'A.2', 'typ': 'Abgabe', 'title': 'Distributivität von Summe und Schnitt',
+    'statement': r'''Sei $K$ ein Körper. Welche der folgenden Aussagen sind für $K$-Untervektorräume $U,V,W$ eines $K$-Vektorraums stets wahr?
+\begin{enumerate}[label=\alph*)]
+\item $U\cap(V+W) = (U\cap V)+(U\cap W)$.
+\item Ist $W\subseteq U$, so gilt $U\cap(V+W) = (U\cap V)+W$.
+\item $U+(V\cap W) = (U+V)\cap(U+W)$.
+\end{enumerate}
+Begründen Sie Ihre Antwort durch einen Beweis oder ein geeignetes Gegenbeispiel.''',
+    'needs': 'Def.~3.68 (Summe von Unterräumen), Mengeninklusionen elementweise zeigen.',
+    'approach': 'Eine Inklusion gilt jeweils immer. Für Gegenbeispiele drei Geraden durch 0 im $\\R^2$ ausprobieren.',
+    'pitfall': 'Bei b) beide Inklusionen sauber elementweise: Ein Element links schreiben als $u = v+w$ und schauen, wo $v$ liegt.'},
+   {'nr': 'A.3', 'typ': 'Abgabe', 'title': 'Isomorphiesätze',
+    'statement': r'''Seien $K$ ein Körper, $W$ ein $K$-Vektorraum und $U,V$ Untervektorräume von $W$. Zeigen Sie:
+\begin{enumerate}[label=\alph*)]
+\item Es gibt einen kanonischen Isomorphismus $V/(U\cap V)\xrightarrow{\ \cong\ }(U+V)/U$.
+\item Ist $V\subseteq W$, so kann man $V/U$ kanonisch mit einem Untervektorraum von $W/U$ identifizieren, und es gibt einen kanonischen Isomorphismus $W/V\xrightarrow{\ \cong\ }(W/U)/(V/U)$.
+\end{enumerate}
+\emph{Bemerkung:} Dies sind die so genannten Isomorphiesätze.''',
+    'needs': 'Homomorphiesatz (Satz~3.79), universelle Eigenschaft des Quotienten (Satz~3.78, Bem.~3.84).',
+    'approach': 'Jeweils eine naheliegende lineare Abbildung hinschreiben, Kern und Bild bestimmen, dann Homomorphiesatz.',
+    'pitfall': r'Bei b) ist (nach dem Sinn der Aufgabe) $U\subseteq V$ gemeint. „Kanonisch“ heißt: ohne Wahl von Basen definieren.'},
+   {'nr': 'A.4', 'typ': 'Abgabe', 'title': 'Projektoren',
+    'statement': r'''Seien $K$ ein Körper, $V$ ein $K$-Vektorraum und $p\colon V\to V$ eine lineare Abbildung. Sei $p$ ein Projektor, d.\,h. es gelte $p\circ p = p$.
+\begin{enumerate}[label=\alph*)]
+\item Zeigen Sie $p|_{\operatorname{im}(p)} = \operatorname{id}_{\operatorname{im}(p)}$.
+\item Zeigen Sie, dass $\ker(p)$ ein Komplement von $\operatorname{im}(p)$ ist.
+\item Zeigen Sie, dass auch $\operatorname{id}-p$ ein Projektor ist.
+\item Wie verhalten sich Kern und Bild von $p$ zu Kern und Bild von $\operatorname{id}-p$?
+\end{enumerate}''',
+    'needs': 'Def.~3.71 (Komplement: $U+W = V$, $U\\cap W = 0$), Prop.~3.80 (Rechnen mit Kompositionen).',
+    'approach': 'Jedes $v$ lässt sich auf naheliegende Weise in „Teil im Bild“ und „Rest“ zerlegen. Für c) $(\\operatorname{id}-p)^2$ ausmultiplizieren.',
+    'pitfall': 'In b) beide Bedingungen zeigen. Bei d) die Mengen wirklich gleichsetzen, nicht nur Inklusionen.'},
+  ]},
 ]
 
 LADDERS = [
@@ -534,25 +642,30 @@ Also lässt sich „$\infty\cdot0$“ nicht sinnvoll definieren. Deshalb fehlt d
  {'id': 'ana-cauchy', 'course': 'ana', 'week': 9, 'title': r'''Bolzano-Weierstraß, Cauchyfolgen, komplexe Folgen, erste Reihen''',
   'intro': r'''Werkzeuge: Satz~3.21 (Bolzano-Weierstraß), Def.~3.22, Satz~3.23, Satz~3.25, Satz~4.4, Kor.~4.5, Satz~4.6, Reihen: Satz~5.1, Satz~5.2, Satz~5.3. \emph{Faustregel:} Um Konvergenz ohne bekannten Grenzwert zu zeigen, zeige die Cauchy-Bedingung.''',
   'tasks': [
+   {'level': 1, 'title': r'''Rechnen in $\C$''',
+    'statement': r'''Bestimmen Sie Real- und Imaginärteil sowie den Betrag von $z = \dfrac{1+2i}{2-i}$.''',
+    'hint': r'''Mit dem konjugiert Komplexen des Nenners erweitern.''',
+    'solution': r'''$z = \dfrac{(1+2i)(2+i)}{(2-i)(2+i)} = \dfrac{2+i+4i+2i^2}{5} = \dfrac{5i}5 = i$. Also $\operatorname{Re}z = 0$, $\operatorname{Im}z = 1$, $|z| = 1$.\\
+Kontrolle: $|z| = \frac{|1+2i|}{|2-i|} = \frac{\sqrt5}{\sqrt5} = 1$.'''},
    {'level': 1, 'title': r'''Komplexe Folge''',
     'statement': r'''Untersuchen Sie die komplexe Folge $z_n = \dfrac{n+i}{n}+\dfrac{i^n}{n^2}$ auf Konvergenz und bestimmen Sie gegebenenfalls den Grenzwert.''',
     'hint': r'''Eine komplexe Folge konvergiert genau dann, wenn Real- und Imaginärteil konvergieren (Satz~4.4). Oder direkt mit $|i^n| = 1$.''',
     'solution': r'''$z_n = 1+\frac in+\frac{i^n}{n^2}$. Es gilt $\bigl|\frac in\bigr| = \frac1n\to0$ und $\bigl|\frac{i^n}{n^2}\bigr| = \frac1{n^2}\to0$. Also $|z_n-1|\le\frac1n+\frac1{n^2}\to0$ und $z_n\to1$.'''},
-   {'level': 2, 'title': r'''Kleine Schritte reichen nicht''',
-    'statement': r'''Sei $a_n = \sqrt n$. Zeigen Sie, dass $|a_{n+1}-a_n|\to0$ gilt, $(a_n)$ aber keine Cauchyfolge ist.''',
-    'hint': r'''$\sqrt{n+1}-\sqrt n$ mit $\sqrt{n+1}+\sqrt n$ erweitern. Für die Cauchy-Bedingung $m = 4n$ betrachten.''',
-    'solution': r'''$\sqrt{n+1}-\sqrt n = \frac1{\sqrt{n+1}+\sqrt n}\le\frac1{2\sqrt n}\to0$. Aber $|a_{4n}-a_n| = 2\sqrt n-\sqrt n = \sqrt n\ge1$ für alle $n\ge1$. Zu $\varepsilon = 1$ gibt es also kein $N$ mit $|a_m-a_n|<1$ für alle $m,n\ge N$. (Ohnehin: Cauchyfolgen sind beschränkt, $\sqrt n$ nicht.)'''},
+   {'level': 2, 'title': r'''Keine Cauchyfolge''',
+    'statement': r'''Zeigen Sie direkt mit Def.~3.22, dass $a_n = (-1)^n$ keine Cauchyfolge ist. Formulieren Sie dazu zuerst die Verneinung der Cauchy-Bedingung.''',
+    'hint': r'''Verneinung: Es gibt ein $\varepsilon>0$, so dass es zu jedem $N$ Indizes $m,n\ge N$ mit $|a_m-a_n|\ge\varepsilon$ gibt.''',
+    'solution': r'''\emph{Verneinung:} $\exists\,\varepsilon>0\ \forall N\ \exists\,m,n\ge N:\ |a_m-a_n|\ge\varepsilon$.\\
+Wähle $\varepsilon = 1$. Zu beliebigem $N$ nimm $n = 2N$ und $m = 2N+1$. Dann $|a_m-a_n| = |-1-1| = 2\ge1$. Also ist $(a_n)$ keine Cauchyfolge.'''},
    {'level': 2, 'title': r'''Bolzano-Weierstraß anwenden''',
     'statement': r'''Zeigen Sie, dass die Folge $a_n = \sin(n)+\dfrac{(-1)^n}{n}$ eine konvergente Teilfolge besitzt. Können Sie den Grenzwert angeben?''',
     'hint': r'''Beschränktheit genügt (Satz~3.21). Den Grenzwert liefert der Satz nicht.''',
     'solution': r'''$|a_n|\le1+1 = 2$, also ist $(a_n)$ beschränkt und besitzt nach Bolzano-Weierstraß (Satz~3.21) eine konvergente Teilfolge. Der Satz ist ein reiner Existenzsatz: Welcher Grenzwert, verrät er nicht.'''},
-   {'level': 3, 'title': r'''Cauchy über kleine Schritte''',
-    'statement': r'''Sei $(x_n)$ eine reelle Folge mit $|x_n-x_{n+1}|\le2^{-n}$ für alle $n\in\N$. Zeigen Sie, dass $(x_n)$ eine Cauchyfolge ist (Def.~3.22), also konvergiert (Satz~3.25).''',
-    'hint': r'''Für $m>n$ die Differenz $x_n-x_m$ als Summe von Einzelschritten schreiben (Teleskopsumme) und mit der geometrischen Summe abschätzen.''',
-    'solution': r'''Für $m>n$ gilt mit der Dreiecksungleichung
-\[ |x_n-x_m|\le\sum_{k=n}^{m-1}|x_k-x_{k+1}|\le\sum_{k=n}^{m-1}2^{-k}<2^{-n}\sum_{j=0}^\infty2^{-j} = 2^{1-n}. \]
-Zu $\varepsilon>0$ wähle $N$ mit $2^{1-N}<\varepsilon$. Dann ist $|x_n-x_m|<\varepsilon$ für alle $m>n\ge N$.\\
-\emph{Merke:} Kleine Abstände \emph{benachbarter} Glieder reichen allein nicht ($\sqrt n$ hat Abstände $\to0$). Hier sind die Abstände aber summierbar.'''},
+   {'level': 3, 'title': r'''Produkt von Cauchyfolgen''',
+    'statement': r'''Seien $(a_n)$ und $(b_n)$ Cauchyfolgen in $\R$. Zeigen Sie direkt mit Def.~3.22 (ohne Satz~3.25 zu benutzen), dass auch $(a_nb_n)$ eine Cauchyfolge ist.''',
+    'hint': r'''Zuerst: Cauchyfolgen sind beschränkt (wie bei konvergenten Folgen, mit $\varepsilon = 1$). Dann $a_mb_m-a_nb_n = a_m(b_m-b_n)+b_n(a_m-a_n)$.''',
+    'solution': r'''\emph{Beschränktheit:} Zu $\varepsilon = 1$ gibt es $N_0$ mit $|a_n-a_{N_0}|<1$ für $n\ge N_0$. Also $|a_n|\le\max\{|a_1|,\dots,|a_{N_0}|,|a_{N_0}|+1\} =: A$. Genauso $|b_n|\le B$.\\
+\emph{Cauchy:} $|a_mb_m-a_nb_n|\le|a_m||b_m-b_n|+|b_n||a_m-a_n|\le A|b_m-b_n|+B|a_m-a_n|$.\\
+Zu $\varepsilon>0$ wähle $N$ so, dass $|a_m-a_n|<\frac\varepsilon{2B+1}$ und $|b_m-b_n|<\frac\varepsilon{2A+1}$ für $m,n\ge N$. Dann ist $|a_mb_m-a_nb_n|<\varepsilon$.'''},
    {'level': 4, 'title': r'''Monotone Teilfolge (Abgabe-Niveau)''',
     'statement': r'''Zeigen Sie: Jede reelle Folge besitzt eine monotone (wachsende oder fallende) Teilfolge. Folgern Sie daraus mit Kor.~3.14 erneut den Satz von Bolzano-Weierstraß (Satz~3.21).''',
     'hint': r'''Nenne $n$ eine „Gipfelstelle“, wenn $a_n\ge a_m$ für alle $m>n$. Unterscheide: unendlich viele Gipfelstellen oder nur endlich viele.''',
@@ -569,15 +682,13 @@ divergent sind.''',
     'hint': r'''Satz~5.1: Konvergiert $\sum a_n$, so ist $(a_n)$ eine Nullfolge. Prüfe also, ob die Summanden gegen $0$ gehen.''',
     'solution': r'''(a) $\frac n{2n+1} = \frac1{2+\frac1n}\to\frac12\neq0$. Die Summanden bilden keine Nullfolge, nach Satz~5.1 divergiert die Reihe.\\
 (b) $|i^n-0| = |i|^n = 1$ für alle $n$. Also ist $(i^n)$ keine Nullfolge (für $\varepsilon = 1$ liegt kein Glied in $U_1(0)$), und die Reihe divergiert nach Satz~5.1. Das ist der Fall $|q| = 1$ der geometrischen Reihe.'''},
-   {'level': 2, 'title': r'''Komplexe geometrische Reihe''',
-    'statement': r'''Man bestimme (mit Begründung) Real- und Imaginärteil von $\displaystyle\sum_{n=0}^\infty\Bigl(\frac i2\Bigr)^n$.''',
-    'hint': r'''Geometrische Reihe mit $q = \frac i2$, $|q| = \frac12<1$. Den Bruch $\frac1{1-q}$ mit dem konjugiert Komplexen des Nenners erweitern (Satz~4.2\,(3)).''',
-    'solution': r'''Wegen $|q| = \bigl|\frac i2\bigr| = \frac12<1$ konvergiert die Reihe (Beispiel~(1) in 5.1) mit
-\[
-\sum_{n=0}^\infty\Bigl(\frac i2\Bigr)^n = \frac1{1-\frac i2} = \frac2{2-i} = \frac{2(2+i)}{(2-i)(2+i)} = \frac{4+2i}5 .
-\]
-Also Realteil $\frac45$, Imaginärteil $\frac25$.\\
-\emph{Probe:} Die geraden Summanden sind $\bigl(\frac i2\bigr)^{2k} = \bigl(-\frac14\bigr)^k$ mit Summe $\frac1{1+\frac14} = \frac45$. Die ungeraden sind $\frac i2\bigl(-\frac14\bigr)^k$ mit Summe $\frac i2\cdot\frac45 = \frac{2i}5$.'''},
+   {'level': 3, 'title': r'''Harmonische Reihe mit dem Cauchykriterium''',
+    'statement': r'''Zeigen Sie mit dem Cauchykriterium für Reihen (Satz~5.3), dass $\displaystyle\sum_{n=1}^\infty\frac1n$ divergiert, obwohl $\frac1n\to0$.''',
+    'hint': r'''Schätze den Block $\frac1{n+1}+\dots+\frac1{2n}$ nach unten ab. Jeder der $n$ Summanden ist mindestens $\frac1{2n}$.''',
+    'solution': r'''Für alle $n$ gilt
+\[ \sum_{k=n+1}^{2n}\frac1k\ \ge\ n\cdot\frac1{2n} = \frac12 . \]
+Das Cauchykriterium verlangt: Zu $\varepsilon = \frac12$ gibt es ein $N$ mit $\bigl|\sum_{k=n+1}^m\frac1k\bigr|<\frac12$ für alle $m>n\ge N$. Mit $m = 2n$ ist das verletzt. Also divergiert die Reihe.\\
+\emph{Merke:} $a_n\to0$ ist nur notwendig (Satz~5.2), nicht hinreichend.'''},
    {'level': 3, 'title': r'''Teleskopreihe''',
     'statement': r'''Zeigen Sie, dass die Reihe $\displaystyle\sum_{k=2}^\infty\frac1{k^2-1}$ konvergiert, und bestimmen Sie ihren Wert.''',
     'hint': r'''$k^2-1 = (k-1)(k+1)$. Partialbruchzerlegung $\frac1{k^2-1} = \frac A{k-1}+\frac B{k+1}$, dann wie im Beispiel $\sum\frac1{n(n+1)} = 1$ aus der Vorlesung. Achtung: Hier heben sich Terme im Abstand $2$ weg.''',
@@ -701,7 +812,7 @@ Also: $\varphi_t$ surjektiv $\iff t\neq-1$.'''},
 \textit{Erste Abschätzung:} $\chi := \psi|_{\Bild\varphi}\colon\Bild\varphi\to W$ ist linear mit $\Bild\chi = \psi(\Bild\varphi)$. Satz~3.61: $\dim\Bild\chi = \dim\Bild\varphi-\dim\Kern\chi\le\dim\Bild\varphi$.\\
 \textit{Zweite Abschätzung:} $\psi(\Bild\varphi)$ ist ein Unterraum des endlich erzeugten $\Bild\psi$, also nach Kor.~3.49 $\dim\psi(\Bild\varphi)\le\dim\Bild\psi$.'''},
   ]},
- {'id': 'lag-summe-quot', 'course': 'lag', 'week': 9, 'title': r'''Summen, Komplemente, Quotienten und Hom''',
+ {'id': 'lag-summe-quot', 'course': 'lag', 'week': 9, 'title': r'''Summen, Komplemente, Quotienten, Hom und Dualraum''',
   'intro': r'''Werkzeuge: Def.~3.66–3.73 (Summe, direkte Summe, Komplement), Prop.~3.70 (Dimensionsformel), Lemma~3.74, Satz~3.79 (Homomorphiesatz), Prop.~3.80. \emph{Faustregel:} Für $V = U\oplus W$ zeige $U+W = V$ und $U\cap W = 0$.''',
   'tasks': [
    {'level': 1, 'title': r'''Summe und Schnitt''',
@@ -733,17 +844,16 @@ Also: $\varphi_t$ surjektiv $\iff t\neq-1$.'''},
     'statement': r'''Seien $\dim V = n$ und $\dim W = m$. Bestimmen Sie $\dim\Hom_K(V,W)$.''',
     'hint': r'''Kor.~3.37: Eine lineare Abbildung ist durch die Bilder einer Basis festgelegt, und diese sind frei wählbar.''',
     'solution': r'''Zu einer Basis $v_1,\dots,v_n$ ist $\Hom_K(V,W)\to W^n$, $\varphi\mapsto(\varphi(v_1),\dots,\varphi(v_n))$, linear und nach Kor.~3.37 bijektiv. Also $\Hom_K(V,W)\cong W^n$ und $\dim\Hom_K(V,W) = nm$.'''},
-   {'level': 4, 'title': r'''Projektionen: $f\circ f = f$ (Abgabe-Niveau)''',
-    'statement': r'''Sei $f\colon V\to V$ linear mit $f\circ f = f$. Zeigen Sie, dass $\Kern f$ ein Komplement von $\Bild f$ ist.''',
-    'hint': r'''Zerlege jedes $v$ als $v = (v-f(v))+f(v)$.''',
-    'solution': r'''\emph{Summe:} $v = (v-f(v))+f(v)$ mit $f(v-f(v)) = f(v)-f(f(v)) = 0$, also $v-f(v)\in\Kern f$, und $f(v)\in\Bild f$.\\
-\emph{Schnitt:} Ist $w\in\Kern f\cap\Bild f$, so $w = f(u)$ und $0 = f(w) = f(f(u)) = f(u) = w$.\\
-Nach Def.~3.71 (konkret: $U\cap W = 0$, $U+W = V$) ist $\Kern f$ ein Komplement von $\Bild f$.'''},
-   {'level': 4, 'title': r'''Erster Isomorphiesatz (Abgabe-Niveau)''',
-    'statement': r'''Seien $U,U'\subseteq V$ Unterräume. Zeigen Sie, dass $U\to(U+U')/U'$, $u\mapsto\overline u$, einen Isomorphismus $U/(U\cap U')\cong(U+U')/U'$ induziert. Leiten Sie daraus für endlich-dimensionales $V$ die Dimensionsformel (Prop.~3.70) erneut her.''',
-    'hint': r'''Homomorphiesatz (Satz~3.79): Es fehlen nur Kern und Surjektivität.''',
-    'solution': r'''Die Abbildung ist linear (Inklusion, dann Projektion). \emph{Kern:} $\overline u = 0\iff u\in U'$, also Kern $= U\cap U'$. \emph{Surjektiv:} $\overline{u+u'} = \overline u$, da $u'\in U'$. Satz~3.79 liefert den Isomorphismus.\\
-Mit Bem.~3.76: $\dim U-\dim(U\cap U') = \dim(U+U')-\dim U'$, das ist Prop.~3.70.'''},
+   {'level': 3, 'title': r'''Kern einer Linearform''',
+    'statement': r'''Sei $V$ ein $K$-Vektorraum mit $\dim V = n$ und $\varepsilon\in V^*$ mit $\varepsilon\ne0$ (Def.~3.85). Zeigen Sie $\dim\Kern\varepsilon = n-1$. Bestimmen Sie für $\varepsilon\colon\R^3\to\R$, $(x,y,z)\mapsto2x+y+3z$ (Bsp.~3.86) eine Basis von $\Kern\varepsilon$.''',
+    'hint': r'''$\Bild\varepsilon\subseteq K$ und $K$ hat Dimension 1. Dann Rangsatz.''',
+    'solution': r'''Da $\varepsilon\ne0$, ist $\Bild\varepsilon\ne0$, also $\Bild\varepsilon = K$ (Dimension 1). Rangsatz: $\dim\Kern\varepsilon = n-1$.\\
+Beispiel: $y = -2x-3z$, also $\Kern\varepsilon = \Bigl\langle\begin{pmatrix}1\\-2\\0\end{pmatrix},\begin{pmatrix}0\\-3\\1\end{pmatrix}\Bigr\rangle$, Dimension $2 = 3-1$.'''},
+   {'level': 4, 'title': r'''Duale Abbildung einer Surjektion (Abgabe-Niveau)''',
+    'statement': r'''Sei $\varphi\colon V\to W$ $K$-linear und surjektiv. Zeigen Sie, dass die duale Abbildung $\varphi^*\colon W^*\to V^*$, $\varepsilon\mapsto\varepsilon\circ\varphi$, injektiv ist. Ist $\varphi^*$ für $\varphi = \operatorname{pr}\colon V\to V/U$ auch surjektiv?''',
+    'hint': r'''Wie im Beweis von Bem.~3.84: Aus $\varepsilon\circ\varphi = 0$ und Surjektivität folgt $\varepsilon = 0$. Für den zweiten Teil: Bem.~3.84 mit $W = K$.''',
+    'solution': r'''Sei $\varphi^*(\varepsilon) = \varepsilon\circ\varphi = 0$. Zu $w\in W$ gibt es $v$ mit $\varphi(v) = w$, also $\varepsilon(w) = \varepsilon(\varphi(v)) = 0$. Damit $\varepsilon = 0$, und $\varphi^*$ ist injektiv (Kern $=0$).\\
+Für $\operatorname{pr}$: Nach Bem.~3.84 (mit $W = K$) ist das Bild von $\operatorname{pr}^*$ genau $\{\psi\in V^*\mid\psi|_U = 0\}$. Das ist für $U\ne0$ im Allgemeinen nicht ganz $V^*$ (z.\,B. $V = \R^2$, $U = \langle e_1\rangle$: die Linearform $(x,y)\mapsto x$ verschwindet nicht auf $U$). Also im Allgemeinen nicht surjektiv.'''},
   ]},
 ]
 
