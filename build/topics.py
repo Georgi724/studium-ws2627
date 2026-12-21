@@ -82,6 +82,8 @@ TOPICS = {
      ('3.9', 'Quotientenvektorräume', [('h', 'Quotientenvektorräume'), ('n', (3, 74))]),
      ('3.10', 'Homomorphismenräume', [('h', 'Homomorphismenräume'), ('n', (3, 80))]),
      ('3.11', 'Der Dualraum', [('h', 'Dualraum'), ('n', (3, 85))])]),
+  ('4', 'Matrizen und lineare Abbildungen', [
+     ('4.1', 'Matrixdarstellungen und Basiswechsel', [('h', 'Matrixdarstellungen linearer'), ('n', (4, 18))])]),
  ],
 }
 # Zwischenüberschriften für lange Abschnitte ohne eigene Tafel-Überschriften (vor Block mit dieser Nummer)
@@ -94,6 +96,7 @@ SUBS = {
   '3.38': 'Charakterisierung von Basen', '3.40': 'Austauschsatz von Steinitz', '3.46': 'Dimension',
   '3.52': 'Ordnungen und das Lemma von Zorn', '3.56': 'Existenz von Basen allgemein',
   '3.63': 'Rang und Folgerungen', '3.68': 'Summe von Unterräumen', '3.71': 'Komplemente', '3.76': 'Projektion und Komplement', '3.78': 'Universelle Eigenschaft und Homomorphiesatz',
+  '4.21': 'Smith-Normalform', '4.23': 'Komposition und Isomorphismen',
  },
 }
 BOX = {'definition', 'satz', 'prop', 'lemma', 'korollar', 'notation', 'bemerkung', 'beispiel'}

@@ -1,0 +1,214 @@
+\input{preamble}
+\setheader{Lineare Algebra 1 · WS 26/27}{Woche 10 · Montag, 21.12.2026}
+\begin{document}
+\skripttitel{Lineare Algebra 1}{Woche 10, Montag}{21.12.2026}{Darstellende Matrix $M_B^C(\varphi)$ (Def.~4.18, Bem.~4.19, Bsp.~4.20) · Smith-Normalform (Satz~4.21, Bsp.~4.22) · Matrix der Komposition (Prop.~4.23) · Matrix eines Isomorphismus (Kor.~4.24) · Basiswechselmatrix (Def.~4.25, Bem.~4.26, Bsp.~4.27)}
+\quelle{9 Tafelfotos.}
+
+\section*{Matrixdarstellungen linearer Abbildungen}
+
+\luecke{Die Aussagen 4.1–4.17 (Beginn von Kapitel~4, u.\,a. die Koordinatenabbildung $\Phi_B$, die Matrix $M(f)$ einer linearen Abbildung $K^n\to K^m$, $L(A)$, Prop.~4.8 und Lemma~4.13) stammen aus Vorlesungen, von denen keine Tafelfotos vorliegen.}
+
+\begin{definition}{4.18}{Darstellende Matrix}
+Seien $V,W$ endlich erzeugte $K$-Vektorräume mit Basen $B$ bzw.\ $C$; sei $n = \dim_K(V)$, $m = \dim_K(W)$. Ist $\varphi\colon V\to W$ $K$-linear, dann definieren wir
+\[
+M_B^C(\varphi) = M(\varphi_B^C),
+\]
+die \textbf{darstellende Matrix} von $\varphi$ bzgl.\ der Basen $B$ und $C$.\\
+D.\,h.\ das Diagramm
+\[
+\begin{array}{ccc}
+V & \xrightarrow{\ \ \varphi\ \ } & W\\
+{\scriptstyle\Phi_B}\big\uparrow{\scriptstyle\cong} & & {\scriptstyle\cong}\big\uparrow{\scriptstyle\Phi_C}\\
+K^n & \xrightarrow[\ =\,M_B^C(\varphi)\cdot\_\ ]{\ \ \varphi_B^C\ \ } & K^m
+\end{array}
+\]
+kommutiert.
+\end{definition}
+\begin{ergaenzung}
+Zur Erinnerung (aus dem nicht fotografierten Teil, hier nur sinngemäß): $\Phi_B\colon K^n\to V$ schickt $e_i$ auf den $i$-ten Basisvektor von $B$, ist also ein Isomorphismus, und $\varphi_B^C := \Phi_C^{-1}\circ\varphi\circ\Phi_B\colon K^n\to K^m$. „Kommutiert“ heißt: Beide Wege von $K^n$ nach $W$ liefern dasselbe, $\Phi_C\circ\varphi_B^C = \varphi\circ\Phi_B$. \textbf{Merkhilfe zur Schreibweise:} unten steht die Basis des \emph{Start}raums ($B$), oben die des \emph{Ziel}raums ($C$).
+\end{ergaenzung}
+
+\begin{bemerkung}{4.19}{explizit}
+Sei $B = (v_1,\dots,v_n)$ und $C = (w_1,\dots,w_m)$. Es gilt:
+\begin{align*}
+i\text{-te Spalte von }M_B^C(\varphi) &= \text{Bild von }e_i\text{ unter }\varphi_B^C\\
+&= \Phi_C^{-1}\bigl(\varphi(\underbrace{\Phi_B(e_i)}_{=v_i})\bigr) = \Phi_C^{-1}(\varphi(v_i))\\
+&= \text{Koordinatenvektor von }\varphi(v_i)\text{ bzgl.\ }C.
+\end{align*}
+\noindent\textbf{Merksatz (an der Tafel eingerahmt):} \emph{Die Spalten von $M_B^C(\varphi)$ sind die Koordinaten bzgl.\ $C$ der Bilder der Basisvektoren aus $B$ unter $\varphi$.}
+\end{bemerkung}
+\begin{ergaenzung}
+\textbf{Rezept:} Für jedes $v_i$ (der Reihe nach) $\varphi(v_i)$ ausrechnen, als Linearkombination $\varphi(v_i) = a_{1i}w_1+\dots+a_{mi}w_m$ schreiben und die Koeffizienten $a_{1i},\dots,a_{mi}$ als $i$-te Spalte eintragen. Die Matrix hat also $m$ Zeilen ($=\dim W$) und $n$ Spalten ($=\dim V$).
+\end{ergaenzung}
+
+\begin{beispiel}{4.20}{}
+Sei $A = \begin{pmatrix}3&-1\\2&0\end{pmatrix}\in M_{2\times2}(\R)$ und $\varphi = L(A)\colon\R^2\to\R^2$. Sei $B = \left(\begin{pmatrix}1\\1\end{pmatrix},\begin{pmatrix}1\\2\end{pmatrix}\right)$ (Basis von $\R^2$). Was ist $M_B^B(\varphi)$?
+\begin{align*}
+\varphi\left(\begin{pmatrix}1\\1\end{pmatrix}\right) &= \begin{pmatrix}3&-1\\2&0\end{pmatrix}\cdot\begin{pmatrix}1\\1\end{pmatrix} = \begin{pmatrix}2\\2\end{pmatrix} = \underline{2}\cdot\begin{pmatrix}1\\1\end{pmatrix},\\
+\varphi\left(\begin{pmatrix}1\\2\end{pmatrix}\right) &= \begin{pmatrix}3&-1\\2&0\end{pmatrix}\cdot\begin{pmatrix}1\\2\end{pmatrix} = \begin{pmatrix}1\\2\end{pmatrix} = \underline{1}\cdot\begin{pmatrix}1\\2\end{pmatrix}.
+\end{align*}
+Also
+\[
+M_B^B(\varphi) = \begin{pmatrix}2&0\\0&1\end{pmatrix}.
+\]
+\end{beispiel}
+\begin{ergaenzung}
+Bezüglich der Standardbasis $E$ ist $M_E^E(\varphi) = A$, also eine „unübersichtliche“ Matrix. Bezüglich der gut gewählten Basis $B$ wird sie diagonal: $\varphi$ streckt $\binom11$ um den Faktor $2$ und lässt $\binom12$ fest. Dieselbe Abbildung, andere Koordinaten, viel einfachere Matrix. Genau darum geht es im Rest der Vorlesung.
+\end{ergaenzung}
+
+\begin{satz}{4.21}{Smith-Normalform}
+Seien $V,W$ endlich erzeugte $K$-Vektorräume, $\varphi\colon V\to W$ $K$-linear vom Rang $r$. Sei $n = \dim_K(V)$, $m = \dim_K(W)$. Dann gibt es Basen $B$ von $V$ und $C$ von $W$ so, dass
+\[
+M_B^C(\varphi) =
+\left(\begin{array}{ccc|c}
+1 & & 0 & \\
+ & \ddots & & 0\\
+0 & & 1 & \\\hline
+ & 0 & & 0
+\end{array}\right)
+= \left(\begin{array}{c|c}E_r & 0\\\hline 0 & 0\end{array}\right)
+\]
+(oben $r$ Zeilen, unten $m-r$ Zeilen; links $r$ Spalten, rechts $n-r$ Spalten).
+\end{satz}
+\begin{beweis}
+Nach Dimensionsformel gilt
+\[
+\dim_K(\Kern(\varphi)) = \dim_K(V)-\Rang(\varphi) = n-r.
+\]
+Wähle Basis $(v_{r+1},\dots,v_n)$ von $\Kern(\varphi)$ und ergänze sie zu einer Basis $(v_1,\dots,v_r,v_{r+1},\dots,v_n)$ von $V$. Da $\varphi(v_i) = 0$ für $i = r+1,\dots,n$, bilden $\varphi(v_1),\dots,\varphi(v_r)$ ein EZS von $\Bild(\varphi)$. Da $\dim_K(\Bild(\varphi)) = \Rang(\varphi) = r$, sind sie eine Basis von $\Bild(\varphi)$. Ergänze diese zu einer Basis $C$ von $W$. Setze $B = (v_1,\dots,v_n)$. Dann hat $M_B^C(\varphi)$ die gewünschte Form.
+\end{beweis}
+\begin{ergaenzung}
+\textbf{Warum die gewünschte Form?} Ergänzt man $w_i := \varphi(v_i)$ ($i\le r$) zu $C = (w_1,\dots,w_r,w_{r+1},\dots,w_m)$, dann ist nach Bem.~4.19 für $i\le r$ die $i$-te Spalte der Koordinatenvektor von $\varphi(v_i) = w_i$, also $e_i$; für $i>r$ ist $\varphi(v_i) = 0$, also die Spalte $0$. Wichtig ist dabei die Reihenfolge: In $C$ müssen $\varphi(v_1),\dots,\varphi(v_r)$ \emph{vorne} und in dieser Reihenfolge stehen.\\
+\textbf{Warum ein EZS von $\Bild(\varphi)$?} Jedes $\varphi(v)$ mit $v = \sum\lambda_iv_i$ ist $\sum\lambda_i\varphi(v_i)$, und die Summanden mit $i>r$ sind null.\\
+Im Spezialfall $V = K^n$, $W = K^m$ heißt der Satz: Jede Matrix vom Rang $r$ „sieht nach geeignetem Basiswechsel in Start- und Zielraum aus wie“ $\left(\begin{smallmatrix}E_r&0\\0&0\end{smallmatrix}\right)$. Der Rang ist also die \emph{einzige} Information, die bleibt, wenn man $B$ und $C$ unabhängig wählen darf.
+\end{ergaenzung}
+
+\begin{bemerkung}{}{Achtung}
+Auch wenn $V = W$ ist, ist es i.\,A.\ nicht möglich, $B = C$ zu wählen ($\to$ Jordansche Normalform, LAG~2, LALA).
+\end{bemerkung}
+\begin{ergaenzung}
+An der Tafel steht dies als Warnhinweis (Warndreieck) ohne Nummer. Beispiel, warum es nicht geht: $\varphi = L\left(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\right)\colon K^2\to K^2$ hat Rang~$1$. Wäre $M_B^B(\varphi) = \left(\begin{smallmatrix}1&0\\0&0\end{smallmatrix}\right)$, so wäre $\varphi(v_1) = v_1\neq0$, also $\varphi(\varphi(v_1)) = v_1\neq0$. Aber $\varphi\circ\varphi = 0$. Widerspruch.
+\end{ergaenzung}
+
+\begin{beispiel}{4.22}{}
+Sei $A = \begin{pmatrix}1&2\\2&4\end{pmatrix}\in M_{2\times2}(\R)$, sei $\varphi = L(A)$. Dann $\Rang(\varphi) = 1$. Wähle
+\[
+B = \left(\begin{pmatrix}1\\0\end{pmatrix},\begin{pmatrix}2\\-1\end{pmatrix}\right),\qquad C = \left(\begin{pmatrix}1\\2\end{pmatrix},\begin{pmatrix}1\\0\end{pmatrix}\right).
+\]
+Dann gilt
+\[
+M_B^C(\varphi) = \begin{pmatrix}1&0\\0&0\end{pmatrix}.
+\]
+\end{beispiel}
+\begin{ergaenzung}
+Nachrechnen (nicht an der Tafel): $A\binom10 = \binom12 = 1\cdot\binom12+0\cdot\binom10$ und $A\binom2{-1} = \binom{2-2}{4-4} = \binom00$. Das ist genau das Verfahren aus dem Beweis von Satz~4.21: $\binom2{-1}$ ist eine Basis von $\Kern(\varphi)$ (steht in $B$ hinten), $\binom10$ ergänzt zu einer Basis, $\varphi\binom10 = \binom12$ steht in $C$ vorne, $\binom10$ ergänzt zu einer Basis von $\R^2$.
+\end{ergaenzung}
+
+\begin{prop}{4.23}{Darstellende Matrix der Komposition}
+Seien $U,V,W$ endlich erzeugte $K$-Vektorräume, $\psi\colon U\to V$ und $\varphi\colon V\to W$ $K$-linear. Seien $A,B$ bzw.\ $C$ Basen von $U,V$ bzw.\ $W$. Dann gilt
+\[
+\boxed{M_A^C(\varphi\circ\psi) = M_B^C(\varphi)\cdot M_A^B(\psi)}
+\]
+\end{prop}
+\begin{beweis}
+Sei $\ell = \dim_K(U)$, $n = \dim_K(V)$, $m = \dim_K(W)$. Das Diagramm
+\[
+\begin{array}{ccccc}
+U & \xrightarrow{\ \ \psi\ \ } & V & \xrightarrow{\ \ \varphi\ \ } & W\\
+{\scriptstyle\Phi_A}\big\uparrow{\scriptstyle\cong} & & {\scriptstyle\Phi_B}\big\uparrow{\scriptstyle\cong} & & {\scriptstyle\cong}\big\uparrow{\scriptstyle\Phi_C}\\
+K^\ell & \xrightarrow{\ \ \psi_A^B\ \ } & K^n & \xrightarrow{\ \ \varphi_B^C\ \ } & K^m
+\end{array}
+\]
+kommutiert, d.\,h.\ $(\varphi\circ\psi)_A^C = \varphi_B^C\circ\psi_A^B$. Die Behauptung folgt damit aus Prop.~4.8.
+\end{beweis}
+\begin{ergaenzung}
+Die Gleichung $(\varphi\circ\psi)_A^C = \varphi_B^C\circ\psi_A^B$ rechnet man direkt nach: $\Phi_C^{-1}\circ\varphi\circ\Phi_B\circ\Phi_B^{-1}\circ\psi\circ\Phi_A = \Phi_C^{-1}\circ\varphi\circ\psi\circ\Phi_A$. Prop.~4.8 ist (vermutlich, da nicht fotografiert) die Aussage $M(f\circ g) = M(f)\cdot M(g)$ für lineare Abbildungen zwischen $K^\ell$, $K^n$, $K^m$. \textbf{Merkhilfe:} Die mittlere Basis $B$ steht einmal oben und einmal unten und „kürzt sich weg“, wie bei $\frac{C}{B}\cdot\frac{B}{A} = \frac{C}{A}$.
+\end{ergaenzung}
+
+\begin{korollar}{4.24}{Darstellende Matrix von Isomorphismen}
+Seien $V,W$ endlich erzeugte $K$-Vektorräume, $B,C$ Basen von $V$ bzw.\ $W$. Dann ist eine $K$-lineare Abbildung $\varphi\colon V\to W$ genau dann ein Isomorphismus, wenn $M_B^C(\varphi)$ invertierbar ist. Ist dies der Fall, so gilt
+\[
+M_C^B(\varphi^{-1}) = M_B^C(\varphi)^{-1}.
+\]
+\end{korollar}
+\begin{beweis}
+Das Diagramm
+\[
+\begin{array}{ccc}
+V & \xrightarrow{\ \ \varphi\ \ } & W\\
+{\scriptstyle\Phi_B}\big\uparrow{\scriptstyle\cong} & & {\scriptstyle\cong}\big\uparrow{\scriptstyle\Phi_C}\\
+K^n & \xrightarrow[\ =\,M_B^C(\varphi)\cdot\_\ ]{\ \ \varphi_B^C\ \ } & K^m
+\end{array}
+\]
+kommutiert. Damit:
+\[
+\varphi\text{ Isomorphismus}\iff\varphi_B^C\text{ Isomorphismus}\overset{\text{Lemma 4.13}}{\iff}n = m\text{ und }M_B^C(\varphi)\text{ invertierbar}.
+\]
+Sei $\varphi$ ein Isomorphismus. Dann gilt
+\[
+M_B^C(\varphi)\cdot M_C^B(\varphi^{-1})\overset{4.23}{=}M_C^C(\varphi\circ\varphi^{-1}) = M_C^C(\id_W) = E_m = E_n
+\]
+und genauso $M_C^B(\varphi^{-1})\cdot M_B^C(\varphi) = E_n$, also $M_B^C(\varphi)^{-1} = M_C^B(\varphi^{-1})$.
+\end{beweis}
+\begin{ergaenzung}
+\textbf{Warum $\varphi$ Iso $\iff$ $\varphi_B^C$ Iso?} Weil $\varphi_B^C = \Phi_C^{-1}\circ\varphi\circ\Phi_B$ und $\Phi_B$, $\Phi_C$ Isomorphismen sind: Komposition mit Isomorphismen ändert nichts an Bijektivität. „Invertierbar“ ist nur für quadratische Matrizen definiert, daher auch $n = m$ (Lemma~4.13 ist an der Tafel nur zitiert).
+\end{ergaenzung}
+
+\section*{Basiswechsel}
+
+\begin{definition}{4.25}{Basiswechselmatrix}
+Sei $V$ ein endlich erzeugter $K$-Vektorraum. Seien $B,B'$ Basen von $V$. Dann heißt
+\[
+M_B^{B'} := M_B^{B'}(\id_V)
+\]
+\textbf{Basiswechselmatrix} von $B$ nach $B'$.
+\end{definition}
+\noindent\textbf{Merksatz (an der Tafel eingerahmt):} \emph{Die Spalten von $M_B^{B'}$ sind die Koordinaten der Basisvektoren aus $B$ bzgl.\ $B'$.}
+
+\begin{bemerkung}{4.26}{}
+Sei $v\in V$. Seien $x_1,\dots,x_n\in K$ die Koordinaten von $v$ bzgl.\ $B$, $x_1',\dots,x_n'$ die bzgl.\ $B'$. Dann gilt
+\[
+M_B^{B'}\begin{pmatrix}x_1\\\vdots\\x_n\end{pmatrix} = \begin{pmatrix}x_1'\\\vdots\\x_n'\end{pmatrix}.
+\]
+\end{bemerkung}
+\begin{beweis}[Denn]
+Das Diagramm
+\[
+\begin{array}{ccc}
+V & \xrightarrow{\ \ \id\ \ } & V\\
+{\scriptstyle\Phi_B}\big\uparrow{\scriptstyle\cong} & & {\scriptstyle\cong}\big\uparrow{\scriptstyle\Phi_{B'}}\\
+K^n & \xrightarrow{\ M_B^{B'}\cdot\_\ } & K^n
+\end{array}
+\]
+kommutiert, also
+\[
+v = \Phi_B\left(\begin{pmatrix}x_1\\\vdots\\x_n\end{pmatrix}\right) = \Phi_{B'}\left(M_B^{B'}\cdot\begin{pmatrix}x_1\\\vdots\\x_n\end{pmatrix}\right),\quad\text{also}\quad M_B^{B'}\begin{pmatrix}x_1\\\vdots\\x_n\end{pmatrix} = \Phi_{B'}^{-1}(v),
+\]
+also ist $M_B^{B'}\begin{pmatrix}x_1\\\vdots\\x_n\end{pmatrix}$ der Koordinatenvektor von $v$ bzgl.\ $B'$.
+\end{beweis}
+\begin{ergaenzung}
+\textbf{Richtung merken:} $M_B^{B'}$ \emph{frisst} $B$-Koordinaten und \emph{liefert} $B'$-Koordinaten. Nach Kor.~4.24 (mit $\varphi = \id_V$) ist jede Basiswechselmatrix invertierbar, und $M_{B'}^B = \bigl(M_B^{B'}\bigr)^{-1}$. Das sieht man im folgenden Beispiel.
+\end{ergaenzung}
+
+\begin{beispiel}{4.27}{}
+Sei $B = \left(\begin{pmatrix}1\\1\end{pmatrix},\begin{pmatrix}1\\2\end{pmatrix}\right)$ Basis von $\R^2$ und $E = (e_1,e_2)$. Dann gilt
+\[
+M_B^E = \begin{pmatrix}1&1\\1&2\end{pmatrix}.
+\]
+Und
+\[
+\begin{pmatrix}1\\0\end{pmatrix} = \underline{2}\cdot\begin{pmatrix}1\\1\end{pmatrix}+\underline{(-1)}\cdot\begin{pmatrix}1\\2\end{pmatrix},\qquad\begin{pmatrix}0\\1\end{pmatrix} = \underline{(-1)}\cdot\begin{pmatrix}1\\1\end{pmatrix}+\underline{1}\cdot\begin{pmatrix}1\\2\end{pmatrix}.
+\]
+Also
+\[
+M_E^B = \begin{pmatrix}2&-1\\-1&1\end{pmatrix}.
+\]
+\end{beispiel}
+\begin{ergaenzung}
+Probe: $\begin{pmatrix}1&1\\1&2\end{pmatrix}\begin{pmatrix}2&-1\\-1&1\end{pmatrix} = \begin{pmatrix}1&0\\0&1\end{pmatrix}$, wie nach Kor.~4.24 zu erwarten. $M_B^E$ abzulesen ist immer leicht (die Basisvektoren selbst als Spalten), für $M_E^B$ muss man ein Gleichungssystem lösen oder invertieren.\\
+Mit Bsp.~4.20 zusammen: $A = M_E^E(\varphi) = M_B^E\cdot M_B^B(\varphi)\cdot M_E^B$ (Prop.~4.23 zweimal angewandt), also $\begin{pmatrix}3&-1\\2&0\end{pmatrix} = \begin{pmatrix}1&1\\1&2\end{pmatrix}\begin{pmatrix}2&0\\0&1\end{pmatrix}\begin{pmatrix}2&-1\\-1&1\end{pmatrix}$. Nachrechnen: $\begin{pmatrix}2&1\\2&2\end{pmatrix}\begin{pmatrix}2&-1\\-1&1\end{pmatrix} = \begin{pmatrix}3&-1\\2&0\end{pmatrix}$ \checkmark.
+\end{ergaenzung}
+
+\luecke{Das letzte Foto endet mit Bsp.~4.27. Ob danach noch etwas an der Tafel stand, ist nicht erkennbar.}
+
+\end{document}

@@ -1,0 +1,85 @@
+\section*{Der rote Faden}
+
+Die Vorlesung beantwortet eine Frage: \textbf{Wie schreibt man eine beliebige lineare Abbildung $\varphi\colon V\to W$ als Matrix?} Antwort: Man wählt Basen $B$ von $V$ und $C$ von $W$, übersetzt alles mit den Koordinatenabbildungen nach $K^n$ und $K^m$ und nimmt dort die Matrix. Das ist $M_B^C(\varphi)$. Danach geht es darum, dass \emph{die Wahl der Basen} die Matrix stark verändert: Mit klug gewählten Basen wird sie sehr einfach (Smith-Normalform). Zum Schluss: Wie rechnet man Koordinaten von einer Basis in eine andere um (Basiswechselmatrix)?
+
+Reihenfolge: darstellende Matrix $\to$ Spalten-Rezept $\to$ Smith-Normalform $\to$ Matrix der Komposition = Produkt $\to$ Isomorphismus $\leftrightarrow$ invertierbare Matrix $\to$ Basiswechsel.
+
+\section*{1. Die darstellende Matrix}
+
+\textbf{Die Idee.} Eine Matrix kann nur mit Spaltenvektoren aus $K^n$ rechnen, nicht mit Polynomen, Funktionen oder abstrakten Vektoren. Also übersetzt man: Jeder Vektor $v\in V$ wird durch seine Koordinaten bzgl.\ $B$ ersetzt, jeder Vektor in $W$ durch seine Koordinaten bzgl.\ $C$. Die Matrix $M_B^C(\varphi)$ macht aus den $B$-Koordinaten von $v$ die $C$-Koordinaten von $\varphi(v)$.
+
+\textbf{Das Rezept} (Bem.~4.19): Die $i$-te Spalte von $M_B^C(\varphi)$ ist der Koordinatenvektor von $\varphi(v_i)$ bzgl.\ $C$. Also: Bilder der Basisvektoren ausrechnen, in $C$ ausdrücken, Koeffizienten als Spalten eintragen.
+
+\begin{beispiel}{}{Ableiten als Matrix}
+$V = W = \{\text{Polynome vom Grad}\le2\}$ über $\R$ mit Basis $B = C = (1,x,x^2)$ und $\varphi(p) = p'$. Dann $\varphi(1) = 0$, $\varphi(x) = 1$, $\varphi(x^2) = 2x$. Als Koordinaten: $(0,0,0)^T$, $(1,0,0)^T$, $(0,2,0)^T$. Also
+\[ M_B^B(\varphi) = \begin{pmatrix}0&1&0\\0&0&2\\0&0&0\end{pmatrix}. \]
+Probe mit $p = 3+5x+x^2$, Koordinaten $(3,5,1)^T$: Die Matrix liefert $(5,2,0)^T$, also $5+2x$. Stimmt, $p' = 5+2x$.
+\end{beispiel}
+
+\begin{bemerkung}{}{Typischer Fehler}
+Koeffizienten als \emph{Zeilen} statt als Spalten eintragen. Kontrolle über das Format: $M_B^C(\varphi)$ hat $\dim W$ Zeilen und $\dim V$ Spalten. Und: unten steht die Basis des \emph{Start}raums, oben die des \emph{Ziel}raums.
+\end{bemerkung}
+
+\begin{beweis}[Kurz-Check: In Bsp.~4.20 ist $M_B^B(\varphi)$ diagonal. Was sagt das über $\varphi$?]
+Es gilt $\varphi(v_1) = 2v_1$ und $\varphi(v_2) = v_2$: Die Abbildung streckt in Richtung $v_1$ um den Faktor $2$ und lässt die Richtung $v_2$ fest. Bezüglich der Standardbasis sieht man das der Matrix $A$ nicht an.
+\end{beweis}
+
+\section*{2. Smith-Normalform: so einfach wie möglich}
+
+Darf man die Basis $B$ im Start und $C$ im Ziel \emph{unabhängig} wählen, dann bekommt man immer (Satz~4.21)
+\[ M_B^C(\varphi) = \begin{pmatrix}E_r&0\\0&0\end{pmatrix},\qquad r = \Rang(\varphi). \]
+\textbf{Wie man die Basen baut} (das ist der Beweis):
+\begin{enumerate}
+  \item Basis des Kerns bestimmen; diese Vektoren kommen in $B$ \emph{nach hinten}.
+  \item Vorne zu einer Basis von $V$ ergänzen: $v_1,\dots,v_r$.
+  \item $\varphi(v_1),\dots,\varphi(v_r)$ ausrechnen; sie sind eine Basis des Bildes und kommen in $C$ \emph{nach vorne}.
+  \item Zu einer Basis von $W$ ergänzen.
+\end{enumerate}
+Bsp.~4.22 ist genau dieses Verfahren für $A = \left(\begin{smallmatrix}1&2\\2&4\end{smallmatrix}\right)$.
+
+\begin{bemerkung}{}{Achtung}
+Bei $V = W$ möchte man meistens $B = C$ (eine einzige Basis). Dann geht die Smith-Normalform im Allgemeinen \emph{nicht}. Die beste Form, die man dann erreicht, ist die Jordansche Normalform (LAG~2).
+\end{bemerkung}
+
+\section*{3. Komposition = Matrixprodukt}
+
+Prop.~4.23: $M_A^C(\varphi\circ\psi) = M_B^C(\varphi)\cdot M_A^B(\psi)$. Die mittlere Basis $B$ steht einmal oben, einmal unten und fällt heraus.
+
+Daraus folgt Kor.~4.24: $\varphi$ ist genau dann ein Isomorphismus, wenn $M_B^C(\varphi)$ invertierbar ist, und dann ist $M_C^B(\varphi^{-1}) = M_B^C(\varphi)^{-1}$. Achtung, beim Inversen tauschen $B$ und $C$ die Plätze.
+
+\begin{beweis}[Kurz-Check: Warum muss eine darstellende Matrix eines Isomorphismus quadratisch sein?]
+Ein Isomorphismus erhält die Dimension, also $\dim V = \dim W$, d.\,h.\ $n = m$. Die Matrix ist $m\times n$.
+\end{beweis}
+
+\section*{4. Basiswechsel}
+
+\textbf{Die Idee.} Derselbe Vektor $v$ hat bzgl.\ verschiedener Basen verschiedene Koordinaten. Die Basiswechselmatrix $M_B^{B'} = M_B^{B'}(\id_V)$ rechnet sie um: Sie nimmt $B$-Koordinaten und liefert $B'$-Koordinaten (Bem.~4.26). Ihre Spalten sind die Vektoren aus $B$, ausgedrückt in $B'$.
+
+\begin{beispiel}{}{Bsp.~4.27 angewandt}
+$B = \left(\binom11,\binom12\right)$, $E$ die Standardbasis. $M_B^E = \left(\begin{smallmatrix}1&1\\1&2\end{smallmatrix}\right)$ (einfach die Basisvektoren als Spalten), $M_E^B = \left(\begin{smallmatrix}2&-1\\-1&1\end{smallmatrix}\right)$. Welche $B$-Koordinaten hat $v = \binom35$?
+\[ M_E^B\binom35 = \binom{6-5}{-3+5} = \binom12. \]
+Probe: $1\cdot\binom11+2\cdot\binom12 = \binom35$ \checkmark.
+\end{beispiel}
+
+\begin{bemerkung}{}{Typischer Fehler}
+Die Richtung verwechseln. $M_B^E$ (Basisvektoren als Spalten) rechnet von $B$-Koordinaten \emph{in} Standardkoordinaten um, nicht umgekehrt. Wer $B$-Koordinaten eines gegebenen Vektors sucht, braucht die \emph{inverse} Matrix $M_E^B$.
+\end{bemerkung}
+
+\section*{So gehst du bei Aufgaben vor}
+
+\begin{itemize}
+  \item \textbf{„Bestimme $M_B^C(\varphi)$“:} Für jeden Vektor aus $B$: Bild ausrechnen, in $C$ ausdrücken (ggf.\ kleines LGS), als Spalte eintragen.
+  \item \textbf{Ist $C$ die Standardbasis}, entfällt das Ausdrücken: Die Bilder selbst sind die Spalten.
+  \item \textbf{Zur Kontrolle} einen Vektor durchrechnen: einmal direkt $\varphi(v)$, einmal über Koordinaten und Matrix.
+  \item \textbf{Verketten:} Basiswechsel und Darstellung lassen sich mit Prop.~4.23 multiplizieren, wenn die Basen „zusammenpassen“ (oben links = unten rechts).
+\end{itemize}
+
+\section*{Das Wichtigste in fünf Sätzen}
+
+\begin{enumerate}
+  \item $M_B^C(\varphi)$ ist die Matrix, die $B$-Koordinaten von $v$ in $C$-Koordinaten von $\varphi(v)$ übersetzt.
+  \item Ihre $i$-te Spalte ist der Koordinatenvektor von $\varphi(v_i)$ bzgl.\ $C$.
+  \item Mit passend gewählten Basen in Start und Ziel ist jede Matrix $\left(\begin{smallmatrix}E_r&0\\0&0\end{smallmatrix}\right)$ mit $r$ = Rang.
+  \item Hintereinanderausführung entspricht dem Matrixprodukt, Umkehrabbildung der inversen Matrix.
+  \item Die Basiswechselmatrix $M_B^{B'}$ rechnet $B$-Koordinaten in $B'$-Koordinaten um; ihre Inverse ist $M_{B'}^B$.
+\end{enumerate}
