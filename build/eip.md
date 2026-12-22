@@ -3,39 +3,16 @@ Quelle: Moodle-Kurs 184459 (Vorlesungen 01–08 als Notebooks, Take-Home 01–08
 Format: "## id | Titel | tag" startet einen Abschnitt. tag ∈ {start, neu, wichtig, ueberfliegen, aufgaben}.
 Lösungen in <details class="sol" markdown="1"><summary>Lösung</summary> … </details>. -->
 
-## start | Zwischenklausur: das Wichtigste vorab | start
+## start | Überblick: so ist diese Seite gebaut | start
 
-<div class="eip-facts" markdown="1">
-
-| | |
-|---|---|
-| **Wann** | Di 15.12., **14:00–16:00 s.t.**, S1 (Vorlesungszeit) |
-| **Dauer / Punkte** | 100 Minuten, bis zu **100 Punkte** für den Punktepool |
-| **Hilfsmittel** | **ein DIN-A4-Blatt, beidseitig handschriftlich** (Cheat Sheet). Sonst nichts. |
-| **Form** | Programmieren auf Papier, wie die In-Class-Blätter |
-| **Angemeldet** | ja |
-
-</div>
-
-**Warum die Zwischenklausur für dich wichtig ist:** Für die Klausurzulassung brauchst du **75 Punkte** im Punktepool. Du hast im Moment **14** (In-Class 2: 7,5/10, In-Class 6: 6,5/20; In-Class 4 fehlt). Übrig sind die Zwischenklausur (100) und zwei In-Class-Tests im Januar (je 30). Mit **etwa 60 Punkten morgen** bist du praktisch durch.
-
-**Was drankommt:** Alles aus Vorlesung 01–08: Grundlagen, Schleifen, Listen, binäre Suche, 2D-Felder, Graphen/Breitensuche, Funktionen, Rekursion, Mergesort, Backtracking.
+**Stand:** Die Zwischenklausur war am Di 15.12. Für die **Klausurzulassung** brauchst du **75 Punkte** im Punktepool (In-Class-Tests + Zwischenklausur). Offen sind noch **zwei In-Class-Tests im Januar** (je 30 Punkte). Alles auf dieser Seite bleibt für die In-Class-Tests und die Abschlussklausur relevant.
 
 **So ist diese Seite gebaut:**
 
 - **Neu für dich** markiert die Theorie: Graphen, Breitensuche, Rekursion, Backtracking, Laufzeitanalyse. Diese Abschnitte sind ausführlich erklärt, mit durchgerechneten Beispielen.
 - **Klausurwichtig** sind Algorithmen und Beweise, die genau in Schömers Form abgefragt werden, z. B. Bubblesort mit Invariante oder die binäre Suche.
 - **Kurz überfliegen** ist Python-Grundwissen. Du kennst Python, dort stehen nur die Details, die auf Papier gern schiefgehen.
-- Am Ende stehen die **Aufgabentypen** aus den In-Class-Blättern, **16 Übungsaufgaben** mit Lösungen und ein **Cheat-Sheet-Vorschlag**.
-
-**Neu: Abschnitt 14 ist Schömers echte Zwischenklausur von 2023/24 mit Lösungen.** Das ist die wichtigste Übung, mach sie unbedingt einmal mit Uhr auf Papier.
-
-**Plan für heute (etwa 5 Stunden):**
-
-1. Abschnitte 1–3 (Python-Details, Programmablaufpläne, Referenzen) zügig, **30 min**
-2. Abschnitte 6–12 gründlich, Schritt für Schritt: Binäre Suche, Matrizen, Graphen, Breitensuche, Rekursion, Hanoi/Mergesort, Backtracking. Bei jedem durchgerechneten Beispiel selbst mitrechnen und den Code einmal **ohne Hinschauen auf Papier** schreiben. Am Ende jedes Abschnitts steht eine Checkliste. **2,5–3 Stunden**
-3. Aufgabentypen + Übungsaufgaben auf Papier, **75 min**
-4. Cheat Sheet schreiben, **30 min**. Das Schreiben ist schon die halbe Wiederholung.
+- Am Ende stehen die **Aufgabentypen** aus den In-Class-Blättern, **Übungsaufgaben** mit Lösungen, Schömers **alte Zwischenklausur 2023/24** mit Lösungen und ein **Cheat-Sheet-Vorschlag**.
 
 ## python | 1. Python-Details, die in der Klausur zählen | ueberfliegen
 

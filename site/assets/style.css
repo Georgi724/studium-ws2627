@@ -682,3 +682,22 @@ details.sol[open]{background:color-mix(in srgb,var(--bsp) 6%,transparent);paddin
 .eip .sdone.big{display:inline-flex;margin-top:14px}
 .eip-banner{display:flex;align-items:center;gap:12px;padding:12px 16px;margin:0 0 12px;border:1px solid color-mix(in srgb,var(--satz) 40%,transparent);background:color-mix(in srgb,var(--satz) 9%,transparent);border-radius:var(--r)}
 .eb-i{color:var(--satz);font-size:18px}
+
+/* ---- Aufräumen Dez. 2026 ---- */
+.path a.nrow{flex-wrap:nowrap}
+.path a.nrow .sti{flex:1;min-width:0}
+.path a.nrow .ssub{width:auto;flex:none;white-space:nowrap}
+.path>li.ph{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px 40px;padding:2px 4px;font-size:13px;color:var(--tx3)}
+.path>li.ph::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--line);margin-left:-27px;margin-right:13px}
+.path>li.ph .ph-a{color:var(--tx2);text-decoration:underline;text-underline-offset:2px}
+.eip-seg{display:none;margin-bottom:14px}
+@media (max-width:860px){
+  .eip-seg{display:block}
+  .page-h:has(.daynav){position:relative;display:block}
+  .page-h .daynav{position:absolute;top:-6px;right:0;margin:0}
+  .page-h .daynav .btn{padding:4px 10px;font-size:13px}
+  .page-h:has(.daynav) h1{padding-right:0}
+  .katex-display{-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+}
+@media (max-width:860px){ .ueben2 .page-h .daynav{top:auto;bottom:0} .ueben2 .page-h .daynav .btn{padding:4px 12px} }
+details.t-scope{margin:0 0 18px} details.t-scope>summary{cursor:pointer;font-weight:600;color:var(--tx2);list-style:none} details.t-scope>summary::before{content:'▸ ';color:var(--tx3)} details.t-scope[open]>summary::before{content:'▾ '} details.t-scope[open]>summary{margin-bottom:8px}

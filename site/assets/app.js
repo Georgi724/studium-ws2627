@@ -98,7 +98,8 @@ function route() {
   const [name, ...args] = h.split('/');
   let f = routes[name] || viewHeute;
   if (name === 'woche' && innerWidth < 860) { f = viewHeute; args.length = 0; }
-  $$('[data-tab]').forEach(a => a.classList.toggle('on', a.dataset.tab === (routes[name] ? name : 'heute')));
+  const tab = routes[name] ? name : 'heute';
+  $$('[data-tab]').forEach(a => a.classList.toggle('on', a.dataset.tab === tab || (tab === 'eip' && a.closest('#bottombar') && a.dataset.tab === 'skript') || (['test', 'lektion'].includes(tab) && a.closest('#bottombar') && a.dataset.tab === 'ueben')));
   hidePop(); selected = null;
   f(...args.map(decodeURIComponent));
 }
@@ -400,7 +401,8 @@ function viewHeute(dateStr) {
     <div><div class="hero-date">${isToday ? 'Heute' : (di < iso(today()) ? 'Vergangener Tag' : 'Vorschau')}${w && !breakTxt ? ` · Woche ${w}` : ''}</div><h1>${fmtLong(d)}</h1>${breakTxt ? `<div class="sub">${esc(breakTxt)}</div>` : ''}</div>
     <div class="right daynav"><a class="btn" href="#/heute/${iso(addDays(d,-1))}">←</a>${isToday ? '' : '<a class="btn" href="#/heute">Heute</a>'}<a class="btn" href="#/heute/${iso(addDays(d,1))}">→</a></div>
   </div>`;
-  const abg = (isToday ? upcomingTests(7).map(testBanner).join('') : '') + abgabenHTML(abgabenNext(fromTs, 2), fromTs);
+  const tb = isToday ? upcomingTests(7).map(testBanner).join('') : '';
+  const abg = tb + abgabenHTML(abgabenNext(fromTs, 2), fromTs);
   if (!mobile) {
     app.innerHTML = `${head}<div class="heute"><section class="card cal-card" data-day="${di}">${gridHTML([d], {single: true})}</section><div class="stack">${abg}</div></div>`;
     bindGrid($('.cal-card'), draw);
@@ -425,12 +427,12 @@ function viewHeute(dateStr) {
   } else {
     jetzt = `<section class="card jetzt"><div class="nx-l">Ablauf</div>${evs.length ? evs.map(e => evRow(e, 'later')).join('') : '<div class="empty">Nichts geplant.</div>'}</section>`;
   }
-  app.innerHTML = `${head}<div class="heute-m">${jetzt}${isToday ? fotoHTML(d) : ''}${abg}</div>`;
+  app.innerHTML = `${head}<div class="heute-m">${tb}${jetzt}${isToday ? fotoHTML(d) : ''}${abgabenHTML(abgabenNext(fromTs, 2), fromTs)}</div>`;
 }
 const fmtDur = m => m < 60 ? `${m} Min` : `${Math.floor(m / 60)} Std${m % 60 ? ' ' + (m % 60) + ' Min' : ''}`;
 function weiterHTML() {
   if (!P.weeks.length) return '';
-  const rows = ['ana', 'lag'].map(c => { const B = blockOf(c, Date.now()); const st = buildPath(B, c), k = st.findIndex(x => !stepDone(x)); if (k < 0) return ''; const s = st[k];
+  const rows = ['ana', 'lag'].map(c => { const B = blockOf(c, Date.now()); const st = buildPath(B, c).filter(x => !isPh(x)), k = st.findIndex(x => !stepDone(x)); if (k < 0) return ''; const s = st[k];
     const t = s.type === 'nach' ? `${s.lec.day} ${s.lec.dateLabel.slice(0, 6)}` : s.type === 'nachfehlt' ? 'Skript folgt' : s.ladder ? stripTags(s.t.title) : s.t ? `${s.t.nr}: ${stripTags(s.t.title)}` : s.title || '';
     return `<a class="wt c-${c}" href="${s.type === 'nach' ? nachLink(s.lec) : blockLink(c, B.end)}">${chip(c)}<span class="wt-t"><span class="dim">${STEP_T[s.type]}${s.t && s.t.level ? ' · L' + s.t.level : ''}</span> ${esc(t)}</span><span class="wt-p">${st.filter(stepDone).length}/${st.length}</span></a>`; }).join('');
   return rows ? `<div class="nx-l">Weiter lernen</div>${rows}` : '';
@@ -463,8 +465,8 @@ function viewWoche(dateStr) {
 }
 
 /* ================= Skript (nach Themen) ================= */
-function courseSeg(c, base) {
-  return `<div class="seg">${['ana', 'lag'].map(x => `<a href="#/${base}/${x}" class="${x === c ? 'on' : ''}">${x === 'ana' ? 'Analysis 1' : 'Lin. Algebra 1'}</a>`).join('')}</div>`;
+function courseSeg(c, base, eip) {
+  return `<div class="seg">${['ana', 'lag'].map(x => `<a href="#/${base}/${x}" class="${x === c ? 'on' : ''}">${x === 'ana' ? 'Analysis 1' : 'Lin. Algebra 1'}</a>`).join('')}${eip ? `<a href="#/eip" class="${c === 'eip' ? 'on' : ''}">EiP</a>` : ''}</div>`;
 }
 function blockHTML(b, c) {
   const k = b.kind;
@@ -490,7 +492,7 @@ function viewSkript(c = 'ana', sid, anchor) {
   const chaps = []; secs.forEach(s => { let ch = chaps.find(x => x.chap === s.chap); if (!ch) chaps.push(ch = {chap: s.chap, title: s.chapTitle, secs: []}); ch.secs.push(s); });
   const lecDates = sec.parts.map(p => lecById(p.lec)).filter((l, i, a) => a.indexOf(l) === i);
   app.innerHTML = `<div class="skript c-${c}">
-    <aside class="side" id="side">${courseSeg(c, 'skript')}
+    <aside class="side" id="side">${courseSeg(c, 'skript', true)}
       <button class="btn side-toggle" id="sideT"><span>${esc(secLabel(sec))}</span><span class="dim">Inhalt ▾</span></button>
       <div class="lecs">${chaps.map(ch => `<details class="chap" ${ch.secs.includes(sec) ? 'open' : ''}><summary>${ch.chap === 'G' ? '' : '<span class="cn">' + esc(ch.chap) + '</span>'}${esc(ch.title)}</summary>${ch.secs.map(s => `<a class="lec ${s.id === sec.id ? 'on' : ''}" href="#/skript/${c}/${s.id}"><b>${esc(secLabel(s))}</b>${s.range ? `<span class="rg">${esc(s.range)}</span>` : ''}</a>`).join('')}</details>`).join('')}</div>
     </aside>
@@ -621,9 +623,10 @@ function viewUeben(a1, a2, a3) {
   S.ui.uebC = c; save();
   const B = blockOf(c, ts); if (!B) { app.innerHTML = '<div class="empty">Noch keine Blöcke.</div>'; return; }
   const curB = blockOf(c, Date.now()), isCur = B === curB;
-  const steps = buildPath(B, c);
-  const doneN = steps.filter(stepDone).length;
-  const cur = steps.findIndex(s => !stepDone(s));
+  const steps = buildPath(B, c), real = steps.filter(s => !isPh(s));
+  const doneN = real.filter(stepDone).length;
+  const cur = steps.findIndex(s => !isPh(s) && !stepDone(s));
+  let num = 0;
   const sheetName = c === 'ana' ? 'Blatt ' + B.nr : 'Abgabe ' + B.nr;
   const wd = dIso => fmtShort(parse(dIso));
   let rest = '';
@@ -632,13 +635,13 @@ function viewUeben(a1, a2, a3) {
     <div class="page-h"><div><div class="hero-date">${isCur ? 'Aktueller Block' : 'Block'} · ${wd(B.start)} – ${wd(B.end)}</div><h1>Üben · ${sheetName}</h1></div>
       <div class="right daynav">${B.prev ? `<a class="btn sm ghost" href="${blockLink(c, B.prev.end)}">←</a>` : ''}${isCur ? '' : `<a class="btn sm" href="#/ueben/${c}">Aktuell</a>`}${B.next ? `<a class="btn sm ghost" href="${blockLink(c, B.next.end)}">→</a>` : ''}</div></div>
     <div class="u-head">${courseSeg(c, 'ueben/' + B.end)}
-      <div class="u-prog"><div class="prog"><i style="width:${steps.length ? 100 * doneN / steps.length : 0}%"></i></div><span class="small dim">${doneN}/${steps.length}</span></div>
+      <div class="u-prog"><div class="prog"><i style="width:${real.length ? 100 * doneN / real.length : 0}%"></i></div><span class="small dim">${doneN}/${real.length}</span></div>
       <span class="u-due">⚑ ${sheetName} · ${wd(B.end)}${B.it.dueTime && B.it.dueTime !== '23:59' ? ' ' + B.it.dueTime : ''}</span>
     </div>
     ${rest}
     ${upcomingTests(7).filter(T => T.course === c).map(testBanner).join('')}
-    <ol class="path">${steps.map((s, i) => stepHTML(s, i, i === cur)).join('')}</ol>
-    ${cur < 0 && steps.length ? '<div class="u-done">Alles erledigt in diesem Block.</div>' : ''}
+    <ol class="path">${steps.map((s, i) => isPh(s) ? phHTML(s) : stepHTML(s, num++, i === cur)).join('')}</ol>
+    ${cur < 0 && real.length ? '<div class="u-done">Alles erledigt in diesem Block.</div>' : ''}
     ${praesHTML(B.W, c)}
   </div>`;
   bindPath(B, c);
@@ -688,12 +691,18 @@ function praesHTML(W, c) {
 }
 function uebProg(c, dIso) {
   if (!P.weeks.length) return '';
-  const st = buildPath(blockOf(c, dIso ? parse(dIso).getTime() : Date.now()), c); return `${st.filter(stepDone).length}/${st.length}`;
+  const st = buildPath(blockOf(c, dIso ? parse(dIso).getTime() : Date.now()), c).filter(x => !isPh(x)); return `${st.filter(stepDone).length}/${st.length}`;
 }
+const isPh = s => s.type === 'nachfehlt' || s.type === 'leiterfehlt';
 const stepDone = s => s.type === 'nach' ? !!S.lec[s.lec.id] : (s.type === 'nachfehlt' || s.type === 'leiterfehlt') ? false : isDone(s.id);
 function needsFrom(html, c) {
   const refs = [...new Set([...String(html).matchAll(/data-ref="([^"]+)"/g)].map(m => m[1]))].filter(r => D.index[r]);
   return refs.map(r => `<a class="xref need" data-ref="${r}">${esc(D.index[r].label.replace('Definition', 'Def.').replace('Proposition', 'Prop.').replace('Korollar', 'Kor.'))} ${esc(r.split(':')[1])}</a>`).join('');
+}
+function phHTML(s) {
+  if (s.type === 'leiterfehlt') return `<li class="ph"><span class="ph-t">Übungsleiter kommt mit dem neuen Blatt</span></li>`;
+  const d = parse(s.date), n = photoCount(s.course, s.date);
+  return `<li class="ph"><span class="ph-t">Vorlesung ${WDL[d.getDay()]} ${pad(d.getDate())}.${pad(d.getMonth() + 1)}.: ${n ? `${n} Fotos da, Skript folgt` : 'noch kein Skript'}</span>${n ? '' : '<a class="ph-a" href="#/hochladen">Fotos hochladen</a>'}</li>`;
 }
 function stepHTML(s, i, isCur) {
   const done = stepDone(s);
@@ -759,11 +768,11 @@ function viewEip(sid) {
     const dn = E.filter(x => isDone('eip-' + x.id)).length;
     const days = T ? Math.round((parse(T.date) - today()) / 864e5) : null;
     app.innerHTML = `<div class="eip c-eip">
+      <div class="eip-seg">${courseSeg('eip', 'skript', true)}</div>
       <div class="page-h"><div><div class="hero-date">Einführung in die Programmierung · Prof. Schömer</div><h1>EiP</h1></div></div>
       ${T && days >= 0 ? `<div class="eip-banner"><span class="eb-i">⚑</span><div><b>Zwischenklausur</b><div class="small dim">${fmtShort(parse(T.date))} · ${T.start} s.t. · ${esc(T.room)} · ${days === 0 ? 'heute' : days === 1 ? 'morgen' : 'in ' + days + ' Tagen'}</div></div><span class="small dim" style="margin-left:auto">${dn}/${E.length} Abschnitte</span></div>` : ''}
-      <div class="u-prog"><div class="prog"><i style="width:${100 * dn / E.length}%"></i></div></div>
-      <nav class="eip-toc">${E.map((x, i) => `<a href="#/eip/${x.id}" class="${isDone('eip-' + x.id) ? 'ok' : ''}"><span class="et-n">${isDone('eip-' + x.id) ? '✓' : i}</span>${esc(x.title.replace(/^\d+\.\s*/, ''))}<span class="etag t-${EIP_TAG[x.tag][1]}">${EIP_TAG[x.tag][0]}</span></a>`).join('')}</nav>
-      ${E.map((x, i) => `<details class="eip-sec ${isDone('eip-' + x.id) ? 'done' : ''}" id="eip-${x.id}" ${(sid ? sid === x.id : i === 0) ? 'open' : ''}>
+      <div class="u-prog"><div class="prog"><i style="width:${100 * dn / E.length}%"></i></div><span class="small dim">${dn}/${E.length}</span></div>
+      ${E.map((x, i) => `<details class="eip-sec ${isDone('eip-' + x.id) ? 'done' : ''}" id="eip-${x.id}" ${sid === x.id ? 'open' : ''}>
         <summary><span class="et-n">${isDone('eip-' + x.id) ? '✓' : i}</span><span class="es-t">${esc(x.title)}</span><span class="etag t-${EIP_TAG[x.tag][1]}">${EIP_TAG[x.tag][0]}</span></summary>
         <div class="eip-body content">${x.html}
           <label class="sdone big"><input type="checkbox" class="chk" data-eip="${x.id}" ${isDone('eip-' + x.id) ? 'checked' : ''}> durchgearbeitet</label></div></details>`).join('')}
@@ -818,7 +827,7 @@ function viewTest(id) {
     <div class="page-h"><div><div class="hero-date">${chip(c)} ${fmtShort(parse(T.date))} · ${T.time} s.t. · ${esc(T.room)}</div><h1>${esc(T.title)}</h1></div>
       <div class="right"><div class="t-count"><b>${dd === 0 ? 'Heute' : dd < 0 ? 'vorbei' : dd}</b>${dd > 0 ? `<span>${dd === 1 ? 'Tag' : 'Tage'}</span>` : ''}</div></div></div>
     <div class="u-head"><div class="u-prog"><div class="prog"><i style="width:${tot ? 100 * dn / tot : 0}%"></i></div><span class="small dim">${dn}/${tot}</span></div></div>
-    <div class="t-scope small">${T.scope}</div>
+    <details class="t-scope small"><summary>Stoff, Plan und Hinweise</summary>${T.scope}</details>
     ${days}
     <section class="tday"><h2><span class="td-d">Zum Schluss</span>Merkblatt</h2><div class="card merk content">${T.merk}</div></section>
   </div>`;

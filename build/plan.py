@@ -4,7 +4,7 @@ import datetime as dt
 D = dt.date
 SEM_START = D(2026, 10, 19)          # Woche 1 beginnt
 SEM_END = D(2027, 2, 12)             # Annahme: letzter Vorlesungstag
-BREAKS = [(D(2026, 12, 21), D(2027, 1, 1), 'Weihnachtspause (Annahme)')]
+BREAKS = [(D(2026, 12, 21), D(2027, 1, 1), 'Weihnachtspause')]
 PLAN_FROM = D(2026, 11, 30)          # ab hier Aufgaben erzeugen
 ANA_TIME = '23:59'                   # Uhrzeit der Ana-Abgabe am Freitag (unbekannt)
 
