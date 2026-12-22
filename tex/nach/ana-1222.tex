@@ -1,0 +1,61 @@
+\section*{Der rote Faden}
+
+Zwei Teile. \textbf{Erstens:} Mit Satz~5.17 kann man Doppelreihen mit positiven Gliedern in der bequemsten Reihenfolge summieren. Die Vorlesung zeigt die zwei wichtigsten Reihenfolgen: \emph{Quadratsummen} (Winkel $\max\{j,k\} = l$) und \emph{Diagonalsummen} ($j+k = l$). \textbf{Zweitens:} Wie multipliziert man zwei Reihen? Antwort: mit dem Cauchyprodukt, und das funktioniert sicher, wenn beide Reihen absolut konvergieren (Satz~5.20). Ein Gegenbeispiel zeigt, dass es ohne absolute Konvergenz schiefgehen kann.
+
+\section*{1. Quadrat- oder Diagonalsummen?}
+
+\textbf{Die Idee.} Man fasst die Felder $(j,k)$ zu endlichen Gruppen zusammen, deren Summe man gut abschätzen kann, und summiert dann über die Gruppen. Bei positiven Gliedern ist das erlaubt (Satz~5.17).
+\begin{itemize}
+  \item \textbf{Quadratsummen:} Gruppe $l$ = alle $(j,k)$ mit $\max\{j,k\} = l$, das sind $2l-1$ Felder. Gut, wenn man den Summanden über $l = \max\{j,k\}$ abschätzen kann, z.\,B.\ $l^2\le j^2+k^2\le2l^2$.
+  \item \textbf{Diagonalsummen:} Gruppe $l$ = alle $(j,k)\in\N^2$ mit $j+k = l$, das sind $l-1$ Felder. Gut, wenn der Summand nur von $j+k$ abhängt.
+\end{itemize}
+
+\begin{beispiel}{}{Noch eine Diagonalsumme}
+$\displaystyle\sum_{(j,k)\in\N^2}\frac1{2^{j+k}}$: Auf der Diagonale $j+k = l$ stehen $l-1$ gleiche Summanden $\frac1{2^l}$, also ist die Summe $\sum_{l=2}^\infty\frac{l-1}{2^l}$. Das konvergiert (Quotientenkriterium). Einfacher geht es hier sogar mit Zeilen zuerst: $\sum_j\frac1{2^j}\sum_k\frac1{2^k} = 1\cdot1 = 1$. Beide Wege müssen nach Satz~5.17 dasselbe ergeben.
+\end{beispiel}
+
+\begin{bemerkung}{}{Typischer Fehler}
+Die Anzahl der Felder pro Gruppe falsch zählen. Beim Winkel $\max\{j,k\} = l$ zählt die Ecke $(l,l)$ nur einmal: $2l-1$, nicht $2l$. Auf der Diagonale $j+k = l$ mit $j,k\ge1$ liegen $l-1$ Felder, nicht $l$ (bei $j,k\ge0$ wären es $l+1$).
+\end{bemerkung}
+
+\begin{beweis}[Kurz-Check: Warum konvergiert $\sum\frac1{j^3+k^3}$, aber $\sum\frac1{j^2+k^2}$ nicht?]
+Im Winkel $l$ liegen etwa $2l$ Felder. Bei Exponent $3$ ist jeder Summand höchstens $\frac1{l^3}$, die Gruppe also höchstens etwa $\frac2{l^2}$: summierbar. Bei Exponent $2$ ist jeder Summand mindestens $\frac1{2l^2}$, die Gruppe also mindestens etwa $\frac1l$: harmonische Reihe, divergent.
+\end{beweis}
+
+\section*{2. Das Cauchyprodukt}
+
+\textbf{Die Idee.} $\bigl(\sum a_k\bigr)\bigl(\sum b_m\bigr)$ „ausmultiplizieren“ ergibt alle Produkte $a_kb_m$, also eine Doppelreihe. Das Cauchyprodukt sortiert diese Produkte \emph{nach Diagonalen}: $c_n = \sum_{k+m=n}a_kb_m = \sum_{k=0}^na_kb_{n-k}$ (Def.~5.19).
+
+\begin{beispiel}{}{Geometrische Reihe mal sich selbst}
+Für $|q|<1$ ist $\sum q^n$ absolut konvergent. Mit $a_n = b_n = q^n$ wird $c_n = \sum_{k=0}^nq^kq^{n-k} = (n+1)q^n$. Satz~5.20 liefert
+\[ \sum_{n=0}^\infty(n+1)q^n = \Bigl(\frac1{1-q}\Bigr)^2. \]
+Probe mit $q = \frac12$: links $1+1+\frac34+\frac12+\frac5{16}+\dots$, rechts $4$.
+\end{beispiel}
+
+\textbf{Warum braucht man absolute Konvergenz?} Satz~5.20 wird über den Doppelreihensatz bewiesen: Die Doppelreihe $\sum a_kb_m$ ist absolut konvergent, also darf man sie nach Diagonalen sortieren. Ohne absolute Konvergenz fehlt genau dieser Schritt.
+
+\begin{bemerkung}{}{Das Gegenbeispiel aus der Vorlesung}
+$a_n = b_n = \frac{(-1)^n}{\sqrt{n+1}}$: Beide Reihen konvergieren (Leibniz), aber nicht absolut. Ihr Cauchyprodukt hat $|c_n|\ge\frac{2(n+1)}{n+2}\to2$, also ist $(c_n)$ keine Nullfolge und $\sum c_n$ divergiert. Der Trick dabei war $(n-k+1)(k+1)\le\bigl(\frac n2+1\bigr)^2$, ein Produkt zweier Zahlen mit fester Summe ist höchstens das Quadrat des Mittelwerts.
+\end{bemerkung}
+
+\begin{beweis}[Kurz-Check: Was ist $c_2$ für $a_n = b_n = \frac1{n!}$?]
+$c_2 = \frac1{0!\,2!}+\frac1{1!\,1!}+\frac1{2!\,0!} = \frac12+1+\frac12 = 2 = \frac{2^2}{2!}$. Allgemein ergibt sich $c_n = \frac{2^n}{n!}$ (binomischer Lehrsatz).
+\end{beweis}
+
+\section*{So gehst du bei Aufgaben vor}
+
+\begin{itemize}
+  \item \textbf{Doppelreihe mit positiven Gliedern:} Passende Gruppierung wählen (Winkel, Diagonalen, Zeilen), jede Gruppe abschätzen, dann eine einfache Reihe untersuchen.
+  \item \textbf{Produkt zweier Reihen:} Erst prüfen, ob beide absolut konvergieren. Dann $c_n$ hinschreiben und, wenn möglich, vereinfachen.
+  \item \textbf{Divergenz zeigen:} Oft reicht es zu zeigen, dass $(c_n)$ keine Nullfolge ist.
+\end{itemize}
+
+\section*{Das Wichtigste in fünf Sätzen}
+
+\begin{enumerate}
+  \item Bei positiven Gliedern darf man eine Doppelreihe in Winkeln ($\max\{j,k\} = l$) oder Diagonalen ($j+k = l$) aufsummieren.
+  \item $\sum\frac1{j^3+k^3}$ und $\sum\frac1{(j+k)^3}$ konvergieren, $\sum\frac1{j^2+k^2}$ divergiert.
+  \item Das Cauchyprodukt hat die Glieder $c_n = \sum_{k=0}^na_kb_{n-k}$, also die Diagonalsummen der Produkte $a_kb_m$.
+  \item Sind beide Reihen absolut konvergent, ist $\sum c_n$ absolut konvergent mit $\sum c_n = \sum a_n\cdot\sum b_n$.
+  \item Ohne absolute Konvergenz kann das Cauchyprodukt divergieren, z.\,B.\ für $a_n = b_n = \frac{(-1)^n}{\sqrt{n+1}}$.
+\end{enumerate}

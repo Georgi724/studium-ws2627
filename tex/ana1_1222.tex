@@ -1,0 +1,149 @@
+\input{preamble}
+\setheader{Analysis 1 · WS 26/27}{Woche 10 · Dienstag, 22.12.2026}
+\begin{document}
+\skripttitel{Analysis 1}{Woche 10, Dienstag}{22.12.2026}{Doppelreihen: Beispiele mit Quadrat- und Diagonalsummen ($\sum\frac1{j^3+k^3}$, $\sum\frac1{(j+k)^3}$, $\sum\frac1{j^2+k^2}$) · 5.6 Cauchyprodukt (Def.~5.19) · Produktsatz für absolut konvergente Reihen (Satz~5.20) · Gegenbeispiel ohne absolute Konvergenz}
+\quelle{4 Tafelfotos.}
+
+\subsection*{Doppelreihen: weitere Beispiele}
+
+\luecke{Das erste Foto beginnt mit Beispiel~(2). Beispiel~(1) ist vermutlich $\sum_{j,k\ge2}\frac1{j^k} = 1$ aus der Vorlesung vom 18.12.; ob vorher noch etwas an der Tafel stand, ist nicht bekannt.}
+
+\begin{notation}{}{}
+\[
+\sum_{j,k=1}^\infty\ =\ \sum_{(j,k)\in\N^2}\ =\ \sum_{j,k\in\N}
+\]
+\end{notation}
+
+\begin{beispiel}{}{(2) Quadratsummen}
+\[
+\sum_{(j,k)\in\N^2}\frac1{j^3+k^3} = \sum_{l=1}^\infty\underbrace{\sum_{\substack{j,k\in\N\\ \max\{j,k\}=l}}\frac1{j^3+k^3}}_{\text{Quadratsummen}}
+\]
+(Bijektion $\N^2\to\N$: Man läuft die „Winkel“ $\max\{j,k\} = l$ für $l = 1,2,3,4,\dots$ nacheinander ab.)
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+\draw[->] (0.3,0.3)--(5.5,0.3); \draw[->] (0.3,0.3)--(0.3,5.5);
+\foreach \x in {1,...,5} \foreach \y in {1,...,5} \fill (\x,\y) circle (2pt);
+\foreach \l in {1,...,4} {\draw[rounded corners=3pt] (\l-0.3,0.7)--(\l-0.3,\l-0.3)--(0.7,\l-0.3)--(0.7,\l+0.3)--(\l+0.3,\l+0.3)--(\l+0.3,0.7)--cycle; \node[left] at (0.4,\l) {\scriptsize $l{=}\l$};}
+\end{tikzpicture}
+\end{center}
+Es gilt
+\[
+\sum_{\substack{j,k\in\N\\ \max\{j,k\}=l}}\frac1{j^3+k^3}\ \overset{j^3+k^3>l^3}{<}\ \sum_{\substack{j,k\in\N\\ \max\{j,k\}=l}}\frac1{l^3} = \frac{2l-1}{l^3} = \frac2{l^2}-\frac1{l^3}<\frac2{l^2}
+\]
+\[
+\Rightarrow\ \sum_{(j,k)\in\N^2}\frac1{j^3+k^3}<\sum_{l=1}^\infty\frac2{l^2} = \frac{\pi^2}3 .
+\]
+\end{beispiel}
+\begin{ergaenzung}
+\textbf{Warum $2l-1$ Summanden?} Die Paare mit $\max\{j,k\} = l$ sind $(l,1),\dots,(l,l)$ und $(1,l),\dots,(l-1,l)$, also $l+(l-1) = 2l-1$ Stück (die Ecke $(l,l)$ nur einmal).\\
+\textbf{Warum $j^3+k^3>l^3$?} Eine der beiden Zahlen ist $l$, die andere ist $\ge1$, also $j^3+k^3\ge l^3+1$.\\
+\textbf{Warum darf man so umsortieren?} Alle Glieder sind positiv. Nach Satz~5.17 (angewandt auf die Abzählung „Winkel für Winkel“) ist die Doppelreihe genau dann konvergent, wenn diese Summe es ist, mit gleichem Wert. $\sum\frac1{l^2} = \frac{\pi^2}6$ wird hier nur zitiert, für die Konvergenz reicht schon, dass $\sum\frac1{l^2}$ konvergiert.
+\end{ergaenzung}
+
+\begin{beispiel}{}{(3) Diagonalsummen}
+\[
+\sum_{(j,k)\in\N^2}\frac1{(j+k)^3} = \sum_{l=2}^\infty\underbrace{\sum_{\substack{j,k\in\N\\ j+k=l}}\frac1{(j+k)^3}}_{\text{Diagonalsummen}}
+\]
+(Bijektion $\sigma\colon\N^2\to\N$: Man läuft die Diagonalen $j+k = l$ für $l = 2,3,4,5,\dots$ ab.)
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+\draw[->] (0.3,0.3)--(5.5,0.3); \draw[->] (0.3,0.3)--(0.3,5.5);
+\foreach \x in {1,...,5} \foreach \y in {1,...,5} \fill (\x,\y) circle (2pt);
+\foreach \l in {2,...,5} {\draw[rotate around={-45:({(\l)/2},{(\l)/2})}] ({(\l)/2},{(\l)/2}) ellipse ({0.71*(\l-2)+0.35} and 0.3); \node[left] at (0.4,\l-1) {\scriptsize $l{=}\l$};}
+\end{tikzpicture}
+\end{center}
+Es gilt
+\[
+\sum_{\substack{j,k\in\N\\ j+k=l}}\frac1{(j+k)^3} = \frac1{l^3}\sum_{\substack{j,k\in\N\\ j+k=l}}1 = \frac{l-1}{l^3}<\frac l{l^3} = \frac1{l^2}
+\]
+\[
+\Rightarrow\ \sum_{(j,k)\in\N^2}\frac1{(j+k)^3}<\sum_{l=2}^\infty\frac1{l^2}<\infty .
+\]
+\end{beispiel}
+\begin{ergaenzung}
+Auf der Diagonale $j+k = l$ liegen die Paare $(1,l-1),(2,l-2),\dots,(l-1,1)$, also $l-1$ Stück, und alle haben denselben Summanden $\frac1{l^3}$. Diagonalsummen sind praktisch, wenn der Summand nur von $j+k$ abhängt, Quadratsummen, wenn man mit $\max\{j,k\}$ gut abschätzen kann.
+\end{ergaenzung}
+
+\begin{beispiel}{}{(4)}
+\[
+\sum_{(j,k)\in\N^2}\frac1{j^2+k^2} = \sum_{l=1}^\infty\sum_{\substack{j,k\in\N\\ \max\{j,k\}=l}}\frac1{j^2+k^2}\ \overset{j^2+k^2\le2l^2}{\ge}\ \sum_{l=1}^\infty\frac{2l-1}{2l^2} = \underbrace{\sum_{l=1}^\infty\frac1l}_{\text{divergent}}-\underbrace{\sum_{l=1}^\infty\frac1{2l^2}}_{\text{konvergent}} = +\infty .
+\]
+\end{beispiel}
+\noindent\textbf{An der Tafel eingerahmt:} $1+\frac12+\dots+\frac1n+\dots$ harmonische Reihe ist divergent!
+\begin{ergaenzung}
+\textbf{Zum letzten Schritt:} Man darf eine divergente und eine konvergente Reihe nicht beliebig verrechnen. Hier geht es, weil man auf der Ebene der Partialsummen argumentiert: $\sum_{l=1}^L\frac{2l-1}{2l^2} = \sum_{l=1}^L\frac1l-\sum_{l=1}^L\frac1{2l^2}$. Der erste Teil wächst über alle Grenzen, der zweite bleibt beschränkt (durch $\frac{\pi^2}{12}$), also geht die Differenz gegen $+\infty$.\\
+\textbf{Vergleich mit (2):} Bei $\frac1{j^3+k^3}$ ist jeder Winkel kleiner als $\frac2{l^2}$, bei $\frac1{j^2+k^2}$ ist er größer als ungefähr $\frac1l$. Genau das entscheidet über Konvergenz. Faustregel: $\sum_{j,k}\frac1{(j^2+k^2)^{s/2}}$ konvergiert genau für $s>2$ (in zwei Dimensionen braucht man einen Exponenten mehr als bei einfachen Reihen).
+\end{ergaenzung}
+
+\subsection*{5.6 \quad Cauchyprodukt}
+
+\begin{definition}{5.19}{Cauchyprodukt}
+Es seien $\sum\limits_{n\in\N_0}a_n$ und $\sum\limits_{n\in\N_0}b_n$ zwei Reihen. Ist
+\[
+c_n := \sum_{k=0}^na_kb_{n-k}\quad\forall n\in\N_0,
+\]
+so heißt die Reihe $\sum\limits_{n\in\N_0}c_n$ das \textbf{Cauchyprodukt} von $\sum\limits_{n\in\N_0}a_n$ und $\sum\limits_{n\in\N_0}b_n$.
+\end{definition}
+\begin{ergaenzung}
+\textbf{Woher kommt die Formel?} Wie beim Ausmultiplizieren von Polynomen: $(a_0+a_1x+a_2x^2+\dots)(b_0+b_1x+b_2x^2+\dots)$ hat vor $x^n$ den Koeffizienten $a_0b_n+a_1b_{n-1}+\dots+a_nb_0 = c_n$. Man sammelt also alle Produkte $a_kb_m$ mit $k+m = n$, das ist eine Diagonale im Schema $(k,m)\in\N_0^2$, genau wie in Beispiel~(3).\\
+Die ersten Glieder: $c_0 = a_0b_0$, $c_1 = a_0b_1+a_1b_0$, $c_2 = a_0b_2+a_1b_1+a_2b_0$.
+\end{ergaenzung}
+
+\begin{satz}{5.20}{}
+Sind $\sum\limits_{n\in\N_0}a_n$ und $\sum\limits_{n\in\N_0}b_n$ absolut konvergent, so ist auch das Cauchyprodukt $\sum\limits_{n\in\N_0}c_n$ absolut konvergent und es gilt
+\[
+\sum_{n=0}^\infty a_n\cdot\sum_{n=0}^\infty b_n = \sum_{n=0}^\infty c_n .
+\]
+\end{satz}
+\begin{beweis}
+Die Doppelreihe $\sum\limits_{(m,n)\in\N_0^2}a_mb_n$ ist absolut konvergent, denn
+\[
+\sum_{m=0}^\infty\Bigl(\sum_{n=0}^\infty|a_mb_n|\Bigr) = \sum_{m=0}^\infty\Bigl(|a_m|\cdot\sum_{n=0}^\infty|b_n|\Bigr) = \sum_{m=0}^\infty|a_m|\cdot\sum_{n=0}^\infty|b_n|<\infty
+\]
+\[
+\overset{\text{Doppelreihensatz}}{\Longrightarrow}\ \sum_{(m,n)\in\N_0^2}a_mb_n = A\cdot B,\qquad A := \sum_{m=0}^\infty a_m,\quad B := \sum_{n=0}^\infty b_n .
+\]
+Betrachte
+\[
+\sum_{n=0}^Nc_n = \sum_{n=0}^N\sum_{k=0}^na_kb_{n-k}\ \overset{m := n-k}{=}\ \sum_{\substack{m,k\in\N_0\\ m+k\le N}}a_kb_m\ \xrightarrow[N\to\infty]{}\ \sum_{(k,m)\in\N_0^2}a_kb_m = A\cdot B .
+\]
+\end{beweis}
+\begin{ergaenzung}
+\textbf{Zur Rechnung in der ersten Zeile:} In der inneren Summe ist $|a_m|$ konstant und wird ausgeklammert ($\sum_n|a_m||b_n| = |a_m|\sum_n|b_n|$, Satz~5.2). Danach ist $\sum_n|b_n|$ eine Konstante und wird aus der äußeren Summe ausgeklammert. An der Tafel sind die beiden Faktoren eingekreist.\\
+\textbf{Zum Grenzübergang:} $\sum_{m+k\le N}a_kb_m$ ist eine Partialsumme der Doppelreihe bei der Abzählung „Diagonale für Diagonale“ (wie in Beispiel~(3)), nämlich nach den ersten $N+1$ Diagonalen. Da die Doppelreihe absolut konvergiert, hat sie bei jeder Abzählung den Wert $A\cdot B$, und eine Teilfolge der Partialsummen hat denselben Grenzwert.\\
+\textbf{Absolute Konvergenz von $\sum c_n$} (an der Tafel nicht extra ausgeführt): $|c_n|\le\sum_{k=0}^n|a_k||b_{n-k}|$, und rechts steht das Cauchyprodukt der Reihen $\sum|a_n|$ und $\sum|b_n|$. Wendet man den Beweis auf diese (nichtnegativen, absolut konvergenten) Reihen an, ist $\sum_n\sum_{k\le n}|a_k||b_{n-k}|$ konvergent, nach dem Majorantenkriterium also auch $\sum|c_n|$.
+\end{ergaenzung}
+
+\noindent\textbf{Die absolute Konvergenz ist wichtig!}
+
+\begin{beispiel}{}{}
+Seien $a_n = b_n = \dfrac{(-1)^n}{\sqrt{n+1}}$ $\Rightarrow$ $\sum\limits_{n=0}^\infty a_n = \sum\limits_{n=0}^\infty b_n$ konvergent! (Leibniz!)
+\[
+\frac1{\sqrt{n+1}}\ge\frac1{n+1}\iff\sqrt{n+1}\le n+1\iff n+1\le(n+1)^2
+\]
+\[
+\Rightarrow\ \sum_{n=0}^\infty\frac1{\sqrt{n+1}}\ge\sum_{n=0}^\infty\frac1{n+1} = \infty\ \Rightarrow\ \sum a_n\text{ ist nicht absolut konvergent.}
+\]
+\[
+c_n = \sum_{k=0}^na_ka_{n-k} = \sum_{k=0}^n\frac{(-1)^k}{\sqrt{k+1}}\cdot\frac{(-1)^{n-k}}{\sqrt{n-k+1}} = (-1)^n\sum_{k=0}^n\frac1{\sqrt{k+1}\,\sqrt{n-k+1}}
+\]
+Es gilt
+\[
+(n-k+1)(k+1) = \Bigl(\frac n2+1\Bigr)^2-\Bigl(\frac n2-k\Bigr)^2\le\Bigl(\frac n2+1\Bigr)^2,
+\]
+denn beide Seiten der Gleichung sind $nk+n-k^2+1$:
+\[
+\tfrac{n^2}4+n+1-\tfrac{n^2}4+nk-k^2\qquad\text{bzw.}\qquad nk+n-k^2-k+k+1 .
+\]
+\[
+\Rightarrow\ |c_n|\ge\sum_{k=0}^n\sqrt{\frac1{(\frac n2+1)^2}} = \sum_{k=0}^n\frac1{\frac n2+1} = \sum_{k=0}^n\frac2{n+2} = \frac{2(n+1)}{n+2}\xrightarrow[n\to\infty]{}2
+\]
+$\Rightarrow$ $\sum c_n$ ist nicht konvergent!
+\end{beispiel}
+\begin{ergaenzung}
+\textbf{Warum divergiert $\sum c_n$?} $(c_n)$ ist keine Nullfolge, denn $|c_n|\ge\frac{2(n+1)}{n+2}\ge1$. Nach Satz~5.1 kann die Reihe dann nicht konvergieren.\\
+\textbf{Leibniz:} Das Leibnizkriterium (alternierende Reihe mit monoton fallender Nullfolge $\frac1{\sqrt{n+1}}$) stammt aus einer Vorlesung, die hier nicht vorliegt (Abschnitt~5.2–5.4, siehe Lücke im Skript vom 18.12.).\\
+\textbf{Moral:} Zwei konvergente Reihen können ein divergentes Cauchyprodukt haben. Satz~5.20 braucht also wirklich absolute Konvergenz (es genügt allerdings, dass eine der beiden Reihen absolut konvergiert; das ist der Satz von Mertens und kam an der Tafel nicht vor).
+\end{ergaenzung}
+
+\end{document}

@@ -1,0 +1,13 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{amsmath,amssymb,mathtools}\usepackage{xcolor}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,decorations.pathreplacing}
+\definecolor{defc}{HTML}{1F5FA8}\definecolor{satzc}{HTML}{B03A2E}\definecolor{bemc}{HTML}{5D6D7E}\definecolor{bspc}{HTML}{1E8449}\definecolor{ergc}{HTML}{B9770E}
+\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}\newcommand{\R}{\mathbb{R}}\newcommand{\C}{\mathbb{C}}\newcommand{\F}{\mathbb{F}}\newcommand{\K}{\mathbb{K}}
+\DeclareMathOperator{\Kern}{ker}\DeclareMathOperator{\Bild}{im}\DeclareMathOperator{\id}{id}
+\begin{document}
+\begin{tikzpicture}[scale=0.55]
+\draw[->] (0.3,0.3)--(5.5,0.3); \draw[->] (0.3,0.3)--(0.3,5.5);
+\foreach \x in {1,...,5} \foreach \y in {1,...,5} \fill (\x,\y) circle (2pt);
+\foreach \l in {1,...,4} {\draw[rounded corners=3pt] (\l-0.3,0.7)--(\l-0.3,\l-0.3)--(0.7,\l-0.3)--(0.7,\l+0.3)--(\l+0.3,\l+0.3)--(\l+0.3,0.7)--cycle; \node[left] at (0.4,\l) {\scriptsize $l{=}\l$};}
+\end{tikzpicture}
+\end{document}

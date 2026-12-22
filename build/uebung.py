@@ -401,7 +401,7 @@ Sei $x_0\in\R$ und betrachten Sie die Folge mit
     'pitfall': r'Bei „$\Leftarrow$“ zu $\varepsilon$ die Schranken für Real- und Imaginärteil mit $\frac\varepsilon2$ wählen.'},
   ]},
  {'id': 'ana-b9', 'course': 'ana', 'title': 'Blatt 9', 'week': 10,
-  'topic': 'Reihen: Cauchykriterium, Vergleichs- und Konvergenzkriterien (nur Präsenzaufgaben, Seite 1)',
+  'topic': 'Reihen: Cauchykriterium, Konvergenzkriterien, absolute Konvergenz, Abelsche partielle Summation',
   'tasks': [
    {'nr': 'P1', 'typ': 'Präsenz', 'title': 'Endstücke fester Länge',
     'statement': r'''Sei $(a_n)$ eine Folge in $\C$, so dass
@@ -428,6 +428,36 @@ ebenfalls konvergent.''',
     'needs': 'Satz~5.1 (notwendiges Kriterium), Majoranten-, Quotienten- und Wurzelkriterium (Abschnitt~5.2).',
     'approach': r'Erst prüfen, ob die Glieder überhaupt eine Nullfolge bilden. Bei Potenzen $q^n$ und Fakultäten: Quotienten- oder Wurzelkriterium. Bei (b) hilft auch eine direkte Abschätzung von $\frac{n!}{n^n}$ nach oben.',
     'pitfall': r'Das Quotientenkriterium mit Grenzwert $1$ entscheidet nichts. „$\frac{a_{n+1}}{a_n}<1$ für alle $n$“ reicht nicht, man braucht eine feste Schranke $q<1$.'},
+   {'nr': 'H4', 'typ': 'Abgabe', 'title': 'Absolute Konvergenz mal konvergente Folge',
+    'statement': r'''Es sei $\sum_{n=1}^\infty a_n$ eine absolut konvergente Reihe mit $a_n\in\C$, und $(c_n)_{n\in\N}$ sei eine konvergente Folge reeller Zahlen. Zeigen Sie, dass dann auch die Reihe $\sum_{n=1}^\infty a_nc_n$ absolut konvergiert.''',
+    'needs': 'Konvergente Folgen sind beschränkt, Majorantenkriterium (Abschnitt~5.2), Satz~5.2.',
+    'approach': r'Was weiß man über $|c_n|$, wenn $(c_n)$ konvergiert? Damit $|a_nc_n|$ gegen ein Vielfaches von $|a_n|$ abschätzen.',
+    'pitfall': r'Es geht um \emph{absolute} Konvergenz, also um $\sum|a_nc_n|$. Die Schranke für $|c_n|$ muss für alle $n$ gelten, nicht nur für große.'},
+   {'nr': 'H5', 'typ': 'Abgabe', 'title': 'Konvergenz entscheiden (Hausaufgabe)',
+    'statement': r'''Entscheiden Sie, ob die folgenden Reihen konvergieren:
+\begin{enumerate}[label=(\alph*)]
+\item \[ \sum_{n=1}^\infty\frac{n^n}{2^nn!}, \]
+\item \[ \sum_{n=1}^\infty\sqrt{2^n}\Bigl(\frac67\Bigr)^n, \]
+\item \[ \sum_{n=1}^\infty\Bigl(\frac12\Bigr)^{n+(-1)^n}, \]
+\item \[ \sum_{n=1}^\infty\frac{n^{n-1}}{(\sqrt{2n^2+n+1})^n}. \]
+\end{enumerate}''',
+    'needs': r'Satz~5.1, Majoranten-, Quotienten- und Wurzelkriterium (Abschnitt~5.2), $\bigl(1+\frac1n\bigr)^n\to e$.',
+    'approach': r'Bei Fakultäten das Quotientenkriterium, bei $n$-ten Potenzen das Wurzelkriterium. (b) erst zu einer einzigen Potenz $q^n$ zusammenfassen. (c) Gerade und ungerade $n$ getrennt anschauen oder geschickt abschätzen.',
+    'pitfall': r'Bei (c) versagt das Quotientenkriterium (die Quotienten springen). Bei (d) liefert das Wurzelkriterium einen Grenzwert, der genau zu vergleichen ist; nicht vorschnell „$=1$“ schließen.'},
+   {'nr': 'H6', 'typ': 'Abgabe', 'title': 'Abelsche partielle Summation',
+    'statement': r'''\begin{enumerate}[label=(\alph*)]
+\item Es sei $N\in\N$ und $a_1,\dots,a_N,b_1,\dots,b_N\in\R$. Weiter sei $S_n := \sum_{k=1}^na_k$ für $n\in\N$. Zeigen Sie, dass
+\[ \sum_{n=1}^Na_nb_n = b_NS_N+\sum_{n=1}^{N-1}S_n(b_n-b_{n+1}). \]
+\item Es seien $(a_n)_{n\in\N}$ und $(b_n)_{n\in\N}$ Folgen in $\R$ (und $b_n\geqslant0$) derart, dass die folgenden Bedingungen gelten:
+\begin{enumerate}[label=(\alph*)]
+\item Die Partialsummen $S_n := \sum_{k=1}^na_k$ sind gleichmäßig beschränkt, d.h. es gibt eine Konstante $C>0$ mit $|S_n|\leqslant C$ für alle $n\in\N$.
+\item Die Folge $(b_n)_{n\in\N}$ konvergiert monoton gegen Null.
+\end{enumerate}
+Zeigen Sie, dass dann die Reihe $\sum_{n=1}^\infty a_nb_n$ konvergiert.
+\end{enumerate}''',
+    'needs': r'Teleskopsummen, Satz~5.3 (Cauchykriterium) bzw.\ Majorantenkriterium, Satz~5.2.',
+    'approach': r'(a) $a_n = S_n-S_{n-1}$ (mit $S_0 := 0$) einsetzen und die Summe aufteilen und verschieben. (b) Mit (a) die Partialsummen von $\sum a_nb_n$ in zwei Teile zerlegen und jeden Teil einzeln behandeln; dabei hilft $b_n-b_{n+1}\ge0$.',
+    'pitfall': r'In (b) ist $\sum a_n$ selbst \emph{nicht} als konvergent vorausgesetzt. Bei der Summe $\sum S_n(b_n-b_{n+1})$ an absolute Konvergenz und Teleskopsumme denken.'},
   ]},
  {'id': 'lag-a8', 'course': 'lag', 'title': 'Abgabe 8', 'week': 9,
   'topic': 'Quotientenräume, Modularität, Isomorphiesätze, Projektoren',
@@ -471,6 +501,107 @@ Begründen Sie Ihre Antwort durch einen Beweis oder ein geeignetes Gegenbeispiel
     'needs': 'Def.~3.71 (Komplement: $U+W = V$, $U\\cap W = 0$), Prop.~3.80 (Rechnen mit Kompositionen).',
     'approach': 'Jedes $v$ lässt sich auf naheliegende Weise in „Teil im Bild“ und „Rest“ zerlegen. Für c) $(\\operatorname{id}-p)^2$ ausmultiplizieren.',
     'pitfall': 'In b) beide Bedingungen zeigen. Bei d) die Mengen wirklich gleichsetzen, nicht nur Inklusionen.'},
+  ]},
+ {'id': 'lag-a9', 'course': 'lag', 'title': 'Abgabe 9', 'week': 10,
+  'topic': 'Darstellungsmatrizen, Dualraum und duale Basis',
+  'tasks': [
+   {'nr': 'A.33', 'typ': 'Abgabe', 'title': 'Darstellungsmatrix ablesen',
+    'statement': r'''\begin{enumerate}[label=\alph*)]
+\item Geben Sie die Darstellungsmatrix folgender linearer Abbildung an.
+\[ \R^3\to\R^3,\quad\begin{pmatrix}x\\y\\z\end{pmatrix}\mapsto\begin{pmatrix}x+2y\\-2x+y\\0\end{pmatrix} \]
+\item Was bedeutet die Nullzeile geometrisch? Was bedeutet die Nullspalte?
+\end{enumerate}''',
+    'needs': r'Def.~4.18 und Bem.~4.19 (Spalten = Bilder der Basisvektoren), Kern und Bild.',
+    'approach': r'Bezüglich der Standardbasis: Bilder von $e_1,e_2,e_3$ als Spalten. Für b): Welche Vektoren liegen im Bild, wenn eine Zeile null ist? Was passiert mit dem Basisvektor zur Nullspalte?',
+    'pitfall': r'Zeilen und Spalten nicht vertauschen. „Geometrisch“ heißt: Beschreibe Bild bzw. Kern als Ebene, Gerade o.\,ä.'},
+   {'nr': 'A.34', 'typ': 'Abgabe', 'title': 'Isomorphismus zum Dualraum hängt von der Basis ab',
+    'statement': r'''Sei $K$ ein Körper mit $2\neq0$ und $3\neq0$. Sei $n\in\N$. Jede Basis $(v_1,\dots,v_n)$ von $K^n$ liefert einen Isomorphismus $K^n\xrightarrow{\ \cong\ }(K^n)^*$, indem man die Basis $(v_1,\dots,v_n)$ auf ihre duale Basis $(v_1^*,\dots,v_n^*)$ abbildet.
+\begin{enumerate}[label=\alph*)]
+\item Geben Sie diesen Isomorphismus für die Standardbasis $(e_i)_{i=1,\dots,n}$ sowie die Basis $(2e_i)_{i=1,\dots,n}$ jeweils explizit an und zeigen Sie, dass sie nicht übereinstimmen.
+\item Wofür haben Sie die Bedingungen $2\neq0$ und $3\neq0$ jeweils gebraucht?
+\end{enumerate}''',
+    'needs': r'Def.~3.85 (Dualraum), duale Basis ($v_i^*(v_j) = \delta_{ij}$), lineare Fortsetzung.',
+    'approach': r'Zuerst $(2e_i)^*$ durch $e_i^*$ ausdrücken: Werte auf $2e_j$ vergleichen. Dann beide Isomorphismen auf einem Vektor wie $e_1$ auswerten.',
+    'pitfall': r'„Explizit“ heißt: Für $x\in K^n$ hinschreiben, welche Linearform herauskommt, also ihren Wert auf $y\in K^n$. Überlege, an welcher Stelle eine Gleichung wie $4 = 1$ oder $2 = \frac12$ zu einem Widerspruch führt und warum das von der Charakteristik abhängt.'},
+   {'nr': 'A.35', 'typ': 'Abgabe', 'title': 'Duale Basis bei Polynomfunktionen',
+    'statement': r'''Für $n\in\N_0$ bezeichne $p_n$ die Funktion $p_n\colon\R\to\R$, $x\mapsto x^n$. Sei $P_2$ der $\R$-Vektorraum der Polynomfunktionen vom Grad $\le2$ auf $\R$, also derjenigen Funktionen $f\colon\R\to\R$, für die es reelle Zahlen $a,b,c$ gibt mit der Eigenschaft, dass für alle $x\in\R$
+\[ f(x) = ax^2+bx+c \]
+gilt.
+\begin{enumerate}[label=\alph*)]
+\item Zeigen Sie, dass $(p_0,p_1,p_2)$ eine Basis von $P_2$ ist.
+\item Die Abbildungen $\epsilon\colon P_2\to\R$, $f\mapsto f(1)$, und $\nu\colon P_2\to\R$, $f\mapsto f'(1)$, sind Linearformen auf $P_2$ (muss nicht bewiesen werden). Stellen Sie $\epsilon$ und $\nu$ explizit als Linearkombination der dualen Basis $(p_0^*,p_1^*,p_2^*)$ von $(p_0,p_1,p_2)$ dar.
+\end{enumerate}
+Hinweis: Hier bezeichnet $f'$ die Ableitung der Funktion $f$. Verwenden Sie ohne Beweis, dass eine Polynomfunktion vom Grad $\le2$ auf $\R$, die nicht die Nullfunktion ist, höchstens zwei Nullstellen besitzt.''',
+    'needs': r'Def.~3.85, Basis (Erzeugendensystem + linear unabhängig), duale Basis.',
+    'approach': r'a) Erzeugen ist die Definition von $P_2$. Für die lineare Unabhängigkeit den Hinweis benutzen. b) Eine Linearform $\lambda$ ist $\lambda(p_0)p_0^*+\lambda(p_1)p_1^*+\lambda(p_2)p_2^*$. Also nur $\epsilon$ und $\nu$ auf $p_0,p_1,p_2$ auswerten.',
+    'pitfall': r'Lineare Unabhängigkeit von \emph{Funktionen}: $ap_2+bp_1+cp_0 = 0$ heißt „Nullfunktion“, d.\,h.\ $=0$ für \emph{alle} $x$, nicht nur für ein $x$.'},
+   {'nr': 'A.36', 'typ': 'Abgabe', 'title': r'''Dualraum von $K^{(\N)}$''',
+    'statement': r'''Zeigen Sie $(K^{(\N)})^*\cong K^{\N}$.''',
+    'needs': r'Freier Vektorraum $K^{(\N)}$ mit Standardbasis $(e_n)_{n\in\N}$ (Abschnitt~3.4), universelle Eigenschaft / lineare Fortsetzung, Def.~3.85.',
+    'approach': r'Eine Linearform auf $K^{(\N)}$ ist durch ihre Werte auf den $e_n$ festgelegt, und diese Werte darf man beliebig vorgeben. Daraus eine Abbildung $(K^{(\N)})^*\to K^{\N}$ bauen und zeigen: linear, injektiv, surjektiv.',
+    'pitfall': r'$K^{(\N)}$ (nur endlich viele Einträge $\neq0$) und $K^{\N}$ (alle Folgen) nicht verwechseln. Die Werte $\varepsilon(e_n)$ dürfen \emph{unendlich viele} von null verschieden sein.'},
+   {'nr': 'A.37', 'typ': 'Bonus', 'title': 'Bild und Kokern der dualen Abbildung',
+    'statement': r'''Sei $\varphi\colon V\to W$ eine lineare Abbildung von $K$-Vektorräumen. Zeigen Sie: Es gibt kanonische Isomorphismen
+\begin{enumerate}[label=\alph*)]
+\item $\Bild(\varphi^*)\cong(\Bild(\varphi))^*$,
+\item $V^*/\Bild(\varphi^*)\cong(\Kern(\varphi))^*$.
+\end{enumerate}''',
+    'needs': r'Def.~3.85 (duale Abbildung), Bem.~3.83, Homomorphiesatz (Satz~3.78ff.), Existenz von Komplementen bzw.\ Basisergänzung (für das Fortsetzen von Linearformen).',
+    'approach': r'Natürliche Abbildungen suchen: Einschränken einer Linearform $\varepsilon\circ\varphi$ bzw.\ $\lambda\in V^*$ auf $\Bild\varphi$ bzw.\ $\Kern\varphi$. Dann Kern und Bild dieser Einschränkungsabbildungen bestimmen und den Homomorphiesatz anwenden.',
+    'pitfall': r'Surjektivität braucht, dass man eine Linearform von einem Unterraum auf den ganzen Raum fortsetzen kann. Das geht über ein Komplement, auch unendlichdimensional (Abschnitt~3.6).'},
+  ]},
+ {'id': 'lag-a10', 'course': 'lag', 'title': 'Abgabe 10', 'week': 11,
+  'topic': 'Darstellungsmatrizen von Endomorphismen, Normalformen, Rang von Produkten',
+  'tasks': [
+   {'nr': 'A.38', 'typ': 'Abgabe', 'title': 'Potenzen und Darstellungsmatrizen',
+    'statement': r'''Sind die folgenden Aussagen wahr? Begründen Sie Ihre Antwort durch einen Beweis oder ein geeignetes Gegenbeispiel. Sei $K$ ein Körper.
+\begin{enumerate}[label=\arabic*.]
+\item Ist $V$ ein $K$-Vektorraum, $\varphi\colon V\to V$ ein Endomorphismus von $V$, und sind $B$ und $C$ Basen von $V$, so gilt für jedes $n\in\N$
+\[ M_B^C(\varphi^n) = (M_B^C(\varphi))^n. \]
+\item Ist $V$ ein $K$-Vektorraum, $\varphi\colon V\to V$ ein Endomorphismus von $V$, und ist $B$ eine Basis von $V$, so gilt für jedes $n\in\N$
+\[ M_B^B(\varphi^n) = (M_B^B(\varphi))^n. \]
+\end{enumerate}
+Hier und in der nächsten Aufgabe ist $\varphi^n = \varphi\circ\dots\circ\varphi$ die $n$-fache Komposition von $\varphi$ mit sich selbst.''',
+    'needs': r'Prop.~4.23 (Matrix der Komposition), Induktion.',
+    'approach': r'Bei Prop.~4.23 genau auf die Basen achten: Wann „passen“ die Basen beim Multiplizieren zusammen? Für ein Gegenbeispiel reicht ein sehr einfaches $\varphi$ auf $K^1$ oder $K^2$.',
+    'pitfall': r'Vorsicht mit Aussagen über beliebige $V$: Darstellungsmatrizen setzen endliche Dimension voraus. Ein Gegenbeispiel muss für \emph{ein} $n$ funktionieren, ein Beweis für alle.'},
+   {'nr': 'A.39', 'typ': 'Abgabe', 'title': 'Nilpotente Abbildung mit $\\varphi^n = 0\\neq\\varphi^{n-1}$',
+    'statement': r'''Seien $K$ ein Körper, $V$ ein $K$-Vektorraum und $n = \dim_KV<\infty$. Sei $\varphi\colon V\to V$ eine lineare Abbildung mit $\varphi^n = 0\neq\varphi^{n-1}$. Zeigen Sie, dass es eine Basis $B$ von $V$ gibt, bzgl. der $\varphi$ folgende Darstellungsmatrix hat (leere Einträge haben den Wert Null).
+\[ M_B^B(\varphi) = \begin{pmatrix}0&&&\\1&\ddots&&\\&\ddots&\ddots&\\&&1&0\end{pmatrix} \]''',
+    'needs': r'Bem.~4.19 (Spalten = Koordinaten der Bilder), lineare Unabhängigkeit, $\dim V = n$.',
+    'approach': r'Zuerst überlegen, was die Matrix über $\varphi(v_1),\dots,\varphi(v_n)$ aussagt. Dann einen Vektor $v$ mit $\varphi^{n-1}(v)\neq0$ nehmen und die Familie $v,\varphi(v),\dots,\varphi^{n-1}(v)$ betrachten.',
+    'pitfall': r'Die lineare Unabhängigkeit ist der Kern der Aufgabe: Auf eine Linearkombination $=0$ eine geeignete Potenz von $\varphi$ anwenden.'},
+   {'nr': 'A.40', 'typ': 'Abgabe', 'title': 'Projektoren als Matrizen',
+    'statement': r'''Seien $K$ ein Körper und $V$ ein endlich-dimensionaler $K$-Vektorraum. Zeigen Sie: Eine $K$-lineare Abbildung $p\colon V\to V$ ist genau dann ein Projektor (vgl. Aufgabe A.32), wenn es eine Basis $B$ von $V$ gibt, bezüglich der $p$ die darstellende Matrix
+\[ M_B^B(p) = \begin{pmatrix}E_r&0\\0&0\end{pmatrix} = \begin{pmatrix}1&&&&\\&\ddots&&&\\&&1&&\\&&&0&\\&&&&\ddots\end{pmatrix} \]
+mit geeignetem $0\le r\le\dim_K(V)$ hat.''',
+    'needs': r'Projektor: $p\circ p = p$ (Abgabe~8), $V = \Bild p\oplus\Kern p$ für Projektoren, Bem.~4.19, Prop.~4.23.',
+    'approach': r'„$\Leftarrow$“: $M_B^B(p)^2$ ausrechnen und Prop.~4.23 benutzen. „$\Rightarrow$“: Basis aus einer Basis von $\Bild p$ und einer Basis von $\Kern p$ zusammensetzen.',
+    'pitfall': r'Hier ist $B = C$ verlangt, anders als bei der Smith-Normalform (Satz~4.21). Man muss also wirklich die Projektor-Eigenschaft benutzen, nicht nur den Rang.'},
+   {'nr': 'A.41', 'typ': 'Abgabe', 'title': 'Rang von Produkten und ein fehlerhafter Beweis',
+    'statement': r'''Seien $K$ ein Körper, $U$, $V$ und $W$ drei $K$-Vektorräume und $\varphi\colon U\to V$, $\psi\colon V\to W$ lineare Abbildunge.
+\begin{enumerate}[label=\alph*)]
+\item Zeigen Sie $\operatorname{rg}(\psi\circ\varphi)\le\min\{\operatorname{rg}(\psi),\operatorname{rg}(\varphi)\}$.
+\item Seien $n\in\N$ und $A,B\in M_{n\times n}(K)$ zwei quadratische Matrizen. Auf der folgenden Seite finden Sie einen „fehlerhaften Beweis“, dass die Produkte $AB$ und $BA$ den gleichen Spaltenrang haben. Geben Sie genau an, wo der Fehler liegt, und erklären Sie den Fehler.
+\item Vielleicht ist die Behauptung aus b) ja trotzdem richtig, und nur der Beweis fehlerhaft. Geben Sie einen korrekten Beweis der Behauptung oder widerlegen Sie sie durch ein geeignetes Gegenbeispiel.
+\end{enumerate}
+\textbf{Behauptung.} Sei $n\in\N$. Für je zwei quadratische Matrizen $A,B\in M_{n\times n}(K)$ gilt $\operatorname{rg}_s(AB) = \operatorname{rg}_s(BA)$.
+
+\textbf{Beweis:} Wir betrachten die linearen Abbildungen $f = L(A)\colon K^n\to K^n$ und $g = L(B)\colon K^n\to K^n$. Wir geben den Einträgen der Matrix $BA$ die Namen $m_{ij}$, also
+\[ BA = \begin{pmatrix}m_{11}&\cdots&m_{1n}\\\vdots&\ddots&\vdots\\m_{n1}&\cdots&m_{nn}\end{pmatrix}. \]
+Bezeichnet $E = (e_1,\dots,e_j)$ die Standardbasis, so gilt für alle $j\in\{1,\dots,n\}$
+\[ (g\circ f)(e_j) = (BA)e_j = \begin{pmatrix}m_{1j}\\\vdots\\m_{nj}\end{pmatrix} = \sum_{i=1}^nm_{ij}e_i. \]
+Für $j\in\{1,\dots,n\}$ setzen wir $c_j = f(e_j)$. Dann gilt
+\[ (f\circ g)(c_j) = f(g(f(e_j))) = f\Bigl(\sum_{i=1}^nm_{ij}e_i\Bigr) = \sum_{i=1}^nm_{ij}f(e_i) = \sum_{i=1}^nm_{ij}c_i. \]
+Mit anderen Worten hat also $f\circ g$ bzgl. der Basis $C = (c_1,\dots,c_n)$ die Darstellungsmatrix
+\[ M_C^C(f\circ g) = BA. \]
+Ferner hat $f\circ g$ bzgl. der Standardbasis die Darstellungsmatrix
+\[ M_E^E(f\circ g) = M_E^E(f)M_E^E(g) = AB. \]
+Also sind sowohl $AB$ als auch $BA$ Darstellungsmatrix der Abbildung $f\circ g$ und es folgt
+\[ \operatorname{rg}_s(AB) = \operatorname{rg}(f\circ g) = \operatorname{rg}_s(BA). \]''',
+    'needs': r'Rang $= \dim\Bild$, Dimensionsformel (Abschnitt~3.7), Prop.~4.23, Def.~4.18.',
+    'approach': r'a) Bild von $\psi\circ\varphi$ in $\Bild\psi$ einordnen; für die andere Schranke $\psi$ auf $\Bild\varphi$ einschränken. b) Jede Zeile des „Beweises“ einzeln prüfen: Welche Voraussetzung wird stillschweigend benutzt? c) Mit $2\times2$-Matrizen experimentieren, die viele Nullen haben.',
+    'pitfall': r'Bei b) nicht nur sagen „das Ergebnis ist falsch“, sondern die \emph{konkrete} Stelle nennen und begründen, warum der Schritt dort nicht gilt.'},
   ]},
 ]
 
