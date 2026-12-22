@@ -400,6 +400,35 @@ Sei $x_0\in\R$ und betrachten Sie die Folge mit
     'approach': r'Beide Richtungen mit der Ungleichungskette $\max\{|\operatorname{Re}w|,|\operatorname{Im}w|\}\le|w|\le|\operatorname{Re}w|+|\operatorname{Im}w|$ für $w = z_m-z_n$.',
     'pitfall': r'Bei „$\Leftarrow$“ zu $\varepsilon$ die Schranken für Real- und Imaginärteil mit $\frac\varepsilon2$ wählen.'},
   ]},
+ {'id': 'ana-b9', 'course': 'ana', 'title': 'Blatt 9', 'week': 10,
+  'topic': 'Reihen: Cauchykriterium, Vergleichs- und Konvergenzkriterien (nur Präsenzaufgaben, Seite 1)',
+  'tasks': [
+   {'nr': 'P1', 'typ': 'Präsenz', 'title': 'Endstücke fester Länge',
+    'statement': r'''Sei $(a_n)$ eine Folge in $\C$, so dass
+\[ \lim_{n\to\infty}(a_{n+1}+\dots a_{n+p}) = 0, \]
+für alle $p\in\N$. Ist die Reihe $\sum_{n=1}^\infty a_n$ konvergent?''',
+    'needs': 'Satz~5.3 (Cauchykriterium), Beispiele aus Abschnitt~5.1 (harmonische Reihe).',
+    'approach': r'Mit dem Cauchykriterium vergleichen: Dort muss $|a_n+\dots+a_m|$ klein sein, und zwar für \emph{alle} $m\ge n\ge n_0$ gleichzeitig. Hier ist $p$ fest, bevor $n\to\infty$ geht. Ein bekanntes Beispiel aus der Vorlesung prüfen.',
+    'pitfall': r'Die Voraussetzung sieht aus wie das Cauchykriterium, ist aber schwächer: Die Wahl von $n_0$ darf hier von $p$ abhängen.'},
+   {'nr': 'P2', 'typ': 'Präsenz', 'title': 'Aus quadratsummierbar folgt …',
+    'statement': r'''Die Reihen $\sum_{n=1}^\infty a_n^2$ und $\sum_{n=1}^\infty b_n^2$ mit reellen Gliedern $a_n,b_n$ seien konvergent. Zeigen Sie, dass die Reihen
+\[ \sum_{n=1}^\infty|a_nb_n|,\qquad\sum_{n=1}^\infty(a_n+b_n)^2,\qquad\sum_{n=1}^\infty\frac{|a_n|}n \]
+ebenfalls konvergent.''',
+    'needs': r'Majorantenkriterium (Abschnitt~5.2), Satz~5.2 (Summe konvergenter Reihen), $\sum\frac1{n^2}$ konvergiert.',
+    'approach': r'Für jede Reihe eine konvergente Majorante aus $a_n^2$, $b_n^2$ (und $\frac1{n^2}$) bauen. Werkzeug: $0\le(x-y)^2$ liefert $|xy|\le\frac12(x^2+y^2)$.',
+    'pitfall': r'Die dritte Reihe folgt aus der ersten mit der richtigen Wahl der zweiten Folge. Man muss nicht neu anfangen.'},
+   {'nr': 'P3', 'typ': 'Präsenz', 'title': 'Konvergenz entscheiden',
+    'statement': r'''Entscheiden Sie, ob die folgenden Reihen konvergieren:
+\begin{enumerate}[label=(\alph*)]
+\item \[ \sum_{n=1}^\infty\frac{n^3}{4^n}, \]
+\item \[ \sum_{n=1}^\infty\frac{n!}{n^{n+1}}, \]
+\item \[ \sum_{n=1}^\infty\Bigl(\frac{4n+5}{2n+3}\Bigr)^n, \]
+\item \[ \sum_{n=1}^\infty ne^{-n^2}, \]
+\end{enumerate}''',
+    'needs': 'Satz~5.1 (notwendiges Kriterium), Majoranten-, Quotienten- und Wurzelkriterium (Abschnitt~5.2).',
+    'approach': r'Erst prüfen, ob die Glieder überhaupt eine Nullfolge bilden. Bei Potenzen $q^n$ und Fakultäten: Quotienten- oder Wurzelkriterium. Bei (b) hilft auch eine direkte Abschätzung von $\frac{n!}{n^n}$ nach oben.',
+    'pitfall': r'Das Quotientenkriterium mit Grenzwert $1$ entscheidet nichts. „$\frac{a_{n+1}}{a_n}<1$ für alle $n$“ reicht nicht, man braucht eine feste Schranke $q<1$.'},
+  ]},
  {'id': 'lag-a8', 'course': 'lag', 'title': 'Abgabe 8', 'week': 9,
   'topic': 'Quotientenräume, Modularität, Isomorphiesätze, Projektoren',
   'tasks': [
