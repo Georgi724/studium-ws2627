@@ -1,0 +1,65 @@
+\section*{Der rote Faden}
+
+Bisher hatten Reihen einen Index: $a_1+a_2+a_3+\dots$ Jetzt stehen die Glieder in einem unendlichen Rechteck $a_{m,n}$ mit zwei Indizes. Die Frage: \textbf{Wie summiert man so etwas, und darf man die Reihenfolge (erst Zeilen oder erst Spalten) frei wählen?} Antwort: Bei nichtnegativen Gliedern immer (Satz~5.17), bei beliebigen Gliedern genau dann, wenn alles absolut konvergiert (Doppelreihensatz, Korollar~5.18).
+
+Reihenfolge: Doppelreihe über eine Abzählung $\delta$ definieren $\to$ nichtnegative Glieder: alle drei Summationsarten sind gleich $\to$ komplexe Glieder: Zerlegung in vier nichtnegative Teile $\to$ Beispiel.
+
+\section*{1. Was ist eine Doppelreihe?}
+
+\textbf{Die Idee.} Man schreibt die Zahlen $a_{m,n}$ in ein Schema (Zeile $m$, Spalte $n$) und zählt die Felder mit einer Bijektion $\delta\colon\N\to\N^2$ ab, z.\,B.\ diagonal:
+\[ (1,1),\ (1,2),\ (2,1),\ (1,3),\ (2,2),\ (3,1),\ \dots \]
+Die Doppelreihe ist dann die gewöhnliche Reihe $\sum_ka_{\delta(k)}$ (Def.~5.16). Eine andere Abzählung ist eine \emph{Umordnung} dieser Reihe. Deshalb ist der Wert nur bei absoluter Konvergenz eindeutig.
+
+\begin{beispiel}{}{Abzählen im Kleinen}
+Mit der Diagonal-Abzählung oben ist $\delta(1) = (1,1)$, $\delta(4) = (1,3)$, $\delta(6) = (3,1)$. Die $d$-te Diagonale besteht aus allen $(m,n)$ mit $m+n = d+1$; sie hat $d$ Felder.
+\end{beispiel}
+
+\section*{2. Nichtnegative Glieder: Reihenfolge egal}
+
+Satz~5.17: Ist $a_{m,n}\ge0$, dann gilt
+\[ \sum_{(m,n)\in\N^2}a_{m,n} = \sum_{m=1}^\infty\Bigl(\sum_{n=1}^\infty a_{m,n}\Bigr) = \sum_{n=1}^\infty\Bigl(\sum_{m=1}^\infty a_{m,n}\Bigr), \]
+und zwar in dem Sinn: Konvergiert eine Seite, dann alle, mit gleichem Wert. (Divergiert eine, dann alle, gegen $+\infty$.)
+
+\textbf{Warum?} Jede endliche Teilsumme der einen Art passt in ein endliches Rechteck $A\times B$, und das passt in eine Teilsumme der anderen Art. Weil alle Glieder $\ge0$ sind, wird eine Summe über mehr Felder nie kleiner. So schätzt man jede Art durch die andere ab.
+
+\begin{bemerkung}{}{Typischer Fehler}
+„Erst Zeilen, dann Spalten“ ist \emph{keine} Abzählung $\delta$ (Bemerkung nach Satz~5.17): Die erste Zeile allein hat schon unendlich viele Glieder. Man kann Satz~5.17 also nicht mit dem Umordnungssatz begründen.
+\end{bemerkung}
+
+\section*{3. Beliebige Vorzeichen: absolute Konvergenz nötig}
+
+Doppelreihensatz (Kor.~5.18): Für $a_{m,n}\in\C$ sind gleichwertig:
+\begin{itemize}
+  \item die Doppelreihe konvergiert absolut,
+  \item $\sum_m\bigl(\sum_n|a_{m,n}|\bigr)<\infty$ (Zeilen zuerst, mit Beträgen),
+  \item $\sum_n\bigl(\sum_m|a_{m,n}|\bigr)<\infty$ (Spalten zuerst, mit Beträgen).
+\end{itemize}
+Dann sind alle drei Summen (ohne Beträge) gleich.
+
+\textbf{Der Trick im Beweis:} Jede komplexe Zahl ist $a = a^{(1)}-a^{(2)}+i(a^{(3)}-a^{(4)})$ mit vier nichtnegativen Teilen (positiver und negativer Teil von Real- und Imaginärteil). Auf jeden Teil wendet man Satz~5.17 an.
+
+\begin{beispiel}{}{Ohne absolute Konvergenz geht es schief}
+Setze $a_{m,m} = 1$, $a_{m,m+1} = -1$ und sonst $a_{m,n} = 0$. Jede Zeile enthält $1$ und $-1$, also ist jede Zeilensumme $0$ und $\sum_m(\text{Zeile }m) = 0$. Die Spalten: Spalte $1$ hat nur $a_{1,1} = 1$, jede weitere Spalte $n\ge2$ hat $a_{n-1,n} = -1$ und $a_{n,n} = 1$, Summe $0$. Also $\sum_n(\text{Spalte }n) = 1$. Zwei verschiedene Ergebnisse! Grund: $\sum_m\sum_n|a_{m,n}| = \sum_m2 = \infty$.
+\end{beispiel}
+
+\begin{beweis}[Kurz-Check: Warum darf man in Bsp.~1 der Vorlesung einfach „erst über $k$, dann über $j$“ summieren?]
+Alle Glieder $\frac1{j^k}$ sind positiv. Nach Satz~5.17 ist die iterierte Summe gleich der Doppelreihe, sobald sie konvergiert, und das tut sie (Wert $1$).
+\end{beweis}
+
+\section*{So gehst du bei Aufgaben vor}
+
+\begin{itemize}
+  \item \textbf{Alle Glieder $\ge0$?} Dann in der bequemsten Reihenfolge summieren (Satz~5.17). Häufig: Die innere Summe ist eine geometrische Reihe, die äußere eine Teleskopsumme.
+  \item \textbf{Vorzeichen gemischt oder komplex?} Erst mit Beträgen zeigen, dass eine iterierte Reihe konvergiert. Erst danach Reihenfolgen vertauschen (Kor.~5.18).
+  \item \textbf{Indexgrenzen} beim Vertauschen sorgfältig mitnehmen (z.\,B.\ Summen über $m\le n$ werden zu Summen über $n\ge m$).
+\end{itemize}
+
+\section*{Das Wichtigste in fünf Sätzen}
+
+\begin{enumerate}
+  \item Eine Doppelreihe ist die Reihe $\sum_ka_{\delta(k)}$ für eine Abzählung $\delta\colon\N\to\N^2$.
+  \item Bei absoluter Konvergenz ist der Wert unabhängig von der Abzählung.
+  \item Für $a_{m,n}\ge0$ sind Doppelreihe, „Zeilen zuerst“ und „Spalten zuerst“ gleich (Satz~5.17).
+  \item Für komplexe $a_{m,n}$ gilt das, sobald $\sum_m\sum_n|a_{m,n}|<\infty$ (Doppelreihensatz).
+  \item Ohne absolute Konvergenz können die beiden iterierten Summen verschieden sein.
+\end{enumerate}
