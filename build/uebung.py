@@ -414,7 +414,7 @@ für alle $p\in\N$. Ist die Reihe $\sum_{n=1}^\infty a_n$ konvergent?''',
     'statement': r'''Die Reihen $\sum_{n=1}^\infty a_n^2$ und $\sum_{n=1}^\infty b_n^2$ mit reellen Gliedern $a_n,b_n$ seien konvergent. Zeigen Sie, dass die Reihen
 \[ \sum_{n=1}^\infty|a_nb_n|,\qquad\sum_{n=1}^\infty(a_n+b_n)^2,\qquad\sum_{n=1}^\infty\frac{|a_n|}n \]
 ebenfalls konvergent.''',
-    'needs': r'Majorantenkriterium (Abschnitt~5.2), Satz~5.2 (Summe konvergenter Reihen), $\sum\frac1{n^2}$ konvergiert.',
+    'needs': r'Satz~5.4 (Majorantenkriterium), Satz~5.2 (Summe konvergenter Reihen), $\sum\frac1{n^2}$ konvergiert.',
     'approach': r'Für jede Reihe eine konvergente Majorante aus $a_n^2$, $b_n^2$ (und $\frac1{n^2}$) bauen. Werkzeug: $0\le(x-y)^2$ liefert $|xy|\le\frac12(x^2+y^2)$.',
     'pitfall': r'Die dritte Reihe folgt aus der ersten mit der richtigen Wahl der zweiten Folge. Man muss nicht neu anfangen.'},
    {'nr': 'P3', 'typ': 'Präsenz', 'title': 'Konvergenz entscheiden',
@@ -425,12 +425,12 @@ ebenfalls konvergent.''',
 \item \[ \sum_{n=1}^\infty\Bigl(\frac{4n+5}{2n+3}\Bigr)^n, \]
 \item \[ \sum_{n=1}^\infty ne^{-n^2}, \]
 \end{enumerate}''',
-    'needs': 'Satz~5.1 (notwendiges Kriterium), Majoranten-, Quotienten- und Wurzelkriterium (Abschnitt~5.2).',
+    'needs': 'Satz~5.1 (notwendiges Kriterium), Satz~5.4 (Majorante), Satz~5.8 (Quotient), Satz~5.9 (Wurzel).',
     'approach': r'Erst prüfen, ob die Glieder überhaupt eine Nullfolge bilden. Bei Potenzen $q^n$ und Fakultäten: Quotienten- oder Wurzelkriterium. Bei (b) hilft auch eine direkte Abschätzung von $\frac{n!}{n^n}$ nach oben.',
     'pitfall': r'Das Quotientenkriterium mit Grenzwert $1$ entscheidet nichts. „$\frac{a_{n+1}}{a_n}<1$ für alle $n$“ reicht nicht, man braucht eine feste Schranke $q<1$.'},
    {'nr': 'H4', 'typ': 'Abgabe', 'title': 'Absolute Konvergenz mal konvergente Folge',
     'statement': r'''Es sei $\sum_{n=1}^\infty a_n$ eine absolut konvergente Reihe mit $a_n\in\C$, und $(c_n)_{n\in\N}$ sei eine konvergente Folge reeller Zahlen. Zeigen Sie, dass dann auch die Reihe $\sum_{n=1}^\infty a_nc_n$ absolut konvergiert.''',
-    'needs': 'Konvergente Folgen sind beschränkt, Majorantenkriterium (Abschnitt~5.2), Satz~5.2.',
+    'needs': 'Konvergente Folgen sind beschränkt (Satz~3.5), Def.~5.5, Satz~5.4 (Majorantenkriterium), Satz~5.2.',
     'approach': r'Was weiß man über $|c_n|$, wenn $(c_n)$ konvergiert? Damit $|a_nc_n|$ gegen ein Vielfaches von $|a_n|$ abschätzen.',
     'pitfall': r'Es geht um \emph{absolute} Konvergenz, also um $\sum|a_nc_n|$. Die Schranke für $|c_n|$ muss für alle $n$ gelten, nicht nur für große.'},
    {'nr': 'H5', 'typ': 'Abgabe', 'title': 'Konvergenz entscheiden (Hausaufgabe)',
@@ -441,7 +441,7 @@ ebenfalls konvergent.''',
 \item \[ \sum_{n=1}^\infty\Bigl(\frac12\Bigr)^{n+(-1)^n}, \]
 \item \[ \sum_{n=1}^\infty\frac{n^{n-1}}{(\sqrt{2n^2+n+1})^n}. \]
 \end{enumerate}''',
-    'needs': r'Satz~5.1, Majoranten-, Quotienten- und Wurzelkriterium (Abschnitt~5.2), $\bigl(1+\frac1n\bigr)^n\to e$.',
+    'needs': r'Satz~5.1, Satz~5.4 (Majorante), Satz~5.8 (Quotient), Satz~5.9 mit Bemerkungen (Wurzel), $\bigl(1+\frac1n\bigr)^n\to e$.',
     'approach': r'Bei Fakultäten das Quotientenkriterium, bei $n$-ten Potenzen das Wurzelkriterium. (b) erst zu einer einzigen Potenz $q^n$ zusammenfassen. (c) Gerade und ungerade $n$ getrennt anschauen oder geschickt abschätzen.',
     'pitfall': r'Bei (c) versagt das Quotientenkriterium (die Quotienten springen). Bei (d) liefert das Wurzelkriterium einen Grenzwert, der genau zu vergleichen ist; nicht vorschnell „$=1$“ schließen.'},
    {'nr': 'H6', 'typ': 'Abgabe', 'title': 'Abelsche partielle Summation',
@@ -455,7 +455,7 @@ ebenfalls konvergent.''',
 \end{enumerate}
 Zeigen Sie, dass dann die Reihe $\sum_{n=1}^\infty a_nb_n$ konvergiert.
 \end{enumerate}''',
-    'needs': r'Teleskopsummen, Satz~5.3 (Cauchykriterium) bzw.\ Majorantenkriterium, Satz~5.2.',
+    'needs': r'Teleskopsummen, Satz~5.3 (Cauchykriterium), Satz~5.4 (Majorantenkriterium), Satz~5.2.',
     'approach': r'(a) $a_n = S_n-S_{n-1}$ (mit $S_0 := 0$) einsetzen und die Summe aufteilen und verschieben. (b) Mit (a) die Partialsummen von $\sum a_nb_n$ in zwei Teile zerlegen und jeden Teil einzeln behandeln; dabei hilft $b_n-b_{n+1}\ge0$.',
     'pitfall': r'In (b) ist $\sum a_n$ selbst \emph{nicht} als konvergent vorausgesetzt. Bei der Summe $\sum S_n(b_n-b_{n+1})$ an absolute Konvergenz und Teleskopsumme denken.'},
   ]},

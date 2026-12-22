@@ -1,0 +1,176 @@
+\input{preamble}
+\setheader{Analysis 1 · WS 26/27}{Woche 9 · Dienstag, 15.12.2026}
+\begin{document}
+\skripttitel{Analysis 1}{Woche 9, Dienstag}{15.12.2026}{Konvergenzkriterien: Majorantenkriterium (Satz~5.4) · absolute Konvergenz (Def.~5.5, Satz~5.6) · Leibniz (Satz~5.7) · Quotientenkriterium (Satz~5.8) · Wurzelkriterium (Satz~5.9) · Verdichtungskriterium (Satz~5.10) · 5.3 $p$-adische Entwicklung (Satz~5.11, 5.12) · 5.4 Umordnungssätze (Def.~5.13, Satz~5.14, 5.15)}
+\quelle{Kurzskript S.~29--32 (keine Tafelfotos, keine Mitschrift). Das Kurzskript enthält kaum Beweise; was an der Tafel bewiesen wurde, ist unbekannt.}
+
+\luecke{Von dieser Vorlesung (und vom Anfang der Vorlesung am Fr 18.12.) gibt es weder Fotos noch Mitschrift. Der folgende Text ist der Stoff zwischen Satz~5.3 und Def.~5.16 aus dem Kurzskript. Welche Teile am 15.12.\ und welche am 18.12.\ behandelt wurden, ist nicht bekannt.}
+
+\subsection*{5.2 \quad Konvergenzkriterien (Fortsetzung)}
+
+\begin{satz}{5.4}{Majorantenkriterium}
+Es sei $\sum b_n$ eine konvergente Reihe mit nicht negativen reellen Reihengliedern und $(a_n)$ eine Folge komplexer Zahlen. Gilt $|a_n|\le b_n$ für alle $n\ge n_0$ für ein $n_0\in\N$, so ist die Reihe $\sum a_n$ konvergent.
+\end{satz}
+\begin{ergaenzung}
+\textbf{Beweisidee} (nicht im Kurzskript): Cauchykriterium (Satz~5.3). Für $m\ge n\ge n_0$ ist $\bigl|\sum_{k=n}^ma_k\bigr|\le\sum_{k=n}^m|a_k|\le\sum_{k=n}^mb_k$, und die rechte Seite wird klein, weil $\sum b_n$ das Cauchykriterium erfüllt.\\
+\textbf{Umkehrung (Minorantenkriterium):} Ist $0\le b_n\le a_n$ für $n\ge n_0$ und $\sum b_n$ divergent, so divergiert $\sum a_n$. (Sonst wäre $\sum a_n$ eine konvergente Majorante von $\sum b_n$.) Im Kurzskript steht das nicht als eigener Satz.
+\end{ergaenzung}
+
+\begin{bemerkung}{}{}
+\begin{enumerate}[label=(\arabic*)]
+  \item Es gilt $\sum\limits_{n=1}^\infty\dfrac1{n^2} = \dfrac{\pi^2}6$.
+  \item $\zeta(s) := \sum\limits_{n=1}^\infty\dfrac1{n^s}$ für $s\in\C$ mit $\Real s>1$ ist die Riemannsche $\zeta$-Funktion.
+\end{enumerate}
+\end{bemerkung}
+
+\begin{definition}{5.5}{absolut konvergent}
+Eine Reihe $\sum a_n$, $a_n\in\C$, heißt \textbf{absolut konvergent}, wenn die Reihe $\sum|a_n|$ konvergent ist.
+\end{definition}
+
+\begin{satz}{5.6}{}
+Jede absolut konvergente Reihe konvergiert.
+\end{satz}
+\begin{ergaenzung}
+Das ist Satz~5.4 mit $b_n := |a_n|$. Es gibt konvergente Reihen, die nicht absolut konvergent sind. Ein Beispiel ist die \textbf{alternierende harmonische Reihe} $1-\frac12+\frac13-\dots$ (konvergent nach Satz~5.7, aber $\sum\frac1n$ divergiert).
+\end{ergaenzung}
+
+\begin{satz}{5.7}{Leibnizkriterium}
+Ist $(a_n)$ eine monoton fallende Nullfolge reeller Zahlen, so ist die Reihe $\sum\limits_{n=1}^\infty(-1)^{n-1}a_n$ konvergent.
+\end{satz}
+\begin{ergaenzung}
+\textbf{Beweisidee:} Die Partialsummen mit geradem Index $s_{2k}$ wachsen monoton, die mit ungeradem Index $s_{2k+1}$ fallen monoton, und es gilt $s_{2k}\le s_{2k+1}$ mit $s_{2k+1}-s_{2k} = a_{2k+1}\to0$. Beide Teilfolgen konvergieren (Kor.~3.14) gegen denselben Grenzwert $s$. Nebenbei ergibt sich die \textbf{Fehlerabschätzung} $|s-s_n|\le a_{n+1}$.\\
+\textbf{Alle drei Voraussetzungen} (reell und $\ge0$, monoton fallend, Nullfolge) werden gebraucht. Ohne Monotonie ist die Aussage falsch.
+\end{ergaenzung}
+
+\begin{satz}{5.8}{Quotientenkriterium}
+Es sei $(a_n)$ eine Folge komplexer Zahlen. Es gebe ein $q\in\R$, $0<q<1$, und ein $n_0\in\N$ derart, dass für alle $n\ge n_0$ gilt: $a_n\neq0$ und $\Bigl|\dfrac{a_{n+1}}{a_n}\Bigr|\le q$. Dann ist die Reihe $\sum a_n$ absolut konvergent.
+\end{satz}
+
+\begin{bemerkung}{}{}
+\begin{enumerate}[label=(\arabic*)]
+  \item Gilt $\Bigl|\dfrac{a_{n+1}}{a_n}\Bigr|\ge1$ für alle $n\ge n_0$, so ist die Reihe $\sum a_n$ divergent.
+  \item Gilt $\limsup\limits_{n\to\infty}\Bigl|\dfrac{a_{n+1}}{a_n}\Bigr|<1$, so existiert ein $0<q<1$ und ein $n_0\in\N$ mit $a_n\neq0$ und $\Bigl|\dfrac{a_{n+1}}{a_n}\Bigr|\le q$ für alle $n\ge n_0$.
+\end{enumerate}
+\end{bemerkung}
+\begin{ergaenzung}
+\textbf{Beweisidee von Satz~5.8:} $|a_n|\le q^{n-n_0}|a_{n_0}|$ für $n\ge n_0$ (Induktion), also ist eine geometrische Reihe Majorante (Satz~5.4).\\
+\textbf{Zu (1):} Dann ist $|a_n|\ge|a_{n_0}|>0$ für $n\ge n_0$, also keine Nullfolge (Satz~5.1).\\
+\textbf{Achtung:} „$\bigl|\frac{a_{n+1}}{a_n}\bigr|<1$ für alle $n$“ reicht nicht, man braucht ein festes $q<1$. Gegenbeispiel: $\sum\frac1n$ mit $\frac{a_{n+1}}{a_n} = \frac n{n+1}<1$.
+\end{ergaenzung}
+
+\begin{satz}{5.9}{Wurzelkriterium}
+Ist $(a_n)$ eine Folge komplexer Zahlen und gilt $\limsup\limits_{n\to\infty}\sqrt[n]{|a_n|}<1$, so konvergiert die Reihe $\sum a_n$ absolut.
+\end{satz}
+
+\begin{bemerkung}{}{}
+\begin{enumerate}[label=(\arabic*)]
+  \item Gilt $\liminf\limits_{n\to\infty}\sqrt[n]{|a_n|}>1$, so ist die Reihe $\sum a_n$ divergent, denn $(a_n)$ ist keine Nullfolge.
+  \item Gilt $\lim\limits_{n\to\infty}\sqrt[n]{|a_n|} = 1$, so ist keine Aussage über die Konvergenz möglich. Die Reihe $\sum\limits_{n=1}^\infty\frac1n$ ist divergent und es gilt $\sqrt[n]{\frac1n} = \frac1{\sqrt[n]n}\xrightarrow[n\to\infty]{}1$. Die Reihe $\sum\limits_{n=1}^\infty\frac1{n^2}$ ist konvergent und es gilt $\sqrt[n]{\frac1{n^2}} = \frac1{\sqrt[n]{n^2}} = \frac1{\sqrt[n]n\cdot\sqrt[n]n}\xrightarrow[n\to\infty]{}1$. Hier benutzen wir das bekannte Ergebnis
+  \[ \lim_{n\to\infty}\sqrt[n]n = 1 . \]
+  \item Gilt $\lim\limits_{n\to\infty}\Bigl|\dfrac{a_{n+1}}{a_n}\Bigr| = q$, so gilt auch $\lim\sqrt[n]{|a_n|} = q$ (Beweis selbst). Die Umkehrung gilt nicht: Für die konvergente Reihe $\sum\limits_{n=1}^\infty\dfrac{3+(-1)^n}{2^{n+1}}$ existiert der Grenzwert $\lim\limits_{n\to\infty}\sqrt[n]{a_n} = \frac12$, jedoch gilt
+  \[ \frac{a_{n+1}}{a_n} = \begin{cases}\frac14, & \text{falls } n \text{ gerade},\\ 1, & \text{falls } n \text{ ungerade}.\end{cases} \]
+  Also ist das Wurzelkriterium stärker als das Quotientenkriterium.
+\end{enumerate}
+\end{bemerkung}
+\begin{ergaenzung}
+\textbf{Zu (3), nachgerechnet:} Für gerades $n$ ist $a_n = \frac4{2^{n+1}}$ und $a_{n+1} = \frac2{2^{n+2}}$, also $\frac{a_{n+1}}{a_n} = \frac14$; für ungerades $n$ ist $a_n = \frac2{2^{n+1}}$ und $a_{n+1} = \frac4{2^{n+2}}$, also $\frac{a_{n+1}}{a_n} = 1$. Das Quotientenkriterium (mit festem $q<1$) ist also nicht anwendbar. Dagegen $\sqrt[n]{a_n} = \frac{\sqrt[n]{(3\pm1)/2}}2\to\frac12$.\\
+\textbf{Beweisidee von Satz~5.9:} Ist $\limsup\sqrt[n]{|a_n|}<q<1$, so gilt $\sqrt[n]{|a_n|}\le q$, also $|a_n|\le q^n$, für fast alle $n$. Geometrische Reihe als Majorante (Satz~5.4).
+\end{ergaenzung}
+
+\begin{satz}{5.10}{Verdichtungskriterium}
+Es sei $(a_n)$ eine monoton fallende Folge reeller Zahlen. Dann konvergiert die Reihe $\sum a_n$ genau dann, wenn die Reihe $\sum2^na_{2^n}$ konvergiert.
+\end{satz}
+\begin{ergaenzung}
+Gemeint ist eine monoton fallende Folge \emph{nichtnegativer} Zahlen (sonst ist $\sum a_n$ ohnehin divergent, weil $(a_n)$ keine Nullfolge ist). Die Idee ist dieselbe wie beim Beweis der Divergenz der harmonischen Reihe vom 11.12.: Man fasst die Glieder in Blöcke $a_{2^k}+\dots+a_{2^{k+1}-1}$ zusammen und schätzt jeden Block durch $2^ka_{2^k}$ bzw.\ $2^ka_{2^{k+1}}$ ab.
+\end{ergaenzung}
+
+\begin{beispiel}{}{Beispiele}
+\begin{enumerate}[label=(\arabic*)]
+  \item Nach dem Verdichtungskriterium konvergiert die Reihe $\sum\limits_{n=1}^\infty\dfrac1{n^s}$ genau dann, wenn die Reihe
+  \[ \sum_{k=1}^\infty2^k\frac1{2^{ks}} = \sum_{k=1}^\infty\Bigl(\frac12\Bigr)^{k(s-1)} \]
+  konvergiert, d.\,h.\ genau dann, wenn $s>1$ ist.
+  \item Die Reihe $\sum\limits_{n=2}^\infty\dfrac1{n\log n}$ ist divergent, denn die Reihe
+  \[ \sum_{k=1}^\infty2^k\frac1{2^k\log2^k} = \frac1{\log2}\sum_{k=1}^\infty\frac1k \]
+  divergiert. Die Reihe $\sum\limits_{n=2}^\infty\dfrac1{n(\log n)^s}$ mit $s>1$ ist konvergent, denn
+  \[ \sum_{k=1}^\infty2^k\frac1{2^k(\log2^k)^s} = \frac1{(\log2)^s}\sum_{k=1}^\infty\frac1{k^s} \]
+  konvergiert.
+\end{enumerate}
+\end{beispiel}
+\begin{ergaenzung}
+Im Kurzskript steht in (1) der Exponent $k(1-s)$. Gemeint ist $2^k\cdot2^{-ks} = 2^{k(1-s)} = \bigl(\frac12\bigr)^{k(s-1)}$, eine geometrische Reihe mit $q = 2^{1-s}$, die genau für $s>1$ konvergiert. Der Logarithmus wurde in der Vorlesung noch nicht eingeführt; Beispiel~(2) ist ein Ausblick.\\
+\textbf{Merke:} $\sum\frac1{n^s}$ konvergiert genau für $s>1$. Das ist die wichtigste Vergleichsreihe für das Majorantenkriterium.
+\end{ergaenzung}
+
+\subsection*{5.3 \quad $p$-adische Entwicklung}
+
+Es sei $p\in\N$, $p\ge2$ beliebig.
+
+\begin{satz}{5.11}{}
+Zu jeder reellen Zahl $x\ge0$ gibt es ein $N\in\N_0$ und $a_n\in\{0,1,\dots,p-1\}$ für alle $n\ge-N$ derart, dass
+\[ x = \sum_{n=-N}^\infty\frac{a_n}{p^n} . \]
+\end{satz}
+Die Reihendarstellung $x = \sum\limits_{k=-N}^\infty\frac{a_k}{p^k}$ heißt \textbf{$p$-adische Entwicklung} von $x$. Man schreibt
+\[ x = a_{-N}a_{-N+1}\dots a_{-1}a_0,a_1a_2a_3\dots \]
+Die $p$-adische Entwicklung ist im Allgemeinen nicht eindeutig:
+\[ 1{,}999\ldots = 1+\sum_{n=1}^\infty9\cdot10^{-n} = 1+9\cdot\frac{10^{-1}}{1-10^{-1}} = 1+9\cdot\frac19 = 2 = 2{,}000\ldots \]
+Es gilt jedoch:
+
+\begin{satz}{5.12}{}
+Sind $x = \sum\limits_{n=-N}^\infty\frac{a_n}{p^n}$ und $x = \sum\limits_{n=-M}^\infty\frac{b_n}{p^n}$ zwei $p$-adische Darstellungen von $x\in\R$, $x\ge0$, in denen eine unendliche Folge der Ziffer $p-1$ nicht vorkommt, so gilt $N = M$ und $a_n = b_n$ für alle $n\ge-N$.
+\end{satz}
+\begin{beweis}
+selbst (laut Kurzskript).
+\end{beweis}
+
+\begin{bemerkung}{}{}
+Jede reelle Zahl $x\in\R$ kann beliebig gut durch rationale Zahlen approximiert werden ($\Q$ ist dicht in $\R$).
+\end{bemerkung}
+\begin{ergaenzung}
+\textbf{Die Idee:} $p = 10$ ist die übliche Dezimaldarstellung, $p = 2$ die Binärdarstellung. Dass die Reihe konvergiert, folgt aus dem Majorantenkriterium: $\frac{a_n}{p^n}\le\frac{p-1}{p^n}$, eine geometrische Reihe. Bricht man die Entwicklung nach endlich vielen Stellen ab, erhält man eine rationale Zahl, die $x$ bis auf $p^{-n}$ genau annähert. Das ist die Bemerkung über die Dichtheit von $\Q$. Mehrdeutig sind nur Darstellungen, die auf $(p-1)(p-1)(p-1)\dots$ enden, wie $1{,}999\ldots = 2$.\\
+\textbf{Im Kurzskript} steht in der Rechnung $1+9\sum_{n=1}^\infty10^{-1}$; gemeint ist $10^{-n}$.
+\end{ergaenzung}
+
+\subsection*{5.4 \quad Umordnungssätze}
+
+Wir beginnen mit einem Beispiel (Dirichlet). Die alternierende harmonische Reihe
+\[ 1-\frac12+\frac13-\frac14+\ldots = \sum_{k=0}^\infty(-1)^k\frac1{k+1} \]
+ist konvergent mit Grenzwert $l := \log2$. Dann gilt auch
+\begin{align*}
+\frac l2 &= \frac12-\frac14+\frac16-\frac18+\ldots\\
+&= 0+\frac12+0-\frac14+0+\frac16+0-\frac18+\ldots
+\end{align*}
+Nun addiere die beiden Reihen:
+\begin{align*}
+l &= 1-\frac12+\frac13-\frac14+\frac15-\frac16+\frac17-\ldots\\
+\frac l2 &= 0+\frac12+0-\frac14+0+\frac16+0-\ldots\\
+\frac{3l}2 &= 1+0+\frac13-\frac12+\frac15+0+\frac17+\ldots\\
+&= 1+\frac13-\frac12+\frac15+\frac17-\frac14+\ldots
+\end{align*}
+Rechts stehen dieselben Reihenglieder wie in der alternierenden harmonischen Reihe, nur in anderer Reihenfolge!
+
+\begin{ergaenzung}
+Im Kurzskript steht in der ersten Zeile „$\frac12 = \frac12-\frac14+\dots$“; gemeint ist $\frac l2$ (die Reihe ist $\frac12\cdot l$, gliedweise nach Satz~5.2). Das Addieren der beiden Reihen ist gliedweise erlaubt (Satz~5.2). Ergebnis: Durch bloßes Umsortieren (zwei positive Glieder, dann ein negatives) ändert sich der Wert von $l$ zu $\frac32l$. Bei unendlichen Summen ist die Reihenfolge also \emph{nicht} egal.
+\end{ergaenzung}
+
+\begin{definition}{5.13}{Umordnung}
+Es sei $\sigma\colon\N\to\N$ eine Bijektion. Setzt man $a_n' := a_{\sigma(n)}$, so heißt $\sum\limits_{n=1}^\infty a_n'$ eine \textbf{Umordnung} von $\sum\limits_{n=1}^\infty a_n$.
+\end{definition}
+
+\begin{satz}{5.14}{}
+Ist $\sum\limits_{n=1}^\infty a_n$ eine absolut konvergente Reihe komplexer Zahlen, dann konvergiert jede Umordnung $\sum\limits_{n=1}^\infty a_n'$ von $\sum\limits_{n=1}^\infty a_n$ und es gilt
+\[ \sum_{n=1}^\infty a_n' = \sum_{n=1}^\infty a_n . \]
+\end{satz}
+
+\begin{satz}{5.15}{}
+Sei $\sum\limits_{n=1}^\infty a_n$ eine konvergente Reihe reeller Zahlen, die jedoch nicht absolut konvergiert. Es sei
+\[ -\infty\le\alpha\le\beta\le\infty . \]
+Dann existiert eine Umordnung $\sum\limits_{n=1}^\infty a_n'$ mit Partialsummen $s_n'$ derart, dass
+\[ \liminf_{n\to\infty}s_n' = \alpha\quad\text{und}\quad\limsup_{n\to\infty}s_n' = \beta . \]
+\end{satz}
+\begin{ergaenzung}
+\textbf{Satz~5.14} heißt oft (kleiner) Umordnungssatz: Bei absoluter Konvergenz darf man beliebig umsortieren. \textbf{Satz~5.15} ist der Riemannsche Umordnungssatz: Bei nur bedingter Konvergenz kann man durch Umsortieren jeden Wert erreichen ($\alpha = \beta = c$ ergibt den Grenzwert $c$) oder sogar Divergenz erzwingen.\\
+\textbf{Warum geht das?} Bei einer bedingt konvergenten Reihe divergieren die Summe der positiven Glieder und die Summe der negativen Glieder beide (gegen $+\infty$ bzw.\ $-\infty$), und die Glieder gehen gegen $0$. Man nimmt so lange positive Glieder, bis man über dem Ziel liegt, dann negative, bis man darunter liegt, usw.\\
+Damit ist auch die Bemerkung nach Def.~5.16 (Wert einer absolut konvergenten Doppelreihe unabhängig von der Abzählung) eine Folgerung aus Satz~5.14.
+\end{ergaenzung}
+
+\end{document}

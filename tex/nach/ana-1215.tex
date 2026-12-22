@@ -1,0 +1,58 @@
+\section*{Der rote Faden}
+
+Diese Vorlesung ist der „Werkzeugkasten“ für Reihen. Bisher konnte man nur Reihen untersuchen, deren Partialsummen man ausrechnen kann (geometrisch, Teleskop). Jetzt kommen Kriterien, die über Konvergenz entscheiden, \textbf{ohne den Wert zu kennen}. Fast alle beruhen auf einer Idee: \textbf{vergleichen}, entweder direkt mit einer bekannten Reihe (Majorante, Satz~5.4) oder mit der geometrischen Reihe (Quotient Satz~5.8, Wurzel Satz~5.9). Für Reihen mit wechselnden Vorzeichen gibt es Leibniz (Satz~5.7). Zum Schluss zeigt sich: Bei unendlichen Summen darf man die Reihenfolge nur bei \emph{absoluter} Konvergenz ändern (Satz~5.14, 5.15).
+
+Reihenfolge: Majorantenkriterium $\to$ absolute Konvergenz $\to$ Leibniz $\to$ Quotient $\to$ Wurzel $\to$ Verdichtung ($\sum\frac1{n^s}$) $\to$ $p$-adische Entwicklung $\to$ Umordnungen.
+
+\begin{bemerkung}{}{Ausführlich im Lernpfad zum Ana-Test}
+Der Stoff dieser Vorlesung ist im Lernpfad „Test (Fr 08.01.)“ ausführlich erklärt, mit Beispielen und Testaufgaben: Lektion „Vergleichskriterien, absolute Konvergenz, Leibniz“ (Satz~5.4–5.7, 5.10), Lektion „Quotienten- und Wurzelkriterium“ (Satz~5.8, 5.9) und Lektion „Umordnung, Doppelreihen, Cauchyprodukt“ (Satz~5.14, 5.15). Hier nur das Gerüst.
+\end{bemerkung}
+
+\section*{1. Vergleichen: Majorante und absolute Konvergenz}
+
+\textbf{Die Idee.} Liegt $|a_n|$ gliedweise unter einer konvergenten Reihe $\sum b_n$, dann konvergiert $\sum a_n$ (Satz~5.4), und zwar sogar absolut. Umgekehrt: Liegt $a_n\ge0$ über einer divergenten Reihe, divergiert auch $\sum a_n$ (Minorante).
+
+\begin{beispiel}{}{Majorante finden}
+$\sum\frac{n}{n^3+2}$: Es ist $0\le\frac n{n^3+2}\le\frac n{n^3} = \frac1{n^2}$, und $\sum\frac1{n^2}$ konvergiert. Also konvergiert die Reihe (Satz~5.4).
+\end{beispiel}
+
+\textbf{Vergleichsreihen:} $\sum\frac1{n^s}$ konvergiert genau für $s>1$ (Verdichtungskriterium, Satz~5.10, Beispiel~(1)). Also: $\sum\frac1{n^2}$, $\sum\frac1{n^{3/2}}$ konvergent; $\sum\frac1n$, $\sum\frac1{\sqrt n}$ divergent.
+
+\section*{2. Wechselnde Vorzeichen: Leibniz}
+
+Satz~5.7: Ist $(a_n)$ monoton fallend mit $a_n\to0$, so konvergiert $a_1-a_2+a_3-\dots$. Die alternierende harmonische Reihe $1-\frac12+\frac13-\dots$ konvergiert also, aber nicht absolut: Konvergenz und absolute Konvergenz sind verschieden (Satz~5.6 gilt nur in eine Richtung).
+
+\begin{bemerkung}{}{Typischer Fehler}
+Leibniz ohne Monotonie anwenden. Alle drei Voraussetzungen prüfen: $a_n\ge0$, monoton fallend, Nullfolge.
+\end{bemerkung}
+
+\section*{3. Quotient und Wurzel}
+
+\textbf{Die Idee.} Bei $a_n = q^n$ ist der Quotient $\frac{a_{n+1}}{a_n} = q$ und die Wurzel $\sqrt[n]{a_n} = q$. Ist eine dieser Größen bei einer beliebigen Reihe schließlich $\le q<1$, so ist eine geometrische Reihe Majorante.
+\begin{itemize}
+  \item Fakultäten und Exponentiale: Quotientenkriterium (Satz~5.8).
+  \item Ausdrücke „hoch $n$“: Wurzelkriterium (Satz~5.9), mit $\sqrt[n]n\to1$.
+  \item Grenzwert $1$: keine Aussage (Bemerkung~(2) nach Satz~5.9: $\sum\frac1n$ divergent, $\sum\frac1{n^2}$ konvergent).
+\end{itemize}
+
+\begin{beweis}[Kurz-Check: Konvergiert $\sum\frac{2^n}{n!}$?]
+Quotient: $\frac{2^{n+1}}{(n+1)!}\cdot\frac{n!}{2^n} = \frac2{n+1}\le\frac12$ für $n\ge3$. Nach Satz~5.8 absolut konvergent.
+\end{beweis}
+
+\section*{4. $p$-adische Entwicklung}
+
+Jede Zahl $x\ge0$ hat eine Darstellung $x = \sum_{n\ge-N}a_np^{-n}$ mit Ziffern $a_n\in\{0,\dots,p-1\}$ (Satz~5.11), für $p = 10$ die Dezimaldarstellung. Eindeutig ist sie, wenn man Enden aus lauter Ziffern $p-1$ verbietet (Satz~5.12), denn $1{,}999\ldots = 2$.
+
+\section*{5. Umordnen}
+
+Umsortieren kann den Wert einer Reihe ändern: Aus der alternierenden harmonischen Reihe ($\log2$) wird durch Umordnen $\frac32\log2$ (Dirichlet). Bei absolut konvergenten Reihen passiert das nie (Satz~5.14). Bei bedingt konvergenten reellen Reihen kann man durch Umordnen jeden Wert und sogar Divergenz erzeugen (Satz~5.15, Riemann).
+
+\section*{Das Wichtigste in fünf Sätzen}
+
+\begin{enumerate}
+  \item Majorantenkriterium (Satz~5.4): $|a_n|\le b_n$, $\sum b_n$ konvergent $\Rightarrow$ $\sum a_n$ (absolut) konvergent.
+  \item Absolut konvergent $\Rightarrow$ konvergent (Satz~5.6), aber nicht umgekehrt (alternierende harmonische Reihe, Leibniz Satz~5.7).
+  \item Quotient (Satz~5.8) und Wurzel (Satz~5.9) vergleichen mit der geometrischen Reihe; Grenzwert $1$ entscheidet nichts.
+  \item $\sum\frac1{n^s}$ konvergiert genau für $s>1$ (Satz~5.10).
+  \item Nur absolut konvergente Reihen darf man beliebig umordnen (Satz~5.14, 5.15).
+\end{enumerate}

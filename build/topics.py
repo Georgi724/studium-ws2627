@@ -48,6 +48,7 @@ TOPICS = {
   ('5', 'Reihen', [
      ('5.1', 'Reihen', [('h', 'Kapitel 5'), ('n', (5, 1))]),
      ('5.2', 'Konvergenzkriterien', [('h', '5.2'), ('n', (5, 3))]),
+     ('5.3', 'p-adische Entwicklung', [('h', '5.3'), ('n', (5, 11))]),
      ('5.4', 'Umordnungssätze', [('h', '5.4'), ('n', (5, 13))]),
      ('5.5', 'Doppelreihen', [('h', '5.5'), ('n', (5, 16))]),
      ('5.6', 'Cauchyprodukt', [('h', '5.6'), ('n', (5, 19))]),

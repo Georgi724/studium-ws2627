@@ -2,7 +2,7 @@
 
 Bei fast jeder Reihenaufgabe lautet die Frage: \textbf{Konvergiert $\sum a_n$ oder nicht?} Den Wert muss man meist gar nicht ausrechnen. Die zwei stärksten Werkzeuge dafür sind das \textbf{Quotientenkriterium} und das \textbf{Wurzelkriterium}. Beide vergleichen die Reihe heimlich mit einer geometrischen Reihe $\sum q^n$. Wenn du verstehst, \emph{warum} das so ist, kannst du dir beide Kriterien samt ihrer Grenzen selbst herleiten. Am Ende steht eine Checkliste, mit der du im Test in wenigen Sekunden das passende Kriterium findest. Abschnitt~5.2 im Skript.
 
-Die Nummern dieser Kriterien fehlen im Skript, weil die Vorlesung vom 15.12. nicht vorliegt; schau in deine eigene Mitschrift. Wir verwenden deshalb nur die Namen (Majorantenkriterium, Quotientenkriterium, Wurzelkriterium, Leibnizkriterium).
+Die Nummern stammen aus dem Kurzskript (Skript „Di 15.12.“): Majorantenkriterium Satz~5.4, Leibniz Satz~5.7, Quotientenkriterium Satz~5.8, Wurzelkriterium Satz~5.9, jeweils mit den Bemerkungen dahinter.
 
 \begin{bemerkung}{}{Dein Ziel nach dieser Lektion}
 \begin{itemize}
@@ -22,7 +22,7 @@ Genau diese beiden Größen schaut man sich bei einer beliebigen Reihe an. Das i
 
 \section*{2. Das Quotientenkriterium}
 
-\begin{satz}{}{Quotientenkriterium — wörtlich lernen}
+\begin{satz}{5.8}{Quotientenkriterium — wörtlich lernen; (b) ist Bemerkung (1)}
 Sei $(a_n)$ eine Folge in $\C$ mit $a_n\neq0$ für fast alle $n$.
 \begin{enumerate}[label=(\alph*)]
 \item Gibt es ein $q$ mit $0<q<1$ und ein $n_0$, sodass $\Bigl|\dfrac{a_{n+1}}{a_n}\Bigr|\le q$ für alle $n\ge n_0$, so ist $\sum a_n$ \textbf{absolut konvergent}.
@@ -63,7 +63,7 @@ Man darf es versuchen, aber $\bigl|\frac{a_{n+1}}{a_n}\bigr| = \frac n{n+1}\to1$
 
 \section*{3. Das Wurzelkriterium}
 
-\begin{satz}{}{Wurzelkriterium — wörtlich lernen}
+\begin{satz}{5.9}{Wurzelkriterium — wörtlich lernen}
 Sei $(a_n)$ eine Folge in $\C$.
 \begin{enumerate}[label=(\alph*)]
 \item Gibt es ein $q<1$ und ein $n_0$, sodass $\sqrt[n]{|a_n|}\le q$ für alle $n\ge n_0$, so ist $\sum a_n$ \textbf{absolut konvergent}.
@@ -96,7 +96,7 @@ Das ist eine Lieblingsfrage für Wahr/Falsch. Vergleiche:
 \[ \sum\frac1{n^2}:\ \frac{a_{n+1}}{a_n} = \Bigl(\frac n{n+1}\Bigr)^2\to1,\quad\sqrt[n]{\tfrac1{n^2}} = \frac1{(\sqrt[n]n)^2}\to1,\quad\textbf{konvergent}. \]
 Beide Reihen haben dieselben Grenzwerte $1$, aber verschiedenes Verhalten. Also kann aus „Grenzwert $=1$“ allein nichts folgen. \textbf{So kannst du dir das merken:} Beide Kriterien sehen nur „geometrisches“ Wachstum. Reihen wie $\sum\frac1{n^s}$ schrumpfen nur polynomiell, also langsamer als jedes $q^n$. Für solche Reihen sind beide Kriterien blind. Dort helfen Vergleich (Majoranten/Minoranten), bekannte Reihen oder Leibniz.
 
-\begin{bemerkung}{}{Zusammenhang der beiden Kriterien (nur zur Info)}
+\begin{bemerkung}{}{Zusammenhang der beiden Kriterien (Bemerkung (3) nach Satz 5.9)}
 Man kann zeigen: $\limsup\sqrt[n]{|a_n|}\le\limsup\bigl|\frac{a_{n+1}}{a_n}\bigr|$. Insbesondere gilt: Liefert das Quotientenkriterium eine Entscheidung durch $L = \lim\bigl|\frac{a_{n+1}}{a_n}\bigr|$, dann liefert das Wurzelkriterium dasselbe, denn dann ist auch $\lim\sqrt[n]{|a_n|} = L$. Das Wurzelkriterium ist also das \emph{stärkere}, das Quotientenkriterium oft das \emph{bequemere}. Ein Beweis ist für den Test nicht nötig.
 \end{bemerkung}
 

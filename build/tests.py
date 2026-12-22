@@ -224,7 +224,7 @@ Basis: linear unabhängig und ein Erzeugendensystem, also $\langle v_i\mid i\in 
  'date': '2027-01-08', 'time': '09:00', 'room': 'N1',
  'scope': r'''Test in der Vorlesung, Beginn 9:00, Dauer 60 Minuten. Der genaue Stoff ist nicht bekannt. \textbf{Annahme:} Kapitel~2–5 mit Schwerpunkt ab Kapitel~2/3 (reelle Zahlen, Folgen, komplexe Zahlen, Reihen bis zum Cauchyprodukt). Kapitel~1 (Peano, Induktion, Mächtigkeit) wird nicht eigens wiederholt; Induktion kommt in den Lektionen nebenbei vor.\\
 \textbf{Plan für die Ferien:} pro Lerntag ca.\ 1 Stunde, nämlich Lektion (ca.\ 25 Min.), Selbst-Check (5 Min.) und Testaufgaben (ca.\ 30 Min., erst selbst versuchen, dann Lösung). Frei sind Do~24.12., Fr~25.12., Do~31.12.\ und Fr~01.01. Am Mi~06.01.\ schreibst du den Probetest unter echten Bedingungen (60 Min., ohne Skript). Am Do~07.01.\ nur noch Probetest-Fehler nacharbeiten und das Merkblatt lesen.\\
-\textbf{Achtung Lücke:} Die Vorlesung vom 15.12.\ (Aussagen 5.4–5.15: Vergleichskriterien, absolute Konvergenz, Leibniz, Quotienten-/Wurzelkriterium, Umordnung) liegt nicht vor. Die Lektionen erklären diesen Stoff vollständig, aber ohne Skript-Nummern. Blatt~9 (Abgabe ebenfalls 08.01.) läuft getrennt im Bereich Üben.''',
+\textbf{Quelle für 15.12.:} Von der Vorlesung am 15.12.\ gibt es keine Fotos; die Aussagen 5.4–5.15 (Vergleichskriterien, absolute Konvergenz, Leibniz, Quotienten-/Wurzelkriterium, Umordnung) stehen im Skript „Di 15.12.“ aus dem Kurzskript, die Lektionen benutzen diese Nummern. Blatt~9 (Abgabe ebenfalls 08.01.) läuft getrennt im Bereich Üben.''',
  'days': [
    {'date': '2026-12-23', 'topics': ['koerper']},
    {'date': '2026-12-26', 'topics': ['sup']},
@@ -642,13 +642,12 @@ Nach dem Cauchykriterium (Satz~5.3) konvergiert $\sum_{k=1}^\infty\frac1{k\,2^k}
  ]},
   {'id': 'vergleich', 'title': 'Vergleichskriterien, absolute Konvergenz, Leibniz', 'secs': ['ana-5-2-konvergenzkriterien'],
  'must': r'''\begin{itemize}
-\item Die Nummern dieser Kriterien fehlen im Skript (Vorlesung vom 15.12.\ liegt nicht vor), schau in deine Mitschrift.
 \item Bei $a_n\ge0$ sind die Partialsummen monoton wachsend: $\sum a_n$ konvergent $\iff$ $(S_n)$ beschränkt (Satz~3.13, Kor.~3.14).
-\item Majorantenkriterium: $|a_n|\le b_n$ für $n\ge N$ und $\sum b_n$ konvergent $\Rightarrow$ $\sum a_n$ absolut konvergent. Beweis mit Satz~5.3.
+\item Majorantenkriterium (Satz~5.4): $|a_n|\le b_n$ für $n\ge N$ und $\sum b_n$ konvergent $\Rightarrow$ $\sum a_n$ absolut konvergent. Beweis mit Satz~5.3.
 \item Minorantenkriterium: $0\le b_n\le a_n$ und $\sum b_n$ divergent $\Rightarrow$ $\sum a_n$ divergent.
 \item Vergleichsreihen: $\sum q^n$ ($|q|<1$), $\sum\frac1{n^2}$ konvergent; $\sum\frac1n$, $\sum\frac1{\sqrt n}$ divergent. Abschätzen: für Konvergenz Zähler größer, Nenner kleiner.
-\item Absolute Konvergenz ($\sum|a_n|$ konvergent) $\Rightarrow$ Konvergenz, $|\sum a_n|\le\sum|a_n|$. Beweis mit Cauchykriterium und Dreiecksungleichung.
-\item Leibnizkriterium: $(a_n)$ monoton fallende Nullfolge $\Rightarrow$ $\sum(-1)^na_n$ konvergent mit $|S-S_n|\le a_{n+1}$. Alle drei Voraussetzungen prüfen; ohne Monotonie falsch.
+\item Absolute Konvergenz (Def.~5.5: $\sum|a_n|$ konvergent) $\Rightarrow$ Konvergenz (Satz~5.6), $|\sum a_n|\le\sum|a_n|$. Beweis mit Cauchykriterium und Dreiecksungleichung.
+\item Leibnizkriterium (Satz~5.7): $(a_n)$ monoton fallende Nullfolge $\Rightarrow$ $\sum(-1)^na_n$ konvergent mit $|S-S_n|\le a_{n+1}$. Alle drei Voraussetzungen prüfen; ohne Monotonie falsch.
 \item Bedingt konvergent: $\sum\frac{(-1)^n}n$, $\sum\frac{(-1)^n}{\sqrt{n+1}}$ (Vorlesung 22.12.).
 \end{itemize}''',
  'tasks': [
@@ -701,9 +700,9 @@ c) Nach Leibniz gilt $|S-S_N|\le a_{N+1} = \frac1{2N+3}$. Es ist $\frac1{2N+3}\l
  ]},
   {'id': 'qw', 'title': 'Quotienten- und Wurzelkriterium, Strategie für Konvergenzaufgaben', 'secs': ['ana-5-2-konvergenzkriterien'],
  'must': r'''\begin{itemize}
-\item Quotientenkriterium genau formulieren: $a_n\neq0$ für fast alle $n$, es gibt ein \emph{festes} $q<1$ mit $\bigl|\frac{a_{n+1}}{a_n}\bigr|\le q$ für fast alle $n$ $\Rightarrow$ $\sum a_n$ absolut konvergent; $\bigl|\frac{a_{n+1}}{a_n}\bigr|\ge1$ für fast alle $n$ $\Rightarrow$ divergent. (Nummer im Skript fehlt, Vorlesung vom 15.12.\ liegt nicht vor.)
+\item Quotientenkriterium (Satz~5.8) genau formulieren: $a_n\neq0$ für fast alle $n$, es gibt ein \emph{festes} $q<1$ mit $\bigl|\frac{a_{n+1}}{a_n}\bigr|\le q$ für fast alle $n$ $\Rightarrow$ $\sum a_n$ absolut konvergent; $\bigl|\frac{a_{n+1}}{a_n}\bigr|\ge1$ für fast alle $n$ $\Rightarrow$ divergent. (Nummer im Skript fehlt, Vorlesung vom 15.12.\ liegt nicht vor.)
 \item Grenzwertform: $L = \lim\bigl|\frac{a_{n+1}}{a_n}\bigr|<1$ absolut konvergent, $L>1$ divergent, $L = 1$ keine Aussage.
-\item Wurzelkriterium mit $\limsup$: $\limsup\sqrt[n]{|a_n|}<1$ absolut konvergent, $>1$ divergent, $=1$ keine Aussage ($\limsup$ als größter Häufungswert, Satz~3.19).
+\item Wurzelkriterium (Satz~5.9) mit $\limsup$: $\limsup\sqrt[n]{|a_n|}<1$ absolut konvergent, $>1$ divergent, $=1$ keine Aussage ($\limsup$ als größter Häufungswert, Satz~3.19).
 \item Beweisidee: Vergleich mit der geometrischen Reihe $\sum q^n$ (Majorantenkriterium), Divergenzteil über Satz~5.1 (keine Nullfolge).
 \item Warum $1$ nichts entscheidet: $\sum\frac1n$ divergent, $\sum\frac1{n^2}$ konvergent, beide mit Grenzwert $1$. „Quotient $<1$ für alle $n$“ reicht nicht.
 \item Nützliche Grenzwerte: $\sqrt[n]n\to1$, $\sqrt[n]c\to1$, $(1+\frac1n)^n\to e$, $(\frac n{n+1})^n\to\frac1e$.
@@ -749,7 +748,7 @@ Mit $C := |a_{n_0}|q^{-n_0}$ gilt also $|a_n|\le Cq^n$ für alle $n\ge n_0$. Die
  ]},
   {'id': 'doppel', 'title': 'Umordnung, Doppelreihen, Cauchyprodukt', 'secs': ['ana-5-4-umordnungssaetze', 'ana-5-5-doppelreihen', 'ana-5-6-cauchyprodukt'],
  'must': r'''\begin{itemize}
-\item Umordnungssatz: Absolut konvergente Reihen dürfen beliebig umgeordnet werden, der Wert bleibt. Riemannscher Umordnungssatz: Bedingt konvergente reelle Reihen lassen sich auf jeden Wert in $\R\cup\{\pm\infty\}$ umordnen. (Nummern im Skript fehlen, Vorlesung vom 15.12.\ liegt nicht vor.)
+\item Umordnungssatz (Satz~5.14): Absolut konvergente Reihen dürfen beliebig umgeordnet werden, der Wert bleibt. Riemannscher Umordnungssatz (Satz~5.15): Bedingt konvergente reelle Reihen lassen sich auf jeden Wert in $\R\cup\{\pm\infty\}$ umordnen. (Nummern im Skript fehlen, Vorlesung vom 15.12.\ liegt nicht vor.)
 \item Doppelreihe (Def.~5.16) als Reihe $\sum_k a_{\delta(k)}$ über eine Bijektion $\delta\colon\N\to\N^2$; bei absoluter Konvergenz unabhängig von $\delta$.
 \item Satz~5.17: Für $a_{m,n}\ge0$ sind Doppelreihe, „Zeilen zuerst“ und „Spalten zuerst“ gleichzeitig konvergent mit gleichem Wert.
 \item Doppelreihensatz (Kor.~5.18): Für $a_{m,n}\in\C$ darf man vertauschen, sobald $\sum_m\sum_n|a_{m,n}|<\infty$.
@@ -864,7 +863,7 @@ b) Nein: $a_n = (-1)^n$. Dann $|a_n| = 1\to1$, aber $(a_n)$ hat die Häufungswer
 \item Monoton und beschränkt $\Rightarrow$ konvergent (Kor.~3.14). Bolzano-Weierstraß (Satz~3.21): beschränkt $\Rightarrow$ konvergente Teilfolge. $\R$ und $\C$ sind vollständig (Satz~3.25, Kor.~4.5).
 \item $z_n\to z\iff\Real z_n\to\Real z$ und $\Imag z_n\to\Imag z$ (Satz~4.4).
 \item Satz~5.1: $\sum a_n$ konvergent $\Rightarrow a_n\to0$ (Umkehrung falsch). Cauchykriterium (Satz~5.3).
-\item Majoranten-/Minorantenkriterium, absolut konvergent $\Rightarrow$ konvergent, Leibniz, Quotienten- und Wurzelkriterium (Nummern fehlen im Skript).
+\item Majorantenkriterium (Satz~5.4, Umkehrung: Minorante), absolut konvergent $\Rightarrow$ konvergent (Satz~5.6), Leibniz (Satz~5.7), Quotientenkriterium (Satz~5.8), Wurzelkriterium (Satz~5.9), Verdichtung (Satz~5.10: $\sum\frac1{n^s}$ konvergiert $\iff s>1$), Umordnung (Satz~5.14, 5.15).
 \item Doppelreihensatz (Kor.~5.18), Produktsatz (Satz~5.20): beide absolut konvergent $\Rightarrow$ $\sum c_n = \sum a_n\cdot\sum b_n$.
 \end{itemize}
 \textbf{Standardgrenzwerte und Standardreihen}

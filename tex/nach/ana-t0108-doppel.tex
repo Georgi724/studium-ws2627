@@ -21,14 +21,14 @@ Die Antwort ist jedes Mal dieselbe: \textbf{Bei absoluter Konvergenz (oder nicht
 
 \textbf{Die Idee.} Eine Umordnung schreibt dieselben Glieder in anderer Reihenfolge hin. Formal: Ist $\tau\colon\N\to\N$ eine Bijektion, so heißt $\sum_n a_{\tau(n)}$ eine \textbf{Umordnung} von $\sum_n a_n$. Jedes Glied kommt genau einmal vor, nur an anderer Stelle.
 
-Die Nummern der beiden folgenden Sätze fehlen im Skript, weil die Vorlesung vom 15.12. nicht vorliegt; schau in deine eigene Mitschrift.
+Im Skript (Kurzskript, Skript „Di 15.12.“) heißt das Def.~5.13, die beiden Sätze sind Satz~5.14 und Satz~5.15. Dort steht auch Dirichlets Beispiel: Umsortieren der alternierenden harmonischen Reihe ergibt $\frac32\log2$ statt $\log2$.
 
-\begin{satz}{}{Umordnungssatz — wörtlich lernen}
+\begin{satz}{5.14}{Umordnungssatz — wörtlich lernen}
 Ist $\sum a_n$ \textbf{absolut} konvergent, so ist jede Umordnung $\sum a_{\tau(n)}$ ebenfalls absolut konvergent, und es gilt $\sum_n a_{\tau(n)} = \sum_n a_n$.
 \end{satz}
 
-\begin{satz}{}{Riemannscher Umordnungssatz}
-Sei $a_n\in\R$ und $\sum a_n$ konvergent, aber \textbf{nicht absolut} konvergent. Dann gibt es zu jedem $S\in\R\cup\{+\infty,-\infty\}$ eine Umordnung $\tau$ mit $\sum_n a_{\tau(n)} = S$.
+\begin{satz}{5.15}{Riemannscher Umordnungssatz}
+Sei $a_n\in\R$ und $\sum a_n$ konvergent, aber \textbf{nicht absolut} konvergent. Dann gibt es zu jedem $S\in\R\cup\{+\infty,-\infty\}$ eine Umordnung $\tau$ mit $\sum_n a_{\tau(n)} = S$. (Im Skript allgemeiner: Zu $-\infty\le\alpha\le\beta\le\infty$ gibt es eine Umordnung mit $\liminf s_n' = \alpha$ und $\limsup s_n' = \beta$; $\alpha = \beta = S$ ist der Fall hier.)
 \end{satz}
 
 \textbf{Warum Riemann gilt (Idee):} Bei solchen Reihen divergieren die positiven Glieder für sich gegen $+\infty$ und die negativen für sich gegen $-\infty$, aber die Glieder selbst gehen gegen $0$. Man nimmt so lange positive Glieder, bis man über $S$ liegt, dann negative, bis man unter $S$ liegt, und so weiter. Die Ausschläge werden immer kleiner, die Partialsummen pendeln sich bei $S$ ein.

@@ -2,7 +2,7 @@
 
 In der letzten Lektion hast du Reihen kennengelernt, deren Wert man ausrechnen kann (geometrisch, Teleskop). Das ist die Ausnahme. Meistens fragt eine Aufgabe nur: \textbf{Konvergiert die Reihe oder nicht?} Dafür gibt es \emph{Konvergenzkriterien}. Die wichtigste Idee dieser Lektion ist ganz einfach: \textbf{Man vergleicht eine unbekannte Reihe mit einer bekannten.} Dazu kommen der Begriff \emph{absolute Konvergenz} und das \emph{Leibnizkriterium} für Reihen mit wechselnden Vorzeichen. Das ist der Rest von Abschnitt~5.2 des Skripts.
 
-\textbf{Hinweis zur Nummerierung:} Die Nummer im Skript fehlt, weil die Vorlesung vom 15.12.\ nicht vorliegt; schau in deine eigene Mitschrift. Die Kriterien stehen hier deshalb unter ihren Namen (Majorantenkriterium, Leibnizkriterium usw.).
+\textbf{Quelle:} Die Vorlesung vom 15.12.\ liegt nur als Kurzskript vor (Skript „Di 15.12.“). Die Nummern unten stammen von dort: Majorantenkriterium Satz~5.4, absolut konvergent Def.~5.5 und Satz~5.6, Leibniz Satz~5.7.
 
 \begin{bemerkung}{}{Dein Ziel nach dieser Lektion}
 \begin{itemize}
@@ -27,7 +27,7 @@ Genau so wurde in der letzten Lektion $\sum\frac1{k^2}<2$ gezeigt. Aus diesem Pr
 
 \textbf{Die Idee.} Liegt deine Reihe gliedweise \emph{unter} einer konvergenten Reihe, dann ist sie „noch kleiner“ und konvergiert erst recht. Liegt sie gliedweise \emph{über} einer divergenten Reihe mit nichtnegativen Gliedern, dann wächst sie „noch schneller“ über alle Grenzen.
 
-\begin{satz}{}{Majorantenkriterium — wörtlich lernen}
+\begin{satz}{5.4}{Majorantenkriterium — wörtlich lernen}
 Seien $(a_n)$ eine Folge in $\C$ und $(b_n)$ eine Folge in $\R$ mit $|a_n|\le b_n$ für alle $n\ge N$. Ist $\sum b_n$ konvergent, so ist $\sum a_n$ \textbf{absolut} konvergent, insbesondere konvergent.
 \end{satz}
 
@@ -35,7 +35,7 @@ Seien $(a_n)$ eine Folge in $\C$ und $(b_n)$ eine Folge in $\R$ mit $|a_n|\le b_
 \[ \Bigl|\sum_{k=n}^ma_k\Bigr|\le\sum_{k=n}^m|a_k|\le\sum_{k=n}^mb_k<\varepsilon , \]
 also erfüllen $\sum a_n$ und $\sum|a_n|$ das Cauchykriterium.
 
-\begin{satz}{}{Minorantenkriterium — wörtlich lernen}
+\begin{satz}{}{Minorantenkriterium (Umkehrung von Satz 5.4, ohne eigene Nummer)}
 Gilt $0\le b_n\le a_n$ für alle $n\ge N$ und ist $\sum b_n$ divergent, so ist auch $\sum a_n$ divergent.
 \end{satz}
 
@@ -46,7 +46,8 @@ Gilt $0\le b_n\le a_n$ für alle $n\ge N$ und ist $\sum b_n$ divergent, so ist a
 \item \textbf{Konvergent} (als Majorante): $\sum q^n$ mit $|q|<1$; $\sum\frac1{n(n+1)}$; $\sum\frac1{n^2}$ und damit $\sum\frac1{n^k}$ für $k\ge2$ (wegen $\frac1{n^k}\le\frac1{n^2}$).
 \item \textbf{Divergent} (als Minorante): $\sum\frac1n$; $\sum\frac1{\sqrt n}$ (wegen $\frac1{\sqrt n}\ge\frac1n$).
 \end{itemize}
-Endlich viele Anfangsglieder ändern nichts an der Konvergenz, daher steht „für alle $n\ge N$“ im Kriterium. Konstante Faktoren auch nicht: Mit $\sum b_n$ konvergiert $\sum Cb_n$ (Satz~5.2).
+Endlich viele Anfangsglieder ändern nichts an der Konvergenz, daher steht „für alle $n\ge N$“ im Kriterium. Konstante Faktoren auch nicht: Mit $\sum b_n$ konvergiert $\sum Cb_n$ (Satz~5.2).\\
+\textbf{Allgemein} (Satz~5.10, Verdichtungskriterium, mit Beispiel im Skript): $\sum\frac1{n^s}$ konvergiert genau für $s>1$. Verdichten heißt: Für monoton fallende $a_n\ge0$ konvergiert $\sum a_n$ genau dann, wenn $\sum2^ka_{2^k}$ konvergiert. Bei $a_n = \frac1{n^s}$ ist $2^ka_{2^k} = (2^{1-s})^k$, eine geometrische Reihe.
 \end{bemerkung}
 
 \begin{bemerkung}{}{Wichtig für den Test: Rezept „passende Vergleichsreihe finden“}
@@ -75,11 +76,11 @@ Die Ungleichung $\frac1{n^2+1}\le\frac1n$ stimmt zwar, aber $\sum\frac1n$ diverg
 
 \section*{3. Absolute Konvergenz}
 
-\begin{definition}{}{Absolute Konvergenz — wörtlich lernen}
+\begin{definition}{5.5}{Absolute Konvergenz — wörtlich lernen}
 Eine Reihe $\sum a_n$ (mit $a_n\in\C$) heißt \textbf{absolut konvergent}, wenn die Reihe $\sum|a_n|$ konvergiert. Eine konvergente, aber nicht absolut konvergente Reihe heißt \textbf{bedingt konvergent}.
 \end{definition}
 
-\begin{satz}{}{Absolut konvergent $\Rightarrow$ konvergent}
+\begin{satz}{5.6}{Absolut konvergent $\Rightarrow$ konvergent}
 Ist $\sum a_n$ absolut konvergent, so ist $\sum a_n$ konvergent, und es gilt $\bigl|\sum_{n=0}^\infty a_n\bigr|\le\sum_{n=0}^\infty|a_n|$.
 \end{satz}
 
@@ -96,14 +97,15 @@ Die Umkehrung ist falsch: Es gibt Reihen, die konvergieren, aber nicht absolut. 
 
 \textbf{Die Idee.} Bei $1-\frac12+\frac13-\frac14\pm\dots$ geht man abwechselnd ein Stück vor und ein kleineres Stück zurück. Die Partialsummen pendeln hin und her, aber die Ausschläge werden immer kleiner. So wird das Pendel auf einen Punkt zusammengedrückt.
 
-\begin{satz}{}{Leibnizkriterium — wörtlich lernen}
+\begin{satz}{5.7}{Leibnizkriterium — wörtlich lernen}
 Sei $(a_n)_{n\ge0}$ eine \textbf{monoton fallende Nullfolge} reeller Zahlen (insbesondere $a_n\ge0$). Dann konvergiert die alternierende Reihe $\sum_{n=0}^\infty(-1)^na_n$ gegen ein $S\in\R$, und für alle $n$ gilt die \textbf{Fehlerabschätzung}
 \[ \Bigl|S-\sum_{k=0}^n(-1)^ka_k\Bigr|\le a_{n+1}. \]
 \end{satz}
 
 \textbf{Beweisidee:} Für die geraden Partialsummen gilt $S_{2n+2} = S_{2n}-(a_{2n+1}-a_{2n+2})\le S_{2n}$, für die ungeraden $S_{2n+1} = S_{2n-1}+(a_{2n}-a_{2n+1})\ge S_{2n-1}$, und $S_{2n+1} = S_{2n}-a_{2n+1}\le S_{2n}$. Also
 \[ S_1\le S_3\le S_5\le\dots\le S_4\le S_2\le S_0 . \]
-Beide Teilfolgen sind monoton und beschränkt, also konvergent (Kor.~3.14). Ihre Differenz $a_{2n+1}$ geht gegen $0$, also haben sie denselben Grenzwert $S$. $S$ liegt immer zwischen $S_n$ und $S_{n+1}$, daher $|S-S_n|\le|S_{n+1}-S_n| = a_{n+1}$.
+Beide Teilfolgen sind monoton und beschränkt, also konvergent (Kor.~3.14). Ihre Differenz $a_{2n+1}$ geht gegen $0$, also haben sie denselben Grenzwert $S$. $S$ liegt immer zwischen $S_n$ und $S_{n+1}$, daher $|S-S_n|\le|S_{n+1}-S_n| = a_{n+1}$.\\
+\textbf{Im Kurzskript} steht Satz~5.7 als $\sum_{n=1}^\infty(-1)^{n-1}a_n$ (Start bei $n = 1$, erstes Glied positiv). Das ist dieselbe Aussage mit verschobenem Index. Die Fehlerabschätzung steht dort nicht, ist aber nützlich.
 
 \begin{bemerkung}{}{Wichtig für den Test: Leibniz vollständig prüfen}
 Schreibe die Reihe als $\sum(-1)^na_n$ und prüfe \textbf{alle drei} Punkte einzeln:
