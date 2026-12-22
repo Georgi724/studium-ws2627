@@ -785,7 +785,7 @@ function viewEip(sid) {
 /* ================= Testvorbereitung ================= */
 const testIds = T => [...T.topics.flatMap(x => [`${T.id}-${x.id}-lesson`, `${T.id}-${x.id}-must`, ...x.tasks.map(k => k.id)]), ...T.probe.tasks.map(k => k.id)];
 const testProg = T => { const ids = testIds(T); return [ids.filter(isDone).length, ids.length]; };
-const upcomingTests = (n = 7) => (D.tests || []).filter(T => { const dd = (parse(T.date) - today()) / 864e5; return dd >= 0 && (dd <= n || (T.days && T.days.length && iso(today()) >= T.days[0].date)); });
+const upcomingTests = (n = 7) => (D.tests || []).filter(T => { const dd = (parse(T.date) - today()) / 864e5; return dd >= 0 && (dd <= n || (T.days && T.days.length && dd <= 21)); });
 function testBanner(T) {
   const [dn, tot] = testProg(T); const dd = Math.round((parse(T.date) - today()) / 864e5);
   return `<a class="tbanner c-${T.course}" href="#/test/${T.id}"><span class="tb-i">⚑</span><div><b>${esc(courseShort(T.course))} ${esc(T.title)}</b><div class="small">${fmtShort(parse(T.date))} · ${T.time} s.t. · ${esc(T.room)} · ${dd === 0 ? 'heute' : dd === 1 ? 'morgen' : 'in ' + dd + ' Tagen'}</div></div><span class="tb-p">${dn}/${tot}</span><span class="tb-go">Vorbereitung →</span></a>`;
