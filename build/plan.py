@@ -14,6 +14,7 @@ EXTRA_COURSES = {'eip': {'name': 'Einführung in die Programmierung', 'short': '
 # Einmalige Termine (Tests etc.), erscheinen fest im Stundenplan
 EVENTS = [
     {'date': '2026-12-15', 'start': '14:00', 'end': '16:00', 'course': 'eip', 'type': 'Zwischenklausur', 'room': 'S1', 'note': '14:00 s.t., 100 Min, 100 Punkte; erlaubt: 1 A4-Cheat-Sheet beidseitig handschriftlich'},
+    {'date': '2027-01-08', 'start': '09:00', 'end': '10:00', 'course': 'ana', 'type': 'Test', 'room': 'N1', 'note': 'in der Vorlesung, 9:00, 60 Min; Stoff vermutlich Kap. 2–5'},
     {'date': '2026-12-11', 'start': '12:00', 'end': '12:15', 'course': 'lag', 'type': 'Zwischentest 2', 'room': 'N1', 'note': '12:00 s.t., 5 Min vorher da sein; Dauer unbekannt'},
 ]
 TIMETABLE = [

@@ -1,0 +1,156 @@
+\section*{Worum es in dieser Lektion geht}
+
+Kapitel~4 ist kurz, aber im Test leicht zu punkten: \textbf{Rechnen mit komplexen Zahlen} (Real- und Imaginärteil eines Bruchs, Betrag) und \textbf{komplexe Folgen} (Grenzwerte, die geometrische Folge $z^n$). Das Gute: Fast alles aus Kapitel~3 überträgt sich wörtlich, man ersetzt nur den reellen Betrag durch den komplexen. Das Einzige, was verloren geht, ist das „$<$“: $\C$ lässt sich nicht anordnen (Satz~4.1). Monotonie, Supremum und $\limsup$ gibt es in $\C$ deshalb nicht. Die komplexen Zahlen kennst du schon aus LAG, hier geht es vor allem um Betrag und Grenzwerte.
+
+\begin{bemerkung}{}{Dein Ziel nach dieser Lektion}
+\begin{itemize}
+\item Sicher in $\C$ rechnen: multiplizieren, dividieren (mit dem Konjugierten erweitern), Potenzen von $i$.
+\item Real-, Imaginärteil und Betrag eines Bruchs bestimmen und das Ergebnis mit $|z/w| = |z|/|w|$ kontrollieren.
+\item Begründen, warum $\C$ nicht angeordnet werden kann (Satz~4.1).
+\item Grenzwerte komplexer Folgen bestimmen, über Real-/Imaginärteil (Satz~4.4) oder über den Betrag.
+\item Für jedes $z\in\C$ entscheiden, ob $(z^n)$ konvergiert, und das beweisen.
+\end{itemize}
+\end{bemerkung}
+
+\section*{1. Was ist $\C$, und wie rechnet man darin?}
+
+\textbf{Die Idee.} In $\R$ hat $x^2 = -1$ keine Lösung. Man baut einen größeren Körper, in dem es eine gibt. Im Skript: $\C := \R\times\R$ mit
+\[ (a,b)+(a',b') := (a+a',\,b+b'),\qquad (a,b)\cdot(a',b') := (aa'-bb',\,ab'+a'b). \]
+Mit $i := (0,1)$ schreibt man $(a,b) = a+ib$, und es gilt $i^2 = -1$. Die reellen Zahlen stecken als $a = (a,0)$ darin.
+
+\textbf{So kannst du dir das merken:} Man rechnet mit $a+ib$ wie mit ganz normalen Termen (ausmultiplizieren, zusammenfassen) und ersetzt am Ende jedes $i^2$ durch $-1$. Die Formel für die Multiplikation muss man dann nicht auswendig können.
+
+\begin{beispiel}{}{Multiplizieren und Potenzen von $i$}
+$(2+3i)(1-4i) = 2-8i+3i-12i^2 = 2-5i+12 = 14-5i$.\\
+Potenzen von $i$ wiederholen sich mit Periode $4$: $i^1 = i$, $i^2 = -1$, $i^3 = -i$, $i^4 = 1$, $i^5 = i,\dots$ Also hängt $i^n$ nur vom Rest von $n$ bei Division durch $4$ ab. Beispiel: $i^{102} = i^{4\cdot25+2} = i^2 = -1$.\\
+Nützlich: $(1+i)^2 = 1+2i+i^2 = 2i$. Damit ist $(1+i)^6 = (2i)^3 = 8i^3 = -8i$.
+\end{beispiel}
+
+\section*{2. $\C$ lässt sich nicht anordnen}
+
+\begin{satz}{4.1}{Aussage wörtlich lernen, Beweisidee können}
+Der Körper $\C$ lässt sich nicht anordnen.
+\end{satz}
+
+\textbf{Was heißt das?} Es gibt keine Relation $\le$ auf $\C$, die zusammen mit $+$ und $\cdot$ die Axiome eines angeordneten Körpers (Def.~2.4) erfüllt. Es geht nicht darum, dass man sich keine Reihenfolge ausdenken könnte (z.\,B.\ lexikographisch), sondern dass keine mit den Rechenregeln verträglich ist.
+
+\begin{beweis}[Beweis (so kannst du ihn im Test aufschreiben)]
+Angenommen, $\le$ wäre eine Anordnung von $\C$. In jedem angeordneten Körper gilt nach Satz~2.5\,(6) und (7): $a\neq0\Rightarrow a^2>0$ und $1>0$. Wegen $i\neq0$ wäre also $-1 = i^2>0$. Addiert man auf beiden Seiten $1$ (Satz~2.5\,(2)), folgt $0>1$. Das widerspricht $1>0$.
+\end{beweis}
+
+\textbf{Folge für die Praxis:} Schreib in $\C$ nie „$z<w$“ oder „$z>0$“ für nicht-reelle Zahlen. Vergleichen darf man nur reelle Größen wie $|z|$, $\Real z$, $\Imag z$. Begriffe wie monoton, $\sup$, $\limsup$ gibt es für komplexe Folgen nicht.
+
+\section*{3. Realteil, Imaginärteil, Konjugation, Betrag}
+
+Für $z = a+ib$ mit $a,b\in\R$:
+\[ \Real z = a,\qquad\Imag z = b\ \ (\text{reell, ohne } i!),\qquad\overline z = a-ib,\qquad|z| = \sqrt{a^2+b^2}\ \ge0 . \]
+\textbf{Bild:} $z$ ist der Punkt $(a,b)$ der Ebene, $\overline z$ sein Spiegelbild an der reellen Achse, $|z|$ sein Abstand zu $0$ (Pythagoras), $|z-w|$ der Abstand der Punkte $z$ und $w$.
+
+\begin{satz}{4.2}{Die Rechenregeln (Auswahl, die du ständig brauchst)}
+Für alle $z,w\in\C$ gilt:
+\begin{itemize}
+\item $\overline{z+w} = \overline z+\overline w$, $\overline{z\cdot w} = \overline z\cdot\overline w$, und $\overline z = z\iff z\in\R$;
+\item $z\cdot\overline z = |z|^2$, insbesondere $z^{-1} = \dfrac{\overline z}{|z|^2}$ für $z\neq0$;
+\item $\Real z = \dfrac{z+\overline z}2$, $\Imag z = \dfrac{z-\overline z}{2i}$;
+\item $|z| = 0\iff z = 0$, \quad $|z\cdot w| = |z|\cdot|w|$, \quad $|z+w|\le|z|+|w|$;
+\item $\max\{|\Real z|,|\Imag z|\}\le|z|\le|\Real z|+|\Imag z|$.
+\end{itemize}
+\end{satz}
+
+\begin{bemerkung}{}{Wichtig für den Test: Rezept „Real- und Imaginärteil eines Bruchs“}
+\begin{enumerate}
+\item Mit dem \textbf{Konjugierten des Nenners} erweitern: $\dfrac{z}{c+id} = \dfrac{z\,(c-id)}{(c+id)(c-id)} = \dfrac{z\,(c-id)}{c^2+d^2}$. Der Nenner ist jetzt reell.
+\item Zähler ausmultiplizieren, $i^2 = -1$ ersetzen, in der Form $\frac{\dots}{c^2+d^2}+i\,\frac{\dots}{c^2+d^2}$ aufschreiben.
+\item \textbf{Kontrolle} mit dem Betrag: $\bigl|\frac zw\bigr| = \frac{|z|}{|w|}$ muss zum Ergebnis passen.
+\end{enumerate}
+\end{bemerkung}
+
+\begin{beispiel}{}{Ein Bruch, komplett durchgerechnet}
+$z = \dfrac{2+3i}{1+i} = \dfrac{(2+3i)(1-i)}{(1+i)(1-i)} = \dfrac{2-2i+3i-3i^2}{1+1} = \dfrac{5+i}2$.\\
+Also $\Real z = \frac52$, $\Imag z = \frac12$, $\overline z = \frac52-\frac12i$ und $|z| = \sqrt{\frac{25}4+\frac14} = \frac{\sqrt{26}}2$.\\
+\emph{Kontrolle:} $\frac{|2+3i|}{|1+i|} = \frac{\sqrt{13}}{\sqrt2} = \frac{\sqrt{26}}2$. \checkmark
+\end{beispiel}
+
+\begin{beispiel}{}{Das Inverse (Skript)}
+$z = 3+4i$: $z\overline z = 9+16 = 25 = |z|^2$, also $|z| = 5$ und $z^{-1} = \frac{3-4i}{25} = \frac3{25}-\frac4{25}i$.
+\end{beispiel}
+
+\textbf{Potenzen und Betrag.} Aus $|zw| = |z||w|$ folgt per Induktion $|z^n| = |z|^n$ für alle $n\in\N$: Für $n = 1$ klar, und $|z^{n+1}| = |z^n\cdot z| = |z^n|\cdot|z| = |z|^n\cdot|z| = |z|^{n+1}$. Genauso $|z/w| = |z|/|w|$. Den Betrag einer Potenz rechnet man also, ohne die Potenz auszurechnen.
+
+\begin{beweis}[Kurz-Check: Was ist $|(1+i)^{10}|$, und gilt $|z+w| = |z|+|w|$ immer?]
+$|(1+i)^{10}| = |1+i|^{10} = (\sqrt2)^{10} = 2^5 = 32$. Und nein: $|1+(-1)| = 0$, aber $|1|+|-1| = 2$. Die Dreiecksungleichung ist im Allgemeinen echt kleiner. (Gleichheit gilt, wenn $z$ und $w$ in dieselbe Richtung zeigen.)
+\end{beweis}
+
+\section*{4. Komplexe Folgen und ihre Grenzwerte}
+
+\textbf{Die Idee.} Die Definitionen sind dieselben wie in $\R$, nur mit dem komplexen Betrag. Die $\varepsilon$-Umgebung $U_\varepsilon(z) = \{w\in\C\mid|z-w|<\varepsilon\}$ ist jetzt eine \emph{Kreisscheibe} um $z$. Konvergenz heißt: Ab einem $n_0$ liegen alle $z_n$ in dieser Scheibe.
+
+\begin{definition}{4.3}{Konvergenz komplexer Folgen — wörtlich lernen}
+Eine Folge $(z_n)$ komplexer Zahlen heißt \textbf{konvergent mit Grenzwert $z\in\C$}, wenn es zu jedem $\varepsilon>0$ ein $n_0\in\N$ gibt derart, dass $z_n\in U_\varepsilon(z)$ für alle $n\ge n_0$. Sie heißt \textbf{Cauchyfolge}, wenn es zu jedem $\varepsilon>0$ ein $n_0\in\N$ gibt mit $|z_n-z_m|<\varepsilon$ für alle $n,m\ge n_0$.
+\end{definition}
+
+\begin{satz}{4.4}{Alles über Real- und Imaginärteil}
+\begin{enumerate}[label=(\arabic*)]
+\item $(z_n)$ konvergiert genau dann, wenn $(\Real z_n)$ und $(\Imag z_n)$ konvergieren. Dann ist $\lim z_n = \lim\Real z_n+i\lim\Imag z_n$.
+\item $(z_n)$ ist genau dann eine Cauchyfolge, wenn $(\Real z_n)$ und $(\Imag z_n)$ Cauchyfolgen sind.
+\end{enumerate}
+\end{satz}
+
+\textbf{Warum?} Wegen $\max\{|\Real w|,|\Imag w|\}\le|w|\le|\Real w|+|\Imag w|$ mit $w = z_n-z$: Ist $|z_n-z|$ klein, sind beide Teile klein, und umgekehrt. Daraus folgen \textbf{Korollar~4.5} ($\C$ ist vollständig: jede komplexe Cauchyfolge konvergiert, weil Real- und Imaginärteil es in $\R$ tun) und \textbf{Satz~4.6} (Bolzano-Weierstraß in $\C$: jede beschränkte komplexe Folge, also $|z_n|\le C$, hat eine konvergente Teilfolge; man wählt zweimal hintereinander eine Teilfolge, erst für den Realteil, dann für den Imaginärteil).
+
+\textbf{Die Grenzwertsätze gelten auch in $\C$:} Summe, Produkt, Quotient (Nenner $\neq0$) konvergenter Folgen konvergieren gegen Summe, Produkt, Quotient der Grenzwerte (die Beweise von Satz~3.6 und 3.7 gehen wörtlich gleich). Ebenso ist jede konvergente komplexe Folge beschränkt (wie Satz~3.5).
+
+\begin{bemerkung}{}{Wichtig für den Test: zwei Wege zum Grenzwert}
+\textbf{Weg A (Betrag):} Kandidaten $z$ raten und zeigen $|z_n-z|\to0$. Besonders gut, wenn $z_n$ ein Produkt ist, z.\,B.\ $\bigl|\frac{i^n}n\bigr| = \frac1n\to0$, also $\frac{i^n}n\to0$.\\
+\textbf{Weg B (Grenzwertsätze/Satz~4.4):} Bei Brüchen durch die höchste Potenz von $n$ teilen und die Grenzwertsätze benutzen, oder $z_n$ in Real- und Imaginärteil zerlegen und beide einzeln behandeln.\\
+\textbf{Divergenz:} Real- oder Imaginärteil divergiert (Satz~4.4), oder $(z_n)$ ist unbeschränkt, oder zwei Teilfolgen haben verschiedene Grenzwerte.
+\end{bemerkung}
+
+\begin{beispiel}{}{Ein Bruch mit $n$}
+$z_n = \dfrac{2n+i}{n+3i}$. Durch $n$ teilen: $z_n = \dfrac{2+\frac in}{1+\frac{3i}n}$. Wegen $\bigl|\frac in\bigr| = \frac1n\to0$ gilt $\frac in\to0$ und $\frac{3i}n\to0$. Nach den Grenzwertsätzen: $z_n\to\frac{2+0}{1+0} = 2$.
+\end{beispiel}
+
+\begin{beispiel}{}{Divergenz über den Realteil}
+$z_n = i^n+\frac1n$. Der Realteil ist $\Real z_n = \Real(i^n)+\frac1n$, und $\Real(i^n)$ durchläuft $0,-1,0,1,0,-1,\dots$ Die Teilfolge $\Real z_{4k} = 1+\frac1{4k}\to1$, die Teilfolge $\Real z_{4k+2} = -1+\frac1{4k+2}\to-1$. Also divergiert $(\Real z_n)$ und nach Satz~4.4 auch $(z_n)$.
+\end{beispiel}
+
+\section*{5. Die geometrische Folge $z^n$}
+
+Das ist \emph{die} Standardfolge in $\C$ und die Grundlage für die geometrische Reihe in Kapitel~5. Das Verhalten hängt nur von $|z|$ ab (und im Fall $|z| = 1$ davon, ob $z = 1$ ist).
+
+\begin{bemerkung}{}{Wichtig für den Test: die vier Fälle}
+\begin{itemize}
+\item $|z|<1$: $z^n\to0$. \emph{Denn:} $|z^n-0| = |z|^n\to0$, weil $(|z|^n)$ eine reelle geometrische Folge mit $0\le|z|<1$ ist.
+\item $|z|>1$: divergent. \emph{Denn:} $|z^n| = |z|^n$ ist unbeschränkt, konvergente Folgen sind aber beschränkt.
+\item $z = 1$: konstant $1$, also konvergent mit Grenzwert $1$.
+\item $|z| = 1$, $z\neq1$: divergent (Beweis unten). Beispiele: $z = -1$, $z = i$, $z = \frac{3+4i}5$.
+\end{itemize}
+\end{bemerkung}
+
+\begin{beweis}[Beweis für den Fall $|z| = 1$, $z\neq1$]
+Angenommen, $z^n\to w$. Dann gilt auch $z^{n+1}\to w$ (Indexverschiebung). Andererseits ist $z^{n+1} = z\cdot z^n\to z\cdot w$ (Grenzwertsätze). Wegen der Eindeutigkeit des Grenzwerts ist $w = zw$, also $(1-z)w = 0$, und wegen $z\neq1$ folgt $w = 0$. Aber $|z^n-0| = |z|^n = 1$ für alle $n$, also liegt für $\varepsilon = 1$ kein einziges Glied in $U_1(0)$. Widerspruch.
+\end{beweis}
+
+\begin{beispiel}{}{Erst den Betrag der Basis bestimmen}
+$z_n = \Bigl(\dfrac{1+i}{2}\cdot i\Bigr)^n$. Betrag der Basis: $\bigl|\frac{1+i}2\bigr|\cdot|i| = \frac{\sqrt2}2\cdot1<1$. Also $z_n\to0$.\\
+$w_n = \Bigl(\dfrac{4+3i}{3+4i}\Bigr)^n$. Betrag der Basis: $\frac{|4+3i|}{|3+4i|} = \frac55 = 1$, und die Basis ist $\neq1$ (Zähler und Nenner sind verschieden). Also divergiert $(w_n)$.
+\end{beispiel}
+
+\begin{beweis}[Kurz-Check: Konvergiert $\bigl(\frac{(2i)^n}{3^n}\bigr)$? Und $\bigl(\frac{(1+2i)^n}{2^n}\bigr)$?]
+Erste: Basis $\frac{2i}3$ hat Betrag $\frac23<1$, also Nullfolge. Zweite: Basis $\frac{1+2i}2$ hat Betrag $\frac{\sqrt5}2>1$, also unbeschränkt und divergent.
+\end{beweis}
+
+\section*{Typische Fehler}
+
+\begin{itemize}
+\item Den Imaginärteil mit $i$ angeben: $\Imag(3-2i) = -2$, nicht $-2i$.
+\item $|a+ib| = a+b$ oder $\sqrt{a^2-b^2}$ rechnen. Richtig: $\sqrt{a^2+b^2}$, und $i$ kommt im Betrag nicht vor.
+\item Beim Dividieren mit dem Konjugierten des \emph{Zählers} statt des Nenners erweitern.
+\item Ungleichungen zwischen komplexen Zahlen hinschreiben („$z_n<\varepsilon$“). Gemeint ist immer $|z_n|<\varepsilon$.
+\item Bei $|z| = 1$ aus dem Betrag allein auf Konvergenz schließen. $|z^n| = 1$ konvergiert zwar, $z^n$ selbst (für $z\neq1$) aber nicht.
+\item Von $|z_n|\to|z|$ auf $z_n\to z$ schließen. Das ist falsch (Beispiel $z_n = (-1)^n$, $|z_n| = 1$).
+\end{itemize}
+
+\begin{bemerkung}{}{Das Wichtigste auf einen Blick}
+Rechnen: wie mit Termen, $i^2 = -1$. Dividieren: mit dem Konjugierten des Nenners erweitern, Kontrolle mit $|z/w| = |z|/|w|$. Betrag: $|z| = \sqrt{(\Real z)^2+(\Imag z)^2}$, $z\overline z = |z|^2$, $|z^n| = |z|^n$. $\C$ ist nicht anordenbar, weil sonst $-1 = i^2>0$ wäre. Folgen: konvergent $\iff$ Real- und Imaginärteil konvergent (Satz~4.4). $\C$ ist vollständig (Kor.~4.5), Bolzano-Weierstraß gilt (Satz~4.6). $z^n\to0$ für $|z|<1$, divergent für $|z|>1$ und für $|z| = 1$, $z\neq1$.
+\end{bemerkung}

@@ -1,0 +1,178 @@
+\section*{Worum es in dieser Lektion geht}
+
+$\Q$ und $\R$ sind beide archimedisch angeordnete Körper. Was ist dann eigentlich der Unterschied? Antwort: \textbf{$\Q$ hat Löcher}, etwa bei $\sqrt2$, und \textbf{$\R$ nicht}. Die Vorlesung macht „keine Löcher“ auf zwei gleichwertige Arten präzise: über Dedekindsche Schnitte und über das \textbf{Supremum}. Für den Test ist vor allem das Supremum wichtig. Typische Aufgaben: \emph{„Bestimmen Sie Supremum, Infimum, Maximum und Minimum von $M$ und beweisen Sie Ihre Behauptung.“} oder \emph{„Zeigen Sie $\sup(A+B) = \sup A+\sup B$.“} Abschnitte 2.3 und 2.4 im Skript.
+
+\begin{bemerkung}{}{Dein Ziel nach dieser Lektion}
+\begin{itemize}
+\item Obere Schranke, Supremum, Maximum (Def.~2.16) wörtlich aufschreiben und den Unterschied zwischen $\sup$ und $\max$ erklären.
+\item Die $\varepsilon$-Form des Supremums kennen und benutzen.
+\item Für eine konkrete Menge $\sup$, $\inf$, $\max$, $\min$ bestimmen \emph{und beweisen}.
+\item Aussagen wie $\sup(A+B) = \sup A+\sup B$ oder $\sup(cA) = c\sup A$ sauber beweisen.
+\item Wissen, was Satz~2.17 (Vollständigkeit) und Satz~2.20 (Wurzeln) sagen und warum man sie braucht.
+\end{itemize}
+\end{bemerkung}
+
+\section*{1. Das Problem: Löcher in $\Q$}
+
+\textbf{Die Idee.} Schneide die Zahlengerade an einer Stelle durch: links liegt $A$, rechts $B$. In $\R$ gibt es an der Schnittstelle immer eine Zahl. In $\Q$ nicht unbedingt.
+
+\begin{definition}{2.14}{Dedekindscher Schnitt}
+Sei $\K$ ein angeordneter Körper. Ein \textbf{Dedekindscher Schnitt} ist ein Paar $(A,B)$ von Teilmengen von $\K$ mit (1) $A\cup B = \K$, $A\cap B = \emptyset$, (2) $a\le b$ für alle $a\in A$, $b\in B$, (3) $A\neq\emptyset$, $B\neq\emptyset$. Ein $s\in\K$ heißt \textbf{Schnittzahl}, falls $a\le s$ für alle $a\in A$ und $s\le b$ für alle $b\in B$.
+\end{definition}
+
+Satz~2.15: \textbf{Es gibt höchstens eine Schnittzahl.} Der Beweis benutzt den \emph{Mittelwert-Trick}: Wären $s<s'$ zwei Schnittzahlen, läge $t = \frac{s+s'}2$ echt dazwischen. Dann kann $t$ weder in $A$ (sonst $t\le s$) noch in $B$ (sonst $t\ge s'$) liegen. Diesen Trick wirst du öfter sehen.
+
+\textbf{Das Vorlesungsbeispiel:} In $\Q$ ist $A = \{x\mid x^2<2\text{ oder }x<0\}$, $B = \{x\mid x^2\ge2,\ x>0\}$ ein Schnitt ohne Schnittzahl. Für $s\in A$ ist $u = \frac{2s+2}{s+2}$ ein \emph{größeres} Element von $A$, für $s\in B$ ein \emph{kleineres} Element von $B$. Das Loch liegt genau bei $\sqrt2\notin\Q$.
+
+\section*{2. Schranken, Supremum, Maximum}
+
+\textbf{Die Idee.} Eine obere Schranke ist eine Zahl, die über der ganzen Menge liegt. Davon gibt es viele (wenn es eine gibt). Das Supremum ist die \emph{beste}, also kleinste, obere Schranke. Liegt es sogar in der Menge, heißt es Maximum.
+
+\begin{definition}{2.16}{Schranken, Supremum, Maximum — wörtlich lernen}
+Sei $\K$ angeordnet, $A\subseteq\K$, $A\neq\emptyset$, $a\in\K$.
+\begin{enumerate}[label=(\arabic*)]
+\item $a$ heißt \textbf{obere Schranke} von $A$, falls $b\le a$ für alle $b\in A$.
+\item $A$ heißt \textbf{nach oben beschränkt}, falls es eine obere Schranke gibt.
+\item $a$ heißt \textbf{kleinste obere Schranke} oder \textbf{Supremum}, $a = \sup(A)$, wenn $a$ eine obere Schranke von $A$ ist und für jede andere obere Schranke $s$ gilt: $a\le s$.
+\item $a$ heißt \textbf{Maximum} von $A$, $a = \max(A)$, falls $a$ eine kleinste obere Schranke von $A$ ist und $a\in A$ gilt.
+\end{enumerate}
+Analog: untere Schranke, nach unten beschränkt, größte untere Schranke $=$ \textbf{Infimum} $\inf(A)$, \textbf{Minimum} $\min(A)$.
+\end{definition}
+
+\textbf{So kannst du dir das merken:} Das Supremum hat \textbf{zwei Teile}: (i) \emph{Es ist eine Schranke.} (ii) \emph{Es gibt keine bessere.} Jeder Supremumsbeweis besteht genau aus diesen zwei Teilen. Und: Ein Maximum ist immer das Supremum. Umgekehrt muss das Supremum nicht in der Menge liegen.
+
+\begin{beispiel}{}{Drei Grundbeispiele}
+\begin{itemize}
+\item $A = [0,1)$: obere Schranken sind alle $s\ge1$. $\sup A = 1$, aber $1\notin A$, also \emph{kein Maximum}. $\min A = \inf A = 0$.
+\item $A = \{\frac1n\mid n\in\N\} = \{1,\frac12,\frac13,\dots\}$: $\max A = 1$. $\inf A = 0$ (Begründung über Archimedes, siehe unten), kein Minimum, da $\frac1n>0$.
+\item $A = \N$: nicht nach oben beschränkt (Archimedes!), also kein Supremum in $\R$. $\min\N = 1$.
+\end{itemize}
+\end{beispiel}
+
+\section*{3. Die $\varepsilon$-Form des Supremums}
+
+\textbf{Die Idee.} Teil (ii) „es gibt keine bessere Schranke“ heißt: Jede Zahl unterhalb von $a$, und sei sie noch so knapp darunter, ist \emph{keine} Schranke mehr. Also liegt über $a-\varepsilon$ noch ein Element der Menge.
+
+\begin{bemerkung}{}{Arbeitsform des Supremums — damit rechnet man}
+Sei $A\neq\emptyset$. Dann gilt $a = \sup A$ genau dann, wenn
+\begin{itemize}
+\item[(i)] $x\le a$ für alle $x\in A$, \quad und
+\item[(ii')] zu jedem $\varepsilon>0$ gibt es ein $x\in A$ mit $x>a-\varepsilon$.
+\end{itemize}
+Analog: $a = \inf A\iff$ $x\ge a$ für alle $x\in A$ und zu jedem $\varepsilon>0$ gibt es $x\in A$ mit $x<a+\varepsilon$.
+\end{bemerkung}
+
+\begin{beweis}[Warum das dasselbe ist wie Def.~2.16]
+„$\Rightarrow$“: Sei $\varepsilon>0$. Da $a-\varepsilon<a$ und $a$ die \emph{kleinste} obere Schranke ist, ist $a-\varepsilon$ keine obere Schranke. Also gibt es $x\in A$ mit $x>a-\varepsilon$.\\
+„$\Leftarrow$“: Sei $s$ eine obere Schranke. Angenommen $s<a$. Setze $\varepsilon := a-s>0$. Nach (ii') gibt es $x\in A$ mit $x>a-\varepsilon = s$. Widerspruch, da $s$ obere Schranke ist. Also $a\le s$.
+\end{beweis}
+
+\textbf{In der Praxis} wählt man fast immer die $\varepsilon$-Form, weil man dann nur \emph{ein} passendes Element finden muss.
+
+\section*{4. Das Rezept: $\sup$ und $\inf$ einer konkreten Menge}
+
+\begin{bemerkung}{}{Wichtig für den Test: Supremum bestimmen und beweisen}
+\begin{enumerate}
+\item \textbf{Raten:} Die ersten Elemente ausrechnen ($n = 1,2,3,4$) und überlegen, wohin es für großes $n$ geht. Oft hilft Umformen, z.\,B.\ $\frac{n-1}{n+1} = 1-\frac2{n+1}$.
+\item \textbf{Schranke zeigen} (Teil (i)): $x\le a$ für \emph{alle} Elemente, allgemein gerechnet.
+\item \textbf{Optimalität zeigen:}
+\begin{itemize}
+\item Liegt $a$ in der Menge (ein konkretes $n$ angeben!), dann ist $a = \max$, und damit automatisch $a = \sup$. Fertig.
+\item Sonst Teil (ii'): „Sei $\varepsilon>0$.“ Mit Archimedes ein $n$ finden, für das das Element größer als $a-\varepsilon$ ist.
+\end{itemize}
+\item \textbf{Max/Min beantworten:} $\sup$ in der Menge? Dann Maximum. Sonst: „besitzt kein Maximum“ mit Begründung (alle Elemente sind \emph{echt} kleiner).
+\end{enumerate}
+\end{bemerkung}
+
+\begin{beispiel}{}{$M = \bigl\{\frac{n-1}{n+1}\bigm| n\in\N\bigr\}$}
+\textbf{Raten:} $n = 1,2,3,4$: $0,\frac13,\frac12,\frac35$. Umformen: $\frac{n-1}{n+1} = 1-\frac2{n+1}$. Die Elemente wachsen und kommen $1$ nahe.\\
+\textbf{Infimum:} Für alle $n$ ist $\frac2{n+1}\le1$, also $\frac{n-1}{n+1}\ge0$. Und $0$ wird für $n = 1$ angenommen. Also $\min M = \inf M = 0$.\\
+\textbf{Supremum, (i):} $\frac{n-1}{n+1} = 1-\frac2{n+1}<1$ für alle $n$, da $\frac2{n+1}>0$.\\
+\textbf{Supremum, (ii'):} Sei $\varepsilon>0$. Nach Archimedes gibt es $n\in\N$ mit $n>\frac2\varepsilon$. Dann ist $n+1>\frac2\varepsilon$, also $\frac2{n+1}<\varepsilon$ und
+\[ \tfrac{n-1}{n+1} = 1-\tfrac2{n+1}>1-\varepsilon. \]
+Also $\sup M = 1$. Da alle Elemente $<1$ sind, hat $M$ \textbf{kein Maximum}.
+\end{beispiel}
+
+\begin{beispiel}{}{$M = \bigl\{(-1)^n+\frac1n\bigm| n\in\N\bigr\}$: gerade und ungerade trennen}
+\textbf{Raten:} $n = 1,2,3,4,5$: $0,\ \frac32,\ -\frac23,\ \frac54,\ -\frac45$. Gerade $n$: $1+\frac1n$, fällt von $\frac32$ Richtung $1$. Ungerade $n$: $-1+\frac1n$, fällt von $0$ Richtung $-1$.\\
+\textbf{Supremum:} Für gerade $n\ge2$ ist $1+\frac1n\le1+\frac12 = \frac32$, für ungerade $n$ ist $-1+\frac1n\le0<\frac32$. Und $\frac32$ wird bei $n = 2$ angenommen. Also $\max M = \sup M = \frac32$.\\
+\textbf{Infimum, (i):} Für alle $n$ ist $(-1)^n\ge-1$ und $\frac1n>0$, also jedes Element $>-1$.\\
+\textbf{Infimum, (ii'):} Sei $\varepsilon>0$. Nach Archimedes gibt es $k\in\N$ mit $k>\frac1\varepsilon$. Nimm das \emph{ungerade} $n := 2k+1$. Dann ist $\frac1n<\frac1k<\varepsilon$, also $(-1)^n+\frac1n = -1+\frac1n<-1+\varepsilon$. Also $\inf M = -1$, \textbf{kein Minimum}.
+\end{beispiel}
+
+\begin{beweis}[Kurz-Check: Reicht „$\sup M = 1$, weil die Elemente gegen $1$ gehen“?]
+Nein. Grenzwerte sind kein Beweis für ein Supremum (und bei nicht-monotonen Mengen oft sogar falsch). Man muss (i) und (ii') hinschreiben.
+\end{beweis}
+
+\section*{5. Vollständigkeit: jede beschränkte Menge hat ein Supremum}
+
+\begin{satz}{2.17}{Existenz von Suprema}
+Sei $\K$ ein angeordneter Körper, in dem das \textbf{Axiom des Dedekindschen Schnitts} gilt (jeder Dedekindsche Schnitt hat eine Schnittzahl). Dann hat jede nichtleere, nach oben beschränkte Teilmenge von $\K$ ein eindeutiges Supremum, jede nichtleere, nach unten beschränkte ein eindeutiges Infimum.
+\end{satz}
+
+\textbf{Beweisidee:} $B := \{x\mid x>M\}$ (alle echten oberen Schranken), $A := \K\setminus B$. Das ist ein Schnitt, und seine Schnittzahl ist $\sup M$. Fürs Infimum: $\inf M = -\sup(-M)$ mit $-M = \{-x\mid x\in M\}$. Die Eindeutigkeit ist ein Zweizeiler: Sind $a,b$ Suprema, so ist $a\le b$ (denn $b$ ist Schranke, $a$ die kleinste) und genauso $b\le a$.
+
+\textbf{Was das für dich heißt:} In $\R$ gilt das Dedekind-Axiom. Also gibt es in $\R$ \emph{zu jeder nichtleeren beschränkten Menge} ein Supremum. In $\Q$ ist das falsch: $\{x\in\Q\mid x^2<2\}$ hat in $\Q$ kein Supremum. Die Umkehrung von Satz~2.17 gilt auch, „Supremumsaxiom“ und „Dedekind-Axiom“ sind gleichwertig.
+
+\begin{satz}{2.18}{Dedekind $\Rightarrow$ Archimedes}
+In einem angeordneten Körper mit Dedekind-Axiom gilt das Archimedische Axiom.
+\end{satz}
+\begin{beweis}[Beweis (ein schöner Testbeweis, weil er die $\varepsilon$-Form mit $\varepsilon = 1$ benutzt)]
+Angenommen, $\N$ wäre nach oben beschränkt. Nach Satz~2.17 existiert $s := \sup\N$. Dann ist $s-1$ keine obere Schranke, also gibt es $n\in\N$ mit $n>s-1$. Dann ist $n+1>s$ und $n+1\in\N$. Widerspruch dazu, dass $s$ obere Schranke von $\N$ ist.
+\end{beweis}
+
+\section*{6. Rechnen mit Suprema}
+
+Für $A,B\subseteq\R$ und $c\in\R$ setzt man $A+B := \{a+b\mid a\in A,\ b\in B\}$ und $cA := \{ca\mid a\in A\}$.
+
+\begin{beispiel}{}{$\sup(cA) = c\sup A$ für $c>0$ — vollständiger Beweis}
+Sei $A\neq\emptyset$ nach oben beschränkt, $s := \sup A$, $c>0$.\\
+\textbf{(i)} Jedes Element von $cA$ hat die Form $ca$ mit $a\in A$. Wegen $a\le s$ und $c>0$ ist $ca\le cs$ (Satz~2.5\,(4)). Also ist $cs$ obere Schranke von $cA$.\\
+\textbf{(ii')} Sei $\varepsilon>0$. Dann ist auch $\frac\varepsilon c>0$, und nach der $\varepsilon$-Form gibt es $a\in A$ mit $a>s-\frac\varepsilon c$. Multiplizieren mit $c>0$: $ca>cs-\varepsilon$, und $ca\in cA$.\\
+Also $\sup(cA) = cs$.\\
+\emph{Für $c<0$} dreht sich alles um: $\sup(cA) = c\inf A$. Beispiel $A = [0,1]$, $c = -2$: $cA = [-2,0]$, $\sup = 0 = -2\cdot0$.
+\end{beispiel}
+
+\textbf{Summe von Mengen.} Es gilt $\sup(A+B) = \sup A+\sup B$. Der Beweis geht genauso, nur mit dem \textbf{$\frac\varepsilon2$-Trick}: Zu $\varepsilon>0$ wählt man $a\in A$ mit $a>\sup A-\frac\varepsilon2$ und $b\in B$ mit $b>\sup B-\frac\varepsilon2$. Dann ist $a+b>\sup A+\sup B-\varepsilon$. Den vollständigen Beweis übst du in den Testaufgaben.
+
+\begin{bemerkung}{}{Wichtig für den Test: Supremumsbeweise für allgemeine Mengen}
+\begin{enumerate}
+\item Kandidaten hinschreiben: „Sei $s := \sup A$. Wir zeigen $\sup(\dots) = \dots$.“
+\item (i) Ein \emph{beliebiges} Element der neuen Menge hinschreiben (z.\,B.\ $a+b$) und mit $a\le\sup A$ usw.\ abschätzen.
+\item (ii') „Sei $\varepsilon>0$.“ Das $\varepsilon$ geschickt aufteilen ($\frac\varepsilon2$, $\frac\varepsilon c$), die $\varepsilon$-Form für die \emph{alten} Mengen benutzen und ein passendes Element der \emph{neuen} Menge bauen.
+\item Am Anfang klären: Die neue Menge ist nicht leer und nach oben beschränkt, also existiert ihr Supremum (Satz~2.17).
+\end{enumerate}
+\end{bemerkung}
+
+\begin{beweis}[Kurz-Check: Ist $\sup(A\cdot B) = \sup A\cdot\sup B$ immer richtig?]
+Nein. $A = B = \{-2,-1\}$: $\sup A\cdot\sup B = 1$, aber $A\cdot B = \{4,2,1\}$ hat Supremum $4$. Für Produkte braucht man positive Mengen.
+\end{beweis}
+
+\section*{7. Anwendung: $n$-te Wurzeln}
+
+\textbf{Die Idee.} Mit der Vollständigkeit kann man Zahlen \emph{herstellen}: $\sqrt[n]x$ ist das Supremum aller $z\ge0$ mit $z^n\le x$.
+
+\begin{satz}{2.20}{$n$-te Wurzel}
+Zu $x\in\R$, $x\ge0$ und $n\in\N$ gibt es genau ein $y\in\R$, $y\ge0$, mit $y^n = x$. Man schreibt $y = \sqrt[n]x$.
+\end{satz}
+
+\begin{lemma}{2.21}{Monotonie von Potenzen}
+Für $y,z\ge0$ und $n\in\N$ gilt $y>z\Rightarrow y^n>z^n$.
+\end{lemma}
+
+\textbf{Beweisaufbau von Satz 2.20} (in Worten genügt meist): \emph{Eindeutigkeit} aus Lemma~2.21: Zwei verschiedene Wurzeln hätten verschiedene $n$-te Potenzen. \emph{Existenz:} $A := \{z\ge0\mid z^n\le x\}$ ist nicht leer ($0\in A$) und durch $\max\{1,x\}$ beschränkt. Setze $y := \sup A$ (Satz~2.17) und zeige, dass $y^n>x$ und $y^n<x$ jeweils zu einem Widerspruch führen. Es ist dieselbe Strategie wie beim $\sqrt2$-Schnitt. In $\Q$ scheitert sie, in $\R$ klappt sie, weil das Supremum existiert.
+
+\section*{Typische Fehler}
+
+\begin{itemize}
+\item Supremum und Maximum verwechseln: „$\sup[0,1) = $ das größte Element“. Es gibt keins, das Supremum $1$ liegt nicht in der Menge.
+\item Nur Teil (i) zeigen („$1$ ist obere Schranke“) und Teil (ii) vergessen.
+\item In (ii') ein $\varepsilon$ mit einem festen Zahlenwert („$\varepsilon = 0{,}1$“) behandeln. Es muss für \emph{jedes} $\varepsilon>0$ gezeigt werden.
+\item Beim Teil (ii') nicht sagen, \emph{welches} Element man nimmt (konkretes $n$ mit Archimedes angeben).
+\item Die Voraussetzung „nicht leer und beschränkt“ nicht erwähnen, bevor man $\sup$ benutzt.
+\item $\sup(cA) = c\sup A$ auch für $c<0$ benutzen.
+\end{itemize}
+
+\begin{bemerkung}{}{Das Wichtigste auf einen Blick}
+$\sup A$ $=$ kleinste obere Schranke: (i) $x\le\sup A$ für alle $x\in A$, (ii') zu jedem $\varepsilon>0$ gibt es $x\in A$ mit $x>\sup A-\varepsilon$. $\max A$ $=$ Supremum, das in $A$ liegt. In $\R$ hat jede nichtleere beschränkte Menge ein Supremum (Satz~2.17), in $\Q$ nicht. $\inf M = -\sup(-M)$. Dedekind $\Rightarrow$ Archimedes (Satz~2.18). Rezept: raten, Schranke zeigen, Optimalität mit Archimedes oder angenommenem Element. $\sup(A+B) = \sup A+\sup B$ mit $\frac\varepsilon2$, $\sup(cA) = c\sup A$ für $c>0$. Wurzeln existieren als Supremum (Satz~2.20).
+\end{bemerkung}

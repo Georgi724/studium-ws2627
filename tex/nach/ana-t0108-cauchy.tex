@@ -1,0 +1,183 @@
+\section*{Worum es in dieser Lektion geht}
+
+Bisher konntest du Konvergenz nur zeigen, wenn du den Grenzwert $a$ schon kanntest: Man rechnet $|a_n-a|<\varepsilon$ nach. Was macht man, wenn man $a$ nicht kennt? Genau dafür gibt es zwei Werkzeuge, um die es heute geht. \textbf{Bolzano-Weierstraß} sagt: Aus jeder beschränkten Folge kann man eine konvergente Teilfolge herausziehen. \textbf{Cauchyfolgen} sind Folgen, deren Glieder sich untereinander immer näher kommen. In $\R$ ist das dasselbe wie Konvergenz (Satz~3.25), und dafür muss man den Grenzwert nicht kennen. Abschnitte 3.2 und 3.3 im Skript. Beides brauchst du später ständig für Reihen (Cauchykriterium, Satz~5.3).
+
+\begin{bemerkung}{}{Dein Ziel nach dieser Lektion}
+\begin{itemize}
+\item Die Definition der Cauchyfolge (Def.~3.22) und der Vollständigkeit (Def.~3.24) wörtlich aufschreiben und verneinen können.
+\item Bolzano-Weierstraß (Satz~3.21) korrekt anwenden: Beschränktheit zeigen, Satz zitieren, nicht mehr behaupten als er hergibt.
+\item Die Beweise „konvergent $\Rightarrow$ Cauchy“ (Satz~3.23) und „Cauchy $\Rightarrow$ beschränkt“ selbst aufschreiben.
+\item Bei einer konkreten Folge zeigen, dass sie (keine) Cauchyfolge ist.
+\item Erklären, warum $\Q$ nicht vollständig ist und wie Supremum, Monotonie, Bolzano-Weierstraß und Vollständigkeit zusammenhängen.
+\end{itemize}
+\end{bemerkung}
+
+\section*{1. Der Satz von Bolzano-Weierstraß}
+
+\textbf{Die Idee.} Stell dir eine beschränkte Folge vor: Alle Glieder liegen in einem Intervall $[-M,M]$. Es sind unendlich viele Glieder in einem endlich langen Intervall. Dann müssen sie sich irgendwo „stapeln“. Diese Stelle ist ein Häufungswert (Def.~3.16: in jeder $\varepsilon$-Umgebung liegen unendlich viele Glieder), und nach Satz~3.17 gibt es eine Teilfolge, die genau dorthin konvergiert.
+
+\begin{satz}{3.21}{Bolzano-Weierstraß — wörtlich lernen}
+Jede beschränkte Folge $(a_n)$, $a_n\in\R$, besitzt einen Häufungswert und daher eine in $\R$ konvergente Teilfolge.
+\end{satz}
+
+\textbf{Warum gilt das?} Im Skript folgt es direkt aus Satz~3.19\,(4): Bei einer beschränkten Folge ist $\limsup a_n$ eine reelle Zahl und ein Häufungswert. Satz~3.17 liefert dann die Teilfolge. Der $\limsup$ existiert nur, weil in $\R$ jede beschränkte Menge ein Supremum hat (Satz~2.17). Hier steckt also das Supremumsaxiom drin.
+
+\begin{beispiel}{}{Bolzano-Weierstraß anwenden}
+$a_n = (-1)^n\dfrac{n}{n+1}$. \emph{Beschränkt:} $|a_n| = \frac n{n+1}\le1$ für alle $n$. Nach Satz~3.21 gibt es eine konvergente Teilfolge.\\
+Hier kann man sie sogar angeben: $a_{2k} = \frac{2k}{2k+1}\to1$ und $a_{2k+1} = -\frac{2k+1}{2k+2}\to-1$. Die ganze Folge konvergiert nicht, weil sie zwei verschiedene Häufungswerte hat.
+\end{beispiel}
+
+\begin{bemerkung}{}{Wichtig für den Test: Bolzano-Weierstraß richtig benutzen}
+\begin{enumerate}
+\item \textbf{Beschränktheit zeigen:} Gib ein konkretes $M$ an mit $|a_n|\le M$ für \emph{alle} $n$ (meist mit der Dreiecksungleichung, z.\,B.\ $|\sin n|\le1$, $|(-1)^n|=1$, $\frac1n\le1$).
+\item \textbf{Satz zitieren:} „Nach Bolzano-Weierstraß (Satz~3.21) besitzt $(a_n)$ eine konvergente Teilfolge.“
+\item \textbf{Nicht mehr behaupten:} Der Satz sagt nicht, \emph{welche} Teilfolge konvergiert und \emph{wogegen}. Und er sagt nicht, dass die ganze Folge konvergiert.
+\end{enumerate}
+\end{bemerkung}
+
+\begin{beweis}[Kurz-Check: $a_n = n$ für gerade $n$, $a_n = 0$ für ungerade $n$. Widerspricht das Bolzano-Weierstraß?]
+Nein. Die Folge ist unbeschränkt, also macht Satz~3.21 gar keine Aussage. Trotzdem hat sie eine konvergente Teilfolge ($a_{2k+1} = 0$). Der Satz ist eine „Wenn-dann“-Aussage: Beschränkt ist \emph{hinreichend}, nicht notwendig. Die Folge $a_n = n$ dagegen hat gar keine konvergente Teilfolge, denn jede Teilfolge ist unbeschränkt (Satz~3.5).
+\end{beweis}
+
+\section*{2. Cauchyfolgen}
+
+\textbf{Die Idee.} Bei Konvergenz vergleicht man jedes Glied mit dem Grenzwert. Bei einer Cauchyfolge vergleicht man die Glieder \emph{untereinander}: Ab einem Index $N$ liegen \emph{alle} späteren Glieder weniger als $\varepsilon$ auseinander. Man braucht dafür keinen Kandidaten für den Grenzwert.
+
+\begin{definition}{3.22}{Cauchyfolge — wörtlich lernen}
+Es sei $(K,+,\cdot,\le)$ ein angeordneter Körper. Eine Folge in $K$ heißt \textbf{Cauchyfolge}, falls zu jedem $\varepsilon>0$, $\varepsilon\in K$, ein $N\in\N$ existiert mit
+\[ |a_n-a_m|<\varepsilon\qquad\forall m,n\ge N . \]
+\end{definition}
+
+\textbf{So kannst du dir das merken:} Leg die beiden Definitionen nebeneinander.
+\[ \text{Konvergenz: }\ \forall\varepsilon>0\ \exists n_0\ \forall n\ge n_0:\ |a_n-a|<\varepsilon \]
+\[ \text{Cauchy: }\ \forall\varepsilon>0\ \exists N\ \forall m,n\ge N:\ |a_n-a_m|<\varepsilon \]
+Der Unterschied: Statt des festen $a$ steht ein zweites, \emph{beliebiges} Glied $a_m$. Deshalb gibt es zwei Laufindizes $m$ und $n$, und \emph{beide} müssen nur $\ge N$ sein. Insbesondere darf $m$ viel größer als $n$ sein.
+
+\textbf{Die Verneinung} (brauchst du für „keine Cauchyfolge“): Quantoren umdrehen, letzte Ungleichung umkehren.
+\[ \exists\,\varepsilon>0\ \ \forall N\in\N\ \ \exists\,m,n\ge N:\quad |a_n-a_m|\ge\varepsilon . \]
+In Worten: Es gibt einen festen Abstand $\varepsilon$, der beliebig weit hinten immer wieder überschritten wird.
+
+\begin{beispiel}{}{Eine Cauchyfolge direkt nachweisen: $a_n = 1+\frac1n$}
+\emph{Schmierzettel:} Für $m,n\ge N$ ist $|a_n-a_m| = \bigl|\frac1n-\frac1m\bigr|$. Beide Brüche liegen in $(0,\frac1N]$, also ist ihr Abstand kleiner als $\frac1N$. Ich brauche also $\frac1N\le\varepsilon$, d.\,h.\ $N\ge\frac1\varepsilon$.\\
+\emph{Reinschrift:} Sei $\varepsilon>0$. Nach dem Archimedischen Axiom gibt es $N\in\N$ mit $N>\frac1\varepsilon$. Für alle $m,n\ge N$ gilt $0<\frac1n,\frac1m\le\frac1N$, also
+\[ |a_n-a_m| = \Bigl|\frac1n-\frac1m\Bigr|<\frac1N<\varepsilon . \]
+Also ist $(a_n)$ eine Cauchyfolge.
+\end{beispiel}
+
+\begin{beispiel}{}{Cauchy, ohne den Grenzwert zu kennen: $s_n = \sum_{k=0}^n\frac1{k!}$}
+Für $k\ge1$ ist $k! = 1\cdot2\cdots k\ge2^{k-1}$, also $\frac1{k!}\le\frac1{2^{k-1}}$. Für $m>n\ge N$:
+\[ |s_m-s_n| = \sum_{k=n+1}^m\frac1{k!}\le\sum_{k=n+1}^m\frac1{2^{k-1}} = \frac1{2^n}\sum_{j=0}^{m-n-1}\frac1{2^j}<\frac1{2^n}\cdot2 = \frac1{2^{n-1}}\le\frac1{2^{N-1}} . \]
+Zu $\varepsilon>0$ wähle $N$ mit $\frac1{2^{N-1}}<\varepsilon$ (das geht, weil $(\frac12)^n$ eine Nullfolge ist). Für $m = n$ ist der Abstand $0$, und für $m<n$ tauscht man die Rollen. Also ist $(s_n)$ Cauchy und konvergiert nach Satz~3.25 in $\R$. Der Grenzwert ist übrigens die Eulersche Zahl $e$, aber das musste man nicht wissen.
+\end{beispiel}
+
+\begin{bemerkung}{}{Wichtig für den Test: Schema „ist eine Cauchyfolge“}
+\begin{enumerate}
+\item \textbf{Schmierzettel:} $|a_n-a_m|$ für $m>n$ (oder $m,n\ge N$) ausrechnen und nach oben durch etwas abschätzen, das nur von $N$ abhängt, z.\,B.\ $\frac1N$ oder $\frac1{2^N}$.
+\item \textbf{Reinschrift:} „Sei $\varepsilon>0$. Wähle $N\in\N$ mit \dots{} Für alle $m,n\ge N$ gilt $|a_n-a_m|\le\dots<\varepsilon$.“
+\item Kennst du den Grenzwert, ist es meist einfacher, Konvergenz zu zeigen und dann Satz~3.23 zu zitieren.
+\end{enumerate}
+\end{bemerkung}
+
+\section*{3. Konvergent $\Rightarrow$ Cauchy $\Rightarrow$ beschränkt}
+
+\begin{satz}{3.23}{Konvergente Folgen sind Cauchyfolgen}
+Es sei $(a_n)$ eine konvergente Folge mit Grenzwert $a\in K$. Dann ist $(a_n)$ eine Cauchyfolge.
+\end{satz}
+
+\textbf{Die Idee.} Wenn alle späten Glieder nah bei $a$ sind, dann sind sie auch nah beieinander: Man geht von $a_n$ zu $a$ und von $a$ zu $a_m$. Jeder Weg ist kürzer als $\frac\varepsilon2$.
+
+\begin{beweis}[Beweis zum Auswendiglernen (Satz~3.23)]
+Sei $\varepsilon>0$. Da $a_n\to a$, gibt es ein $N\in\N$ mit $|a_n-a|<\frac\varepsilon2$ für alle $n\ge N$. Für alle $m,n\ge N$ folgt mit der Dreiecksungleichung
+\[ |a_n-a_m| = |(a_n-a)+(a-a_m)|\le|a_n-a|+|a_m-a|<\frac\varepsilon2+\frac\varepsilon2 = \varepsilon . \]
+\end{beweis}
+
+\textbf{Der Trick heißt „Null addieren“:} $a_n-a_m = (a_n-a)+(a-a_m)$. Danach Dreiecksungleichung (Satz~2.10) und $\frac\varepsilon2$-Trick. Diese drei Zeilen solltest du im Schlaf hinschreiben können.
+
+\begin{beweis}[Beweis: Jede Cauchyfolge ist beschränkt (Schritt 1 im Beweis von Satz~3.25)]
+Wähle $\varepsilon = 1$. Dann gibt es $n_0\in\N$ mit $|a_n-a_{n_0}|<1$ für alle $n\ge n_0$. Für diese $n$ gilt
+\[ |a_n| = |(a_n-a_{n_0})+a_{n_0}|\le|a_n-a_{n_0}|+|a_{n_0}|<1+|a_{n_0}| . \]
+Für die endlich vielen Glieder davor nimmt man das Maximum. Also gilt für alle $n\in\N$
+\[ |a_n|\le S := \max\{|a_1|,\dots,|a_{n_0-1}|,\ |a_{n_0}|+1\} . \]
+\end{beweis}
+
+\textbf{So kannst du dir das merken:} Das ist genau der Beweis von Satz~3.5 (konvergent $\Rightarrow$ beschränkt), nur dass das Glied $a_{n_0}$ die Rolle des Grenzwerts $a$ übernimmt. Wichtig ist das „$\max$ über die endlich vielen ersten Glieder“: Ab $n_0$ weiß man etwas, davor nicht.
+
+\section*{4. Keine Cauchyfolge zeigen}
+
+\begin{bemerkung}{}{Wichtig für den Test: Schema „keine Cauchyfolge“}
+\begin{enumerate}
+\item Verneinung hinschreiben: $\exists\varepsilon>0\ \forall N\ \exists m,n\ge N: |a_n-a_m|\ge\varepsilon$.
+\item Ein \emph{festes} $\varepsilon$ angeben (z.\,B.\ $\frac12$ oder $1$).
+\item Zu \emph{beliebigem} $N$ zwei konkrete Indizes $m,n\ge N$ nennen (oft $n = N$ und $m = 2N$) und $|a_m-a_n|\ge\varepsilon$ nachrechnen.
+\end{enumerate}
+Alternative: Eine unbeschränkte Folge ist nach Abschnitt~3 nie Cauchy.
+\end{bemerkung}
+
+\begin{beispiel}{}{Die Partialsummen der harmonischen Reihe}
+$H_n = 1+\frac12+\dots+\frac1n$. Für jedes $n\in\N$ gilt
+\[ H_{2n}-H_n = \underbrace{\frac1{n+1}+\frac1{n+2}+\dots+\frac1{2n}}_{n\text{ Summanden, jeder }\ge\frac1{2n}}\ \ge\ n\cdot\frac1{2n} = \frac12 . \]
+Wähle $\varepsilon = \frac12$. Zu beliebigem $N$ nimm $n = N$ und $m = 2N$. Dann ist $|H_m-H_n|\ge\frac12$. Also ist $(H_n)$ \emph{keine} Cauchyfolge und damit (Satz~3.23) nicht konvergent. Das ist ein zweiter Beweis dafür, dass die harmonische Reihe divergiert.
+\end{beispiel}
+
+\textbf{Achtung:} Hier gilt $H_{n+1}-H_n = \frac1{n+1}\to0$. Aufeinanderfolgende Glieder kommen sich also beliebig nahe, und trotzdem ist es keine Cauchyfolge. In Def.~3.22 dürfen $m$ und $n$ beliebig weit auseinanderliegen. Genau das macht den Unterschied.
+
+\begin{beweis}[Kurz-Check: Ist $a_n = (-1)^n$ eine Cauchyfolge?]
+Nein. Mit $\varepsilon = 1$: Zu jedem $N$ ist $|a_{N+1}-a_N| = 2\ge1$. Beachte: Die Folge ist beschränkt. „Beschränkt“ reicht also nicht für Cauchy. Es gilt nur die Richtung Cauchy $\Rightarrow$ beschränkt.
+\end{beweis}
+
+\section*{5. Vollständigkeit: Warum $\R$ besser ist als $\Q$}
+
+\textbf{Die Idee.} Eine Cauchyfolge „will“ konvergieren: Ihre Glieder drängen sich immer enger zusammen. Die Frage ist nur, ob an der Stelle, wo sie hinwollen, auch wirklich eine Zahl \emph{existiert}. Ein Körper, in dem das immer so ist, heißt vollständig.
+
+\begin{definition}{3.24}{Vollständigkeit — wörtlich lernen}
+Es sei $(K,+,\cdot,\le)$ ein angeordneter Körper. Der Körper $K$ heißt \textbf{vollständig}, wenn jede Cauchyfolge in $K$ konvergent ist.
+\end{definition}
+
+\begin{satz}{3.25}{$\R$ ist vollständig}
+Jede Cauchyfolge in $\R$ ist konvergent, d.\,h.\ $\R$ ist vollständig.
+\end{satz}
+
+\textbf{Der Beweis in drei Schritten} (Beweisidee kann im Test gefragt werden):
+\begin{enumerate}[label=(\arabic*)]
+\item Die Cauchyfolge $(a_n)$ ist beschränkt (Abschnitt~3).
+\item Nach Bolzano-Weierstraß hat sie einen Häufungswert $a\in\R$.
+\item Sie konvergiert gegen $a$: Sei $\varepsilon>0$. Wähle $N$ mit $|a_n-a_m|<\frac\varepsilon2$ für $m,n\ge N$. Weil $a$ Häufungswert ist, gibt es ein $m\ge N$ mit $|a_m-a|<\frac\varepsilon2$. Dann gilt für alle $n\ge N$: $|a_n-a|\le|a_n-a_m|+|a_m-a|<\varepsilon$.
+\end{enumerate}
+
+\textbf{Zusammen mit Satz~3.23:} In $\R$ gilt \textbf{konvergent $\iff$ Cauchy}. Das ist das wichtigste Ergebnis dieser Lektion.
+
+\begin{beispiel}{}{$\Q$ ist nicht vollständig (Skript)}
+Das Heron-Verfahren $x_1 = 1$, $x_{n+1} = \frac12\bigl(x_n+\frac2{x_n}\bigr)$ liefert nur rationale Zahlen. In $\R$ konvergiert die Folge gegen $\sqrt2$, nach Satz~3.23 ist sie also eine Cauchyfolge, auch als Folge in $\Q$ (die Abstände $|x_n-x_m|$ sind dieselben). Konvergierte sie in $\Q$ gegen ein $q$, dann auch in $\R$, und wegen der Eindeutigkeit des Grenzwerts (Satz~3.4) wäre $q = \sqrt2$. Aber $\sqrt2\notin\Q$. Also ist $(x_n)$ eine Cauchyfolge in $\Q$ ohne Grenzwert in $\Q$.
+\end{beispiel}
+
+\begin{bemerkung}{}{Wichtig für den Test: „Warum ist $\Q$ nicht vollständig?“ in drei Sätzen}
+Man nimmt eine Folge rationaler Zahlen, die in $\R$ gegen eine irrationale Zahl konvergiert (Heron-Folge für $\sqrt2$, oder die abgeschnittenen Dezimalentwicklungen $1;\ 1{,}4;\ 1{,}41;\ 1{,}414;\ \dots$). Sie ist konvergent in $\R$, also Cauchy (Satz~3.23). Ihr einziger möglicher Grenzwert $\sqrt2$ liegt nicht in $\Q$, also konvergiert sie in $\Q$ nicht.
+\end{bemerkung}
+
+\textbf{Wie hängt alles zusammen?} Im Skript ist der Weg so:
+\begin{enumerate}[label=(\arabic*)]
+\item Dedekind-Axiom $\overset{\text{Satz 2.17}}{\Longrightarrow}$ Supremumsaxiom: Jede nichtleere, nach oben beschränkte Menge hat ein Supremum.
+\item Supremumsaxiom $\Longrightarrow$ beschränkte monotone Folgen konvergieren (Satz~3.13, Kor.~3.14; der Grenzwert ist das Supremum).
+\item Supremumsaxiom $\Longrightarrow$ $\limsup$ existiert für beschränkte Folgen $\overset{\text{3.19, 3.17}}{\Longrightarrow}$ Bolzano-Weierstraß (Satz~3.21).
+\item Bolzano-Weierstraß $\overset{\text{Satz 3.25}}{\Longrightarrow}$ $\R$ ist vollständig.
+\end{enumerate}
+Die Bemerkung nach Def.~3.24 sagt: Vollständigkeit ist (in archimedischen angeordneten Körpern) gleichwertig zum Dedekindschen Axiom. Alle diese Aussagen beschreiben also dieselbe Eigenschaft von $\R$: \emph{Es gibt keine Lücken.} In $\Q$ sind sie alle falsch. Beispiel: $\{q\in\Q\mid q^2<2\}$ hat in $\Q$ kein Supremum.
+
+\begin{beweis}[Kurz-Check: Wann nehme ich welches Werkzeug, um Konvergenz zu zeigen?]
+Grenzwert bekannt: direkt mit $\varepsilon$ (Def.~3.3) oder Grenzwertsätze. Folge monoton und beschränkt: Kor.~3.14. Grenzwert unbekannt, nicht monoton: Cauchy-Bedingung zeigen und Satz~3.25 zitieren. Nur eine konvergente \emph{Teilfolge} gesucht: Bolzano-Weierstraß.
+\end{beweis}
+
+\section*{Typische Fehler}
+
+\begin{itemize}
+\item In Def.~3.22 nur $|a_{n+1}-a_n|<\varepsilon$ prüfen. Es müssen \emph{alle} Paare $m,n\ge N$ nah beieinander sein (Gegenbeispiel: $H_n$).
+\item „Beschränkt $\Rightarrow$ Cauchy“ oder „beschränkt $\Rightarrow$ konvergent“ behaupten. Gegenbeispiel $(-1)^n$. Beschränkt liefert nur eine konvergente \emph{Teilfolge}.
+\item Bei Bolzano-Weierstraß einen Grenzwert der Teilfolge „ablesen“, den der Satz gar nicht liefert.
+\item Bei der Verneinung das $\varepsilon$ von $N$ abhängen lassen. Das $\varepsilon$ wird \emph{zuerst} und fest gewählt.
+\item Vergessen, dass Vollständigkeit vom Körper abhängt: Eine Cauchyfolge in $\Q$ muss in $\Q$ nicht konvergieren.
+\item Im Beweis „Cauchy $\Rightarrow$ beschränkt“ die ersten endlich vielen Glieder vergessen.
+\end{itemize}
+
+\begin{bemerkung}{}{Das Wichtigste auf einen Blick}
+\textbf{Bolzano-Weierstraß:} beschränkt $\Rightarrow$ konvergente Teilfolge. \textbf{Cauchy:} $\forall\varepsilon\,\exists N\,\forall m,n\ge N: |a_n-a_m|<\varepsilon$. \textbf{Immer:} konvergent $\Rightarrow$ Cauchy $\Rightarrow$ beschränkt. \textbf{In $\R$ (Satz~3.25):} Cauchy $\Rightarrow$ konvergent, also konvergent $\iff$ Cauchy. \textbf{$\Q$} ist nicht vollständig (Heron-Folge für $\sqrt2$). Vollständigkeit, Supremumsaxiom und Dedekind-Axiom sind verschiedene Formulierungen von „keine Lücken“.
+\end{bemerkung}

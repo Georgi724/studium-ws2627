@@ -1,0 +1,160 @@
+\section*{Worum es in dieser Lektion geht}
+
+In der letzten Lektion musstest du den Grenzwert immer schon kennen, um Konvergenz zu beweisen. Diese Lektion gibt dir zwei Werkzeuge für die Fälle, in denen das nicht geht:
+\begin{itemize}
+\item \textbf{Monotone, beschränkte Folgen konvergieren immer} (Kor.~3.14). Damit zeigt man vor allem bei \emph{rekursiven} Folgen Konvergenz, ohne den Grenzwert zu kennen. Den Grenzwert holt man sich danach aus einer Gleichung.
+\item \textbf{Teilfolgen, Häufungswerte, $\limsup$ und $\liminf$} beschreiben Folgen, die gar nicht konvergieren, etwa weil sie zwischen zwei Werten hin- und herspringen.
+\end{itemize}
+Das ist der Rest von Abschnitt~3.1 und Abschnitt~3.2 des Skripts (Def.~3.12 bis Kor.~3.20, dazu Bolzano-Weierstraß).
+
+\begin{bemerkung}{}{Dein Ziel nach dieser Lektion}
+\begin{itemize}
+\item Monotonie (Def.~3.12), Teilfolge (Def.~3.15), Häufungswert (Def.~3.16), $\limsup/\liminf$ (Def.~3.18) wörtlich aufschreiben können.
+\item Eine rekursive Folge in fünf Schritten behandeln: wohldefiniert, beschränkt, monoton (je per Induktion), Kor.~3.14, Fixpunktgleichung.
+\item Häufungswerte, $\limsup$ und $\liminf$ konkreter Folgen bestimmen und begründen, dass es \emph{keine weiteren} gibt.
+\item Divergenz mit zwei Teilfolgen zeigen.
+\end{itemize}
+\end{bemerkung}
+
+\section*{1. Monotone Folgen}
+
+\textbf{Die Idee.} Eine monotone Folge läuft nur in eine Richtung. Steigt sie und kann nicht über eine Decke hinaus, dann \emph{muss} sie sich irgendwo unter der Decke ansammeln. Dieser Ort ist das Supremum der Folgenglieder.
+
+\begin{definition}{3.12}{Monotonie — wörtlich lernen}
+Eine Folge $(x_n)$ heißt \textbf{monoton wachsend} (bzw.\ \textbf{streng monoton wachsend}, \textbf{monoton fallend}, \textbf{streng monoton fallend}), falls für alle $n\in\N$ gilt: $x_n\le x_{n+1}$ (bzw.\ $x_n<x_{n+1}$, $x_n\ge x_{n+1}$, $x_n>x_{n+1}$). Sie heißt \textbf{monoton}, wenn sie monoton wachsend oder monoton fallend ist.
+\end{definition}
+
+\textbf{So zeigt man Monotonie:} Entweder die Differenz $x_{n+1}-x_n$ ausrechnen und ihr Vorzeichen bestimmen, oder (bei positiven Gliedern) den Quotienten $\frac{x_{n+1}}{x_n}$ mit $1$ vergleichen. Beispiel: $x_n = \frac n{n+1}$, dann $x_{n+1}-x_n = \frac{n+1}{n+2}-\frac n{n+1} = \frac{(n+1)^2-n(n+2)}{(n+1)(n+2)} = \frac1{(n+1)(n+2)}>0$, also streng monoton wachsend.
+
+\begin{satz}{3.13}{Monotone Folgen konvergieren in $\overline\R$}
+Jede monotone Folge konvergiert eigentlich oder uneigentlich in $\overline\R$.
+\end{satz}
+\begin{korollar}{3.14}{Monoton und beschränkt — das Werkzeug}
+Jede beschränkte monotone Folge konvergiert in $\R$.
+\end{korollar}
+
+\textbf{Warum?} (Beweis von Satz~3.13, Fall wachsend und beschränkt) Sei $a = \sup\{a_n\}$ und $\varepsilon>0$. Dann ist $a-\varepsilon$ keine obere Schranke, es gibt also ein $a_n>a-\varepsilon$. Wegen der Monotonie gilt für alle $m\ge n$: $a-\varepsilon<a_n\le a_m\le a$. Das ist genau Def.~3.3.
+
+\textbf{So kannst du dir das merken:} Wachsend braucht eine Schranke \emph{nach oben}, fallend eine \emph{nach unten}. Die jeweils andere Schranke hat man geschenkt (das erste Glied).
+
+\section*{2. Rekursive Folgen: das Fünf-Schritte-Schema}
+
+Bei $a_{n+1} = f(a_n)$ kennt man keine Formel für $a_n$. Hier ist Kor.~3.14 \emph{das} Mittel der Wahl. Das Vorbild im Skript ist das Heron-Verfahren (Beispiel nach Kor.~3.14).
+
+\begin{bemerkung}{}{Wichtig für den Test: rekursive Folgen}
+\begin{enumerate}
+\item \textbf{Vermutung} (Schmierzettel): ein paar Glieder ausrechnen und die Fixpunktgleichung $a = f(a)$ lösen. So weißt du, gegen welchen Wert es geht und welche Schranke du zeigen willst.
+\item \textbf{Beschränktheit per Induktion}, z.\,B.\ $0<a_n<2$ für alle $n$.
+\item \textbf{Monotonie per Induktion} oder direkt über $a_{n+1}-a_n$, oft mit Hilfe von Schritt~2.
+\item \textbf{Kor.~3.14:} $(a_n)$ konvergiert, sei $a := \lim a_n$.
+\item \textbf{Grenzwert:} Auch $a_{n+1}\to a$ (verschobene Folge). In $a_{n+1} = f(a_n)$ mit den Sätzen~3.6/3.7 zum Grenzwert übergehen, $a = f(a)$ lösen. Die \emph{falsche} Lösung mit Kor.~3.9 ausschließen (aus $a_n\ge1$ folgt $a\ge1$).
+\end{enumerate}
+\end{bemerkung}
+
+\begin{beispiel}{}{$a_1 = 1$, $a_{n+1} = \sqrt{2+a_n}$}
+\textbf{Vermutung.} $a_2 = \sqrt3\approx1{,}73$, $a_3\approx1{,}93$. Fixpunkt: $a = \sqrt{2+a}\Rightarrow a^2 = a+2\Rightarrow a\in\{2,-1\}$. Vermutung: wachsend gegen $2$.
+
+\textbf{Beschränkt: $1\le a_n<2$ für alle $n$.} IA: $a_1 = 1$. IS: Gilt $1\le a_n<2$, so ist $3\le2+a_n<4$, also $1<\sqrt3\le a_{n+1}<\sqrt4 = 2$ (Wurzel ist monoton, Lemma~2.21).
+
+\textbf{Monoton wachsend.} Da $a_n>0$ und $a_{n+1}>0$: $a_{n+1}>a_n\iff a_{n+1}^2>a_n^2\iff2+a_n-a_n^2>0\iff(2-a_n)(1+a_n)>0$. Das stimmt, weil $a_n<2$ und $a_n\ge1$.
+
+\textbf{Konvergenz.} Nach Kor.~3.14 existiert $a = \lim a_n$, und nach Kor.~3.9 ist $1\le a\le2$.
+
+\textbf{Grenzwert.} Aus $a_{n+1}^2 = 2+a_n$ folgt mit Satz~3.6/3.7: $a^2 = 2+a$, also $a = 2$ oder $a = -1$. Wegen $a\ge1$ ist $a = 2$.
+\end{beispiel}
+
+\begin{beweis}[Kurz-Check: Warum quadriert man im letzten Schritt, statt direkt $a = \sqrt{2+a}$ zu schreiben?]
+Für $\lim\sqrt{2+a_n} = \sqrt{2+a}$ braucht man, dass die Wurzel mit Grenzwerten verträglich ist. Das ist richtig (Blatt~6, H6), aber Quadrieren kommt mit Satz~3.7 allein aus und ist sicherer.
+\end{beweis}
+
+\section*{3. Teilfolgen}
+
+\textbf{Die Idee.} Eine Teilfolge entsteht, wenn man aus der Folge unendlich viele Glieder auswählt, \emph{in der ursprünglichen Reihenfolge}, etwa nur die mit geradem Index.
+
+\begin{definition}{3.15}{Teilfolge — wörtlich lernen}
+Sei $(a_n)$ eine Folge und $(n_k)_{k\in\N}$ eine \textbf{streng monoton wachsende} Folge natürlicher Zahlen. Dann heißt $(a_{n_k})_k$ eine \textbf{Teilfolge} von $(a_n)$.
+\end{definition}
+
+Typisch: $n_k = 2k$ (gerade Glieder), $n_k = 2k-1$ (ungerade), $n_k = k^2$. Wegen der strengen Monotonie gilt $n_k\ge k$ (Induktion). Daraus folgt sofort:
+
+\textbf{Jede Teilfolge einer konvergenten Folge konvergiert gegen denselben Grenzwert.} Denn ist $|a_n-a|<\varepsilon$ für $n\ge n_0$, dann auch $|a_{n_k}-a|<\varepsilon$ für $k\ge n_0$, weil $n_k\ge k\ge n_0$.
+
+\begin{bemerkung}{}{Wichtig für den Test: Divergenz mit zwei Teilfolgen}
+Findest du zwei Teilfolgen mit \emph{verschiedenen} Grenzwerten, ist die Folge divergent. Beispiel: $a_n = (-1)^n\frac n{n+2}$. Es ist $a_{2k} = \frac{2k}{2k+2}\to1$ und $a_{2k-1} = -\frac{2k-1}{2k+1}\to-1$. Wäre $(a_n)$ konvergent, müssten beide Grenzwerte gleich sein. Also divergent.\\
+\textbf{Achtung:} Konvergieren die geraden und die ungeraden Glieder gegen \emph{denselben} Wert, dann konvergiert die Folge. Bei anderen Zerlegungen muss man aufpassen, dass sie alle Indizes abdecken.
+\end{bemerkung}
+
+\section*{4. Häufungswerte}
+
+\textbf{Die Idee.} Beim Grenzwert sammeln sich \emph{fast alle} Glieder (alle ab $n_0$) in jeder Umgebung. Beim Häufungswert reicht es, dass \emph{unendlich viele} Glieder in jeder Umgebung liegen. Die Folge darf zwischendurch immer wieder weglaufen.
+
+\begin{definition}{3.16}{Häufungswert — wörtlich lernen}
+$a\in\R$ heißt \textbf{Häufungswert} von $(a_n)$, wenn es zu jedem $\varepsilon>0$ und jedem $n\in\N$ ein $m\in\N$, $m>n$, gibt mit $a_m\in U_\varepsilon(a)$.
+\end{definition}
+
+\begin{satz}{3.17}{Häufungswerte und Teilfolgen}
+$a$ ist genau dann Häufungswert von $(a_n)$, wenn es eine Teilfolge $(a_{n_k})$ mit $\lim\limits_{k\to\infty}a_{n_k} = a$ gibt.
+\end{satz}
+
+Im Test benutzt man fast immer Satz~3.17 statt Def.~3.16: \textbf{Häufungswerte sind genau die Grenzwerte von Teilfolgen.} Eine konvergente Folge hat genau einen Häufungswert, ihren Grenzwert.
+
+\begin{bemerkung}{}{Wichtig für den Test: Häufungswerte bestimmen}
+\begin{enumerate}
+\item Indizes in \textbf{endlich viele Klassen} zerlegen, die zusammen alle $n$ abdecken (gerade/ungerade, oder $n$ modulo $3$, $4$, \dots).
+\item Auf jeder Klasse den Grenzwert der Teilfolge ausrechnen. Diese Grenzwerte sind Häufungswerte (Satz~3.17).
+\item \textbf{Keine weiteren:} Ist $a'$ ein Häufungswert, so gibt es eine Teilfolge $\to a'$. Unendlich viele ihrer Indizes liegen in \emph{einer} Klasse. Diese Glieder bilden eine Teilfolge der Klassen-Teilfolge, konvergieren also gegen deren Grenzwert. Wegen der Eindeutigkeit (Satz~3.4) ist $a'$ einer der Werte aus Schritt~2.
+\end{enumerate}
+\end{bemerkung}
+
+\begin{beispiel}{}{Zwei Häufungswerte, keiner wird angenommen}
+$a_n = (-1)^n+\frac1n$. Gerade $n$: $1+\frac1n\to1$. Ungerade $n$: $-1+\frac1n\to-1$. Häufungswerte genau $\pm1$, obwohl kein Glied gleich $1$ oder $-1$ ist.
+\end{beispiel}
+
+\begin{beispiel}{}{Unbeschränkt mit nur einem Häufungswert}
+$a_n = n^{(-1)^n}$, also $1,2,\frac13,4,\frac15,6,\dots$ Ungerade $n$: $\frac1n\to0$. Gerade $n$: $n\to\infty$, das liefert \emph{keinen} Häufungswert (Häufungswerte liegen in $\R$). Einziger Häufungswert ist $0$, trotzdem ist die Folge divergent, weil sie unbeschränkt ist.
+\end{beispiel}
+
+\section*{5. Limes superior und Limes inferior}
+
+\textbf{Die Idee.} Man schaut sich den „Rest der Folge ab $n$“ an und nimmt dessen Obergrenze $b_n = \sup\{a_k\mid k\ge n\}$. Je weiter hinten man anfängt, desto kleiner wird diese Obergrenze (weniger Glieder). Die $b_n$ fallen also monoton, und nach Satz~3.13 haben sie einen Grenzwert. Das ist der $\limsup$: wie weit die Folge \emph{auf Dauer} nach oben ausschlägt.
+
+\begin{definition}{3.18}{Limes superior und inferior — wörtlich lernen}
+\[ \limsup_{n\to\infty}a_n := \inf\bigl\{\sup\{a_k\mid k\ge n\}\bigm|n\in\N\bigr\},\qquad\liminf_{n\to\infty}a_n := \sup\bigl\{\inf\{a_k\mid k\ge n\}\bigm|n\in\N\bigr\}, \]
+falls $(a_n)$ nach oben (bzw.\ unten) beschränkt ist. Sonst setzt man $\limsup a_n = +\infty$ (bzw.\ $\liminf a_n = -\infty$).
+\end{definition}
+
+\begin{satz}{3.19}{Eigenschaften (Auswahl)}
+(1) $\liminf a_n = -\limsup(-a_n)$. \ (2) $\limsup a_n = \infty\iff(a_n)$ nicht nach oben beschränkt. \ (4) Ist $\limsup a_n = a\in\R$, so ist $a$ ein Häufungswert, und jeder Häufungswert $a'$ erfüllt $a'\le a$. Also: $\limsup$ $=$ \textbf{größter}, $\liminf$ $=$ \textbf{kleinster} Häufungswert.
+\end{satz}
+
+\begin{korollar}{3.20}{Konvergenz über $\limsup$ und $\liminf$}
+Ist $(a_n)$ beschränkt, so sind $\limsup a_n$ und $\liminf a_n$ Häufungswerte, für jeden Häufungswert $a'$ gilt $\liminf a_n\le a'\le\limsup a_n$, und
+\[ (a_n)\text{ konvergent}\iff\liminf_{n\to\infty}a_n = \limsup_{n\to\infty}a_n. \]
+\end{korollar}
+
+\begin{beispiel}{}{Einmal direkt nach Definition: $a_n = (-1)^n\bigl(1+\frac1n\bigr)$}
+Glieder: $-2,\ \frac32,\ -\frac43,\ \frac54,\dots$ Die positiven Glieder (gerade $k$) werden kleiner. Also ist $b_n = \sup\{a_k\mid k\ge n\}$ das \emph{erste} gerade Glied ab $n$: $b_n = 1+\frac1n$ für gerade $n$, $b_n = 1+\frac1{n+1}$ für ungerade $n$. Es folgt $\limsup a_n = \inf b_n = 1$. Genauso $\inf\{a_k\mid k\ge n\} = -(1+\frac1n)$ bzw.\ $-(1+\frac1{n+1})$, also $\liminf a_n = -1$.\\
+\textbf{Schneller über Satz~3.19\,(4):} Häufungswerte sind $\pm1$, größter $=1$, kleinster $=-1$.\\
+\textbf{Merke:} $\sup a_n = \frac32\neq1 = \limsup a_n$. Der $\limsup$ vergisst die Anfangsglieder.
+\end{beispiel}
+
+\begin{beweis}[Kurz-Check: $\limsup$ und $\liminf$ von $a_n = n^{(-1)^n}$?]
+Die Folge ist nach oben unbeschränkt, also $\limsup a_n = +\infty$ (Satz~3.19\,(2)). Nach unten ist sie durch $0$ beschränkt, kleinster Häufungswert ist $0$, also $\liminf a_n = 0$.
+\end{beweis}
+
+\textbf{Bolzano-Weierstraß} (Satz~3.21) folgt nun sofort: Ist $(a_n)$ beschränkt, so ist $\limsup a_n\in\R$ ein Häufungswert. Nach Satz~3.17 gibt es also eine konvergente Teilfolge. \emph{Jede beschränkte Folge hat eine konvergente Teilfolge.}
+
+\section*{Typische Fehler}
+
+\begin{itemize}
+\item Bei rekursiven Folgen gleich die Fixpunktgleichung lösen, ohne vorher Konvergenz zu zeigen. Die Gleichung gilt nur, \emph{wenn} der Grenzwert existiert.
+\item Bei der Fixpunktgleichung die falsche Lösung nicht ausschließen. Immer mit Kor.~3.9 und den gezeigten Schranken begründen.
+\item Monotonie oder Schranken nur an den ersten Gliedern „sehen“ statt per Induktion beweisen.
+\item Häufungswerte nennen, ohne zu begründen, dass es keine weiteren gibt (Klassen müssen alle Indizes abdecken).
+\item $\pm\infty$ als Häufungswert zählen, oder $\limsup$ mit $\sup$ verwechseln.
+\item „Beschränkt $\Rightarrow$ konvergent“. Richtig ist: beschränkt \emph{und monoton} $\Rightarrow$ konvergent, oder beschränkt $\Rightarrow$ \emph{konvergente Teilfolge}.
+\end{itemize}
+
+\begin{bemerkung}{}{Das Wichtigste auf einen Blick}
+Monoton $+$ beschränkt $\Rightarrow$ konvergent (Kor.~3.14). Rekursiv: Vermutung, Schranke (Induktion), Monotonie, Kor.~3.14, Fixpunkt $+$ Kor.~3.9. Teilfolgen konvergenter Folgen haben denselben Grenzwert, zwei verschiedene Teilfolgengrenzwerte $\Rightarrow$ divergent. Häufungswerte $=$ Teilfolgengrenzwerte (Satz~3.17). $\limsup/\liminf$ $=$ größter/kleinster Häufungswert, beschränkt: konvergent $\iff\liminf = \limsup$ (Kor.~3.20).
+\end{bemerkung}

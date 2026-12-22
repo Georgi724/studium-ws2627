@@ -1,0 +1,189 @@
+\section*{Worum es in dieser Lektion geht}
+
+Diese Lektion ist das Herzstück des Tests: \textbf{Was heißt es genau, dass eine Folge gegen einen Grenzwert konvergiert, und wie beweist oder berechnet man das?} Fast alles in Kapitel~3 und~5 baut darauf auf, auch Reihen sind am Ende nur Folgen von Partialsummen. Wir gehen Abschnitt~3.1 des Skripts der Reihe nach durch (Def.~3.2 bis Satz~3.11). Bei jedem Teil steht, was du im Test damit machen musst.
+
+Keine Sorge, wenn dir die $\varepsilon$-Definition bisher unheimlich war. Sie ist ein festes Spiel mit festen Regeln. Wenn du das Schema einmal verstanden hast, schreibst du solche Beweise fast mechanisch auf.
+
+\begin{bemerkung}{}{Dein Ziel nach dieser Lektion}
+\begin{itemize}
+\item Def.~3.3 (Konvergenz) und Def.~3.10 (uneigentliche Konvergenz) wörtlich aufschreiben können.
+\item Für eine konkrete Folge einen sauberen $\varepsilon$-$n_0$-Beweis führen: erst Schmierzettel, dann Reinschrift.
+\item Grenzwerte mit den Rechenregeln (Sätze~3.6, 3.7, 3.11) ausrechnen: Bruch durch die höchste Potenz kürzen, Wurzel-Trick, „Nullfolge mal beschränkt“, Einschließung.
+\item Divergenz begründen können: unbeschränkt, zwei verschiedene Teilfolgengrenzwerte oder Widerspruch über die Rechenregeln.
+\end{itemize}
+\end{bemerkung}
+
+\section*{1. Folgen und $\varepsilon$-Umgebungen}
+
+\textbf{Die Idee.} Eine Folge ist eine unendliche, durchnummerierte Liste reeller Zahlen $a_1,a_2,a_3,\dots$ Formal ist sie eine Abbildung $\N\to\R$, $n\mapsto a_n$ (Def.~3.1). Die Frage ist immer: \emph{Wohin läuft die Liste auf lange Sicht?} Um „nah dran“ präzise zu machen, braucht man einen Abstandsbegriff, und das ist der Betrag.
+
+\begin{definition}{3.2}{$\varepsilon$-Umgebung}
+Für $a\in\R$ und $\varepsilon>0$ heißt $U_\varepsilon(a) = \{x\in\R\mid |x-a|<\varepsilon\}$ die \textbf{$\varepsilon$-Umgebung} von $a$.
+\end{definition}
+
+Das ist einfach das offene Intervall $(a-\varepsilon,\,a+\varepsilon)$. Merke dir die Übersetzung, du brauchst sie ständig:
+\[ x\in U_\varepsilon(a)\iff|x-a|<\varepsilon\iff a-\varepsilon<x<a+\varepsilon. \]
+
+\section*{2. Die Definition der Konvergenz}
+
+\textbf{Die Idee.} „$a_n$ konvergiert gegen $a$“ heißt: Egal wie eng du einen Schlauch um $a$ legst, ab irgendeinem Index bleiben \emph{alle} weiteren Folgenglieder in diesem Schlauch. Je enger der Schlauch, desto später darf dieser Index sein.
+
+\begin{definition}{3.3}{Konvergenz — wörtlich lernen}
+Eine Folge $(a_n)$ mit $a_n\in\R$ heißt \textbf{konvergent} mit \textbf{Grenzwert} $a\in\R$, wenn es zu jedem $\varepsilon>0$ ein $n_0 = n_0(\varepsilon)\in\N$ gibt mit
+\[ a_n\in U_\varepsilon(a)\quad\text{für alle }n\ge n_0. \]
+Man schreibt $a = \lim\limits_{n\to\infty}a_n$. Ist $a = 0$, heißt $(a_n)$ \textbf{Nullfolge}. Eine nicht konvergente Folge heißt \textbf{divergent}.
+\end{definition}
+
+In Quantoren, so wie du es im Test hinschreiben kannst:
+\[ \forall\varepsilon>0\ \ \exists n_0\in\N\ \ \forall n\ge n_0:\quad|a_n-a|<\varepsilon. \]
+
+\textbf{So kannst du dir das merken:} Es ist ein Spiel gegen einen Gegner. Der Gegner gibt dir ein beliebig kleines $\varepsilon$ vor. Du musst ihm ein $n_0$ nennen, ab dem die Folge garantiert im Schlauch bleibt. Konvergenz heißt: Du gewinnst \emph{gegen jedes} $\varepsilon$. Deshalb darf dein $n_0$ von $\varepsilon$ abhängen, aber nicht von $n$.
+
+\begin{beweis}[Kurz-Check: Ändert sich der Grenzwert, wenn man die ersten 1000 Glieder abändert?]
+Nein. Man wählt $n_0$ einfach größer als $1000$. Endlich viele Anfangsglieder sind für Konvergenz völlig egal.
+\end{beweis}
+
+\section*{3. Der $\varepsilon$-$n_0$-Beweis Schritt für Schritt}
+
+\textbf{Die Idee.} Du willst $|a_n-a|<\varepsilon$ erreichen. Dazu vereinfachst du $|a_n-a|$ so lange und schätzt nach oben ab, bis etwas ganz Einfaches dasteht, etwa $\frac Cn$. Dann ist klar, wie groß $n$ sein muss. Das macht man \emph{zuerst auf dem Schmierzettel}. In der Reinschrift schreibt man es dann in der „richtigen“ Reihenfolge auf.
+
+\begin{bemerkung}{}{Wichtig für den Test: das Rezept}
+\textbf{Schmierzettel (rückwärts denken):}
+\begin{enumerate}
+\item $|a_n-a|$ hinschreiben und auf einen Bruch bringen.
+\item Nach oben abschätzen: Zähler vergrößern, Nenner verkleinern, bis $\le\frac Cn$ (oder $\frac C{\sqrt n}$, $\frac C{n^2}$ …) dasteht.
+\item Auflösen: $\frac Cn<\varepsilon\iff n>\frac C\varepsilon$.
+\end{enumerate}
+\textbf{Reinschrift (vorwärts aufschreiben):}
+\begin{enumerate}
+\item „Sei $\varepsilon>0$ beliebig.“
+\item „Nach dem Archimedischen Axiom gibt es ein $n_0\in\N$ mit $n_0>\frac C\varepsilon$.“
+\item „Für alle $n\ge n_0$ gilt dann $|a_n-a| = \dots\le\frac Cn\le\frac C{n_0}<\varepsilon$.“
+\item „Also gilt $\lim a_n = a$.“
+\end{enumerate}
+Das Vorbild steht im Skript: Beweis zu Bsp.~(3) nach Satz~3.4, dass $\frac1n$ eine Nullfolge ist.
+\end{bemerkung}
+
+\begin{beispiel}{}{$\varepsilon$-Beweis: $\frac{2n+1}{n+3}\to2$}
+\textbf{Schmierzettel.} $\Bigl|\frac{2n+1}{n+3}-2\Bigr| = \Bigl|\frac{2n+1-2n-6}{n+3}\Bigr| = \frac5{n+3}<\frac5n$. Und $\frac5n<\varepsilon\iff n>\frac5\varepsilon$.
+
+\textbf{Reinschrift.} Sei $\varepsilon>0$ beliebig. Nach dem Archimedischen Axiom gibt es $n_0\in\N$ mit $n_0>\frac5\varepsilon$. Für alle $n\ge n_0$ gilt
+\[ \Bigl|\frac{2n+1}{n+3}-2\Bigr| = \frac5{n+3}<\frac5n\le\frac5{n_0}<\varepsilon. \]
+Also ist $\lim\limits_{n\to\infty}\frac{2n+1}{n+3} = 2$.
+\end{beispiel}
+
+\begin{beispiel}{}{Mit Abschätzen: $\frac{3n^2-1}{n^2+2}\to3$}
+$\Bigl|\frac{3n^2-1}{n^2+2}-3\Bigr| = \frac{|3n^2-1-3n^2-6|}{n^2+2} = \frac7{n^2+2}<\frac7{n^2}\le\frac7n$. Man darf großzügig abschätzen, man muss nicht das kleinste $n_0$ finden. Reinschrift wie oben mit $n_0>\frac7\varepsilon$.
+\end{beispiel}
+
+\begin{beweis}[Kurz-Check: Darf ich in der Reinschrift mit „$|a_n-a|<\varepsilon\iff\dots\iff n>\frac5\varepsilon$“ anfangen?]
+Besser nicht. Das ist die Rechnung vom Schmierzettel. Im Test zählt, dass du $n_0$ zuerst \emph{wählst} und dann für alle $n\ge n_0$ die Abschätzung \emph{vorwärts} zeigst. Eine Äquivalenzkette ist nur dann korrekt, wenn wirklich jeder Schritt umkehrbar ist, und beim Abschätzen ist er das nicht.
+\end{beweis}
+
+\section*{4. Grundtatsachen: Eindeutigkeit, Beschränktheit, Divergenz}
+
+\begin{satz}{3.4}{Eindeutigkeit des Grenzwerts}
+Ist $(a_n)$ konvergent, so ist der Grenzwert eindeutig bestimmt.
+\end{satz}
+
+\textbf{Beweisidee} (kann als Kurzbeweis kommen): Wären $a\neq a'$ zwei Grenzwerte, setze $\delta = |a-a'|$. Ab einem $n_3$ ist $a_n$ näher als $\frac\delta2$ an beiden, also $\delta\le|a-a_n|+|a_n-a'|<\delta$. Widerspruch.
+
+\begin{satz}{3.5}{Konvergent $\Rightarrow$ beschränkt}
+Jede konvergente Folge ist beschränkt.
+\end{satz}
+
+Wichtiger ist die \textbf{Kontraposition}: \emph{Eine unbeschränkte Folge ist divergent.} Damit sind $a_n = n$, $a_n = 2^n$ oder $a_n = (-1)^nn$ sofort divergent. Die Umkehrung ist falsch: $(-1)^n$ ist beschränkt, aber divergent.
+
+\begin{bemerkung}{}{Wichtig für den Test: drei Wege, Divergenz zu zeigen}
+\begin{enumerate}
+\item \textbf{Unbeschränkt} $\Rightarrow$ divergent (Satz~3.5).
+\item \textbf{Zwei Teilfolgen mit verschiedenen Grenzwerten.} Ist $(a_n)$ konvergent, so konvergiert jede Teilfolge gegen denselben Grenzwert (nächste Lektion). Beispiel: $a_n = (-1)^n\frac n{n+1}$, gerade Indizes $\to1$, ungerade $\to-1$.
+\item \textbf{Widerspruch mit den Rechenregeln.} $c_n = (-1)^n+\frac1n$: Wäre $(c_n)$ konvergent, so auch $c_n-\frac1n = (-1)^n$ (Satz~3.6). Das ist aber divergent (Skript, Bsp.~(2) nach Satz~3.4).
+\end{enumerate}
+\end{bemerkung}
+
+\section*{5. Rechnen mit Grenzwerten}
+
+\textbf{Die Idee.} Niemand will für jede Folge einen $\varepsilon$-Beweis schreiben. Die Grenzwertsätze erlauben es, komplizierte Folgen in einfache Bausteine zu zerlegen, deren Grenzwerte man kennt: $\frac1n\to0$, konstante Folgen, $q^n\to0$ für $|q|<1$.
+
+\begin{satz}{3.6}{Summe und Differenz}
+Sind $(a_n)$, $(b_n)$ konvergent, so sind $(a_n\pm b_n)$ konvergent mit $\lim(a_n\pm b_n) = \lim a_n\pm\lim b_n$.
+\end{satz}
+\begin{satz}{3.7}{Produkt und Quotient}
+Sind $a_n\to a$ und $b_n\to b$, $\lambda\in\R$, so gilt $a_nb_n\to ab$ und $\lambda a_n\to\lambda a$. Ist zusätzlich $b_n\neq0$ für alle $n$ und $b\neq0$, so gilt $\frac1{b_n}\to\frac1b$ und $\frac{a_n}{b_n}\to\frac ab$.
+\end{satz}
+
+\textbf{Die Voraussetzung ist immer: Die einzelnen Folgen konvergieren.} Man darf nicht „$\lim(n\cdot\frac1n) = \lim n\cdot\lim\frac1n$“ schreiben, weil $\lim n$ nicht in $\R$ existiert.
+
+\begin{beispiel}{}{Bruch: durch die höchste Potenz des Nenners kürzen}
+\[ \frac{5n^3-2n+1}{2n^3+n^2} = \frac{5-\frac2{n^2}+\frac1{n^3}}{2+\frac1n}\ \xrightarrow[n\to\infty]{}\ \frac{5-0+0}{2+0} = \frac52 . \]
+In der Lösung schreibst du dazu: „nach Satz~3.6 und~3.7, da $\frac1n\to0$“. Faustregel: Zählergrad $=$ Nennergrad: Quotient der Leitkoeffizienten. Zählergrad $<$ Nennergrad: Grenzwert $0$. Zählergrad $>$ Nennergrad: uneigentlich $\pm\infty$ (Abschnitt~8).
+\end{beispiel}
+
+\begin{beispiel}{}{Wurzel-Trick: mit der dritten binomischen Formel erweitern}
+Bei $\sqrt{n^2+n}-n$ steht „$\infty-\infty$“, die Sätze greifen nicht direkt. Man erweitert mit $\sqrt{n^2+n}+n$:
+\[ \sqrt{n^2+n}-n = \frac{(n^2+n)-n^2}{\sqrt{n^2+n}+n} = \frac n{\sqrt{n^2+n}+n} = \frac1{\sqrt{1+\frac1n}+1}. \]
+Wegen $1\le\sqrt{1+\frac1n}\le1+\frac1n$ (quadrieren!) gilt $\sqrt{1+\frac1n}\to1$ (Einschließung, Abschnitt~7). Also ist der Grenzwert $\frac1{1+1} = \frac12$. Genauso: $\sqrt{n+1}-\sqrt n = \frac1{\sqrt{n+1}+\sqrt n}\le\frac1{\sqrt n}\to0$.
+\end{beispiel}
+
+\section*{6. Nullfolge mal beschränkt}
+
+\textbf{Die Idee.} Ein Faktor, der gegen $0$ geht, „gewinnt“ gegen jeden Faktor, der nur beschränkt ist, auch wenn dieser wild hin- und herspringt.
+
+\begin{bemerkung}{}{Nullfolge mal beschränkte Folge (im Skript ohne Nummer)}
+Ist $(a_n)$ eine Nullfolge und $(b_n)$ beschränkt, $|b_n|\le S$ mit $S>0$, so ist $(a_nb_n)$ eine Nullfolge.\\
+\textbf{Beweis:} Sei $\varepsilon>0$. Wähle $n_0$ mit $|a_n|<\frac\varepsilon S$ für $n\ge n_0$. Dann $|a_nb_n|\le S|a_n|<\varepsilon$ für $n\ge n_0$.
+\end{bemerkung}
+
+\begin{beispiel}{}{Typische Anwendungen}
+$\frac{\sin n}{n}\to0$, denn $|\sin n|\le1$ und $\frac1n\to0$. \quad $\frac{(-1)^nn}{n^2+1} = \underbrace{\frac n{n^2+1}}_{\to0}\cdot\underbrace{(-1)^n}_{\text{beschränkt}}\to0$.\\
+Satz~3.7 hilft hier \emph{nicht}, weil $\sin n$ und $(-1)^n$ nicht konvergieren.
+\end{beispiel}
+
+\section*{7. Grenzwerte und Ungleichungen, Einschließung}
+
+\begin{satz}{3.8}{Ungleichungen bleiben im Grenzwert erhalten}
+Sind $a_n\to a$, $b_n\to b$ und gilt $a_n\ge b_n$ für fast alle $n$, so ist $a\ge b$.
+\end{satz}
+Spezialfall Kor.~3.9: Aus $a_n\le c$ für fast alle $n$ folgt $\lim a_n\le c$. \textbf{Achtung:} Aus $a_n<c$ folgt nur $\lim a_n\le c$, nicht $<$. Beispiel $1-\frac1n<1$, aber der Grenzwert ist $1$. Das brauchst du später, um bei rekursiven Folgen die richtige Lösung der Fixpunktgleichung auszuwählen.
+
+\textbf{Einschließungsregel} (im Skript ohne Nummer, folgt direkt aus Def.~3.3): Gilt $a_n\le c_n\le b_n$ für fast alle $n$ und $a_n\to a$, $b_n\to a$, so gilt auch $c_n\to a$. Denn ab einem $n_0$ ist $a-\varepsilon<a_n\le c_n\le b_n<a+\varepsilon$.
+
+\begin{beispiel}{}{Einschließung einer Summe mit $n$ Summanden}
+$c_n = \sum\limits_{k=1}^n\frac n{n^2+k}$. Jeder der $n$ Summanden liegt zwischen $\frac n{n^2+n}$ und $\frac n{n^2+1}$. Also
+\[ \frac{n^2}{n^2+n}\le c_n\le\frac{n^2}{n^2+1}, \]
+und beide Schranken gehen gegen $1$ (durch $n^2$ kürzen). Also $c_n\to1$. Achtung: „Jeder Summand $\to0$, also Summe $\to0$“ ist hier \emph{falsch}, weil die Anzahl der Summanden mitwächst.
+\end{beispiel}
+
+\section*{8. Uneigentliche Konvergenz und erweiterte Zahlengerade}
+
+\begin{definition}{3.10}{Uneigentliche Konvergenz — wörtlich lernen}
+$(a_n)$ heißt \textbf{uneigentlich konvergent} gegen $+\infty$, falls es zu jedem $c\in\R$ ein $n_0\in\N$ gibt mit $a_n>c$ für alle $n\ge n_0$. Schreibweise $\lim a_n = +\infty$. Analog $-\infty$ mit $a_n<c$.
+\end{definition}
+
+Wichtig: Eine solche Folge ist im Sinne von Def.~3.3 \textbf{divergent}. „Konvergent“ allein heißt immer: Grenzwert in $\R$.
+
+\begin{beispiel}{}{Beweis nach Def.~3.10: $n^2-3n\to+\infty$}
+Sei $c\in\R$. Wähle $n_0\in\N$ mit $n_0>\max\{c+3,\,3\}$ (Archimedes). Für $n\ge n_0$ ist $n-3>0$ und $n\ge1$, also $n^2-3n = n(n-3)\ge n-3>c$.
+\end{beispiel}
+
+In $\overline\R = \R\cup\{\pm\infty\}$ rechnet man mit $a+\infty = \infty$, $a\cdot\infty = \infty$ für $a>0$, $\frac a{\pm\infty} = 0$. \textbf{Nicht definiert} sind $\infty-\infty$, $0\cdot\infty$, $\frac\infty\infty$ und $\frac a0$. Satz~3.11 sagt: Die Grenzwertsätze gelten auch mit $\pm\infty$, \emph{sofern die rechte Seite definiert ist}. Beispiel: $\frac{n^3+1}{n^2+5} = n\cdot\frac{1+\frac1{n^3}}{1+\frac5{n^2}}\to\infty\cdot1 = \infty$.
+
+\begin{beweis}[Kurz-Check: Was sagt Satz~3.11 über $n^2-n$?]
+Direkt nichts, denn rechts stünde $\infty-\infty$. Umformen hilft: $n^2-n = n(n-1)\to\infty\cdot\infty = \infty$.
+\end{beweis}
+
+\section*{Typische Fehler}
+
+\begin{itemize}
+\item $n_0$ hängt von $n$ ab („wähle $n_0 = n$“). $n_0$ darf nur von $\varepsilon$ abhängen.
+\item Im $\varepsilon$-Beweis den Grenzwert nicht vorher kennen. Erst mit den Rechenregeln $a$ ausrechnen, dann beweisen.
+\item Grenzwertsätze auf divergente Bausteine anwenden, z.\,B.\ bei $\frac{\sin n}{n}$ oder $\sqrt{n^2+n}-n$.
+\item „Jeder Summand geht gegen $0$, also die Summe auch“ bei einer mitwachsenden Anzahl von Summanden.
+\item Aus $a_n<c$ auf $\lim a_n<c$ schließen. Richtig ist nur $\le$.
+\item „$\lim a_n = \infty$, also konvergent“. Uneigentlich konvergent heißt divergent.
+\end{itemize}
+
+\begin{bemerkung}{}{Das Wichtigste auf einen Blick}
+Konvergenz: $\forall\varepsilon>0\ \exists n_0\ \forall n\ge n_0: |a_n-a|<\varepsilon$. Beweis: Schmierzettel $|a_n-a|\le\frac Cn$, Reinschrift „Sei $\varepsilon>0$, wähle $n_0>\frac C\varepsilon$ (Archimedes), für $n\ge n_0$ …“. Rechnen: durch höchste Potenz kürzen, Wurzel-Trick, Nullfolge mal beschränkt, Einschließung. Divergenz: unbeschränkt, zwei Teilfolgen, Rechenregel-Widerspruch.
+\end{bemerkung}

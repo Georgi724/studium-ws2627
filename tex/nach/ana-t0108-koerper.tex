@@ -1,0 +1,231 @@
+\section*{Worum es in dieser Lektion geht}
+
+In Kapitel~2 baut die Vorlesung die reellen Zahlen \textbf{axiomatisch} auf: Statt „$\R$ ist halt die Zahlengerade“ wird genau aufgeschrieben, welche Rechenregeln (Körperaxiome) und welche Vergleichsregeln (Anordnung) gelten sollen. Daraus folgt dann alles, was du über Ungleichungen weißt. Für den Test ist das aus einem einfachen Grund wichtig: \textbf{Fast jeder Beweis in Analysis ist eine Kette von Ungleichungen}, und die Werkzeuge dafür stehen genau hier: Rechenregeln für $<$ (Satz~2.5), Bernoulli (Satz~2.7), Betrag und Dreiecksungleichung (Satz~2.9, 2.10, Kor.~2.11) und Archimedes (Satz~2.13). Abschnitte 2.1 und 2.2 im Skript.
+
+\begin{bemerkung}{}{Dein Ziel nach dieser Lektion}
+\begin{itemize}
+\item Körper (Def.~2.2), angeordneter Körper (Def.~2.4) und archimedisches Axiom (Def.~2.12) wörtlich aufschreiben können.
+\item Eine Ungleichung sauber Schritt für Schritt beweisen und bei jedem Schritt sagen können, \emph{warum} er erlaubt ist.
+\item Betragsungleichungen wie $|x-1|+|x+2|\le5$ mit Fallunterscheidung lösen.
+\item Bernoulli und ähnliche Ungleichungen per Induktion beweisen.
+\item Zu einem gegebenen $\varepsilon>0$ ein passendes $n$ mit $\frac1n<\varepsilon$ (oder Ähnlichem) finden und das mit Archimedes begründen.
+\end{itemize}
+\end{bemerkung}
+
+\section*{1. Körper: die Rechenregeln}
+
+\textbf{Die Idee.} Ein Körper ist eine Menge, in der man so rechnen darf wie in $\Q$: addieren, subtrahieren, multiplizieren und durch alles außer $0$ teilen. Die Definition fasst das sehr knapp zusammen, indem sie den Gruppenbegriff (Def.~2.1: assoziativ, neutrales Element, Inverse) zweimal benutzt.
+
+\begin{definition}{2.2}{Körper — wörtlich lernen}
+Eine Menge $\K$ mit zwei Verknüpfungen „$+$“ und „$\cdot$“ heißt \textbf{Körper}, falls
+\begin{itemize}
+\item[(K1)] $(\K,+)$ ist eine abelsche Gruppe mit Neutralelement $0\in\K$,
+\item[(K2)] $(\K\setminus\{0\},\cdot)$ ist eine abelsche Gruppe mit Neutralelement $1\in\K$,
+\item[(K3)] Distributivgesetz: $a\cdot(b+c) = ab+ac$ für alle $a,b,c\in\K$.
+\end{itemize}
+\end{definition}
+
+\textbf{So kannst du dir das merken:} „Zweimal abelsche Gruppe plus Distributivgesetz.“ Bei (K2) unbedingt das $\setminus\{0\}$ mitschreiben, denn $0$ hat kein multiplikatives Inverses.
+
+\textbf{Beispiele:} $\Q$ und $\R$ sind Körper. $\N$ ist keiner (kein $-1$), $\Z$ auch nicht ($2$ hat kein Inverses in $\Z$). $\F_2 = \{0,1\}$ mit $1+1 = 0$ ist ein Körper. Aus den Axiomen folgen die üblichen Regeln wie $0\cdot a = 0$ und $a\cdot(-b) = -(ab)$. Die darfst du im Test benutzen.
+
+\section*{2. Anordnung: die Regeln für „$<$“}
+
+\textbf{Die Idee.} Jetzt soll man Zahlen auch vergleichen können, und zwar so, dass der Vergleich zum Rechnen passt. Erstaunlich wenig reicht dafür aus: zwei Regeln.
+
+\begin{definition}{2.4}{Angeordneter Körper — wörtlich lernen}
+Es sei $(\K,+,\cdot)$ ein Körper mit einer Ordnungsrelation $\le$. Dann heißt $\K$ \textbf{angeordnet}, falls für alle $a,b\in\K$ gilt:
+\begin{enumerate}[label=(\arabic*)]
+\item $a>b\iff a-b>0$,
+\item $a>0$, $b>0\Rightarrow a\cdot b>0$.
+\end{enumerate}
+\end{definition}
+
+„Ordnungsrelation“ heißt (Def.~2.3): reflexiv, antisymmetrisch, transitiv und je zwei Elemente sind vergleichbar. Aus Def.~2.4 folgen alle Regeln, die du aus der Schule kennst:
+
+\begin{satz}{2.5}{Rechenregeln — die Werkzeugkiste}
+Für alle $a,a',b,b',c$ in einem angeordneten Körper gilt:
+(1) $a<b$, $b<c\Rightarrow a<c$; \ (2) $a<b\Rightarrow a+c<b+c$; \ (3) $a<b$, $a'<b'\Rightarrow a+a'<b+b'$;
+(4) $a<b$, $c>0\Rightarrow ac<bc$, aber $a<b$, $c<0\Rightarrow ac>bc$;
+(5) $0\le a<b$, $0\le a'<b'\Rightarrow 0\le aa'<bb'$; \ (6) $a\neq0\Rightarrow a^2>0$; \ (7) $1>0$;
+(8) $a>0\Rightarrow a^{-1}>0$; \ (9) $0<a<b\Rightarrow 0<b^{-1}<a^{-1}$.
+\end{satz}
+
+\begin{beispiel}{}{Wie man so eine Regel aus den Axiomen beweist: (4), erster Teil}
+Sei $a<b$ und $c>0$. Nach Def.~2.4\,(1) ist $b-a>0$. Nach Def.~2.4\,(2) ist $(b-a)c>0$, also $bc-ac>0$ (Distributivgesetz). Nach Def.~2.4\,(1) heißt das $bc>ac$. \checkmark\\
+\emph{Muster:} Ungleichung in „etwas $>0$“ übersetzen, mit (2) multiplizieren, zurückübersetzen.
+\end{beispiel}
+
+\textbf{Der wichtigste Trick überhaupt: Quadrate sind $\ge0$} (Satz~2.5\,(6)). Damit beweist man sehr viele Ungleichungen.
+
+\begin{beispiel}{}{$x^2+y^2\ge2xy$ und $\frac ab+\frac ba\ge2$}
+\textbf{(a)} Für alle $x,y$: $x^2+y^2-2xy = (x-y)^2\ge0$, also $x^2+y^2\ge2xy$.\\
+\textbf{(b)} Für $a,b>0$: Wir wollen $\frac ab+\frac ba\ge2$. \emph{Schmierzettel:} Mal $ab>0$ nehmen (Satz~2.5\,(4), Richtung bleibt) ergibt $a^2+b^2\ge2ab$, und das ist (a).\\
+\emph{Reinschrift:} Nach (a) ist $a^2+b^2\ge2ab$. Da $ab>0$, ist $(ab)^{-1}>0$ (Satz~2.5\,(8)). Multiplikation damit liefert $\frac{a^2+b^2}{ab}\ge2$, also $\frac ab+\frac ba\ge2$.
+\end{beispiel}
+
+\begin{bemerkung}{}{Wichtig für den Test: Ungleichungen beweisen}
+\begin{enumerate}
+\item \textbf{Schmierzettel:} Von der Behauptung aus rückwärts umformen, bis etwas offensichtlich Wahres dasteht (z.\,B.\ ein Quadrat $\ge0$).
+\item \textbf{Reinschrift:} Die Kette \emph{vorwärts} aufschreiben, vom Wahren zur Behauptung. Nie mit der Behauptung anfangen und bei „$0\le$ Quadrat, also stimmt’s“ aufhören, außer jeder Schritt ist ausdrücklich ein „$\iff$“.
+\item Bei jedem Multiplizieren oder Teilen dazuschreiben: \textbf{Ist der Faktor positiv oder negativ?} Bei negativen Faktoren dreht sich die Ungleichung um (Satz~2.5\,(4)).
+\end{enumerate}
+\end{bemerkung}
+
+\begin{beweis}[Kurz-Check: Warum kann $\F_2$ nicht angeordnet sein?]
+In $\F_2$ ist $1+1 = 0$. Aber $1>0$ (Satz~2.5\,(7)) und mit (2) folgt $1+1>0+1$, also $0>1$. Widerspruch.
+\end{beweis}
+
+\section*{3. Die Bernoullische Ungleichung}
+
+\textbf{Die Idee.} $(1+x)^n$ wächst mindestens so schnell wie die Gerade $1+nx$. Ausmultipliziert ist $(1+x)^n = 1+nx+(\text{weitere Terme})$, und für $x>0$ sind die weiteren Terme positiv. Bernoulli sagt: Das stimmt sogar für $-1<x<0$.
+
+\begin{satz}{2.7}{Bernoullische Ungleichung — Aussage und Beweis lernen}
+Für alle $x>-1$, $x\neq0$ und $n\in\N$, $n\ge2$ gilt $(1+x)^n>1+nx$.\\
+(Bemerkung im Skript: Für $x\ge-1$ und $n\in\N_0$ gilt $(1+x)^n\ge1+nx$.)
+\end{satz}
+
+\begin{beweis}[Beweis per Induktion, so wie er im Test stehen sollte]
+\emph{Induktionsanfang} $n = 2$: $(1+x)^2 = 1+2x+x^2>1+2x$, da $x\neq0$ und damit $x^2>0$.\\
+\emph{Induktionsvoraussetzung:} Für ein $n\ge2$ gelte $(1+x)^n>1+nx$.\\
+\emph{Induktionsschritt:} Wegen $x>-1$ ist $1+x>0$. Multiplikation der Induktionsvoraussetzung mit $1+x$ (Satz~2.5\,(4)) ergibt
+\[ (1+x)^{n+1}>(1+x)(1+nx) = 1+(n+1)x+nx^2>1+(n+1)x, \]
+denn $nx^2>0$.
+\end{beweis}
+
+\textbf{So kannst du dir das merken:} Die Voraussetzung $x>-1$ wird genau an \emph{einer} Stelle gebraucht: damit man mit $1+x>0$ multiplizieren darf, ohne dass sich die Ungleichung umdreht.
+
+\begin{beispiel}{}{Bernoulli anwenden}
+\textbf{(a)} $\bigl(1-\frac1{2n}\bigr)^n\ge1-n\cdot\frac1{2n} = \frac12$ für alle $n\in\N$ (Bernoulli mit $x = -\frac1{2n}\ge-1$).\\
+\textbf{(b)} Für $q>1$ wird $q^n$ beliebig groß: Mit $x = q-1>0$ ist $q^n = (1+x)^n\ge1+nx$, und $1+nx$ wird nach Archimedes größer als jede Zahl. Genau so beweist das Skript Satz~2.13\,(2).
+\end{beispiel}
+
+\begin{bemerkung}{}{Wichtig für den Test: Induktionsbeweis einer Ungleichung}
+\begin{enumerate}
+\item Anfang: Kleinsten Fall direkt nachrechnen.
+\item Voraussetzung: Hinschreiben, \emph{für welches} $n$ sie gilt.
+\item Schritt: Mit $(1+x)^{n+1} = (1+x)\cdot(1+x)^n$ (oder analog) anfangen, die Voraussetzung einsetzen \textbf{und dabei das Vorzeichen des Faktors begründen}. Dann überschüssige Terme abschätzen (\,„$\ge0$, also weglassen“\,).
+\end{enumerate}
+\end{bemerkung}
+
+\section*{4. Der Betrag}
+
+\textbf{Die Idee.} $|x|$ ist der Abstand von $x$ zur $0$, und $|x-a|$ ist der Abstand von $x$ zu $a$. Mit dieser Vorstellung werden fast alle Betragsaufgaben anschaulich.
+
+\begin{definition}{2.8}{Signum und Betrag}
+$\operatorname{sign}x := 1$ für $x>0$, $0$ für $x = 0$, $-1$ für $x<0$, und
+\[ |x| := (\operatorname{sign}x)\cdot x = \begin{cases}x, & x\ge0,\\ -x, & x<0.\end{cases}\qquad\text{Es gilt }|x| = \max\{x,-x\}. \]
+\end{definition}
+
+\begin{satz}{2.9}{Eigenschaften des Betrags}
+(1) $|x|\ge0$; \ (2) $|x| = 0\iff x = 0$; \ (3) $|-x| = |x|$; \ (4) $x\le|x|$ und $-x\le|x|$; \ (5) $|xy| = |x||y|$; \ (6) $\bigl|\frac xy\bigr| = \frac{|x|}{|y|}$ für $y\neq0$.
+\end{satz}
+
+\textbf{Die Übersetzung, die du ständig brauchst} (folgt aus (4) und der Definition): Für $r>0$ gilt
+\[ |x|<r\iff -r<x<r,\qquad |x-a|<r\iff a-r<x<a+r. \]
+In Worten: „$x$ liegt näher als $r$ an $a$.“ Genau das steckt später in der Konvergenzdefinition $|a_n-a|<\varepsilon$.
+
+\begin{beispiel}{}{Drei Betragsungleichungen lösen}
+\textbf{(a)} $|2x-3|<5\iff-5<2x-3<5\iff-2<2x<8\iff-1<x<4$. Lösungsmenge $(-1,4)$.\\
+\textbf{(b)} $|x-1|+|x+2|\le5$. Die Beträge „knicken“ bei $x = 1$ und $x = -2$, also drei Fälle:
+\begin{itemize}
+\item $x\ge1$: beide Inhalte $\ge0$, also $(x-1)+(x+2) = 2x+1\le5\iff x\le2$. Lösungen: $1\le x\le2$.
+\item $-2\le x<1$: $-(x-1)+(x+2) = 3\le5$, immer wahr. Lösungen: $-2\le x<1$.
+\item $x<-2$: $-(x-1)-(x+2) = -2x-1\le5\iff x\ge-3$. Lösungen: $-3\le x<-2$.
+\end{itemize}
+Vereinigung: $[-3,2]$. \emph{Probe:} $x = 2$: $1+4 = 5$ \checkmark; $x = -3$: $4+1 = 5$ \checkmark.\\
+\textbf{(c)} $|x-2|>|x+1|$. Beide Seiten sind $\ge0$, also darf man quadrieren (für $u,v\ge0$ gilt $u>v\iff u^2>v^2$, Lemma~2.21): $x^2-4x+4>x^2+2x+1\iff3>6x\iff x<\frac12$. Anschaulich: $x$ ist näher an $-1$ als an $2$, also links vom Mittelpunkt $\frac12$.
+\end{beispiel}
+
+\begin{bemerkung}{}{Wichtig für den Test: Rezept für Betragsungleichungen}
+\begin{enumerate}
+\item Nur \emph{ein} Betrag und rechts eine Konstante? Dann direkt mit $|y|<r\iff-r<y<r$ übersetzen.
+\item Mehrere Beträge: Die Nullstellen der Inhalte bestimmen, Zahlengerade in Bereiche zerlegen, in jedem Bereich die Beträge auflösen, lösen, \textbf{mit dem Bereich schneiden}. Am Ende alles vereinigen.
+\item Betrag gegen Betrag: Quadrieren ist erlaubt, weil beide Seiten $\ge0$ sind. Das dazuschreiben!
+\end{enumerate}
+\end{bemerkung}
+
+\section*{5. Die Dreiecksungleichung}
+
+\textbf{Die Idee.} Ein Umweg ist nie kürzer als der direkte Weg: Der Abstand von $x$ nach $z$ ist höchstens der Abstand von $x$ nach $y$ plus der von $y$ nach $z$.
+
+\begin{satz}{2.10}{Dreiecksungleichung — wörtlich und mit Beweis}
+In einem angeordneten Körper gilt $|x+y|\le|x|+|y|$.
+\end{satz}
+\begin{korollar}{2.11}{Inverse Dreiecksungleichung}
+$\bigl||x|-|y|\bigr|\le|x+y|$. \ (Mit $-y$ statt $y$ und Satz~2.9\,(3) auch $\bigl||x|-|y|\bigr|\le|x-y|$.)
+\end{korollar}
+
+\begin{beweis}[Beweis von 2.10 (kurz, kann gefragt werden)]
+Nach Satz~2.9\,(4) und Satz~2.5\,(3) gilt $x+y\le|x|+|y|$ und $-(x+y) = (-x)+(-y)\le|x|+|y|$. Da $|x+y|$ eine der beiden Zahlen $x+y$ oder $-(x+y)$ ist, folgt $|x+y|\le|x|+|y|$.\\
+\emph{Kor.~2.11:} $|x| = |(x+y)+(-y)|\le|x+y|+|y|$, also $|x|-|y|\le|x+y|$. Mit vertauschten Rollen $|y|-|x|\le|x+y|$. Beides zusammen ist die Behauptung.
+\end{beweis}
+
+\textbf{Die Standardtricks:} (i) \emph{Null addieren:} $|x-z| = |(x-y)+(y-z)|\le|x-y|+|y-z|$. (ii) \emph{Nach unten abschätzen:} $|x|\ge|a|-|x-a|$ (aus Kor.~2.11).
+
+\begin{beispiel}{}{Abschätzen mit der Dreiecksungleichung}
+\textbf{Behauptung:} Ist $|x-3|<1$, so ist $|x^2-9|<7$.\\
+$|x^2-9| = |x-3|\cdot|x+3|$ (Satz~2.9\,(5)). Den zweiten Faktor schätzen wir mit Null-Addieren ab: $|x+3| = |(x-3)+6|\le|x-3|+6<1+6 = 7$. Also $|x^2-9|<1\cdot7 = 7$.\\
+\emph{Warum das wichtig ist:} Genau so zeigt man in Kapitel~3, dass $a_n\to3$ auch $a_n^2\to9$ liefert.
+\end{beispiel}
+
+\begin{beweis}[Kurz-Check: Ist $|x-y|\le|x|+|y|$ richtig?]
+Ja: $|x-y| = |x+(-y)|\le|x|+|-y| = |x|+|y|$. Bei Minus steht \emph{rechts trotzdem ein Plus}.
+\end{beweis}
+
+\section*{6. Das archimedische Axiom}
+
+\textbf{Die Idee.} Es gibt keine „unendlich großen“ Zahlen: Jede Zahl wird von einer natürlichen Zahl übertroffen. Umgedreht: Es gibt keine „unendlich kleinen“ positiven Zahlen, denn $\frac1n$ wird kleiner als jedes $\varepsilon>0$. Das ist der Grund, warum $\frac1n\to0$ gilt.
+
+\begin{definition}{2.12}{Archimedisch angeordnet — wörtlich lernen}
+Ein Körper heißt \textbf{archimedisch angeordnet}, wenn er angeordnet ist und das \textbf{Archimedische Axiom} gilt: Für jedes $x\in\K$ existiert ein $n\in\N$ mit $n>x$.
+\end{definition}
+
+\begin{satz}{2.13}{Die vier Folgerungen}
+In einem archimedisch angeordneten Körper gilt:
+\begin{enumerate}[label=(\arabic*)]
+\item Ist $g>0$, so gibt es zu jedem $a$ ein $n\in\N$ mit $ng>a$.
+\item Ist $g>1$, so gibt es zu jedem $a$ ein $n\in\N$ mit $g^n>a$.
+\item Zu jedem $\varepsilon>0$ gibt es ein $n\in\N$ mit $0<\frac1n<\varepsilon$.
+\item Zu jedem $\varepsilon>0$ und $0<g<1$ gibt es ein $n\in\N$ mit $0<g^n<\varepsilon$.
+\end{enumerate}
+\end{satz}
+
+\textbf{Beweis von (3)}, das musst du können: Nach Archimedes gibt es $n\in\N$ mit $n>\frac1\varepsilon$. Multiplikation mit $\varepsilon>0$ gibt $n\varepsilon>1$, Multiplikation mit $\frac1n>0$ gibt $\varepsilon>\frac1n$. Außerdem ist $\frac1n>0$ nach Satz~2.5\,(8).
+
+\begin{beispiel}{}{Zu $\varepsilon$ ein passendes $n$ finden}
+\textbf{Aufgabe:} Zu $\varepsilon>0$ finde $n\in\N$ mit $\frac3{2n+1}<\varepsilon$.\\
+\emph{Schmierzettel:} $\frac3{2n+1}<\varepsilon\iff2n+1>\frac3\varepsilon\iff n>\frac12\bigl(\frac3\varepsilon-1\bigr)$.\\
+\emph{Reinschrift:} Nach dem Archimedischen Axiom gibt es $n\in\N$ mit $n>\frac12\bigl(\frac3\varepsilon-1\bigr)$. Dann ist $2n+1>\frac3\varepsilon$, und da $2n+1>0$ und $\varepsilon>0$, folgt $\frac3{2n+1}<\varepsilon$.\\
+\textbf{Bequemer mit Abschätzen:} $\frac3{2n+1}<\frac3{2n}<\frac2n$. Es reicht also $\frac2n<\varepsilon$, d.\,h.\ $n>\frac2\varepsilon$. Im Test ist beides richtig. Abschätzen ist oft schneller, weil man nicht exakt auflösen muss.
+\end{beispiel}
+
+\begin{beispiel}{}{Eine Zahl, die kleiner als jedes $\frac1n$ ist}
+\textbf{Behauptung:} Ist $x\ge0$ und $x\le\frac1n$ für alle $n\in\N$, dann ist $x = 0$.\\
+\emph{Beweis:} Angenommen $x>0$. Nach Satz~2.13\,(3) mit $\varepsilon = x$ gibt es $n$ mit $\frac1n<x$. Widerspruch. Also $x = 0$.\\
+\emph{Variante, die man oft braucht:} Gilt $a\le b+\varepsilon$ für \emph{jedes} $\varepsilon>0$, so ist $a\le b$ (sonst wähle $\varepsilon = \frac{a-b}2$).
+\end{beispiel}
+
+\begin{bemerkung}{}{Wichtig für den Test: der „zu jedem $\varepsilon$“-Beweis}
+\begin{enumerate}
+\item Hinschreiben: „Sei $\varepsilon>0$ beliebig.“
+\item Auf dem Schmierzettel die gewünschte Ungleichung nach $n$ auflösen (oder den Ausdruck erst nach oben durch etwas Einfacheres wie $\frac cn$ abschätzen).
+\item In der Reinschrift: „Nach dem Archimedischen Axiom (bzw.\ Satz~2.13\,(3)) gibt es $n\in\N$ mit $n>\dots$.“ Dann vorwärts zeigen, dass die Ungleichung gilt.
+\end{enumerate}
+Das ist exakt das Gerüst, das du in Kapitel~3 für jeden $\varepsilon$-$n_0$-Beweis brauchst.
+\end{bemerkung}
+
+\section*{Typische Fehler}
+
+\begin{itemize}
+\item Mit einer Zahl unbekannten Vorzeichens multiplizieren (z.\,B.\ mit $x$ oder $x-1$) und die Ungleichung \emph{nicht} umdrehen bzw.\ keine Fallunterscheidung machen.
+\item Bei Betragsungleichungen die Fall-Lösungen nicht mit dem jeweiligen Bereich schneiden.
+\item $|x-y|\le|x|-|y|$ schreiben. Richtig ist $|x-y|\le|x|+|y|$ und $\bigl||x|-|y|\bigr|\le|x-y|$.
+\item Beim Induktionsschritt nicht begründen, warum der Faktor $1+x$ positiv ist.
+\item Den Beweis rückwärts aufschreiben: mit der Behauptung anfangen und bei etwas Wahrem aufhören.
+\item In (K2) das „$\setminus\{0\}$“ vergessen oder in Def.~2.4 nur eine der beiden Bedingungen nennen.
+\end{itemize}
+
+\begin{bemerkung}{}{Das Wichtigste auf einen Blick}
+Körper $=$ zweimal abelsche Gruppe $+$ Distributivgesetz. Angeordnet $=$ $a>b\iff a-b>0$ und $a,b>0\Rightarrow ab>0$. Mit negativen Zahlen multiplizieren dreht $<$ um, Quadrate sind $\ge0$. Bernoulli: $(1+x)^n\ge1+nx$ für $x\ge-1$, Beweis per Induktion mit Faktor $1+x>0$. $|x-a|<r\iff a-r<x<a+r$. Dreiecksungleichung $|x+y|\le|x|+|y|$, invers $\bigl||x|-|y|\bigr|\le|x\pm y|$. Archimedes: Zu jedem $\varepsilon>0$ gibt es $n$ mit $\frac1n<\varepsilon$.
+\end{bemerkung}

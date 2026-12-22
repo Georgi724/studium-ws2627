@@ -1,0 +1,178 @@
+\section*{Worum es in dieser Lektion geht}
+
+Mit Kapitel~5 kommt etwas, das zuerst seltsam wirkt: \textbf{Man addiert unendlich viele Zahlen.} Das geht natürlich nicht direkt. Der Trick ist, dass man es auf etwas zurückführt, das du schon kennst: auf \textbf{Folgen}. Man addiert immer nur endlich viele Glieder (die \emph{Partialsummen}) und schaut, ob diese Folge einen Grenzwert hat. Alles, was du in Kapitel~3 über Folgen gelernt hast (Grenzwertsätze, Monotonie, Cauchyfolgen), wird hier wiederverwendet. Wir gehen Abschnitt~5.1 und den Anfang von 5.2 des Skripts durch (Vorlesung vom 11.12.).
+
+\begin{bemerkung}{}{Dein Ziel nach dieser Lektion}
+\begin{itemize}
+\item Die Definition von Reihe, Partialsumme und Konvergenz einer Reihe wörtlich aufschreiben können.
+\item Partialsummen konkret ausrechnen und den Wert einer geometrischen Reihe oder einer Teleskopreihe bestimmen, auch wenn die Summe nicht bei $0$ beginnt.
+\item Mit Satz~5.1 schnell Divergenz zeigen und wissen, warum die Umkehrung falsch ist (harmonische Reihe).
+\item Das Cauchykriterium (Satz~5.3) aufschreiben und in einem kleinen $\varepsilon$-$n_0$-Beweis anwenden.
+\end{itemize}
+\end{bemerkung}
+
+\section*{1. Was ist eine Reihe?}
+
+\textbf{Die Idee.} Du hast eine Folge $a_0,a_1,a_2,\dots$ und willst „alle Glieder zusammenzählen“. Dazu bildest du der Reihe nach die Zwischensummen $S_0 = a_0$, $S_1 = a_0+a_1$, $S_2 = a_0+a_1+a_2$, \dots\ Das ist eine neue Folge. Hat sie einen Grenzwert $S$, dann sagt man: Die unendliche Summe ist $S$.
+
+\begin{definition}{}{Reihe (Abschnitt 5.1) — wörtlich lernen}
+Sei $(a_n)_n$ eine Folge in $\C$. Wir bezeichnen
+\[ S_n := \sum_{j=0}^n a_j \]
+als \textbf{Partialsummen}. Die Folge $(S_n)$ heißt \textbf{(unendliche) Reihe} und wird mit $\sum\limits_{j=0}^\infty a_j$ bezeichnet. Konvergiert die Folge $(S_n)$ gegen $S\in\C$, so heißt die Reihe \textbf{konvergent}, und man schreibt $\sum\limits_{j=0}^\infty a_j = S$. Nicht konvergente Reihen heißen \textbf{divergent}.
+\end{definition}
+
+\textbf{So kannst du dir das merken:} \emph{Eine Reihe ist eine Folge, nämlich die Folge ihrer Partialsummen.} Das Symbol $\sum_{j=0}^\infty a_j$ hat zwei Bedeutungen: die Folge $(S_n)$ und (falls er existiert) ihren Grenzwert. Unterscheide immer zwei Folgen: die \textbf{Glieder} $a_n$ (das, was du addierst) und die \textbf{Partialsummen} $S_n$ (das, was du bisher aufaddiert hast).
+
+\begin{beispiel}{}{Partialsummen ausrechnen}
+$a_j = \frac1{2^j}$, also $\sum_{j=0}^\infty\frac1{2^j}$.
+\[ S_0 = 1,\quad S_1 = 1+\tfrac12 = \tfrac32,\quad S_2 = \tfrac32+\tfrac14 = \tfrac74,\quad S_3 = \tfrac74+\tfrac18 = \tfrac{15}8 . \]
+Man sieht das Muster $S_n = 2-\frac1{2^n}$ (das ist die geometrische Summenformel unten). Also $S_n\to2$ und $\sum_{j=0}^\infty\frac1{2^j} = 2$. Die Glieder gehen gegen $0$, die Partialsummen gegen $2$.
+\end{beispiel}
+
+\begin{beweis}[Kurz-Check: Was ist $S_3$ bei $\sum_{n=1}^\infty(-1)^n$, und konvergiert die Reihe?]
+Die Summe beginnt bei $n = 1$: $S_1 = -1$, $S_2 = 0$, $S_3 = -1$. Die Partialsummen springen zwischen $-1$ und $0$ hin und her, also divergiert die Reihe.
+\end{beweis}
+
+\section*{2. Die geometrische Reihe}
+
+\textbf{Die Idee.} Das ist \emph{die} Standardreihe. Fast jede Rechenaufgabe zu Reihen läuft am Ende auf sie hinaus, und später vergleicht man viele andere Reihen mit ihr.
+
+\begin{beispiel}{}{Geometrische Reihe (Skript, Beispiel (1) in 5.1) — Formel auswendig}
+Für $q\in\C$ mit $|q|<1$ gilt
+\[ S_n = \sum_{j=0}^n q^j = \frac{1-q^{n+1}}{1-q}\qquad\text{und}\qquad\sum_{j=0}^\infty q^j = \frac1{1-q}. \]
+\emph{Warum:} $(1-q)(1+q+\dots+q^n) = 1-q^{n+1}$, alle mittleren Terme heben sich weg. Wegen $|q^{n+1}| = |q|^{n+1}\to0$ folgt $S_n\to\frac1{1-q}$. Für $|q|\ge1$ divergiert die Reihe (siehe Abschnitt~4).
+\end{beispiel}
+
+\begin{bemerkung}{}{Wichtig für den Test: Indexverschiebung}
+Die Formel $\frac1{1-q}$ gilt \textbf{nur, wenn die Summe bei $j = 0$ mit dem Glied $q^0 = 1$ beginnt.} Beginnt sie später, klammert man den ersten Summanden aus:
+\[ \sum_{n=N}^\infty q^n = q^N+q^{N+1}+\dots = q^N\sum_{j=0}^\infty q^j = \frac{q^N}{1-q}\qquad(|q|<1). \]
+Merksatz: \textbf{„erstes Glied durch $(1-q)$“.} Alternativ: volle Reihe minus die fehlenden Anfangsglieder.
+\end{bemerkung}
+
+\begin{beispiel}{}{Drei Rechnungen, wie sie im Test vorkommen}
+\begin{enumerate}[label=(\alph*)]
+\item $\displaystyle\sum_{n=2}^\infty\Bigl(\frac23\Bigr)^n = \frac{(2/3)^2}{1-2/3} = \frac{4/9}{1/3} = \frac43$. Kontrolle: $\frac1{1-2/3}-1-\frac23 = 3-\frac53 = \frac43$ \checkmark.
+\item $\displaystyle\sum_{n=0}^\infty\frac{2^n+3^n}{6^n} = \sum_{n=0}^\infty\Bigl(\frac13\Bigr)^n+\sum_{n=0}^\infty\Bigl(\frac12\Bigr)^n = \frac32+2 = \frac72$. Das Aufteilen ist erlaubt, \emph{weil beide Teilreihen konvergieren} (Satz~5.2 unten).
+\item Komplex: $\displaystyle\sum_{n=0}^\infty\Bigl(\frac i2\Bigr)^n = \frac1{1-\frac i2} = \frac2{2-i} = \frac{2(2+i)}{(2-i)(2+i)} = \frac{4+2i}5$, denn $\bigl|\frac i2\bigr| = \frac12<1$.
+\end{enumerate}
+\end{beispiel}
+
+\begin{satz}{5.2}{Summen und Vielfache}
+Sind $\sum_{n=0}^\infty a_n$ und $\sum b_n$ konvergente Reihen und $\lambda\in\C$, so sind $\sum(a_n+b_n)$ und $\sum(\lambda a_n)$ konvergent, und es gilt $\sum(a_n+b_n) = \sum a_n+\sum b_n$ sowie $\sum(\lambda a_n) = \lambda\sum a_n$.
+\end{satz}
+
+\textbf{Warum:} Die Partialsummen von $\sum(a_n+b_n)$ sind $S_n+\sigma_n$, und Grenzwerte von Summen sind Summen der Grenzwerte. \textbf{Vorsicht:} Für Produkte gibt es nichts Entsprechendes, $\sum a_nb_n\neq\bigl(\sum a_n\bigr)\bigl(\sum b_n\bigr)$ im Allgemeinen.
+
+\section*{3. Teleskopreihen}
+
+\textbf{Die Idee.} Manchmal lässt sich jedes Glied als Differenz $a_k = b_k-b_{k+1}$ schreiben. Dann fällt in der Partialsumme fast alles weg, wie bei einem zusammengeschobenen Teleskop.
+
+\begin{beispiel}{}{Skript, Beispiel (2) in 5.1: $\sum_{n=1}^\infty\frac1{n(n+1)} = 1$}
+Partialbruchzerlegung: $\frac1{k(k+1)} = \frac1k-\frac1{k+1}$. Dann
+\[ S_n = \Bigl(1-\frac12\Bigr)+\Bigl(\frac12-\frac13\Bigr)+\dots+\Bigl(\frac1n-\frac1{n+1}\Bigr) = 1-\frac1{n+1}\to1 . \]
+\end{beispiel}
+
+\begin{bemerkung}{}{Wichtig für den Test: Rezept Teleskopreihe}
+\begin{enumerate}
+\item \textbf{Partialbruchzerlegung:} $\frac1{(k+a)(k+b)} = \frac1{b-a}\Bigl(\frac1{k+a}-\frac1{k+b}\Bigr)$. Probe durch Hauptnenner!
+\item \textbf{$S_n$ hinschreiben:} die ersten zwei, drei Klammern und die letzten ausschreiben, dann sieht man, was übrig bleibt.
+\item \textbf{$S_n$ als geschlossenen Ausdruck notieren}, dann erst $n\to\infty$.
+\end{enumerate}
+Bei Abstand $2$ (z.\,B.\ $\frac1k-\frac1{k+2}$) bleiben \emph{zwei} Anfangs- und zwei Endterme übrig.
+\end{bemerkung}
+
+\begin{beispiel}{}{Abstand 2: $\sum_{k=2}^\infty\frac1{k^2-1}$}
+$\frac1{k^2-1} = \frac1{(k-1)(k+1)} = \frac12\Bigl(\frac1{k-1}-\frac1{k+1}\Bigr)$. Für $n\ge3$:
+\[ S_n = \frac12\Bigl[\Bigl(1-\frac13\Bigr)+\Bigl(\frac12-\frac14\Bigr)+\Bigl(\frac13-\frac15\Bigr)+\dots+\Bigl(\frac1{n-1}-\frac1{n+1}\Bigr)\Bigr] = \frac12\Bigl(1+\frac12-\frac1n-\frac1{n+1}\Bigr)\to\frac34 . \]
+Kontrolle mit $n = 3$: $\frac13+\frac18 = \frac{11}{24}$ und $\frac12\bigl(\frac32-\frac13-\frac14\bigr) = \frac12\cdot\frac{11}{12} = \frac{11}{24}$ \checkmark.
+\end{beispiel}
+
+\section*{4. Das notwendige Kriterium (Satz 5.1)}
+
+\textbf{Die Idee.} Wenn die Summe sich auf einen Wert einpendeln soll, müssen die Dinge, die man noch dazu addiert, immer kleiner werden. Sonst springt die Summe immer weiter.
+
+\begin{satz}{5.1}{Notwendiges Kriterium — wörtlich lernen}
+Konvergiert die Reihe $\sum_{n=1}^\infty a_n$, so ist $(a_n)$ eine Nullfolge.
+\end{satz}
+
+\textbf{Beweis (kurz, kann gefragt werden):} Aus $S_n\to S$ folgt auch $S_{n-1}\to S$, also $a_n = S_n-S_{n-1}\to S-S = 0$.
+
+\begin{bemerkung}{}{Wichtig für den Test: so benutzt man Satz 5.1}
+Man benutzt Satz~5.1 \textbf{nur in einer Richtung}: \emph{Ist $(a_n)$ keine Nullfolge, so divergiert $\sum a_n$.}
+\begin{itemize}
+\item $\sum\frac n{n+1}$: $a_n\to1\neq0$, divergent.
+\item $\sum(-1)^n$: $|a_n| = 1$, keine Nullfolge, divergent.
+\item $\sum q^n$ mit $|q|\ge1$: $|q^n|\ge1$, divergent.
+\end{itemize}
+\textbf{Niemals} schließen: „$a_n\to0$, also konvergent“. Das ist der häufigste Fehler überhaupt.
+\end{bemerkung}
+
+\section*{5. Harmonische Reihe und $\sum\frac1{n^2}$}
+
+\textbf{Die Idee.} Dass $a_n\to0$ nicht reicht, zeigt die harmonische Reihe: Die Glieder werden klein, aber \emph{zu langsam}.
+
+\begin{beispiel}{}{Skript, Beispiel (3) in 5.1: $\sum_{k=1}^\infty\frac1k$ divergiert}
+Fasse die Glieder in Blöcke zusammen, deren Länge sich jeweils verdoppelt:
+\[ S_{2^m} = 1+\frac12+\Bigl(\frac13+\frac14\Bigr)+\Bigl(\frac15+\dots+\frac18\Bigr)+\dots+\Bigl(\frac1{2^{m-1}+1}+\dots+\frac1{2^m}\Bigr). \]
+Im $j$-ten Block stehen $2^{j-1}$ Glieder, jedes ist $\ge\frac1{2^j}$, also ist jeder Block $\ge\frac12$. Es gibt $m$ Blöcke, daher $S_{2^m}\ge1+\frac m2\to\infty$. Da $(S_n)$ monoton wachsend ist, folgt $S_n\to+\infty$ (Satz~3.13).
+\end{beispiel}
+
+\textbf{So kannst du dir das merken:} „Je ein Block ist mindestens $\frac12$, und es gibt unendlich viele Blöcke.“ Das Bild reicht, um den Beweis im Test zu rekonstruieren.
+
+\begin{beispiel}{}{$\sum_{k=1}^\infty\frac1{k^2}$ konvergiert}
+Für $k\ge2$ ist $\frac1{k^2}\le\frac1{(k-1)k} = \frac1{k-1}-\frac1k$. Mit der Teleskopsumme:
+\[ S_n = 1+\sum_{k=2}^n\frac1{k^2}\le1+\Bigl(1-\frac1n\Bigr)<2 . \]
+Alle Glieder sind positiv, also ist $(S_n)$ monoton wachsend und durch $2$ beschränkt. Nach Kor.~3.14 konvergiert $(S_n)$. (Der Wert ist $\frac{\pi^2}6$, das musst du nicht beweisen können.)
+\end{beispiel}
+
+\begin{beweis}[Kurz-Check: $\frac1k\to0$ und $\frac1{k^2}\to0$. Was ist der Unterschied?]
+Beide Gliederfolgen sind Nullfolgen, Satz~5.1 entscheidet also nichts. $\frac1{k^2}$ fällt schnell genug, dass die Summe beschränkt bleibt, $\frac1k$ nicht.
+\end{beweis}
+
+\section*{6. Das Cauchykriterium (Satz 5.3)}
+
+\textbf{Die Idee.} Oft kennt man den Wert einer Reihe nicht und will trotzdem zeigen, dass sie konvergiert. Dafür nimmt man das Cauchykriterium für Folgen (Def.~3.22, Satz~3.25: in $\R$ und $\C$ ist Cauchy $=$ konvergent) und wendet es auf die Partialsummen an. Aus $S_m-S_{n-1} = a_n+\dots+a_m$ wird:
+
+\begin{satz}{5.3}{Cauchykriterium — wörtlich lernen}
+Eine Reihe $\sum_{n=0}^\infty a_n$ konvergiert genau dann, wenn es zu jedem $\varepsilon>0$ ein $n_0\in\N$ gibt derart, dass für alle $m\ge n\ge n_0$ gilt
+\[ \Bigl|\sum_{k=n}^m a_k\Bigr|<\varepsilon . \]
+\end{satz}
+
+\textbf{In Worten:} Jedes Stück $a_n+a_{n+1}+\dots+a_m$ weit hinten in der Reihe ist beliebig klein, \emph{egal wo es aufhört}. Mit $m = n$ steckt Satz~5.1 als Spezialfall darin: $|a_n|<\varepsilon$.
+
+\begin{bemerkung}{}{Wichtig für den Test: Cauchykriterium anwenden, Schritt für Schritt}
+\textbf{Schmierzettel:} Schätze $\bigl|\sum_{k=n}^ma_k\bigr|$ nach oben durch etwas ab, das \emph{nur noch von $n$ abhängt} und gegen $0$ geht (Teleskop, geometrische Summe). Löse dann „das $<\varepsilon$“ nach $n$ auf.\\
+\textbf{Reinschrift:}
+\begin{enumerate}
+\item „Sei $\varepsilon>0$ beliebig. Wähle $n_0\in\N$ mit \dots\ (Archimedes).“
+\item „Seien $m\ge n\ge n_0$. Dann gilt $\bigl|\sum_{k=n}^ma_k\bigr|\le\dots\le\dots<\varepsilon$.“
+\item „Nach Satz~5.3 konvergiert die Reihe.“
+\end{enumerate}
+\end{bemerkung}
+
+\begin{beispiel}{}{$\sum\frac1{k^2}$ mit dem Cauchykriterium}
+\emph{Schmierzettel:} Für $m\ge n\ge2$ ist
+$\displaystyle\sum_{k=n}^m\frac1{k^2}\le\sum_{k=n}^m\Bigl(\frac1{k-1}-\frac1k\Bigr) = \frac1{n-1}-\frac1m<\frac1{n-1}$. Ich brauche $\frac1{n-1}\le\varepsilon$, also $n\ge1+\frac1\varepsilon$.\\
+\emph{Reinschrift:} Sei $\varepsilon>0$. Wähle $n_0\in\N$ mit $n_0\ge2$ und $n_0>1+\frac1\varepsilon$. Für $m\ge n\ge n_0$ gilt
+\[ \Bigl|\sum_{k=n}^m\frac1{k^2}\Bigr| = \sum_{k=n}^m\frac1{k^2}\le\frac1{n-1}-\frac1m<\frac1{n-1}\le\frac1{n_0-1}<\varepsilon . \]
+Nach Satz~5.3 konvergiert $\sum\frac1{k^2}$.
+\end{beispiel}
+
+\begin{beweis}[Kurz-Check: Warum darf man im Beispiel die Betragsstriche weglassen?]
+Alle Summanden $\frac1{k^2}$ sind positiv, also ist die Summe positiv und gleich ihrem Betrag.
+\end{beweis}
+
+\section*{Typische Fehler}
+
+\begin{itemize}
+\item „$a_n\to0$, also konvergiert $\sum a_n$.“ Falsch, Gegenbeispiel harmonische Reihe.
+\item Die Formel $\frac1{1-q}$ benutzen, obwohl die Summe bei $n = 1$ oder $n = 2$ beginnt. Immer: erstes Glied durch $(1-q)$.
+\item $|q|<1$ nicht prüfen. Bei $q = -\frac32$ ist die Reihe divergent, die Formel liefert trotzdem eine Zahl.
+\item Bei der Teleskopsumme nicht auf den Abstand achten und einen Anfangsterm vergessen.
+\item Eine Reihe aufteilen ($\sum(a_n+b_n) = \sum a_n+\sum b_n$), ohne dass beide Teile konvergieren.
+\item Im Cauchykriterium mit einem konkreten $\varepsilon$ (etwa $\varepsilon = \frac1{10}$) rechnen. $\varepsilon$ muss beliebig sein, und $n_0$ darf nur von $\varepsilon$ abhängen, nicht von $m$ oder $n$.
+\end{itemize}
+
+\begin{bemerkung}{}{Das Wichtigste auf einen Blick}
+Reihe $=$ Folge der Partialsummen $S_n = \sum_{j=0}^na_j$. Geometrisch: $\sum_{n\ge N}q^n = \frac{q^N}{1-q}$ für $|q|<1$, sonst divergent. Teleskop: $\sum\frac1{k(k+1)} = 1$. Satz~5.1: konvergent $\Rightarrow a_n\to0$ (nur zum Zeigen von Divergenz). $\sum\frac1k$ divergiert, $\sum\frac1{k^2}$ konvergiert. Satz~5.3: konvergent $\iff$ $\bigl|\sum_{k=n}^ma_k\bigr|<\varepsilon$ für alle $m\ge n\ge n_0$.
+\end{bemerkung}

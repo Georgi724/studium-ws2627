@@ -1,0 +1,152 @@
+\section*{Worum es in dieser Lektion geht}
+
+Bei fast jeder Reihenaufgabe lautet die Frage: \textbf{Konvergiert $\sum a_n$ oder nicht?} Den Wert muss man meist gar nicht ausrechnen. Die zwei stärksten Werkzeuge dafür sind das \textbf{Quotientenkriterium} und das \textbf{Wurzelkriterium}. Beide vergleichen die Reihe heimlich mit einer geometrischen Reihe $\sum q^n$. Wenn du verstehst, \emph{warum} das so ist, kannst du dir beide Kriterien samt ihrer Grenzen selbst herleiten. Am Ende steht eine Checkliste, mit der du im Test in wenigen Sekunden das passende Kriterium findest. Abschnitt~5.2 im Skript.
+
+Die Nummern dieser Kriterien fehlen im Skript, weil die Vorlesung vom 15.12. nicht vorliegt; schau in deine eigene Mitschrift. Wir verwenden deshalb nur die Namen (Majorantenkriterium, Quotientenkriterium, Wurzelkriterium, Leibnizkriterium).
+
+\begin{bemerkung}{}{Dein Ziel nach dieser Lektion}
+\begin{itemize}
+\item Quotienten- und Wurzelkriterium genau formulieren können, mit der Bedingung „$\le q<1$ für fast alle $n$“ und in der Grenzwertform.
+\item Erklären können, warum der Grenzwert $1$ nichts entscheidet (Beispiele $\sum\frac1n$ und $\sum\frac1{n^2}$).
+\item Bei einer gegebenen Reihe schnell entscheiden, welches Kriterium passt, und die Rechnung sauber aufschreiben.
+\end{itemize}
+\end{bemerkung}
+
+\section*{1. Die gemeinsame Idee: Vergleich mit der geometrischen Reihe}
+
+\textbf{Die Idee.} Die geometrische Reihe $\sum q^n$ ist die Reihe, die wir am besten kennen: Sie konvergiert für $|q|<1$ und divergiert für $|q|\ge1$ (Satz~5.1, $q^n$ ist dann keine Nullfolge). Wenn die Glieder $|a_n|$ einer Reihe \emph{mindestens so schnell schrumpfen wie} $q^n$ mit einem festen $q<1$, dann ist $\sum q^n$ eine konvergente Majorante, und nach dem \textbf{Majorantenkriterium} konvergiert $\sum a_n$ absolut.
+
+Wie misst man „so schnell wie $q^n$“? Bei $a_n = q^n$ gilt
+\[ \frac{a_{n+1}}{a_n} = q\qquad\text{und}\qquad\sqrt[n]{a_n} = q. \]
+Genau diese beiden Größen schaut man sich bei einer beliebigen Reihe an. Das ist schon das ganze Geheimnis.
+
+\section*{2. Das Quotientenkriterium}
+
+\begin{satz}{}{Quotientenkriterium — wörtlich lernen}
+Sei $(a_n)$ eine Folge in $\C$ mit $a_n\neq0$ für fast alle $n$.
+\begin{enumerate}[label=(\alph*)]
+\item Gibt es ein $q$ mit $0<q<1$ und ein $n_0$, sodass $\Bigl|\dfrac{a_{n+1}}{a_n}\Bigr|\le q$ für alle $n\ge n_0$, so ist $\sum a_n$ \textbf{absolut konvergent}.
+\item Gilt $\Bigl|\dfrac{a_{n+1}}{a_n}\Bigr|\ge1$ für alle $n\ge n_0$, so ist $\sum a_n$ \textbf{divergent}.
+\end{enumerate}
+\end{satz}
+
+\textbf{Warum (a) gilt} (Beweisidee, kann als Kurzbeweis drankommen): Aus $|a_{n+1}|\le q|a_n|$ für $n\ge n_0$ folgt durch wiederholtes Anwenden
+\[ |a_n|\le q\,|a_{n-1}|\le q^2|a_{n-2}|\le\dots\le q^{n-n_0}|a_{n_0}| = \underbrace{\frac{|a_{n_0}|}{q^{n_0}}}_{=:C}\,q^n\qquad(n\ge n_0). \]
+$\sum Cq^n$ konvergiert (geometrische Reihe, $0<q<1$), also konvergiert $\sum|a_n|$ nach dem Majorantenkriterium. \textbf{Warum (b) gilt:} Dann ist $|a_n|\ge|a_{n_0}|>0$ für alle $n\ge n_0$, also ist $(a_n)$ keine Nullfolge, und Satz~5.1 liefert Divergenz.
+
+\begin{bemerkung}{}{Wichtig für den Test: $q$ muss fest sein!}
+„$\bigl|\frac{a_{n+1}}{a_n}\bigr|<1$ für alle $n$“ reicht \textbf{nicht}. Bei der harmonischen Reihe ist $\frac{a_{n+1}}{a_n} = \frac n{n+1}<1$ für alle $n$, trotzdem divergiert $\sum\frac1n$. Die Quotienten kommen der $1$ beliebig nahe, es gibt kein festes $q<1$ darüber. Schreibe in der Definition also immer „es gibt $q<1$ mit $\dots\le q$“.
+\end{bemerkung}
+
+Meistens benutzt man die bequeme \textbf{Grenzwertform}: Existiert $L = \lim\limits_{n\to\infty}\bigl|\frac{a_{n+1}}{a_n}\bigr|$, dann gilt
+\[ L<1\ \Rightarrow\ \text{absolut konvergent},\qquad L>1\ \Rightarrow\ \text{divergent},\qquad L = 1\ \Rightarrow\ \text{keine Aussage}. \]
+\textbf{Warum folgt das aus dem Satz?} Ist $L<1$, so wähle $q := \frac{L+1}2$, also $L<q<1$. Wegen der Konvergenz liegen fast alle Quotienten im Intervall $(L-\varepsilon,L+\varepsilon)$ mit $\varepsilon = q-L$, also unter $q$. Ist $L>1$, so sind fast alle Quotienten $>1$.
+
+\begin{beispiel}{}{$\sum\limits_{n=1}^\infty\dfrac{n^2}{3^n}$}
+$\Bigl|\dfrac{a_{n+1}}{a_n}\Bigr| = \dfrac{(n+1)^2}{3^{n+1}}\cdot\dfrac{3^n}{n^2} = \dfrac13\Bigl(1+\dfrac1n\Bigr)^2\xrightarrow[n\to\infty]{}\dfrac13<1$. Also absolut konvergent.\\
+Mit fester Schranke (falls verlangt): Für $n\ge3$ ist $\frac13(1+\frac1n)^2\le\frac13\cdot\frac{16}9 = \frac{16}{27} =: q<1$.
+\end{beispiel}
+
+\begin{beispiel}{}{Fakultäten: $\sum\limits_{n=0}^\infty\dfrac{2^n}{n!}$ und $\sum\limits_{n=0}^\infty\dfrac{n!}{(2n)!}$}
+$\dfrac{2^{n+1}}{(n+1)!}\cdot\dfrac{n!}{2^n} = \dfrac2{n+1}\to0<1$: absolut konvergent (der Wert ist übrigens $e^2$).\\
+$\dfrac{(n+1)!}{(2n+2)!}\cdot\dfrac{(2n)!}{n!} = \dfrac{n+1}{(2n+2)(2n+1)} = \dfrac1{2(2n+1)}\to0<1$: absolut konvergent.\\
+\textbf{Rechentrick:} $(n+1)! = (n+1)\cdot n!$ und $(2n+2)! = (2n+2)(2n+1)\cdot(2n)!$. Fakultäten kürzen sich im Quotienten fast vollständig weg. Genau deshalb ist das Quotientenkriterium bei Fakultäten erste Wahl.
+\end{beispiel}
+
+\begin{beispiel}{}{Divergenz: $\sum\limits_{n=1}^\infty\dfrac{3^n}{n^2}$}
+$\dfrac{3^{n+1}}{(n+1)^2}\cdot\dfrac{n^2}{3^n} = 3\Bigl(\dfrac n{n+1}\Bigr)^2\to3>1$: divergent. (Man sieht auch direkt: $\frac{3^n}{n^2}\to\infty$, keine Nullfolge.)
+\end{beispiel}
+
+\begin{beweis}[Kurz-Check: Darf man das Quotientenkriterium auf $\sum\frac{(-1)^n}{n}$ anwenden?]
+Man darf es versuchen, aber $\bigl|\frac{a_{n+1}}{a_n}\bigr| = \frac n{n+1}\to1$: keine Aussage. Hier hilft das Leibnizkriterium (alternierend, $\frac1n$ monoton fallende Nullfolge), die Reihe konvergiert, aber nicht absolut.
+\end{beweis}
+
+\section*{3. Das Wurzelkriterium}
+
+\begin{satz}{}{Wurzelkriterium — wörtlich lernen}
+Sei $(a_n)$ eine Folge in $\C$.
+\begin{enumerate}[label=(\alph*)]
+\item Gibt es ein $q<1$ und ein $n_0$, sodass $\sqrt[n]{|a_n|}\le q$ für alle $n\ge n_0$, so ist $\sum a_n$ \textbf{absolut konvergent}.
+\item Gilt $\sqrt[n]{|a_n|}\ge1$ für \textbf{unendlich viele} $n$, so ist $\sum a_n$ \textbf{divergent}.
+\end{enumerate}
+\textbf{limsup-Form:} Sei $\rho := \limsup\limits_{n\to\infty}\sqrt[n]{|a_n|}$. Ist $\rho<1$, so ist $\sum a_n$ absolut konvergent; ist $\rho>1$, so divergiert $\sum a_n$; für $\rho = 1$ keine Aussage.
+\end{satz}
+
+\textbf{Warum?} (a): $\sqrt[n]{|a_n|}\le q$ heißt $|a_n|\le q^n$. Die geometrische Reihe ist direkt eine Majorante, noch einfacher als beim Quotientenkriterium. (b): Dann ist $|a_n|\ge1$ für unendlich viele $n$, also keine Nullfolge. \textbf{Warum limsup?} Der $\limsup$ ist der größte Häufungswert (Kapitel~3, Limes superior, Satz~3.19). Ist $\rho<1$, so liegen oberhalb von $q := \frac{\rho+1}2$ nur endlich viele Folgenglieder, also gilt (a). Ist $\rho>1$, so liegen unendlich viele Glieder über $1$, also gilt (b). Der Vorteil: Der $\limsup$ existiert \emph{immer} (eventuell $+\infty$), auch wenn $\lim\sqrt[n]{|a_n|}$ nicht existiert. Existiert der Grenzwert, ist $\limsup = \lim$.
+
+\begin{bemerkung}{}{Wichtig für den Test: diese Grenzwerte brauchst du ständig}
+\[ \sqrt[n]{n}\xrightarrow[n\to\infty]{}1,\qquad\sqrt[n]{c}\xrightarrow[n\to\infty]{}1\ (c>0),\qquad\Bigl(1+\frac1n\Bigr)^n\xrightarrow[n\to\infty]{}e\approx2{,}718. \]
+Folgerung: $\sqrt[n]{n^k} = (\sqrt[n]n)^k\to1$ für jedes feste $k$. \textbf{Polynome in $n$ spielen beim Wurzelkriterium keine Rolle}, nur die $n$-ten Potenzen zählen. Und $\bigl(\frac n{n+1}\bigr)^n = \frac1{(1+\frac1n)^n}\to\frac1e$.
+\end{bemerkung}
+
+\begin{beispiel}{}{$n$-te Potenzen: $\sum\limits_{n=1}^\infty\Bigl(\dfrac n{2n+1}\Bigr)^n$}
+$\sqrt[n]{|a_n|} = \dfrac n{2n+1} = \dfrac1{2+\frac1n}\to\dfrac12<1$. Absolut konvergent. Sogar mit fester Schranke: $\frac n{2n+1}\le\frac12$ für alle $n$.\\
+Das Quotientenkriterium wäre hier eine Qual. Merke: \textbf{Steht der ganze Ausdruck hoch $n$, nimm die Wurzel.}
+\end{beispiel}
+
+\begin{beispiel}{}{Mit $e$: $\sum\limits_{n=1}^\infty\Bigl(\dfrac n{n+1}\Bigr)^{n^2}$}
+$\sqrt[n]{|a_n|} = \Bigl(\dfrac n{n+1}\Bigr)^{n^2/n} = \Bigl(\dfrac n{n+1}\Bigr)^n = \dfrac1{(1+\frac1n)^n}\to\dfrac1e<1$. Absolut konvergent.\\
+Achtung: Die Wurzel aus $x^{n^2}$ ist $x^n$, nicht $x$. Und $\bigl(\frac n{n+1}\bigr)^n\to1$ wäre falsch! (Typischer Fehler: „$\frac n{n+1}\to1$, also auch die Potenz.“ Exponent und Basis bewegen sich gleichzeitig.)
+\end{beispiel}
+
+\section*{4. Warum der Grenzwert $1$ nichts entscheidet}
+
+Das ist eine Lieblingsfrage für Wahr/Falsch. Vergleiche:
+\[ \sum\frac1n:\ \frac{a_{n+1}}{a_n} = \frac n{n+1}\to1,\quad\sqrt[n]{\tfrac1n} = \frac1{\sqrt[n]n}\to1,\quad\textbf{divergent}. \]
+\[ \sum\frac1{n^2}:\ \frac{a_{n+1}}{a_n} = \Bigl(\frac n{n+1}\Bigr)^2\to1,\quad\sqrt[n]{\tfrac1{n^2}} = \frac1{(\sqrt[n]n)^2}\to1,\quad\textbf{konvergent}. \]
+Beide Reihen haben dieselben Grenzwerte $1$, aber verschiedenes Verhalten. Also kann aus „Grenzwert $=1$“ allein nichts folgen. \textbf{So kannst du dir das merken:} Beide Kriterien sehen nur „geometrisches“ Wachstum. Reihen wie $\sum\frac1{n^s}$ schrumpfen nur polynomiell, also langsamer als jedes $q^n$. Für solche Reihen sind beide Kriterien blind. Dort helfen Vergleich (Majoranten/Minoranten), bekannte Reihen oder Leibniz.
+
+\begin{bemerkung}{}{Zusammenhang der beiden Kriterien (nur zur Info)}
+Man kann zeigen: $\limsup\sqrt[n]{|a_n|}\le\limsup\bigl|\frac{a_{n+1}}{a_n}\bigr|$. Insbesondere gilt: Liefert das Quotientenkriterium eine Entscheidung durch $L = \lim\bigl|\frac{a_{n+1}}{a_n}\bigr|$, dann liefert das Wurzelkriterium dasselbe, denn dann ist auch $\lim\sqrt[n]{|a_n|} = L$. Das Wurzelkriterium ist also das \emph{stärkere}, das Quotientenkriterium oft das \emph{bequemere}. Ein Beweis ist für den Test nicht nötig.
+\end{bemerkung}
+
+\begin{beweis}[Kurz-Check: Konvergiert $\sum a_n$, wenn $|a_n|^{1/n}<1$ für alle $n$ gilt?]
+Nicht unbedingt. Gegenbeispiel $a_n = \frac1n$ für $n\ge2$: $\sqrt[n]{\frac1n}<1$, aber die Reihe divergiert. Es braucht eine feste Schranke $q<1$ (bzw.\ $\limsup<1$).
+\end{beweis}
+
+\section*{5. Welches Kriterium wann? Die Checkliste}
+
+\begin{bemerkung}{}{Wichtig für den Test: der Entscheidungsbaum}
+\begin{enumerate}
+\item \textbf{Nullfolge?} Prüfe zuerst, ob $a_n\to0$. Wenn nicht (oder wenn $|a_n|\ge c>0$ für unendlich viele $n$): sofort \emph{divergent} nach Satz~5.1. Fertig.
+\item \textbf{Bekannte Reihe oder Vergleich?} Sieht $a_n$ aus wie $\frac1{n^s}$, $q^n$ oder eine Teleskopsumme? Dann mit Majorante ($|a_n|\le b_n$, $\sum b_n$ konvergent) bzw.\ Minorante ($a_n\ge b_n\ge0$, $\sum b_n$ divergent) arbeiten. Typisch bei Brüchen aus Polynomen, z.\,B.\ $\frac{n}{n^3+1}\le\frac1{n^2}$.
+\item \textbf{Alternierend?} Bei $(-1)^nb_n$ mit $b_n\ge0$ monoton fallend, $b_n\to0$: Leibnizkriterium. Danach getrennt fragen, ob $\sum b_n$ (absolute Konvergenz) konvergiert.
+\item \textbf{Fakultäten oder Exponentiale} wie $n!$, $2^n$, $(2n)!$, Produkte? \textbf{Quotientenkriterium}, weil sich vieles kürzt.
+\item \textbf{Der ganze Ausdruck hoch $n$} (oder hoch $n^2$)? \textbf{Wurzelkriterium}, mit $\sqrt[n]n\to1$ und $(1+\frac1n)^n\to e$.
+\item \textbf{Grenzwert $=1$} herausgekommen? Nicht „divergent“ schreiben, sondern ein anderes Werkzeug nehmen (Schritt 2 oder 3).
+\end{enumerate}
+\end{bemerkung}
+
+\begin{bemerkung}{}{Wichtig für den Test: so sieht die Reinschrift aus}
+Auf dem \textbf{Schmierzettel} rechnest du den Quotienten bzw.\ die Wurzel und kürzt. In die \textbf{Reinschrift} gehören drei Dinge:
+\begin{enumerate}
+\item welches Kriterium du benutzt („Wir verwenden das Quotientenkriterium.“),
+\item die Rechnung bis zum Grenzwert (bzw.\ zur festen Schranke $q$) mit Begründung der Grenzwerte,
+\item der Schluss: „Da $L = \frac13<1$, ist die Reihe absolut konvergent.“
+\end{enumerate}
+Bei $a_n\in\C$ oder Vorzeichen immer mit Beträgen rechnen. Ergebnis „absolut konvergent“ schließt „konvergent“ ein.
+\end{bemerkung}
+
+\begin{beispiel}{}{Checkliste in Aktion}
+\begin{itemize}
+\item $\sum\frac{n+1}{n^3}$: Nullfolge ja, keine Fakultät, keine $n$-te Potenz. Vergleich: $\frac{n+1}{n^3}\le\frac{2n}{n^3} = \frac2{n^2}$. Konvergent.
+\item $\sum\frac{(-1)^n}{\sqrt n}$: alternierend, $\frac1{\sqrt n}$ fällt monoton gegen $0$. Leibniz: konvergent. Nicht absolut, da $\frac1{\sqrt n}\ge\frac1n$.
+\item $\sum\frac{5^n}{n!}$: Fakultät, Quotient $\frac5{n+1}\to0$. Absolut konvergent.
+\item $\sum\bigl(1+\frac1n\bigr)^{n^2}$: hoch $n^2$, Wurzel $\bigl(1+\frac1n\bigr)^n\to e>1$. Divergent.
+\end{itemize}
+\end{beispiel}
+
+\section*{Typische Fehler}
+
+\begin{itemize}
+\item „Quotient $<1$ für alle $n$, also konvergent“ — es braucht eine feste Schranke $q<1$ (Gegenbeispiel $\sum\frac1n$).
+\item Bei Grenzwert $1$ auf Divergenz (oder Konvergenz) schließen. Grenzwert $1$ heißt nur: Kriterium versagt.
+\item Beträge vergessen, wenn die Glieder Vorzeichen haben oder komplex sind.
+\item Beim Wurzelkriterium $\sqrt[n]{n^k}$ falsch behandeln: Der Grenzwert ist $1$, nicht $0$ oder $\infty$.
+\item $\bigl(1+\frac1n\bigr)^n\to1$ schreiben. Richtig ist $e$.
+\item Beim Quotienten $a_{n+1}$ falsch einsetzen, z.\,B.\ $(n+1)!$ mit $n!+1$ verwechseln oder $3^{n+1}$ nicht als $3\cdot3^n$ kürzen.
+\end{itemize}
+
+\begin{bemerkung}{}{Das Wichtigste auf einen Blick}
+Quotient: $\bigl|\frac{a_{n+1}}{a_n}\bigr|\le q<1$ für fast alle $n$ $\Rightarrow$ absolut konvergent; Grenzwert $L<1$ konvergent, $L>1$ divergent. Wurzel: $\limsup\sqrt[n]{|a_n|}<1$ konvergent, $>1$ divergent. Bei $1$ entscheidet keins ($\sum\frac1n$ divergent, $\sum\frac1{n^2}$ konvergent). Fakultäten $\to$ Quotient, hoch $n$ $\to$ Wurzel, Polynombrüche $\to$ Vergleich, alternierend $\to$ Leibniz, keine Nullfolge $\to$ divergent.
+\end{bemerkung}

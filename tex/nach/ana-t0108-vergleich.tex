@@ -1,0 +1,158 @@
+\section*{Worum es in dieser Lektion geht}
+
+In der letzten Lektion hast du Reihen kennengelernt, deren Wert man ausrechnen kann (geometrisch, Teleskop). Das ist die Ausnahme. Meistens fragt eine Aufgabe nur: \textbf{Konvergiert die Reihe oder nicht?} Dafür gibt es \emph{Konvergenzkriterien}. Die wichtigste Idee dieser Lektion ist ganz einfach: \textbf{Man vergleicht eine unbekannte Reihe mit einer bekannten.} Dazu kommen der Begriff \emph{absolute Konvergenz} und das \emph{Leibnizkriterium} für Reihen mit wechselnden Vorzeichen. Das ist der Rest von Abschnitt~5.2 des Skripts.
+
+\textbf{Hinweis zur Nummerierung:} Die Nummer im Skript fehlt, weil die Vorlesung vom 15.12.\ nicht vorliegt; schau in deine eigene Mitschrift. Die Kriterien stehen hier deshalb unter ihren Namen (Majorantenkriterium, Leibnizkriterium usw.).
+
+\begin{bemerkung}{}{Dein Ziel nach dieser Lektion}
+\begin{itemize}
+\item Majoranten- und Minorantenkriterium aufschreiben und für eine konkrete Reihe eine passende Vergleichsreihe finden.
+\item Die Definition der absoluten Konvergenz kennen und beweisen können, dass absolut konvergente Reihen konvergieren.
+\item Das Leibnizkriterium mit allen drei Voraussetzungen und der Fehlerabschätzung aufschreiben und vollständig prüfen.
+\item Eine Reihe als absolut konvergent, bedingt konvergent oder divergent einordnen.
+\end{itemize}
+\end{bemerkung}
+
+\section*{1. Reihen mit nichtnegativen Gliedern}
+
+\textbf{Die Idee.} Sind alle $a_n\ge0$, dann wird beim Aufaddieren nie etwas abgezogen. Die Partialsummen $S_n$ wachsen also monoton. Eine monotone Folge hat nur zwei Möglichkeiten: Sie ist beschränkt und konvergiert, oder sie wächst über alle Grenzen.
+
+\begin{bemerkung}{}{Grundprinzip: $a_n\ge0$ $\Rightarrow$ (konvergent $\iff$ $(S_n)$ beschränkt)}
+Ist $a_n\ge0$ für alle $n$, so ist $S_{n+1} = S_n+a_{n+1}\ge S_n$, also $(S_n)$ monoton wachsend. Nach Kor.~3.14 konvergiert $(S_n)$, wenn es beschränkt ist. Umgekehrt ist jede konvergente Folge beschränkt. Ist $(S_n)$ unbeschränkt, gilt $\sum a_n = +\infty$ (Satz~3.13).
+\end{bemerkung}
+
+Genau so wurde in der letzten Lektion $\sum\frac1{k^2}<2$ gezeigt. Aus diesem Prinzip folgen direkt die beiden Vergleichskriterien.
+
+\section*{2. Majoranten- und Minorantenkriterium}
+
+\textbf{Die Idee.} Liegt deine Reihe gliedweise \emph{unter} einer konvergenten Reihe, dann ist sie „noch kleiner“ und konvergiert erst recht. Liegt sie gliedweise \emph{über} einer divergenten Reihe mit nichtnegativen Gliedern, dann wächst sie „noch schneller“ über alle Grenzen.
+
+\begin{satz}{}{Majorantenkriterium — wörtlich lernen}
+Seien $(a_n)$ eine Folge in $\C$ und $(b_n)$ eine Folge in $\R$ mit $|a_n|\le b_n$ für alle $n\ge N$. Ist $\sum b_n$ konvergent, so ist $\sum a_n$ \textbf{absolut} konvergent, insbesondere konvergent.
+\end{satz}
+
+\textbf{Beweis mit dem Cauchykriterium (Satz~5.3):} Sei $\varepsilon>0$. Da $\sum b_n$ konvergiert, gibt es $n_0\ge N$ mit $\sum_{k=n}^mb_k<\varepsilon$ für alle $m\ge n\ge n_0$. Dann gilt
+\[ \Bigl|\sum_{k=n}^ma_k\Bigr|\le\sum_{k=n}^m|a_k|\le\sum_{k=n}^mb_k<\varepsilon , \]
+also erfüllen $\sum a_n$ und $\sum|a_n|$ das Cauchykriterium.
+
+\begin{satz}{}{Minorantenkriterium — wörtlich lernen}
+Gilt $0\le b_n\le a_n$ für alle $n\ge N$ und ist $\sum b_n$ divergent, so ist auch $\sum a_n$ divergent.
+\end{satz}
+
+\textbf{Warum:} Wäre $\sum a_n$ konvergent, so wäre $\sum b_n$ nach dem Majorantenkriterium konvergent. Widerspruch.
+
+\begin{bemerkung}{}{Wichtig für den Test: die Vergleichsreihen, die du kennen musst}
+\begin{itemize}
+\item \textbf{Konvergent} (als Majorante): $\sum q^n$ mit $|q|<1$; $\sum\frac1{n(n+1)}$; $\sum\frac1{n^2}$ und damit $\sum\frac1{n^k}$ für $k\ge2$ (wegen $\frac1{n^k}\le\frac1{n^2}$).
+\item \textbf{Divergent} (als Minorante): $\sum\frac1n$; $\sum\frac1{\sqrt n}$ (wegen $\frac1{\sqrt n}\ge\frac1n$).
+\end{itemize}
+Endlich viele Anfangsglieder ändern nichts an der Konvergenz, daher steht „für alle $n\ge N$“ im Kriterium. Konstante Faktoren auch nicht: Mit $\sum b_n$ konvergiert $\sum Cb_n$ (Satz~5.2).
+\end{bemerkung}
+
+\begin{bemerkung}{}{Wichtig für den Test: Rezept „passende Vergleichsreihe finden“}
+\begin{enumerate}
+\item \textbf{Schmierzettel: Vermuten.} Behalte in Zähler und Nenner nur die höchste Potenz. $\frac{n+3}{n^3+1}$ „verhält sich wie“ $\frac n{n^3} = \frac1{n^2}$, also vermutlich konvergent. $\frac{n}{n^2+5}$ „wie“ $\frac1n$, also vermutlich divergent.
+\item \textbf{Konvergenz zeigen:} Ausdruck \emph{nach oben} abschätzen: Zähler größer machen, Nenner kleiner machen.
+\item \textbf{Divergenz zeigen:} Ausdruck \emph{nach unten} abschätzen: Zähler kleiner, Nenner größer machen. Die Minorante muss $\ge0$ sein.
+\item \textbf{Reinschrift:} Ungleichung mit Gültigkeitsbereich hinschreiben, Vergleichsreihe nennen, Kriterium nennen.
+\end{enumerate}
+\end{bemerkung}
+
+\begin{beispiel}{}{Vier Abschätzungen, durchgerechnet}
+\begin{enumerate}[label=(\alph*)]
+\item $\sum\frac1{n^2+n}$: Nenner verkleinern, $n^2+n\ge n^2$, also $0<\frac1{n^2+n}\le\frac1{n^2}$. Majorante $\sum\frac1{n^2}$ konvergiert, also konvergiert die Reihe.
+\item $\sum\frac{n+3}{n^3+1}$: Für $n\ge1$ ist $n+3\le4n$ und $n^3+1\ge n^3$, also $0<\frac{n+3}{n^3+1}\le\frac{4n}{n^3} = \frac4{n^2}$. Konvergent.
+\item $\sum\frac n{n^2+5}$: Für $n\ge1$ ist $n^2+5\le6n^2$, also $\frac n{n^2+5}\ge\frac n{6n^2} = \frac16\cdot\frac1n\ge0$. Minorante $\frac16\sum\frac1n$ divergiert, also divergiert die Reihe.
+\item $\sum\frac{\cos n}{2^n}$: $\bigl|\frac{\cos n}{2^n}\bigr|\le\frac1{2^n}$, geometrische Majorante mit $q = \frac12$. Absolut konvergent. Hier sieht man, wofür der Betrag im Kriterium gut ist: Die Glieder haben gemischte Vorzeichen.
+\end{enumerate}
+\end{beispiel}
+
+\textbf{Falle:} $\frac1{n^2-n}\le\frac1{n^2}$ ist \emph{falsch} (der Nenner wird kleiner, der Bruch größer). Richtig ist für $n\ge2$: $n^2-n\ge\frac{n^2}2$, also $\frac1{n^2-n}\le\frac2{n^2}$. Prüfe jede Ungleichung kurz mit $n = 2$.
+
+\begin{beweis}[Kurz-Check: Taugt $\frac1n$ als Majorante für $\frac1{n^2+1}$?]
+Die Ungleichung $\frac1{n^2+1}\le\frac1n$ stimmt zwar, aber $\sum\frac1n$ divergiert. Eine divergente Majorante sagt gar nichts. Man braucht $\frac1{n^2+1}\le\frac1{n^2}$.
+\end{beweis}
+
+\section*{3. Absolute Konvergenz}
+
+\begin{definition}{}{Absolute Konvergenz — wörtlich lernen}
+Eine Reihe $\sum a_n$ (mit $a_n\in\C$) heißt \textbf{absolut konvergent}, wenn die Reihe $\sum|a_n|$ konvergiert. Eine konvergente, aber nicht absolut konvergente Reihe heißt \textbf{bedingt konvergent}.
+\end{definition}
+
+\begin{satz}{}{Absolut konvergent $\Rightarrow$ konvergent}
+Ist $\sum a_n$ absolut konvergent, so ist $\sum a_n$ konvergent, und es gilt $\bigl|\sum_{n=0}^\infty a_n\bigr|\le\sum_{n=0}^\infty|a_n|$.
+\end{satz}
+
+\begin{bemerkung}{}{Wichtig für den Test: der Beweis (kommt gern dran)}
+Sei $\varepsilon>0$. Da $\sum|a_n|$ konvergiert, gibt es nach Satz~5.3 ein $n_0$ mit $\sum_{k=n}^m|a_k|<\varepsilon$ für alle $m\ge n\ge n_0$. Mit der Dreiecksungleichung folgt für diese $m,n$:
+\[ \Bigl|\sum_{k=n}^ma_k\Bigr|\le\sum_{k=n}^m|a_k|<\varepsilon . \]
+Nach Satz~5.3 konvergiert $\sum a_n$. Die Ungleichung folgt aus $\bigl|\sum_{k=0}^na_k\bigr|\le\sum_{k=0}^n|a_k|$ durch $n\to\infty$ (Grenzwerte erhalten $\le$, und $|\cdot|$ ist stetig).\\
+\textbf{Achtung:} Man kann hier \emph{nicht} einfach den Grenzwert hinschreiben, denn man weiß ja noch gar nicht, ob $\sum a_n$ einen hat. Genau deshalb braucht man das Cauchykriterium.
+\end{bemerkung}
+
+Die Umkehrung ist falsch: Es gibt Reihen, die konvergieren, aber nicht absolut. Das liefert das Leibnizkriterium.
+
+\section*{4. Das Leibnizkriterium}
+
+\textbf{Die Idee.} Bei $1-\frac12+\frac13-\frac14\pm\dots$ geht man abwechselnd ein Stück vor und ein kleineres Stück zurück. Die Partialsummen pendeln hin und her, aber die Ausschläge werden immer kleiner. So wird das Pendel auf einen Punkt zusammengedrückt.
+
+\begin{satz}{}{Leibnizkriterium — wörtlich lernen}
+Sei $(a_n)_{n\ge0}$ eine \textbf{monoton fallende Nullfolge} reeller Zahlen (insbesondere $a_n\ge0$). Dann konvergiert die alternierende Reihe $\sum_{n=0}^\infty(-1)^na_n$ gegen ein $S\in\R$, und für alle $n$ gilt die \textbf{Fehlerabschätzung}
+\[ \Bigl|S-\sum_{k=0}^n(-1)^ka_k\Bigr|\le a_{n+1}. \]
+\end{satz}
+
+\textbf{Beweisidee:} Für die geraden Partialsummen gilt $S_{2n+2} = S_{2n}-(a_{2n+1}-a_{2n+2})\le S_{2n}$, für die ungeraden $S_{2n+1} = S_{2n-1}+(a_{2n}-a_{2n+1})\ge S_{2n-1}$, und $S_{2n+1} = S_{2n}-a_{2n+1}\le S_{2n}$. Also
+\[ S_1\le S_3\le S_5\le\dots\le S_4\le S_2\le S_0 . \]
+Beide Teilfolgen sind monoton und beschränkt, also konvergent (Kor.~3.14). Ihre Differenz $a_{2n+1}$ geht gegen $0$, also haben sie denselben Grenzwert $S$. $S$ liegt immer zwischen $S_n$ und $S_{n+1}$, daher $|S-S_n|\le|S_{n+1}-S_n| = a_{n+1}$.
+
+\begin{bemerkung}{}{Wichtig für den Test: Leibniz vollständig prüfen}
+Schreibe die Reihe als $\sum(-1)^na_n$ und prüfe \textbf{alle drei} Punkte einzeln:
+\begin{enumerate}
+\item \textbf{alternierend:} $a_n\ge0$, das Vorzeichen steckt ganz in $(-1)^n$;
+\item \textbf{monoton fallend:} $a_{n+1}\le a_n$ für alle $n$ (mit kurzer Begründung!);
+\item \textbf{Nullfolge:} $a_n\to0$.
+\end{enumerate}
+Dann: „Nach dem Leibnizkriterium konvergiert die Reihe.“ Fehlt ein Punkt in der Begründung, gibt es Abzug.
+\end{bemerkung}
+
+\begin{beispiel}{}{$\sum_{n=1}^\infty\frac{(-1)^{n+1}}n = 1-\frac12+\frac13\mp\dots$ ist bedingt konvergent}
+$a_n = \frac1n\ge0$; $\frac1{n+1}\le\frac1n$ wegen $n+1\ge n$; $\frac1n\to0$. Nach Leibniz konvergent (der Wert ist $\ln2$, ohne Beweis). Aber $\sum\bigl|\frac{(-1)^{n+1}}n\bigr| = \sum\frac1n$ divergiert. Also \textbf{bedingt} konvergent. Fehlerabschätzung: $|S-S_{99}|\le\frac1{100}$.
+\end{beispiel}
+
+\begin{beispiel}{}{Vorlesung 22.12.: $\sum_{n=0}^\infty\frac{(-1)^n}{\sqrt{n+1}}$}
+$a_n = \frac1{\sqrt{n+1}}\ge0$; monoton fallend, weil $\sqrt{n+2}\ge\sqrt{n+1}$; Nullfolge, weil $\sqrt{n+1}\to\infty$. Nach Leibniz konvergent. Nicht absolut konvergent: $\frac1{\sqrt{n+1}}\ge\frac1{n+1}$ (wegen $\sqrt{n+1}\le n+1$), und $\sum\frac1{n+1}$ divergiert (Minorantenkriterium). In der Vorlesung diente diese Reihe als Beispiel dafür, dass das Cauchyprodukt zweier nur bedingt konvergenter Reihen divergieren kann.
+\end{beispiel}
+
+\begin{beispiel}{}{Ohne Monotonie geht es schief}
+Setze $b_{2k-1} = \frac1k$ und $b_{2k} = \frac1{k^2}$ ($k\ge1$). Dann ist $b_n>0$ und $b_n\to0$, aber $(b_n)$ ist nicht monoton: $b_1,b_2,b_3,b_4,b_5,b_6,\dots = 1,1,\frac12,\frac14,\frac13,\frac19,\dots$, zum Beispiel ist $b_5 = \frac13>b_4 = \frac14$. Die alternierende Reihe $\sum_{n=1}^\infty(-1)^{n+1}b_n$ hat die Partialsummen
+\[ S_{2K} = \sum_{k=1}^K\Bigl(\frac1k-\frac1{k^2}\Bigr) = \sum_{k=1}^K\frac1k-\sum_{k=1}^K\frac1{k^2}\ge\sum_{k=1}^K\frac1k-2\to\infty . \]
+Die Partialsummen sind also unbeschränkt (eine konvergente Folge wäre beschränkt), und die Reihe divergiert, obwohl sie alterniert und die Glieder gegen $0$ gehen. \textbf{Die Monotonie ist unverzichtbar.}
+\end{beispiel}
+
+\begin{beweis}[Kurz-Check: Konvergiert $\sum(-1)^n\frac n{n+1}$ nach Leibniz?]
+Nein. $\frac n{n+1}\to1$, keine Nullfolge. Dann divergiert die Reihe sogar nach Satz~5.1, weil $|(-1)^n\frac n{n+1}|\to1$.
+\end{beweis}
+
+\section*{5. Das Entscheidungsschema}
+
+\begin{enumerate}
+\item \textbf{Nullfolge?} Wenn $a_n\not\to0$: divergent (Satz~5.1). Fertig.
+\item \textbf{Betrag ansehen:} Konvergiert $\sum|a_n|$ (Majorante)? Dann absolut konvergent. Fertig.
+\item \textbf{Vorzeichen fest} (alle $a_n\ge0$) und divergente Minorante: divergent.
+\item \textbf{Alternierend} und $\sum|a_n|$ divergent: Leibniz prüfen. Klappt es, ist die Reihe bedingt konvergent.
+\end{enumerate}
+
+\section*{Typische Fehler}
+
+\begin{itemize}
+\item Eine Ungleichung in die falsche Richtung: Für Konvergenz braucht man „$\le$ konvergente Reihe“, für Divergenz „$\ge$ divergente Reihe mit Gliedern $\ge0$“.
+\item Eine \emph{divergente} Majorante oder eine \emph{konvergente} Minorante benutzen. Beides beweist nichts.
+\item Das Minorantenkriterium auf Reihen mit negativen Gliedern anwenden.
+\item Beim Leibnizkriterium die Monotonie nicht begründen oder vergessen.
+\item „Konvergent, also absolut konvergent.“ Gegenbeispiel $\sum\frac{(-1)^{n+1}}n$.
+\item Im Beweis „absolut $\Rightarrow$ konvergent“ mit $\sum a_n$ rechnen, bevor man weiß, dass es existiert.
+\end{itemize}
+
+\begin{bemerkung}{}{Das Wichtigste auf einen Blick}
+$a_n\ge0$: konvergent $\iff$ Partialsummen beschränkt. Majorante: $|a_n|\le b_n$, $\sum b_n<\infty$ $\Rightarrow$ $\sum a_n$ absolut konvergent. Minorante: $0\le b_n\le a_n$, $\sum b_n = \infty$ $\Rightarrow$ $\sum a_n = \infty$. Absolut konvergent $\Rightarrow$ konvergent (Beweis mit Satz~5.3). Leibniz: $a_n\downarrow0$ $\Rightarrow$ $\sum(-1)^na_n$ konvergiert, $|S-S_n|\le a_{n+1}$. Standard: $\sum\frac1{n^2}$ konvergiert, $\sum\frac1n$ divergiert, $\sum\frac{(-1)^n}n$ bedingt konvergent.
+\end{bemerkung}

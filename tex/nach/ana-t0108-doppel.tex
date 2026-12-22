@@ -1,0 +1,170 @@
+\section*{Worum es in dieser Lektion geht}
+
+Bei endlichen Summen darf man Summanden beliebig vertauschen, umklammern und ausmultiplizieren. Bei Reihen ist das \textbf{nicht} selbstverständlich. Diese Lektion beantwortet drei eng verwandte Fragen:
+\begin{itemize}
+\item Darf man die Glieder einer Reihe umordnen? (Umordnungssätze, Abschnitt~5.4)
+\item Wie summiert man ein unendliches Zahlenschema $a_{m,n}$ mit zwei Indizes, und darf man „erst Zeilen, dann Spalten“ rechnen? (Doppelreihen, Abschnitt~5.5)
+\item Wie multipliziert man zwei Reihen? (Cauchyprodukt, Abschnitt~5.6)
+\end{itemize}
+Die Antwort ist jedes Mal dieselbe: \textbf{Bei absoluter Konvergenz (oder nichtnegativen Gliedern) geht alles, sonst kann es schiefgehen.} Im Test kommen vor allem Rechnungen dran: Glieder $c_n$ eines Cauchyprodukts bestimmen, Satz~5.20 anwenden und eine Doppelreihe mit positiven Gliedern geschickt aufsummieren.
+
+\begin{bemerkung}{}{Dein Ziel nach dieser Lektion}
+\begin{itemize}
+\item Umordnungssatz und Riemannschen Umordnungssatz in Worten wiedergeben können.
+\item Satz~5.17 und den Doppelreihensatz (Kor.~5.18) formulieren und eine Doppelreihe mit positiven Gliedern in der bequemsten Reihenfolge ausrechnen.
+\item Def.~5.19 und Satz~5.20 wörtlich kennen, $c_n$ konkret ausrechnen und damit Reihenwerte bestimmen.
+\item Mit einem Gegenbeispiel erklären, warum absolute Konvergenz nötig ist.
+\end{itemize}
+\end{bemerkung}
+
+\section*{1. Umordnungen}
+
+\textbf{Die Idee.} Eine Umordnung schreibt dieselben Glieder in anderer Reihenfolge hin. Formal: Ist $\tau\colon\N\to\N$ eine Bijektion, so heißt $\sum_n a_{\tau(n)}$ eine \textbf{Umordnung} von $\sum_n a_n$. Jedes Glied kommt genau einmal vor, nur an anderer Stelle.
+
+Die Nummern der beiden folgenden Sätze fehlen im Skript, weil die Vorlesung vom 15.12. nicht vorliegt; schau in deine eigene Mitschrift.
+
+\begin{satz}{}{Umordnungssatz — wörtlich lernen}
+Ist $\sum a_n$ \textbf{absolut} konvergent, so ist jede Umordnung $\sum a_{\tau(n)}$ ebenfalls absolut konvergent, und es gilt $\sum_n a_{\tau(n)} = \sum_n a_n$.
+\end{satz}
+
+\begin{satz}{}{Riemannscher Umordnungssatz}
+Sei $a_n\in\R$ und $\sum a_n$ konvergent, aber \textbf{nicht absolut} konvergent. Dann gibt es zu jedem $S\in\R\cup\{+\infty,-\infty\}$ eine Umordnung $\tau$ mit $\sum_n a_{\tau(n)} = S$.
+\end{satz}
+
+\textbf{Warum Riemann gilt (Idee):} Bei solchen Reihen divergieren die positiven Glieder für sich gegen $+\infty$ und die negativen für sich gegen $-\infty$, aber die Glieder selbst gehen gegen $0$. Man nimmt so lange positive Glieder, bis man über $S$ liegt, dann negative, bis man unter $S$ liegt, und so weiter. Die Ausschläge werden immer kleiner, die Partialsummen pendeln sich bei $S$ ein.
+
+\begin{beispiel}{}{Die alternierende harmonische Reihe umordnen}
+$1-\frac12+\frac13-\frac14+\dots = \log2$ (Leibniz: konvergent, aber nicht absolut). Ordnet man um, „ein positives, zwei negative Glieder“:
+\[ \Bigl(1-\tfrac12\Bigr)-\tfrac14+\Bigl(\tfrac13-\tfrac16\Bigr)-\tfrac18+\Bigl(\tfrac15-\tfrac1{10}\Bigr)-\tfrac1{12}+\dots = \tfrac12-\tfrac14+\tfrac16-\tfrac18+\tfrac1{10}-\tfrac1{12}+\dots \]
+Das ist $\frac12\bigl(1-\frac12+\frac13-\frac14+\dots\bigr) = \frac12\log2$. Gleiche Glieder, halber Wert!
+\end{beispiel}
+
+\begin{beweis}[Kurz-Check: Darf man $\sum\frac{(-1)^n}{n^2}$ beliebig umordnen?]
+Ja. $\sum\bigl|\frac{(-1)^n}{n^2}\bigr| = \sum\frac1{n^2}$ konvergiert, die Reihe ist absolut konvergent, also liefert jede Umordnung denselben Wert (Umordnungssatz).
+\end{beweis}
+
+\section*{2. Doppelreihen}
+
+\textbf{Die Idee.} Die Zahlen $a_{m,n}$ stehen in einem unendlichen Schema (Zeile $m$, Spalte $n$). Um daraus eine gewöhnliche Reihe zu machen, muss man die Felder in eine Reihenfolge bringen, also \emph{abzählen}.
+
+\begin{definition}{5.16}{Doppelreihe — wörtlich lernen}
+Es sei $\delta\colon\N\to\N^2$ eine Bijektion. Unter einer \textbf{Doppelreihe} $\sum\limits_{(m,n)\in\N^2}a_{m,n}$ versteht man die Reihe $\sum\limits_{k\in\N}a_{\delta(k)}$. Die Doppelreihe heißt \textbf{absolut konvergent}, wenn die Reihe $\sum\limits_{k\in\N}a_{\delta(k)}$ absolut konvergent ist.
+\end{definition}
+
+Zwei Abzählungen $\delta,\delta'$ liefern Umordnungen voneinander. Nach dem Umordnungssatz ist der Wert einer \emph{absolut} konvergenten Doppelreihe also unabhängig von $\delta$ (Bemerkung nach Def.~5.16).
+
+\begin{satz}{5.17}{Nichtnegative Glieder — Reihenfolge egal}
+Es seien $a_{m,n}\ge0$ für alle $m,n\in\N$. Konvergiert eine der Reihen
+\[ \sum_{(m,n)\in\N^2}a_{m,n},\qquad\sum_{m=1}^\infty\Bigl(\sum_{n=1}^\infty a_{m,n}\Bigr),\qquad\sum_{n=1}^\infty\Bigl(\sum_{m=1}^\infty a_{m,n}\Bigr), \]
+so konvergieren auch die beiden anderen, und die Reihensummen stimmen überein.
+\end{satz}
+
+\begin{korollar}{5.18}{Doppelreihensatz}
+Seien $a_{m,n}\in\C$. Äquivalent sind: a) $\sum_{(m,n)\in\N^2}a_{m,n}$ ist absolut konvergent; b) jede Zeile $\sum_n a_{m,n}$ ist absolut konvergent und $\sum_m\bigl(\sum_n|a_{m,n}|\bigr)$ konvergiert; c) dasselbe für Spalten. Dann gilt
+\[ \sum_{(m,n)\in\N^2}a_{m,n} = \sum_{m=1}^\infty\Bigl(\sum_{n=1}^\infty a_{m,n}\Bigr) = \sum_{n=1}^\infty\Bigl(\sum_{m=1}^\infty a_{m,n}\Bigr). \]
+\end{korollar}
+
+\textbf{So kannst du dir das merken:} Satz~5.17 ist die „Positiv-Version“ (ohne Bedingung), Kor.~5.18 die „Komplex-Version“ (Bedingung: \emph{mit Beträgen} konvergiert eine iterierte Summe). Der Beweis von 5.18 zerlegt $a_{m,n}$ in vier nichtnegative Teile (positiver/negativer Teil von Real- und Imaginärteil) und wendet 5.17 viermal an. Achtung: „Erst Zeilen, dann Spalten“ ist \emph{keine} Abzählung $\delta$ (schon die erste Zeile ist unendlich), Satz~5.17 ist also wirklich ein eigener Satz.
+
+\begin{bemerkung}{}{Wichtig für den Test: Rezept für Doppelreihen}
+\begin{enumerate}
+\item \textbf{Vorzeichen prüfen.} Alle $a_{m,n}\ge0$? Dann Satz~5.17: Du darfst in der bequemsten Reihenfolge summieren, das Ergebnis (endlich oder $+\infty$) ist der Wert der Doppelreihe.
+\item \textbf{Sonst} zuerst $\sum_m\sum_n|a_{m,n}|<\infty$ zeigen (mit 5.17 in beliebiger Reihenfolge), \emph{dann} Kor.~5.18 zitieren und vertauschen.
+\item \textbf{Bequeme Reihenfolge wählen:} Zeilen zuerst (wenn die innere Summe geometrisch ist), Diagonalen $j+k = l$ (wenn der Summand nur von $j+k$ abhängt, $l-1$ Felder), Winkel $\max\{j,k\} = l$ (zum Abschätzen, $2l-1$ Felder).
+\end{enumerate}
+\end{bemerkung}
+
+\begin{beispiel}{}{Aus der Vorlesung: $\sum\limits_{j,k\ge2}\frac1{j^k} = 1$}
+Alle Glieder positiv, also erst über $k$: $\sum_{k\ge2}\frac1{j^k} = \frac1{j^2}\cdot\frac1{1-\frac1j} = \frac1{j(j-1)} = \frac1{j-1}-\frac1j$. Teleskopsumme über $j\ge2$: Wert $1$. Nach Satz~5.17 ist das der Wert der Doppelreihe.
+\end{beispiel}
+
+\begin{beispiel}{}{Aus der Vorlesung (22.12.): Winkel- und Diagonalsummen}
+$\sum\frac1{j^3+k^3}$: Im Winkel $\max\{j,k\} = l$ liegen $2l-1$ Felder mit $j^3+k^3>l^3$, also Winkelsumme $<\frac{2l-1}{l^3}<\frac2{l^2}$: konvergent.\\
+$\sum\frac1{(j+k)^3}$: Diagonale $j+k = l$ hat $l-1$ gleiche Summanden, Summe $\frac{l-1}{l^3}<\frac1{l^2}$: konvergent.\\
+$\sum\frac1{j^2+k^2}$: Winkelsumme $\ge\frac{2l-1}{2l^2}$, das verhält sich wie $\frac1l$: divergent.
+\end{beispiel}
+
+\begin{beispiel}{}{Testtrick: $\sum\limits_{n=1}^\infty\frac n{2^n}$ als Doppelreihe}
+Schreibe $\frac n{2^n} = \sum_{m=1}^n\frac1{2^n}$, also $a_{m,n} = \frac1{2^n}$ für $m\le n$ und $a_{m,n} = 0$ für $m>n$. Alle Glieder $\ge0$. Spalten zuerst ergibt die gesuchte Reihe; Zeilen zuerst:
+\[ \sum_{m=1}^\infty\Bigl(\sum_{n=m}^\infty\frac1{2^n}\Bigr) = \sum_{m=1}^\infty\frac1{2^m}\cdot\frac1{1-\frac12} = \sum_{m=1}^\infty\frac2{2^m} = 2. \]
+Nach Satz~5.17 ist also $\sum\frac n{2^n} = 2$. \textbf{Achte auf die Indexgrenzen:} Aus „$m\le n$“ wird bei festem $m$ die Summe über $n\ge m$.
+\end{beispiel}
+
+\begin{beispiel}{}{Ohne absolute Konvergenz geht es schief}
+$a_{m,m} = 1$, $a_{m,m+1} = -1$, sonst $0$. Jede Zeilensumme ist $0$, also $\sum_m(\text{Zeile}) = 0$. Spalte $1$ ist $1$, jede weitere Spalte $-1+1 = 0$, also $\sum_n(\text{Spalte}) = 1$. Verschiedene Werte, denn $\sum_m\sum_n|a_{m,n}| = \sum_m2 = \infty$.
+\end{beispiel}
+
+\section*{3. Das Cauchyprodukt}
+
+\textbf{Die Idee.} Multipliziert man $(a_0+a_1+a_2+\dots)(b_0+b_1+b_2+\dots)$ aus, entstehen alle Produkte $a_kb_m$, also eine Doppelreihe. Das Cauchyprodukt sortiert sie \emph{nach Diagonalen} $k+m = n$, genau wie beim Ausmultiplizieren von Polynomen der Koeffizient von $x^n$.
+
+\begin{definition}{5.19}{Cauchyprodukt — wörtlich lernen}
+Es seien $\sum_{n\in\N_0}a_n$ und $\sum_{n\in\N_0}b_n$ zwei Reihen. Ist
+\[ c_n := \sum_{k=0}^n a_kb_{n-k}\qquad\forall n\in\N_0, \]
+so heißt die Reihe $\sum_{n\in\N_0}c_n$ das \textbf{Cauchyprodukt} von $\sum a_n$ und $\sum b_n$.
+\end{definition}
+
+\begin{satz}{5.20}{Produktsatz — wörtlich lernen}
+Sind $\sum_{n\in\N_0}a_n$ und $\sum_{n\in\N_0}b_n$ \textbf{absolut} konvergent, so ist auch das Cauchyprodukt $\sum c_n$ absolut konvergent, und es gilt
+\[ \sum_{n=0}^\infty a_n\cdot\sum_{n=0}^\infty b_n = \sum_{n=0}^\infty c_n. \]
+\end{satz}
+
+\textbf{Beweisidee} (in drei Zeilen):
+\begin{enumerate}
+\item Die Doppelreihe $\sum_{(k,m)\in\N_0^2}a_kb_m$ ist absolut konvergent: $\sum_k\sum_m|a_k||b_m| = \sum_k|a_k|\cdot\sum_m|b_m|<\infty$.
+\item Doppelreihensatz: Ihr Wert ist $A\cdot B$ (Zeilen zuerst: $\sum_k a_k\sum_m b_m$) und hängt nicht von der Abzählung ab.
+\item Die Partialsumme $\sum_{n=0}^N c_n = \sum_{k+m\le N}a_kb_m$ ist die Summe über die ersten $N+1$ Diagonalen. Abzählung „Diagonale für Diagonale“ $\Rightarrow$ Grenzwert $A\cdot B$.
+\end{enumerate}
+
+\begin{bemerkung}{}{Wichtig für den Test: $c_n$ ausrechnen}
+\begin{enumerate}
+\item Prüfe, ob \textbf{beide} Reihen absolut konvergieren (sonst darfst du Satz~5.20 nicht zitieren).
+\item Schreibe $c_n = \sum_{k=0}^n a_kb_{n-k}$ hin und setze die Formeln ein. Kontrolle: Die Indizes in jedem Summanden ergeben zusammen $n$.
+\item Ziehe alles aus der Summe, was nicht von $k$ abhängt. Typisch: $q^kq^{n-k} = q^n$, $(-1)^k(-1)^{n-k} = (-1)^n$. Oft bleibt eine einfache Summe (Anzahl $n+1$, geometrische Summe, Binomialkoeffizienten).
+\item Probe mit $c_0 = a_0b_0$ und $c_1 = a_0b_1+a_1b_0$.
+\end{enumerate}
+\end{bemerkung}
+
+\begin{beispiel}{}{Geometrische Reihe mit sich selbst}
+Für $|q|<1$, $a_n = b_n = q^n$ (absolut konvergent): $c_n = \sum_{k=0}^n q^kq^{n-k} = \sum_{k=0}^n q^n = (n+1)q^n$. Satz~5.20:
+\[ \sum_{n=0}^\infty(n+1)q^n = \frac1{(1-q)^2}. \]
+Mit $q = \frac12$: $\sum_{n\ge0}\frac{n+1}{2^n} = 4$. (Passt zu $\sum_{n\ge1}\frac n{2^n} = 2$ oben: $\sum\frac{n+1}{2^n} = 2\sum_{n\ge1}\frac n{2^n} = 4$.)
+\end{beispiel}
+
+\begin{beispiel}{}{Zwei verschiedene geometrische Reihen: $q = \frac12$ und $p = -\frac12$}
+$c_n = \sum_{k=0}^n\bigl(\tfrac12\bigr)^k\bigl(-\tfrac12\bigr)^{n-k} = \bigl(\tfrac12\bigr)^n\sum_{k=0}^n(-1)^{n-k}$. Die Summe der Vorzeichen ist $1$ für gerades $n$ und $0$ für ungerades $n$. Also $c_{2j} = \frac1{4^j}$, $c_{2j+1} = 0$ und
+\[ \sum_n c_n = \sum_{j=0}^\infty\frac1{4^j} = \frac43 = 2\cdot\frac23 = \sum\Bigl(\frac12\Bigr)^n\cdot\sum\Bigl(-\frac12\Bigr)^n.\ \checkmark \]
+\end{beispiel}
+
+\begin{beweis}[Kurz-Check: Was ist das Cauchyprodukt von $\sum\frac1{n!}$ mit sich selbst?]
+$c_n = \sum_{k=0}^n\frac1{k!\,(n-k)!} = \frac1{n!}\sum_{k=0}^n\binom nk = \frac{2^n}{n!}$ (binomischer Lehrsatz). Da $\sum\frac1{n!}$ absolut konvergiert, folgt $\bigl(\sum\frac1{n!}\bigr)^2 = \sum\frac{2^n}{n!}$, also $e\cdot e = e^2$.
+\end{beweis}
+
+\section*{4. Warum absolute Konvergenz nötig ist}
+
+\begin{beispiel}{}{Gegenbeispiel aus der Vorlesung}
+$a_n = b_n = \frac{(-1)^n}{\sqrt{n+1}}$. Beide Reihen konvergieren (Leibniz), aber nicht absolut ($\frac1{\sqrt{n+1}}\ge\frac1{n+1}$, harmonische Minorante). Es ist
+\[ c_n = (-1)^n\sum_{k=0}^n\frac1{\sqrt{(k+1)(n-k+1)}}. \]
+Wegen $(k+1)(n-k+1)\le\bigl(\frac n2+1\bigr)^2$ (Produkt zweier Zahlen mit Summe $n+2$ ist höchstens das Quadrat des Mittelwerts) ist jeder Summand $\ge\frac2{n+2}$, also $|c_n|\ge\frac{2(n+1)}{n+2}\ge1$. $(c_n)$ ist keine Nullfolge, $\sum c_n$ divergiert (Satz~5.1).
+\end{beispiel}
+
+\textbf{Moral:} Ohne absolute Konvergenz ist das Cauchyprodukt eine \emph{Umordnung und Umklammerung} der Doppelreihe $\sum a_kb_m$, und Umordnungen dürfen den Wert ändern oder Divergenz erzeugen (Riemann). Zur Info: Es genügt, dass \emph{eine} der beiden Reihen absolut konvergiert (Satz von Mertens, kam in der Vorlesung nicht vor).
+
+\begin{beweis}[Kurz-Check: Darf man Satz~5.20 auf $\sum\frac{(-1)^n}{n+1}$ und $\sum\frac1{2^n}$ anwenden?]
+Nein, nicht direkt: $\sum\frac{(-1)^n}{n+1}$ ist nur bedingt konvergent. Satz~5.20 verlangt absolute Konvergenz \emph{beider} Reihen. (Mertens würde hier helfen, ist aber nicht Vorlesungsstoff.)
+\end{beweis}
+
+\section*{Typische Fehler}
+
+\begin{itemize}
+\item Satz~5.20 ohne Prüfung der absoluten Konvergenz benutzen.
+\item $c_n = a_nb_n$ schreiben. Das Cauchyprodukt ist \emph{nicht} gliedweise: $\sum a_nb_n\neq\sum a_n\cdot\sum b_n$.
+\item Indizes in $c_n$ falsch: Es heißt $a_kb_{n-k}$ mit $k = 0,\dots,n$, das sind $n+1$ Summanden.
+\item Bei Doppelreihen mit gemischten Vorzeichen einfach vertauschen, ohne $\sum\sum|a_{m,n}|<\infty$ zu zeigen.
+\item Felder falsch zählen: Winkel $\max\{j,k\} = l$ hat $2l-1$, Diagonale $j+k = l$ (mit $j,k\ge1$) hat $l-1$ Felder.
+\item „Jede konvergente Reihe darf man umordnen“ — nur absolut konvergente (Riemann).
+\end{itemize}
+
+\begin{bemerkung}{}{Das Wichtigste auf einen Blick}
+Absolut konvergent $\Rightarrow$ Umordnen erlaubt, Wert bleibt. Bedingt konvergent $\Rightarrow$ jeder Wert durch Umordnung möglich (Riemann). Doppelreihe (Def.~5.16) $=$ Reihe über eine Abzählung von $\N^2$. Positive Glieder: jede Reihenfolge gleich (Satz~5.17). Komplex: gleich, sobald $\sum\sum|a_{m,n}|<\infty$ (Kor.~5.18). Cauchyprodukt $c_n = \sum_{k=0}^n a_kb_{n-k}$ (Def.~5.19); beide absolut konvergent $\Rightarrow\sum c_n = \sum a_n\cdot\sum b_n$ (Satz~5.20). Standardbeispiel: $\sum(n+1)q^n = \frac1{(1-q)^2}$. Gegenbeispiel: $\frac{(-1)^n}{\sqrt{n+1}}$.
+\end{bemerkung}
