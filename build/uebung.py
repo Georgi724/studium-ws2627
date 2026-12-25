@@ -1015,6 +1015,162 @@ Beispiel: $y = -2x-3z$, also $\Kern\varepsilon = \Bigl\langle\begin{pmatrix}1\\-
     'solution': r'''Sei $\varphi^*(\varepsilon) = \varepsilon\circ\varphi = 0$. Zu $w\in W$ gibt es $v$ mit $\varphi(v) = w$, also $\varepsilon(w) = \varepsilon(\varphi(v)) = 0$. Damit $\varepsilon = 0$, und $\varphi^*$ ist injektiv (Kern $=0$).\\
 Für $\operatorname{pr}$: Nach Bem.~3.84 (mit $W = K$) ist das Bild von $\operatorname{pr}^*$ genau $\{\psi\in V^*\mid\psi|_U = 0\}$. Das ist für $U\ne0$ im Allgemeinen nicht ganz $V^*$ (z.\,B. $V = \R^2$, $U = \langle e_1\rangle$: die Linearform $(x,y)\mapsto x$ verschwindet nicht auf $U$). Also im Allgemeinen nicht surjektiv.'''},
   ]},
+ {'id': 'ana-reihen-krit', 'course': 'ana', 'week': 10, 'title': r'''Konvergenzkriterien, Umordnung, Doppelreihen, Cauchyprodukt''',
+  'intro': r'''Werkzeuge: Satz~5.4 (Majorantenkriterium) und Minorantenkriterium, Satz~5.7 (Leibniz), Satz~5.8 (Quotient), Satz~5.9 (Wurzel), Satz~5.10 mit Beispielen ($\sum\frac1{n^s}$ konvergiert genau für $s>1$), Satz~5.14 und 5.15 (Umordnung), Satz~5.17 (Doppelreihen mit Gliedern $\ge0$), Def.~5.19 und Satz~5.20 (Cauchyprodukt). \emph{Faustregel:} Erst „Nullfolge?“, dann Vergleich bei Brüchen, Leibniz bei Vorzeichenwechsel, Quotient bei Fakultäten, Wurzel bei Ausdrücken hoch $n$.''',
+  'tasks': [
+   {'level': 1, 'title': r'''Majorante oder Minorante''',
+    'statement': r'''Entscheiden Sie (mit Begründung), ob die Reihe konvergiert:
+\begin{enumerate}[label=(\alph*)]
+\item \[ \sum_{n=1}^\infty\frac{\sqrt n}{n^2+1}, \]
+\item \[ \sum_{n=1}^\infty\frac1{\sqrt{n(n+1)}}. \]
+\end{enumerate}''',
+    'hint': r'''(a) Nenner verkleinern ergibt eine Potenz $n^{-s}$. (b) Den Nenner \emph{vergrößern}, um eine divergente Minorante zu bekommen.''',
+    'solution': r'''(a) Für alle $n\ge1$ ist $0<\frac{\sqrt n}{n^2+1}\le\frac{\sqrt n}{n^2} = \frac1{n^{3/2}}$. Die Reihe $\sum\frac1{n^{3/2}}$ konvergiert (Beispiel~(1) zu Satz~5.10 mit $s = \frac32>1$). Nach dem Majorantenkriterium (Satz~5.4) ist die Reihe konvergent.\\
+(b) Es ist $n(n+1)\le(n+1)^2$, also $\sqrt{n(n+1)}\le n+1$ und $\frac1{\sqrt{n(n+1)}}\ge\frac1{n+1}>0$. Die Reihe $\sum_{n\ge1}\frac1{n+1}$ ist (bis auf das erste Glied) die harmonische Reihe und divergiert. Nach dem Minorantenkriterium divergiert die Reihe.'''},
+   {'level': 1, 'title': r'''Quotient oder Wurzel''',
+    'statement': r'''Entscheiden Sie (mit Begründung), ob die Reihe konvergiert:
+\begin{enumerate}[label=(\alph*)]
+\item \[ \sum_{n=0}^\infty\frac{5^n}{n!}, \]
+\item \[ \sum_{n=1}^\infty\Bigl(1-\frac1n\Bigr)^{n^2}. \]
+\end{enumerate}
+Sie dürfen $\bigl(1+\frac1n\bigr)^n\to e$ verwenden.''',
+    'hint': r'''(a) Fakultät: Quotientenkriterium mit fester Schranke $q$. (b) Die $n$-te Wurzel ziehen und $1-\frac1n = \frac{n-1}n = \bigl(1+\frac1{n-1}\bigr)^{-1}$ benutzen.''',
+    'solution': r'''(a) Mit $a_n = \frac{5^n}{n!}\ne0$ ist $\bigl|\frac{a_{n+1}}{a_n}\bigr| = \frac{5^{n+1}\,n!}{(n+1)!\,5^n} = \frac5{n+1}\le\frac12$ für alle $n\ge9$. Nach Satz~5.8 (mit $q = \frac12$) ist die Reihe absolut konvergent.\\
+(b) Mit $a_n = \bigl(1-\frac1n\bigr)^{n^2}\ge0$ ist $\sqrt[n]{a_n} = \bigl(1-\frac1n\bigr)^n$. Für $n\ge2$ gilt
+\[ \Bigl(1-\frac1n\Bigr)^n = \frac1{\bigl(1+\frac1{n-1}\bigr)^n} = \frac1{\bigl(1+\frac1{n-1}\bigr)^{n-1}\cdot\bigl(1+\frac1{n-1}\bigr)}\xrightarrow[n\to\infty]{}\frac1{e\cdot1} = \frac1e. \]
+Also $\limsup\sqrt[n]{a_n} = \frac1e<1$, und nach Satz~5.9 konvergiert die Reihe (absolut).'''},
+   {'level': 2, 'title': r'''Bedingt konvergent''',
+    'statement': r'''Zeigen Sie, dass die Reihe
+\[ \sum_{n=2}^\infty\frac{(-1)^n}{n-\sqrt n} \]
+konvergiert, aber nicht absolut konvergiert. Was sagt Satz~5.15 über ihre Umordnungen?''',
+    'hint': r'''Leibniz (Satz~5.7): Alle drei Voraussetzungen prüfen. Für die Monotonie $n-\sqrt n = \sqrt n\,(\sqrt n-1)$ schreiben. Für die Nullfolge: $\sqrt n\le\frac n2$ für $n\ge4$.''',
+    'solution': r'''Sei $a_n := \frac1{n-\sqrt n}$ für $n\ge2$. Wegen $\sqrt n<n$ ist $a_n>0$.\\
+\emph{Monoton fallend:} $n-\sqrt n = \sqrt n\,(\sqrt n-1)$ ist ein Produkt zweier positiver, mit $n$ streng wachsender Faktoren, also streng wachsend in $n$. Damit ist $(a_n)$ streng monoton fallend.\\
+\emph{Nullfolge:} Für $n\ge4$ ist $\sqrt n\le\frac n2$, also $n-\sqrt n\ge\frac n2$ und $0<a_n\le\frac2n\to0$.\\
+Nach Satz~5.7 konvergiert $\sum_{n\ge2}(-1)^{n-1}a_n$, also auch $\sum_{n\ge2}(-1)^na_n$ (Faktor $-1$, Satz~5.2; dass die Summe bei $n = 2$ beginnt, ändert nichts).\\
+\emph{Nicht absolut:} $|(-1)^na_n| = \frac1{n-\sqrt n}\ge\frac1n$, und $\sum\frac1n$ divergiert. Minorantenkriterium: $\sum|(-1)^na_n|$ divergiert.\\
+Die Reihe ist also konvergent, aber nicht absolut konvergent. Nach Satz~5.15 gibt es zu jedem $c\in\R$ eine Umordnung mit Wert $c$, und auch Umordnungen, deren Partialsummen gegen $+\infty$ gehen.'''},
+   {'level': 2, 'title': r'''Absolut konvergent: Umordnen erlaubt''',
+    'statement': r'''Verwenden Sie $\sum_{n=1}^\infty\frac1{n^2} = \frac{\pi^2}6$ (Bemerkung nach Satz~5.4).
+\begin{enumerate}[label=(\alph*)]
+\item Zeigen Sie $\displaystyle\sum_{n=1}^\infty\frac{(-1)^{n-1}}{n^2} = \frac{\pi^2}{12}$.
+\item Bestimmen Sie den Wert der Reihe
+\[ 1+\frac1{3^2}-\frac1{2^2}+\frac1{5^2}+\frac1{7^2}-\frac1{4^2}+\frac1{9^2}+\frac1{11^2}-\frac1{6^2}+\dots \]
+(immer zwei Glieder mit ungeradem Nenner, dann eines mit geradem).
+\end{enumerate}''',
+    'hint': r'''(a) Von $\sum\frac1{n^2}$ die alternierende Reihe abziehen: Übrig bleiben nur die geraden $n$. (b) Ist das eine Umordnung? Ist die Ausgangsreihe absolut konvergent?''',
+    'solution': r'''(a) Die alternierende Reihe konvergiert absolut, da $\bigl|\frac{(-1)^{n-1}}{n^2}\bigr| = \frac1{n^2}$. Sei $S$ ihr Wert. Nach Satz~5.2 konvergiert $\sum c_n$ mit $c_n := \frac1{n^2}-\frac{(-1)^{n-1}}{n^2}$ gegen $\frac{\pi^2}6-S$. Es ist $c_n = 0$ für ungerades und $c_n = \frac2{n^2}$ für gerades $n$. Für die Partialsummen gilt daher
+\[ \sum_{n=1}^{2m}c_n = \sum_{k=1}^m\frac2{(2k)^2} = \frac12\sum_{k=1}^m\frac1{k^2}\xrightarrow[m\to\infty]{}\frac12\cdot\frac{\pi^2}6 = \frac{\pi^2}{12}. \]
+Als Teilfolge der konvergenten Partialsummenfolge hat das denselben Grenzwert, also $\frac{\pi^2}6-S = \frac{\pi^2}{12}$ und $S = \frac{\pi^2}{12}$.\\
+(b) Die Glieder sind genau die Glieder $\frac{(-1)^{n-1}}{n^2}$ aus (a), jedes genau einmal (die ungeraden Nenner der Reihe nach, die geraden der Reihe nach). Es ist also eine Umordnung (Def.~5.13). Da die Reihe aus (a) absolut konvergiert, hat nach Satz~5.14 jede Umordnung denselben Wert: $\frac{\pi^2}{12}$.\\
+\emph{Vergleich:} Bei der alternierenden harmonischen Reihe ändert genau diese Art von Umordnung den Wert (Beispiel vor Def.~5.13), weil sie nicht absolut konvergiert.'''},
+   {'level': 3, 'title': r'''Diagonalsummen mit Exponent $s$''',
+    'statement': r'''Sei $s\in\N$. Zeigen Sie, dass die Doppelreihe
+\[ \sum_{(j,k)\in\N^2}\frac1{(j+k)^s} \]
+für $s\ge3$ konvergiert und für $s\le2$ divergiert.''',
+    'hint': r'''Wie in Beispiel~(3) vom 22.12.: Diagonalen $j+k = l$ haben $l-1$ Felder. Für die Divergenz $l-1\ge\frac l2$ ($l\ge2$) benutzen.''',
+    'solution': r'''Alle Glieder sind positiv. Wir zählen $\N^2$ Diagonale für Diagonale ab ($j+k = 2,3,4,\dots$). Die Partialsumme nach den Diagonalen $l = 2,\dots,L$ ist $\sum_{l=2}^Ld_l$ mit
+\[ d_l := \sum_{\substack{j,k\in\N\\ j+k=l}}\frac1{(j+k)^s} = \frac{l-1}{l^s}. \]
+Da die Glieder $\ge0$ sind, ist die Folge der Partialsummen monoton wachsend. Die Doppelreihe konvergiert also genau dann, wenn diese Partialsummen beschränkt sind, und die Teilfolge $\sum_{l=2}^Ld_l$ ist genau dann beschränkt, wenn alle Partialsummen beschränkt sind (vgl.\ Satz~5.17 und Beispiel~(3)). Es genügt also, $\sum_{l\ge2}d_l$ zu untersuchen.\\
+\emph{$s\ge3$:} $d_l = \frac{l-1}{l^s}<\frac l{l^s} = \frac1{l^{s-1}}\le\frac1{l^2}$. Majorantenkriterium: $\sum d_l$ konvergiert, also auch die Doppelreihe.\\
+\emph{$s\le2$:} Für $l\ge2$ ist $l^s\le l^2$ und $l-1\ge\frac l2$, also $d_l\ge\frac{l-1}{l^2}\ge\frac1{2l}$. Minorantenkriterium: $\sum d_l$ divergiert, die Partialsummen sind unbeschränkt, also divergiert die Doppelreihe.'''},
+   {'level': 3, 'title': r'''Cauchyprodukt mit Binomialkoeffizienten''',
+    'statement': r'''Sei $q\in\C$ mit $|q|<1$. Verwenden Sie, dass $\sum_{n=0}^\infty(n+1)q^n$ absolut konvergiert und $\sum_{n=0}^\infty(n+1)q^n = \frac1{(1-q)^2}$ gilt (Cauchyprodukt der geometrischen Reihe mit sich selbst).
+\begin{enumerate}[label=(\alph*)]
+\item Zeigen Sie
+\[ \sum_{n=0}^\infty\frac{(n+1)(n+2)}2\,q^n = \frac1{(1-q)^3}. \]
+\item Bestimmen Sie $\displaystyle\sum_{n=0}^\infty\frac{(n+1)(n+2)}{2^{n+1}}$.
+\end{enumerate}''',
+    'hint': r'''(a) Cauchyprodukt (Def.~5.19) von $\sum q^n$ und $\sum(n+1)q^n$ bilden. Im Glied $c_n$ ist $q^kq^{n-k} = q^n$, übrig bleibt $\sum_{k=0}^n(k+1)$. (b) $q = \frac12$.''',
+    'solution': r'''(a) Sei $a_n := q^n$, $b_n := (n+1)q^n$. Beide Reihen sind absolut konvergent ($\sum|q|^n$ geometrisch, $\sum(n+1)|q|^n$ nach Voraussetzung). Das Cauchyprodukt hat die Glieder
+\[ c_n = \sum_{k=0}^na_{n-k}b_k = \sum_{k=0}^nq^{n-k}(k+1)q^k = q^n\sum_{k=0}^n(k+1) = \frac{(n+1)(n+2)}2\,q^n. \]
+Nach Satz~5.20 ist $\sum c_n$ absolut konvergent mit
+\[ \sum_{n=0}^\infty c_n = \sum_{n=0}^\infty q^n\cdot\sum_{n=0}^\infty(n+1)q^n = \frac1{1-q}\cdot\frac1{(1-q)^2} = \frac1{(1-q)^3}. \]
+(Ob man $\sum_ka_kb_{n-k}$ oder $\sum_ka_{n-k}b_k$ schreibt, ist egal: Substitution $k\mapsto n-k$.)\\
+(b) $\displaystyle\sum_{n=0}^\infty\frac{(n+1)(n+2)}{2^{n+1}} = \sum_{n=0}^\infty\frac{(n+1)(n+2)}2\Bigl(\frac12\Bigr)^n = \frac1{(1-\frac12)^3} = 8$.'''},
+   {'level': 4, 'title': r'''Eine Umordnung mit halbem Wert (Abgabe-Niveau)''',
+    'statement': r'''Es sei $l := \sum_{k=1}^\infty\frac{(-1)^{k-1}}k$ (konvergent nach Satz~5.7). Betrachten Sie die Reihe
+\[ 1-\frac12-\frac14+\frac13-\frac16-\frac18+\frac15-\frac1{10}-\frac1{12}+\dots, \]
+in der auf jedes Glied mit ungeradem Nenner $2m-1$ die beiden Glieder $-\frac1{4m-2}$ und $-\frac1{4m}$ folgen ($m = 1,2,3,\dots$).
+\begin{enumerate}[label=(\alph*)]
+\item Zeigen Sie, dass dies eine Umordnung der Reihe $\sum\frac{(-1)^{k-1}}k$ ist.
+\item Zeigen Sie, dass die Reihe gegen $\frac l2$ konvergiert.
+\end{enumerate}''',
+    'hint': r'''(b) Zuerst die Partialsummen $s'_{3m}$ nach ganzen Dreierblöcken: In jedem Block ist $\frac1{2k-1}-\frac1{4k-2} = \frac1{4k-2}$. Danach $s'_{3m+1}$ und $s'_{3m+2}$ mit $s'_{3m}$ vergleichen.''',
+    'solution': r'''(a) Die positiven Glieder sind $\frac1{2m-1}$, $m\in\N$, also jedes Glied mit ungeradem Nenner genau einmal. Die negativen Glieder sind $-\frac1{4m-2}$ (Nenner $\equiv2\bmod4$) und $-\frac1{4m}$ (Nenner $\equiv0\bmod4$), $m\in\N$. Jede gerade Zahl ist genau von einer dieser beiden Formen, mit genau einem $m$. Also kommt jedes Glied $\frac{(-1)^{k-1}}k$ genau einmal vor, und die Reihe ist eine Umordnung (Def.~5.13).\\
+(b) Seien $s_n$ die Partialsummen von $\sum\frac{(-1)^{k-1}}k$ und $s'_n$ die der umgeordneten Reihe. Für den $k$-ten Block gilt
+\[ \frac1{2k-1}-\frac1{4k-2}-\frac1{4k} = \frac1{4k-2}-\frac1{4k} = \frac12\Bigl(\frac1{2k-1}-\frac1{2k}\Bigr). \]
+Also
+\[ s'_{3m} = \frac12\sum_{k=1}^m\Bigl(\frac1{2k-1}-\frac1{2k}\Bigr) = \frac12\,s_{2m}\xrightarrow[m\to\infty]{}\frac l2. \]
+Weiter ist $s'_{3m+1} = s'_{3m}+\frac1{2m+1}$ und $s'_{3m+2} = s'_{3m}+\frac1{2m+1}-\frac1{4m+2}$.\\
+Sei $\varepsilon>0$. Wähle $m_0$ mit $|s'_{3m}-\frac l2|<\frac\varepsilon2$ und $\frac2{2m+1}<\frac\varepsilon2$ für alle $m\ge m_0$. Jedes $n\ge3m_0$ schreibt sich als $n = 3m+r$ mit $m\ge m_0$, $r\in\{0,1,2\}$, und dann
+\[ \Bigl|s'_n-\frac l2\Bigr|\le\Bigl|s'_{3m}-\frac l2\Bigr|+\frac1{2m+1}+\frac1{4m+2}<\frac\varepsilon2+\frac\varepsilon2 = \varepsilon. \]
+Also $s'_n\to\frac l2$. Da $l\ne0$ (es ist $l\ge s_2 = \frac12$, weil $s_{2m}$ monoton wächst), hat die Umordnung einen anderen Wert. Das ist mit Satz~5.15 verträglich, weil $\sum\frac{(-1)^{k-1}}k$ nicht absolut konvergiert.'''},
+  ]},
+ {'id': 'lag-darstellung', 'course': 'lag', 'week': 10, 'title': r'''Darstellende Matrizen, Smith-Normalform und Basiswechsel''',
+  'intro': r'''Werkzeuge: Def.~4.18 und Bem.~4.19 (Spalten von $M_B^C(\varphi)$ = $C$-Koordinaten der Bilder der Vektoren aus $B$), Satz~4.21 (Smith-Normalform), Prop.~4.23 ($M_A^C(\varphi\circ\psi) = M_B^C(\varphi)\,M_A^B(\psi)$), Kor.~4.24, Def.~4.25 und Bem.~4.26 (Basiswechsel). \emph{Faustregel:} Unten steht die Basis des Startraums, oben die des Zielraums; bei Produkten muss die mittlere Basis „passen“.''',
+  'tasks': [
+   {'level': 1, 'title': r'''Matrix bezüglich einer anderen Zielbasis''',
+    'statement': r'''Sei $\varphi\colon\R^3\to\R^2$, $\begin{pmatrix}x\\y\\z\end{pmatrix}\mapsto\begin{pmatrix}x+2y\\y-z\end{pmatrix}$. Sei $E$ die Standardbasis von $\R^3$ und $C = \left(\begin{pmatrix}1\\0\end{pmatrix},\begin{pmatrix}1\\1\end{pmatrix}\right)$. Bestimmen Sie $M_E^C(\varphi)$.''',
+    'hint': r'''Bem.~4.19: $\varphi(e_1),\varphi(e_2),\varphi(e_3)$ ausrechnen und jeweils als $a\binom10+b\binom11$ schreiben. Die zweite Koordinate ablesen gibt $b$.''',
+    'solution': r'''$\varphi(e_1) = \binom10 = 1\cdot\binom10+0\cdot\binom11$, $\varphi(e_2) = \binom21 = 1\cdot\binom10+1\cdot\binom11$, $\varphi(e_3) = \binom0{-1} = 1\cdot\binom10+(-1)\cdot\binom11$. Also
+\[ M_E^C(\varphi) = \begin{pmatrix}1&1&1\\0&1&-1\end{pmatrix}. \]
+Probe mit Prop.~4.23: $M_E^C(\varphi) = M_{E_2}^C(\id)\cdot M_E^{E_2}(\varphi) = \begin{pmatrix}1&-1\\0&1\end{pmatrix}\begin{pmatrix}1&2&0\\0&1&-1\end{pmatrix} = \begin{pmatrix}1&1&1\\0&1&-1\end{pmatrix}$ ($E_2$ Standardbasis von $\R^2$).'''},
+   {'level': 1, 'title': r'''Koordinaten umrechnen''',
+    'statement': r'''Sei $B = \left(\begin{pmatrix}1\\2\end{pmatrix},\begin{pmatrix}3\\5\end{pmatrix}\right)$ und $E$ die Standardbasis von $\R^2$. Bestimmen Sie $M_B^E$ und $M_E^B$ und damit die Koordinaten von $v = \binom11$ bezüglich $B$.''',
+    'hint': r'''$M_B^E$: Basisvektoren als Spalten (Merksatz zu Def.~4.25). $M_E^B$: $e_1$ und $e_2$ als Linearkombination von $B$ schreiben, oder $M_E^B = (M_B^E)^{-1}$ (Kor.~4.24). Dann Bem.~4.26.''',
+    'solution': r'''$M_B^E = \begin{pmatrix}1&3\\2&5\end{pmatrix}$. Aus $e_1 = -5\binom12+2\binom35$ und $e_2 = 3\binom12-1\binom35$ folgt
+\[ M_E^B = \begin{pmatrix}-5&3\\2&-1\end{pmatrix}. \]
+Probe: $\begin{pmatrix}1&3\\2&5\end{pmatrix}\begin{pmatrix}-5&3\\2&-1\end{pmatrix} = \begin{pmatrix}1&0\\0&1\end{pmatrix}$.\\
+Nach Bem.~4.26: $M_E^B\binom11 = \binom{-2}1$, also $v = -2\binom12+1\cdot\binom35$. Probe: $\binom{-2+3}{-4+5} = \binom11$.'''},
+   {'level': 2, 'title': r'''Wechsel zwischen zwei Nicht-Standardbasen''',
+    'statement': r'''Seien $B = \left(\begin{pmatrix}1\\1\end{pmatrix},\begin{pmatrix}1\\2\end{pmatrix}\right)$ und $B' = \left(\begin{pmatrix}1\\0\end{pmatrix},\begin{pmatrix}1\\1\end{pmatrix}\right)$ Basen von $\R^2$. Bestimmen Sie $M_B^{B'}$ auf zwei Arten: direkt nach Def.~4.25 und als Produkt zweier Basiswechselmatrizen über die Standardbasis $E$.''',
+    'hint': r'''Direkt: Vektoren aus $B$ in $B'$-Koordinaten. Produkt: $\id = \id\circ\id$ und Prop.~4.23, also $M_B^{B'} = M_E^{B'}\cdot M_B^E$.''',
+    'solution': r'''Direkt: $\binom11 = 0\cdot\binom10+1\cdot\binom11$ und $\binom12 = -1\cdot\binom10+2\cdot\binom11$, also
+\[ M_B^{B'} = \begin{pmatrix}0&-1\\1&2\end{pmatrix}. \]
+Über $E$: $M_B^E = \begin{pmatrix}1&1\\1&2\end{pmatrix}$ und $M_{B'}^E = \begin{pmatrix}1&1\\0&1\end{pmatrix}$, also $M_E^{B'} = (M_{B'}^E)^{-1} = \begin{pmatrix}1&-1\\0&1\end{pmatrix}$ (Kor.~4.24; Probe durch Multiplizieren). Nach Prop.~4.23
+\[ M_B^{B'} = M_E^{B'}\,M_B^E = \begin{pmatrix}1&-1\\0&1\end{pmatrix}\begin{pmatrix}1&1\\1&2\end{pmatrix} = \begin{pmatrix}0&-1\\1&2\end{pmatrix}. \]'''},
+   {'level': 2, 'title': r'''Smith-Normalform konkret''',
+    'statement': r'''Sei $A = \begin{pmatrix}1&1&0\\0&1&1\end{pmatrix}\in M_{2\times3}(\R)$ und $\varphi = L(A)\colon\R^3\to\R^2$. Bestimmen Sie Basen $B$ von $\R^3$ und $C$ von $\R^2$ mit
+\[ M_B^C(\varphi) = \begin{pmatrix}1&0&0\\0&1&0\end{pmatrix}. \]''',
+    'hint': r'''Verfahren aus dem Beweis von Satz~4.21: Basis von $\Kern\varphi$ hinten in $B$, zu einer Basis ergänzen, Bilder der ergänzten Vektoren vorne in $C$.''',
+    'solution': r'''$\Kern\varphi$: $x+y = 0$, $y+z = 0$, also $\Kern\varphi = \Bigl\langle\begin{pmatrix}1\\-1\\1\end{pmatrix}\Bigr\rangle$; nach dem Rangsatz ist $\Rang\varphi = 3-1 = 2$. Ergänze zu $B = \left(e_1,e_2,\begin{pmatrix}1\\-1\\1\end{pmatrix}\right)$. Das ist eine Basis: Aus $\lambda e_1+\mu e_2+\nu(1,-1,1)^T = 0$ folgt aus der dritten Koordinate $\nu = 0$, dann $\lambda = \mu = 0$.\\
+Setze $C = (\varphi(e_1),\varphi(e_2)) = \left(\begin{pmatrix}1\\0\end{pmatrix},\begin{pmatrix}1\\1\end{pmatrix}\right)$, eine Basis von $\R^2$. Nach Bem.~4.19 sind die Spalten von $M_B^C(\varphi)$ die $C$-Koordinaten von $\varphi(e_1)$, $\varphi(e_2)$, $0$, also $e_1$, $e_2$, $0$. Das ist die gesuchte Matrix. (Andere Wahlen sind ebenfalls richtig.)'''},
+   {'level': 3, 'title': r'''Matrizen und lineare Abbildungen entsprechen sich''',
+    'statement': r'''Seien $V,W$ endlich erzeugte $K$-Vektorräume mit Basen $B = (v_1,\dots,v_n)$ und $C = (w_1,\dots,w_m)$. Zeigen Sie, dass
+\[ M_B^C\colon\Hom_K(V,W)\to M_{m\times n}(K),\quad\varphi\mapsto M_B^C(\varphi), \]
+ein Isomorphismus von $K$-Vektorräumen ist.''',
+    'hint': r'''Linear: Die $i$-te Spalte ist $\Phi_C^{-1}(\varphi(v_i))$, und $\Phi_C^{-1}$ ist linear. Bijektiv: Eine lineare Abbildung ist durch die Bilder der $v_i$ festgelegt, und diese sind frei wählbar (Kor.~3.37).''',
+    'solution': r'''\emph{Linear:} Nach Bem.~4.19 ist die $i$-te Spalte von $M_B^C(\varphi)$ gleich $\Phi_C^{-1}(\varphi(v_i))$. Für $\varphi,\psi\in\Hom_K(V,W)$, $\lambda\in K$ ist $(\varphi+\lambda\psi)(v_i) = \varphi(v_i)+\lambda\psi(v_i)$, und da $\Phi_C^{-1}$ linear ist, ist die $i$-te Spalte von $M_B^C(\varphi+\lambda\psi)$ die Summe der $i$-ten Spalte von $M_B^C(\varphi)$ und dem $\lambda$-fachen der von $M_B^C(\psi)$. Also $M_B^C(\varphi+\lambda\psi) = M_B^C(\varphi)+\lambda M_B^C(\psi)$.\\
+\emph{Injektiv:} Ist $M_B^C(\varphi) = 0$, so ist $\Phi_C^{-1}(\varphi(v_i)) = 0$, also $\varphi(v_i) = 0$ für alle $i$. Eine lineare Abbildung, die auf einer Basis verschwindet, ist $0$.\\
+\emph{Surjektiv:} Zu $(a_{ji})\in M_{m\times n}(K)$ gibt es nach Kor.~3.37 eine lineare Abbildung $\varphi$ mit $\varphi(v_i) = \sum_{j=1}^ma_{ji}w_j$ für $i = 1,\dots,n$. Nach Bem.~4.19 ist $M_B^C(\varphi) = (a_{ji})$.\\
+Insbesondere $\dim_K\Hom_K(V,W) = mn$, wie in der Leiter der Vorwoche.'''},
+   {'level': 3, 'title': r'''Transformationsformel für Endomorphismen''',
+    'statement': r'''Sei $V$ endlich erzeugt, $\varphi\in\End_K(V)$, und seien $B,B'$ Basen von $V$. Sei $S := M_{B'}^B$.
+\begin{enumerate}[label=\alph*)]
+\item Zeigen Sie $M_{B'}^{B'}(\varphi) = S^{-1}\,M_B^B(\varphi)\,S$.
+\item Sei $\varphi\colon\R^2\to\R^2$ linear mit $\varphi\binom11 = \binom11$ und $\varphi\binom1{-1} = -\binom1{-1}$. Bestimmen Sie $M_E^E(\varphi)$ mit a) und beschreiben Sie $\varphi$ mit einer Formel.
+\end{enumerate}''',
+    'hint': r'''a) $\varphi = \id_V\circ\varphi\circ\id_V$ und zweimal Prop.~4.23, dazu $M_B^{B'} = (M_{B'}^B)^{-1}$ (Kor.~4.24). b) Mit $B = \bigl(\binom11,\binom1{-1}\bigr)$ ist $M_B^B(\varphi)$ diagonal; a) mit den Rollen $B' = E$ anwenden.''',
+    'solution': r'''a) Nach Prop.~4.23 (zweimal) ist
+\[ M_{B'}^{B'}(\varphi) = M_{B'}^{B'}(\id\circ\varphi\circ\id) = M_B^{B'}(\id)\cdot M_B^B(\varphi)\cdot M_{B'}^B(\id) = M_B^{B'}\,M_B^B(\varphi)\,S. \]
+Nach Kor.~4.24 (mit $\varphi = \id_V$) ist $M_B^{B'} = (M_{B'}^B)^{-1} = S^{-1}$.\\
+b) Mit $B = \bigl(\binom11,\binom1{-1}\bigr)$ ist nach Bem.~4.19 $M_B^B(\varphi) = \begin{pmatrix}1&0\\0&-1\end{pmatrix}$. Mit $B' = E$ ist $S = M_E^B$ und $S^{-1} = M_B^E = \begin{pmatrix}1&1\\1&-1\end{pmatrix}$, $S = (M_B^E)^{-1} = \begin{pmatrix}\frac12&\frac12\\\frac12&-\frac12\end{pmatrix}$ (Probe durch Multiplizieren). Also
+\[ M_E^E(\varphi) = \begin{pmatrix}1&1\\1&-1\end{pmatrix}\begin{pmatrix}1&0\\0&-1\end{pmatrix}\begin{pmatrix}\frac12&\frac12\\\frac12&-\frac12\end{pmatrix} = \begin{pmatrix}1&-1\\1&1\end{pmatrix}\begin{pmatrix}\frac12&\frac12\\\frac12&-\frac12\end{pmatrix} = \begin{pmatrix}0&1\\1&0\end{pmatrix}. \]
+Also $\varphi\binom xy = \binom yx$: die Spiegelung an der Winkelhalbierenden. Probe: $\varphi\binom11 = \binom11$, $\varphi\binom1{-1} = \binom{-1}1$.'''},
+   {'level': 4, 'title': r'''Gleicher Rang $\iff$ äquivalente Matrizen (Abgabe-Niveau)''',
+    'statement': r'''Seien $m,n\in\N$ und $A,A'\in M_{m\times n}(K)$. Zeigen Sie: $\Rang L(A) = \Rang L(A')$ gilt genau dann, wenn es invertierbare Matrizen $S\in M_{m\times m}(K)$ und $T\in M_{n\times n}(K)$ gibt mit
+\[ A' = S\,A\,T. \]''',
+    'hint': r'''„$\Leftarrow$“: $L(A') = L(S)\circ L(A)\circ L(T)$; Komposition mit Isomorphismen ändert die Dimension des Bildes nicht. „$\Rightarrow$“: Satz~4.21 für $L(A)$ und $L(A')$ und Prop.~4.23 mit $M_E^E(L(A)) = A$.''',
+    'solution': r'''Bezeichne $E_n$, $E_m$ die Standardbasen, und $N_r := \begin{pmatrix}E_r&0\\0&0\end{pmatrix}\in M_{m\times n}(K)$.\\
+„$\Leftarrow$“: Es ist $L(A') = L(S)\circ L(A)\circ L(T)$, und $L(S)$, $L(T)$ sind Isomorphismen (Kor.~4.24, da $S,T$ invertierbar). Da $L(T)$ surjektiv ist, gilt $\Bild(L(A)\circ L(T)) = \Bild L(A)$. Da $L(S)$ injektiv ist, bildet $L(S)$ den Unterraum $\Bild L(A)$ isomorph auf $\Bild L(A') = L(S)(\Bild L(A))$ ab. Also haben beide Bilder dieselbe Dimension: $\Rang L(A') = \Rang L(A)$.\\
+„$\Rightarrow$“: Sei $r$ der gemeinsame Rang. Nach Satz~4.21 gibt es Basen $B$ von $K^n$ und $C$ von $K^m$ mit $M_B^C(L(A)) = N_r$. Nach Prop.~4.23 (mit $L(A) = \id\circ L(A)\circ\id$) ist
+\[ N_r = M_{E_m}^C\cdot M_{E_n}^{E_m}(L(A))\cdot M_B^{E_n} = P\,A\,Q \]
+mit $P := M_{E_m}^C$ und $Q := M_B^{E_n}$, beide invertierbar (Kor.~4.24). Genauso gibt es invertierbare $P',Q'$ mit $N_r = P'A'Q'$. Also
+\[ A' = P'^{-1}N_rQ'^{-1} = P'^{-1}P\,A\,Q\,Q'^{-1}, \]
+und $S := P'^{-1}P$, $T := QQ'^{-1}$ sind als Produkte invertierbarer Matrizen invertierbar.\\
+\emph{Bedeutung:} Darf man in Start- und Zielraum die Basis unabhängig wechseln, ist der Rang die einzige Invariante einer Matrix.'''},
+  ]},
 ]
 
 def build(tex2html, add_xrefs):
