@@ -16,3 +16,4 @@ math_out.json
 render.js
 node_modules
 tex/*.pdf
+package-lock.json
